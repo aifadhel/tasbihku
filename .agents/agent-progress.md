@@ -2,9 +2,14 @@
 
 ## STATE
 - **Active plan**: None (Completed)
-- **Active milestone**: tasbihku-v1.16.3 PWA Install Prompt Capture & Fallback Install Modal (uncommitted; verified exit 0)
+- **Active milestone**: tasbihku-v1.16.3 PWA Install Prompt Capture & Fallback Install Modal (committed `911e1c9` + pushed; `.gitignore` updated for `.agents/skills/`, verified exit 0)
 - **Open issues**: 3 legacy E2E probes invoke removed `window.*` globals (`habits-ui.spec.js:274`, `tasbih-modes.spec.js:136,150`); 2 E2E clicks hit pre-existing `TAP_DEBOUNCE_MS = 60` (`tasbih-modes.spec.js:205,222`); 8 npm devDependency advisories (`tinypool` in `vitest@1.x`; 0 prod vulnerabilities via `npm audit --omit=dev`)
 - **Do-not-touch**: `public/{sound.ogg,config.json,*.png,favicon.ico,manifest.json,404.html}`, `src/data/azkar.json`, `firebase.json`, `playwright.config.js`, `tests/e2e/*.spec.js`
+
+## Session: 2026-11-29 (Ignore Local .agents/skills/)
+- **Touched Files**: `.gitignore`, `.agents/agent-progress.md`.
+- **Milestones Completed**:
+  - [✓] Added `.agents/skills/` to `.gitignore` (`git status --short`: `M .gitignore`, `M .agents/agent-progress.md`) and verified `npm run check`, `npm test` (`15/15` files, `72/72` tests), `npm run build`, and `npm run size` (`exit 0`).
 
 ## Session: 2026-11-27 (v1.16.3 PWA Install Prompt & Fallback Modal Fix)
 - **Touched Files**: `src/main.js`, `src/shared/system.js`, `index.html`, `src/features/settings-shell/{app-installer.js,app-installer.test.js,settings-shell.css,settings-update.css,settings-shell.contract.js,settings-shell.feature.js}`, `CODEMAP.md`, `package.json`, `src/app/version.js`, `public/sw.js`, `CHANGELOG.md`, `.agents/agent-progress.md`.

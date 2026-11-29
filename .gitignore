@@ -51,3 +51,6 @@ ehthumbs.db
 *.tmp
 *.temp
 *.cache
+
+# Local agent skills
+.agents/skills/
