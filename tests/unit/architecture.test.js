@@ -112,10 +112,13 @@ describe('Architecture & Regression Suite', () => {
     expect(fs.existsSync(path.join(ROOT, 'src/modules'))).toBe(false);
   });
 
-  it('enforces stroke-free tonal surface hierarchy, OLED charcoal ramp, and M3 switch/a11y exceptions', () => {
+  it('enforces stroke-free tonal surface hierarchy, OLED Apple dark gray ramp, and M3 switch/a11y exceptions', () => {
     const tokensCss = readRel('src/styles/tokens.css');
-    ['#0d1511', '#131f19', '#1b2b23', '#23362c', '#9ca8a1'].forEach((hex) => {
+    ['#161817', '#1c1c1e', '#2c2c2e', '#3a3a3c', '#38383a', '#9ca8a1'].forEach((hex) => {
       expect(tokensCss).toContain(hex);
+    });
+    ['#0d1511', '#131f19', '#1b2b23', '#23362c'].forEach((hex) => {
+      expect(tokensCss).not.toContain(hex);
     });
 
     const overridesCss = readRel('src/styles/overrides.css');

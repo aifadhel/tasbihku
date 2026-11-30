@@ -2,9 +2,15 @@
 
 ## STATE
 - **Active plan**: None (Completed)
-- **Active milestone**: tasbihku-v1.17.0 Stroke-Free M3 Tonal Surface Hierarchy (`npm run check`, `npm test`, `npm run build`, `npm run size` exit 0)
+- **Active milestone**: tasbihku-v1.17.1 Neutral Apple-Style Dark Gray OLED Surfaces (`npm run check`, `npm test`, `npm run build`, `npm run size` exit 0)
 - **Open issues**: `src/app/dom-bridge.js:146-149` globally intercepts `Enter`/`Space` with `e.preventDefault()`, suppressing native `<button>`/`<a href>` keyboard activation on non-dashboard/player pages (`#page-menu`, etc.); 3 legacy E2E probes invoke removed `window.*` globals (`habits-ui.spec.js:274`, `tasbih-modes.spec.js:136,150`); 2 E2E clicks hit pre-existing `TAP_DEBOUNCE_MS = 60` (`tasbih-modes.spec.js:205,222`); 8 npm devDependency advisories (`tinypool` in `vitest@1.x`; 0 prod vulnerabilities via `npm audit --omit=dev`)
 - **Do-not-touch**: `public/{sound.ogg,config.json,*.png,favicon.ico,manifest.json,404.html}`, `src/data/azkar.json`, `firebase.json`, `playwright.config.js`, `tests/e2e/*.spec.js`
+
+## Session: 2026-11-30 (v1.17.1 Neutral Apple-Style Dark Gray OLED Surfaces)
+- **Touched Files**: `src/styles/tokens.css`, `tests/unit/architecture.test.js`, `package.json`, `src/app/version.js`, `public/sw.js`, `CHANGELOG.md`, `.agents/agent-progress.md`.
+- **Milestones Completed**:
+  - [✓] OLED Neutral Apple Dark Gray Tokens (`src/styles/tokens.css`, `tests/unit/architecture.test.js`): Switched `body.oled-mode` surfaces from deep emerald-tinted charcoal to `#161817`, `#1c1c1e`, `#2c2c2e`, `#3a3a3c`, and `#38383a` over `#000000` (with `--md-sys-color-surface-variant: #2c2c2e` and `--md-sys-color-surface-bright: #3a3a3c`) and updated unit token assertions.
+  - [✓] Verification & Release: Verified contrast (`contrast-check.py`: `4.61:1` to `13.81:1`), live Chromium (`390x844` & `900x800`, Emerald & OLED `rgb(58, 58, 60)`, `0px` card/modal/tile borders, `2px` switch border, `0` horizontal overflow), bumped `1.17.0` -> `1.17.1`, enriched `CHANGELOG.md`, and passed `npm run check`, `npm test` (`15/15`, `74/74`), `npm run build`, and `npm run size` (`exit 0`).
 
 ## Session: 2026-11-30 (v1.17.0 Stroke-Free M3 Tonal Surface Hierarchy)
 - **Touched Files**: `style.css`, `src/styles/{tokens.css,overrides.css,primitives-layout.css,primitives-overlays.css}`, `src/features/tasbih-counter/{tasbih-counter.css,tasbih-dashboard.css,tasbih-tabs.css}`, `src/features/dzikir-guided/{dzikir-guided.css,dzikir-rows.css}`, `src/features/dzikir-custom/{dzikir-custom.css,dzikir-editor.css,dzikir-ai.css,dzikir-editor.js,dzikir-share-ui.js}`, `src/features/habits-ui/{habits-ui.css,habits-controls.css,habits-sections.css,habits-calendar.css,habits-detail.css,habits-archived-toast.css}`, `src/features/settings-shell/{settings-shell.css,settings-menu.css,settings-about.css,settings-licenses.css,settings-update.css}`, `index.html`, `tests/unit/architecture.test.js`, `package.json`, `src/app/version.js`, `public/sw.js`, `CHANGELOG.md`, `.agents/agent-progress.md`.

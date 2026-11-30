@@ -6,6 +6,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [tasbihku-v1.17.1] - 2026-11-30
+
+- **Highlight:** Switch OLED surfaces to neutral Apple-style dark gray
+
+### Specific UI & Component Changes
+- Added/updated UI elements, responsive container queries, or M3 components.
+
+### Core Logic & Audio/Haptic Workflows
+- Counter persistence, audio synth, and vibration feedback enhancements.
+
+### Dzikir & Habits Engine
+- Azkar presets, habit statistics, and streak calculation updates.
+
+### Test & Verification
+- Unit test suite (`npm test`): verified clean.
+- Production compilation (`npm run build`): verified clean.
+
 ## [tasbihku-v1.17.0] - 2026-11-30
 
 - **Highlight:** Migrated TasbihKu from universal `1px` strokes, dashed wireframes, divider hairlines, glows, and left-edge accent stripes to a stroke-free Material Design 3 Expressive and Apple HIG tonal surface hierarchy across both Emerald and Deep Emerald-Tinted Charcoal OLED themes.
