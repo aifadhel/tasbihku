@@ -39,11 +39,10 @@
       font-size: 0.85rem;
       font-weight: 600;
       border-radius: var(--shape-corner-xs);
-      border: 1.5px solid var(--md-sys-color-outline-variant);
-      background: transparent;
+      background: var(--md-sys-color-surface-container-high);
       cursor: pointer;
       user-select: none;
-      transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+      transition: background-color 0.2s cubic-bezier(0.2, 0, 0, 1), transform 0.2s cubic-bezier(0.2, 0, 0, 1), opacity 0.2s ease;
       color: var(--md-sys-color-on-background);
   }
 
@@ -53,37 +52,34 @@
 
   .calendar-picker-cell.other-month {
       opacity: 0.25;
-      border-color: rgba(255, 255, 255, 0.05);
+      background: transparent;
   }
 
   .calendar-picker-cell.today {
-      border-color: var(--md-sys-color-primary);
-      box-shadow: 0 0 6px rgba(140, 214, 181, 0.4);
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      font-weight: 800;
   }
 
   .calendar-picker-cell.completed {
       background-color: var(--habit-color, var(--md-sys-color-primary)) !important;
-      border-color: var(--habit-color, var(--md-sys-color-primary)) !important;
       color: #000000 !important;
       opacity: 1 !important;
   }
 
   .calendar-picker-cell.not-scheduled {
-      border-style: dashed;
-      border-color: rgba(255, 255, 255, 0.1);
+      background: var(--md-sys-color-surface-container-low);
       opacity: 0.45;
   }
 
   .calendar-picker-cell.not-scheduled.completed {
-      border-style: solid;
       opacity: 1;
   }
 
   .calendar-picker-cell.skipped {
-      border-style: dashed;
-      border-color: rgba(255, 255, 255, 0.1);
+      background: var(--md-sys-color-surface-container-low);
       opacity: 0.45;
-      color: rgba(255, 255, 255, 0.2);
+      color: var(--md-sys-color-on-surface-variant);
       font-size: 0.75rem;
   }
 

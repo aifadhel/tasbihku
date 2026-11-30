@@ -126,7 +126,7 @@ export function showReceivePreview(sanitizedData) {
     listEl.innerHTML = '';
     sanitizedData.pages.forEach((p, idx) => {
       const card = document.createElement('div');
-      card.style.cssText = 'background: rgba(255,255,255,0.04); border: 1px solid var(--md-sys-color-outline-variant); border-radius: 8px; padding: 10px 12px; font-size: 0.9rem;';
+      card.style.cssText = 'background: var(--md-sys-color-surface-container-highest); border-radius: 12px; padding: 10px 12px; font-size: 0.9rem;';
       const headerRow = document.createElement('div');
       headerRow.style.cssText = 'display: flex; justify-content: space-between; margin-bottom: 4px; font-weight: 600; color: var(--md-sys-color-primary); font-size: 0.8rem;';
       const pageNum = document.createElement('span'); pageNum.textContent = `#${idx + 1}`;

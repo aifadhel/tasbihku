@@ -14,18 +14,16 @@
 
   .about-license-item {
       background: var(--md-sys-color-surface-container);
-      border: 1px solid var(--md-sys-color-outline-variant);
       border-radius: var(--shape-corner-lg);
       padding: var(--spacing-md);
       display: flex;
       flex-direction: column;
       gap: 6px;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
+      transition: background-color 0.2s ease;
   }
 
   .about-license-item:hover {
       background: var(--md-sys-color-surface-container-high);
-      border-color: var(--md-sys-color-outline);
   }
 
   .about-license-header {
@@ -56,37 +54,31 @@
   .badge-apache {
       background: rgba(227, 116, 0, 0.15);
       color: #fca34d;
-      border: 1px solid rgba(227, 116, 0, 0.3);
   }
 
   .badge-ofl {
       background: rgba(56, 189, 248, 0.15);
       color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, 0.3);
   }
 
   .badge-mit {
       background: rgba(52, 211, 153, 0.15);
       color: #34d399;
-      border: 1px solid rgba(52, 211, 153, 0.3);
   }
 
   .badge-isc {
       background: rgba(167, 139, 250, 0.15);
       color: #c4b5fd;
-      border: 1px solid rgba(167, 139, 250, 0.3);
   }
 
   .badge-cc {
       background: rgba(251, 191, 36, 0.15);
       color: #fbbf24;
-      border: 1px solid rgba(251, 191, 36, 0.3);
   }
 
   .badge-heritage {
       background: rgba(16, 185, 129, 0.15);
       color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.3);
   }
 
   .about-license-desc {
@@ -122,7 +114,6 @@
       text-align: center;
       padding: var(--spacing-xl) 0;
       margin-top: auto;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
   }
 
   .about-version-badge {

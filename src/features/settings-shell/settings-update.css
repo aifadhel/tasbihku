@@ -8,7 +8,7 @@
       min-width: 44px;
       padding: 8px 18px;
       border-radius: var(--shape-corner-full);
-      border: 1px solid var(--md-sys-color-outline-variant);
+      border: none;
       background-color: var(--md-sys-color-surface-container-high);
       color: var(--md-sys-color-on-surface-variant);
       font-family: var(--font-family-mono);
@@ -17,14 +17,12 @@
       letter-spacing: 0.3px;
       cursor: pointer;
       transition: background-color var(--md-sys-motion-duration-short) ease,
-                  border-color var(--md-sys-motion-duration-short) ease,
                   color var(--md-sys-motion-duration-short) ease,
                   transform var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-spring-standard);
   }
 
   .footer-version-btn:hover:not(:disabled) {
       background-color: var(--md-sys-color-surface-container-highest);
-      border-color: var(--md-sys-color-primary);
       color: var(--md-sys-color-primary);
   }
 
@@ -45,7 +43,6 @@
   .footer-version-btn.has-update {
       background-color: var(--md-sys-color-primary-container);
       color: var(--md-sys-color-on-primary-container);
-      border-color: var(--md-sys-color-primary);
   }
 
   .footer-version-icon {
@@ -96,7 +93,6 @@
       padding: 16px;
       border-radius: var(--shape-corner-lg);
       text-align: center;
-      border: 1px solid var(--md-sys-color-outline-variant);
   }
 
   .install-prompt-actions {

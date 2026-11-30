@@ -57,8 +57,7 @@
       align-items: center;
       justify-content: center;
       padding: 20px 16px;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px dashed var(--md-sys-color-outline-variant);
+      background: var(--md-sys-color-surface-container-low);
       border-radius: var(--shape-corner-md);
       color: var(--md-sys-color-outline);
       font-size: 0.85rem;
@@ -146,7 +145,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 16px 20px;
-      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+      box-shadow: var(--md-sys-elevation-level-1);
       background: var(--md-sys-color-surface-container-high);
       position: sticky;
       top: 0;

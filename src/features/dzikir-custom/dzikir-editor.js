@@ -87,7 +87,7 @@ export function renderEditor() {
     });
 
     const transContainer = document.createElement('div');
-    transContainer.style.cssText = 'margin-bottom: 12px; border-top: 1px dashed var(--md-sys-color-outline-variant); padding-top: 8px;';
+    transContainer.style.cssText = 'margin-top: 4px; margin-bottom: 12px;';
     const transHeader = document.createElement('div');
     transHeader.style.cssText = 'display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;';
     const transLabel = document.createElement('label');
@@ -96,13 +96,13 @@ export function renderEditor() {
     transLabel.textContent = t('custom_azkar_trans_label');
 
     const transLangSelect = document.createElement('select');
-    transLangSelect.style.cssText = 'background: rgba(0,0,0,0.3); border: 1px solid var(--md-sys-color-outline-variant); color: var(--md-sys-color-on-background); border-radius: 6px; padding: 2px 6px; font-size: 0.75rem;';
+    transLangSelect.style.cssText = 'background: var(--md-sys-color-surface-container-highest); border: none; color: var(--md-sys-color-on-background); border-radius: 8px; padding: 4px 8px; font-size: 0.75rem;';
     transLangSelect.innerHTML = `<option value="id">${t('custom_azkar_trans_lang_id')}</option><option value="en">${t('custom_azkar_trans_lang_en')}</option>`;
     transLangSelect.value = state.language || 'id';
 
     const transTextarea = document.createElement('textarea');
     transTextarea.placeholder = 'Terjemahan...';
-    transTextarea.style.cssText = 'width: 100%; background: var(--md-sys-color-surface-container); border: none; color: var(--md-sys-color-on-background); padding: 10px; border-radius: 8px; font-family: inherit; font-size: 0.9rem; resize: vertical; min-height: 50px; box-sizing: border-box;';
+    transTextarea.style.cssText = 'width: 100%; background: var(--md-sys-color-surface-container-highest); border: none; color: var(--md-sys-color-on-background); padding: 10px; border-radius: 8px; font-family: inherit; font-size: 0.9rem; resize: vertical; min-height: 50px; box-sizing: border-box;';
     transTextarea.value = page.translation[transLangSelect.value] || '';
     transTextarea.oninput = (e) => { page.translation[transLangSelect.value] = e.target.value; };
     transLangSelect.onchange = (e) => { transTextarea.value = page.translation[e.target.value] || ''; };

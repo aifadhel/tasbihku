@@ -10,7 +10,6 @@
       padding: max(12px, env(safe-area-inset-top)) 16px 12px 16px;
       min-height: 64px;
       gap: 12px;
-      border-bottom: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 50%, transparent);
   }
   #page-menu .top-bar .btn-icon { width: 48px; height: 48px; min-width: 48px; }
 
@@ -115,24 +114,24 @@
       cursor: pointer;
   }
   .m3-slider::-webkit-slider-runnable-track {
-      height: 6px;
+      height: 10px;
       border-radius: var(--shape-corner-full);
       background: linear-gradient(to right, var(--md-sys-color-primary) 0%, var(--md-sys-color-primary) var(--slider-pct, 33%), var(--md-sys-color-surface-container) var(--slider-pct, 33%), var(--md-sys-color-surface-container) 100%);
-      border: 1px solid var(--md-sys-color-outline);
+      border: none;
   }
   .m3-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       width: 22px;
       height: 22px;
-      margin-top: -9px;
+      margin-top: -6px;
       border-radius: 50%;
       background: var(--md-sys-color-primary);
-      border: 2px solid var(--md-sys-color-on-primary);
-      box-shadow: var(--md-sys-elevation-level-1);
+      border: none;
+      box-shadow: 0 0 0 3px var(--md-sys-color-surface-container-high), var(--md-sys-elevation-level-1);
   }
-  .m3-slider::-moz-range-track { height: 6px; border-radius: var(--shape-corner-full); background: var(--md-sys-color-surface-container); border: 1px solid var(--md-sys-color-outline); }
-  .m3-slider::-moz-range-progress { height: 6px; border-radius: var(--shape-corner-full); background: var(--md-sys-color-primary); }
-  .m3-slider::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--md-sys-color-primary); border: 2px solid var(--md-sys-color-on-primary); }
+  .m3-slider::-moz-range-track { height: 10px; border-radius: var(--shape-corner-full); background: var(--md-sys-color-surface-container); border: none; }
+  .m3-slider::-moz-range-progress { height: 10px; border-radius: var(--shape-corner-full); background: var(--md-sys-color-primary); }
+  .m3-slider::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--md-sys-color-primary); border: none; box-shadow: 0 0 0 3px var(--md-sys-color-surface-container-high), var(--md-sys-elevation-level-1); }
 
   .menu-arabic-preview {
       padding: 10px 14px;
@@ -155,8 +154,8 @@
       font-size: 0.9rem;
       font-weight: 600;
       color: var(--md-sys-color-on-surface);
-      background: var(--md-sys-color-surface-container);
-      border: 1px solid var(--md-sys-color-outline);
+      background: var(--md-sys-color-surface-container-highest);
+      border: none;
       border-radius: var(--shape-corner-md);
       flex-shrink: 0;
       cursor: pointer;

@@ -4,10 +4,8 @@
       display: flex;
       flex-direction: column;
       margin-bottom: var(--spacing-lg);
-      background: var(--md-sys-color-surface-container-low);
-      border-radius: var(--shape-corner-md);
-      border: 1px solid var(--md-sys-color-outline-variant);
-      padding: var(--spacing-xs);
+      background: transparent;
+      padding: 0;
       container-type: inline-size;
       container-name: dzikir-panel;
   }
@@ -70,13 +68,14 @@
 
   .preset-btn {
       font-size: 0.8rem;
-      padding: 6px 12px;
-      border-radius: 16px;
-      border: 1px solid var(--md-sys-color-outline-variant);
-      background: transparent;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--shape-corner-full);
+      border: none;
+      background: var(--md-sys-color-surface-container-highest);
       color: var(--md-sys-color-on-surface);
       cursor: pointer;
-      transition: all 0.2s;
+      transition: background-color 0.2s, color 0.2s, transform 0.2s;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -89,7 +88,6 @@
   .preset-btn:hover {
       background-color: var(--md-sys-color-primary-container) !important;
       color: var(--md-sys-color-on-primary-container) !important;
-      border-color: var(--md-sys-color-primary) !important;
       transform: translateY(-1px);
   }
   .preset-btn:active {

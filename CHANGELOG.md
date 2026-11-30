@@ -6,6 +6,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [tasbihku-v1.17.0] - 2026-11-30
+
+- **Highlight:** Migrated TasbihKu from universal `1px` strokes, dashed wireframes, divider hairlines, glows, and left-edge accent stripes to a stroke-free Material Design 3 Expressive and Apple HIG tonal surface hierarchy across both Emerald and Deep Emerald-Tinted Charcoal OLED themes.
+
+### Specific UI & Component Changes
+- **Stepped Surface Ladder & High-Contrast Fallback (`style.css`, `src/styles/{tokens.css,overrides.css,primitives-layout.css,primitives-overlays.css}`):** Rebalanced Emerald `surface-container-*` tokens (`#14201a`, `#1a2721`, `#23322b`, `#2c3d35`), upgraded `--md-sys-color-outline` to `#9ca8a1` (`4.67:1` WCAG AA contrast on `#2c3d35`), mapped `body.oled-mode` containers to deep emerald-tinted charcoal (`#0d1511`, `#131f19`, `#1b2b23`, `#23362c` over `#000000`), stripped `!important` `1px` modal/input borders in favor of elevated tonal wells with focus bottom indicators, removed borders from `.modal-box` and `.m3-toast`, and added `@layer overrides` (`prefers-contrast: more` and `forced-colors: active`).
+- **Tasbih, Guided Dzikir & Custom Dzikir (`tasbih-{counter,dashboard,tabs}.css`, `dzikir-{guided,rows}.css`, `dzikir-{custom,editor,ai}.css`, `dzikir-{editor,share-ui}.js`):** Removed borders and vertical `::after` hairlines from `.btn-reset-tonal`, `.streak-badge`, `.mode-switcher`, `.apple-tab-view`, `.player-bottom-bar`, `.player-deck-btn-undo`, `.progress-track`, `.m3-chip-action`, `.custom-dzikir-empty-card`, `.editor-ai-card`, `.ai-feedback-banner`, and dynamic JS card/select strings; preserved single-ring `:focus-visible` outlines inside `#ai-dzikir-modal`.
+- **Habit Tracker, Settings, About & Inline HTML (`habits-*.css`, `settings-{shell,menu,about,licenses,update}.css`, `index.html`):** Migrated `.habit-card`, `.routine-section`, `.day-circle`, `.day-chk-bubble`, `.calendar-picker-cell`, `.habit-filter-chip`, `.preset-btn`, `.habit-note-item`, `.habit-empty-card`, `.stacking-toast`, `.m3-segmented-control`, `.m3-slider`, `.about-*`, `.badge-*`, `.footer-version-btn`, `#install-prompt`, and inline `index.html` cards/left-stripes (`#player-translation`, modal toggle rows, `.calendar-picker-wrapper`) to borderless tonal fills while retaining strict M3 `2px` outlines on unchecked `.switch .slider` toggles and `3px` `:focus-visible` rings.
+
+### Core Logic & Workflows
+- Preserved all DOM IDs, command routing (`[data-cmd*]`), audio/haptic timing, and keyboard `:focus-visible` indicators; kept `settings-shell` switch track outline semantics unchanged.
+
+### Dzikir & Habits Engine
+- No changes to Tasbih counter logic, Azkar datasets, or habit streak/EMA scoring calculations.
+
+### Test & Verification
+- Added regression assertions in `tests/unit/architecture.test.js` covering Emerald/OLED surface tokens, `@layer overrides`, removal of `!important` modal input borders, and `.switch .slider` `2px` outline retention.
+- Verified WCAG AA contrast (`contrast-check.py`: `4.67:1` to `13.13:1`), `npm run check` (`exit 0`), `npm test` (`15` files, `74` tests, `exit 0`), `npm run build` (`dist/assets/index.css` `84.38 kB` gz `<= 90 KB`), `npm run size` (`exit 0`), and headless Chromium across mobile (`390x844`) and desktop (`900x800`) in Emerald and OLED themes (`0` horizontal overflow, `0` uncaught JS errors).
+
 ## [tasbihku-v1.16.4] - 2026-11-30
 
 - **Highlight:** Refactored `#page-menu` to an authentic Material Design 3 Expressive native mobile menu & preferences architecture with WCAG AA contrast parity, `>=44px` touch targets, grouped preference containers, and a live Arabic font-size preview slider.

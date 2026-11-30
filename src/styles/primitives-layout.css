@@ -78,8 +78,7 @@
   }
 
   .card-outlined {
-      border: 1px solid var(--md-sys-color-outline-variant);
-      background: transparent;
+      background-color: var(--md-sys-color-surface-container-low);
       border-radius: var(--shape-corner-lg);
   }
 
@@ -87,7 +86,8 @@
   input[type="text"], input[type="number"], input[type="date"], input[type="time"], select {
       width: 100%;
       background: var(--md-sys-color-surface-container-high);
-      border: 2px solid transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
       color: var(--md-sys-color-on-background);
       padding: 16px 20px;
       font-size: 1rem;
@@ -95,12 +95,12 @@
       font-weight: 500;
       border-radius: var(--shape-corner-md);
       margin-bottom: 24px;
-      transition: all 0.2s;
+      transition: background-color 0.2s, border-bottom-color 0.2s;
   }
   input:focus, select:focus {
       outline: none;
-      background: var(--md-sys-color-surface-container);
-      border-color: var(--md-sys-color-primary);
+      background: var(--md-sys-color-surface-container-highest);
+      border-bottom-color: var(--md-sys-color-primary);
   }
 
   input::placeholder { color: var(--md-sys-color-outline); font-weight: 400; }
@@ -109,7 +109,8 @@
   textarea {
       width: 100%;
       background: var(--md-sys-color-surface-container-high);
-      border: 2px solid transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
       color: var(--md-sys-color-on-background);
       padding: 16px 20px;
       font-size: 1rem;
@@ -117,14 +118,14 @@
       font-weight: 500;
       border-radius: var(--shape-corner-md);
       margin-bottom: 24px;
-      transition: all 0.2s;
+      transition: background-color 0.2s, border-bottom-color 0.2s;
       resize: vertical;
       min-height: 80px;
   }
   textarea:focus {
       outline: none;
-      background: var(--md-sys-color-surface-container);
-      border-color: var(--md-sys-color-primary);
+      background: var(--md-sys-color-surface-container-highest);
+      border-bottom-color: var(--md-sys-color-primary);
   }
   textarea::placeholder { color: var(--md-sys-color-outline); font-weight: 400; }
 

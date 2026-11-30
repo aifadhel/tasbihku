@@ -4,7 +4,6 @@
     gap: 12px; flex-wrap: wrap; padding: 14px 16px; margin-bottom: 18px;
     border-radius: var(--shape-corner-lg);
     background: var(--md-sys-color-surface-container);
-    border: 1px solid var(--md-sys-color-outline-variant);
   }
   .editor-ai-card-main { display: flex; align-items: flex-start; gap: 12px; flex: 1 1 220px; min-width: 0; }
   .editor-ai-icon {
@@ -77,7 +76,7 @@
   #ai-dzikir-modal input:focus-visible,
   #ai-dzikir-modal textarea:focus-visible,
   #ai-dzikir-modal select:focus-visible {
-    border-color: var(--md-sys-color-outline-variant) !important;
+    border-bottom-color: transparent;
   }
 
   .ai-prompt-preview {
@@ -112,18 +111,16 @@
     border-radius: var(--shape-corner-sm);
     font-size: 0.85rem;
     line-height: 1.4;
-    border: 1px solid var(--md-sys-color-outline-variant);
+    background: var(--md-sys-color-surface-container-highest);
   }
 
   .ai-feedback-banner.is-error {
-    background: color-mix(in srgb, var(--md-sys-color-error) 12%, transparent);
-    border-color: var(--md-sys-color-error);
+    background: color-mix(in srgb, var(--md-sys-color-error) 14%, transparent);
     color: var(--md-sys-color-error);
   }
 
   .ai-feedback-banner.is-success {
-    background: color-mix(in srgb, var(--md-sys-color-primary) 12%, transparent);
-    border-color: var(--md-sys-color-primary);
+    background: color-mix(in srgb, var(--md-sys-color-primary) 14%, transparent);
     color: var(--md-sys-color-primary);
   }
 

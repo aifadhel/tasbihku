@@ -26,3 +26,4 @@
 @import './src/features/settings-shell/settings-about.css';
 @import './src/features/settings-shell/settings-licenses.css';
 @import './src/features/settings-shell/settings-update.css';
+@import './src/styles/overrides.css';

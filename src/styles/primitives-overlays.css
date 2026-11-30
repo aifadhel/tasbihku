@@ -38,8 +38,7 @@
       border-radius: var(--shape-corner-xl);
       width: 90%;
       max-width: 360px; /* M3 Expressive dialog max-width */
-      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-      border: 1px solid var(--md-sys-color-outline-variant);
+      box-shadow: var(--md-sys-elevation-level-3);
       transform: scale(0.85);
       transition: transform var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-spring-standard);
       max-height: 85vh;
@@ -62,14 +61,15 @@
   .m3-input,
   .m3-select,
   .m3-textarea {
-      background: var(--md-sys-color-surface-container) !important;
+      background: var(--md-sys-color-surface-container-highest) !important;
       color: var(--md-sys-color-on-background) !important;
-      border: 1px solid var(--md-sys-color-outline-variant) !important;
+      border: none;
+      border-bottom: 2px solid transparent;
       border-radius: var(--shape-corner-md) !important;
       padding: 12px !important;
       box-sizing: border-box;
       font-family: inherit;
-      transition: border-color var(--md-sys-motion-duration-short) ease,
+      transition: border-bottom-color var(--md-sys-motion-duration-short) ease,
                   background-color var(--md-sys-motion-duration-short) ease;
   }
 
@@ -79,8 +79,8 @@
   .m3-input:focus,
   .m3-select:focus,
   .m3-textarea:focus {
-      border-color: var(--md-sys-color-primary) !important;
-      background-color: var(--md-sys-color-surface-container-high) !important;
+      border-bottom-color: var(--md-sys-color-primary);
+      background-color: var(--md-sys-color-surface-container-highest) !important;
   }
 
 
@@ -136,8 +136,7 @@
       color: var(--md-sys-color-on-background);
       padding: 14px 20px;
       border-radius: var(--shape-corner-lg);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: var(--md-sys-elevation-level-3);
       opacity: 0;
       transform: translateY(20px) scale(0.95);
       transition: opacity 0.3s var(--md-sys-motion-easing-spring-standard),

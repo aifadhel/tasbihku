@@ -476,7 +476,7 @@
                 <div id="player-text-container" style="min-height: 160px; display: flex; flex-direction: column; justify-content: center; margin: 8px 0 16px 0;">
                     <div id="player-arabic" class="arabic-text" style="font-family: 'Amiri Quran', 'Amiri', serif;"></div>
                     <div id="player-latin" class="text-sub" style="margin-top: 12px; font-size: 1rem; font-weight: 500;"></div>
-                    <div id="player-translation" class="text-sub" style="margin-top: 12px; font-size: 0.9rem; font-style: italic; border-left: 3px solid var(--md-sys-color-tertiary); padding-left: 12px; text-align: left;"></div>
+                    <div id="player-translation" class="text-sub" style="margin-top: 12px; font-size: 0.9rem; font-style: italic; padding: 0 8px; text-align: center;"></div>
                 </div>
                 
                 <!-- Reference -->
@@ -912,7 +912,7 @@
                 <option value="guided-wirid" data-i18n="habit_sesi_wirid">Sesi Wirid Ba'da Shalat</option>
             </select>
  
-            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; background: var(--md-sys-color-surface-container); padding: 10px 12px; border-radius: var(--shape-corner-md); border: 1px solid var(--md-sys-color-outline-variant);">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; background: var(--md-sys-color-surface-container-highest); padding: 10px 12px; border-radius: var(--shape-corner-md);">
                 <div style="display: flex; flex-direction: column;">
                     <span class="label-medium" style="color: var(--md-sys-color-on-background);" data-i18n="habit_target_angka">Target Angka / Kuantitatif</span>
                     <span class="body-small" style="opacity: 0.6; margin-top: 2px;" data-i18n="habit_gunakan_target">Gunakan target angka (bukan sekadar ya/tidak)</span>
@@ -997,7 +997,7 @@
                 </div>
             </div>
 
-            <div id="habit-reminder-container" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; background: var(--md-sys-color-surface-container); padding: 10px 12px; border-radius: var(--shape-corner-md); border: 1px solid var(--md-sys-color-outline-variant);">
+            <div id="habit-reminder-container" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; background: var(--md-sys-color-surface-container-highest); padding: 10px 12px; border-radius: var(--shape-corner-md);">
                 <div style="display: flex; flex-direction: column;">
                     <span class="label-medium" style="color: var(--md-sys-color-on-background);" data-i18n="habit_pengingat_harian">Pengingat Harian</span>
                     <span class="body-small" style="opacity: 0.6; margin-top: 2px;" data-i18n="habit_kirim_notifikasi">Kirim notifikasi untuk kebiasaan ini</span>
@@ -1013,11 +1013,11 @@
 
             <label class="label-large" style="display: block; margin-bottom: 8px;" data-i18n="habit_select_color">Pilih Warna</label>
             <div id="habit-color-picker" style="display: flex; gap: 12px; margin-bottom: 24px; justify-content: center;">
-                <div class="color-picker-dot active" data-color="#8cd6b5" style="background-color: #8cd6b5; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: border-color 0.2s;"></div>
-                <div class="color-picker-dot" data-color="#00897b" style="background-color: #00897b; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: border-color 0.2s;"></div>
-                <div class="color-picker-dot" data-color="#dcc48c" style="background-color: #dcc48c; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: border-color 0.2s;"></div>
-                <div class="color-picker-dot" data-color="#ff8a65" style="background-color: #ff8a65; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: border-color 0.2s;"></div>
-                <div class="color-picker-dot" data-color="#4fc3f7" style="background-color: #4fc3f7; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: border-color 0.2s;"></div>
+                <div class="color-picker-dot active" data-color="#8cd6b5" style="background-color: #8cd6b5; width: 32px; height: 32px; border-radius: 50%; cursor: pointer;"></div>
+                <div class="color-picker-dot" data-color="#00897b" style="background-color: #00897b; width: 32px; height: 32px; border-radius: 50%; cursor: pointer;"></div>
+                <div class="color-picker-dot" data-color="#dcc48c" style="background-color: #dcc48c; width: 32px; height: 32px; border-radius: 50%; cursor: pointer;"></div>
+                <div class="color-picker-dot" data-color="#ff8a65" style="background-color: #ff8a65; width: 32px; height: 32px; border-radius: 50%; cursor: pointer;"></div>
+                <div class="color-picker-dot" data-color="#4fc3f7" style="background-color: #4fc3f7; width: 32px; height: 32px; border-radius: 50%; cursor: pointer;"></div>
             </div>
             
             <div class="modal-actions" style="justify-content: space-between; display: flex;">
@@ -1084,7 +1084,7 @@
 
                         <!-- Interactive Monthly Calendar Picker -->
                         <label class="label-large" style="display: block; margin-bottom: 8px;" data-i18n="habit_kalender_penyelesaian">Kalender Penyelesaian</label>
-                        <div class="calendar-picker-wrapper" style="margin-bottom: 20px; background: var(--md-sys-color-surface-container); padding: 12px; border-radius: var(--shape-corner-md); border: 1px solid var(--md-sys-color-outline-variant);">
+                        <div class="calendar-picker-wrapper" style="margin-bottom: 20px; background: var(--md-sys-color-surface-container); padding: 12px; border-radius: var(--shape-corner-md);">
                             <div class="calendar-picker-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
                                 <button class="btn calendar-nav-btn" data-cmd="habits:calendar-prev" aria-label="Bulan Sebelumnya" data-i18n-aria="btn_prev_month">
                                     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><use href="#icon-32"></use></svg>
@@ -1189,7 +1189,7 @@
 
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
                 <label class="label-large" data-i18n="custom_azkar_trans_label">Terjemahan (Opsional)</label>
-                <select id="custom-azkar-trans-lang" style="background: var(--md-sys-color-surface-container); border: 1px solid var(--md-sys-color-outline-variant); color: var(--md-sys-color-on-background); border-radius: var(--shape-corner-sm); padding: 4px 8px; font-size: 0.8rem;">
+                <select id="custom-azkar-trans-lang" style="background: var(--md-sys-color-surface-container-highest); border: none; color: var(--md-sys-color-on-background); border-radius: var(--shape-corner-sm); padding: 4px 8px; font-size: 0.8rem;">
                     <option value="id" data-i18n="custom_azkar_trans_lang_id">Bahasa Indonesia (ID)</option>
                     <option value="en" data-i18n="custom_azkar_trans_lang_en">English (EN)</option>
                 </select>
@@ -1256,7 +1256,7 @@
 
             <!-- View 2: Preview & Confirm -->
             <div id="receive-modal-preview-view" style="display: none; flex-direction: column; overflow: hidden; flex-grow: 1;">
-                <div style="background: var(--md-sys-color-surface-container); border-radius: 12px; padding: 16px; margin-bottom: 16px; border: 1px solid var(--md-sys-color-outline-variant);">
+                <div style="background: var(--md-sys-color-surface-container-highest); border-radius: 12px; padding: 16px; margin-bottom: 16px;">
                     <div id="receive-preview-name" style="font-size: 1.15rem; font-weight: 800; color: var(--md-sys-color-primary); margin-bottom: 4px;">-</div>
                     <div id="receive-preview-subtitle" style="font-size: 0.85rem; opacity: 0.7;">-</div>
                 </div>

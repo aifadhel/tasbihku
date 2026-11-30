@@ -74,7 +74,6 @@
       border-radius: 99px;
       margin: 16px 0;
       overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.05);
   }
   .progress-fill {
       height: 100%;

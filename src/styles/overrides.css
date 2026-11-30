@@ -1,0 +1,54 @@
+@layer overrides {
+  @media (prefers-contrast: more) {
+    .card,
+    .habit-card,
+    .custom-dzikir-card,
+    .editor-page-card,
+    .editor-ai-card,
+    .about-hero,
+    .about-feature-card,
+    .about-license-item,
+    .modal-box,
+    .m3-toast,
+    .stacking-toast,
+    .menu-row,
+    .menu-tile-btn,
+    .btn-list-item,
+    .btn-icon-edit,
+    .btn-reset-tonal,
+    .player-deck-btn-undo,
+    .m3-chip-action,
+    .m3-btn-action,
+    .habit-filter-chip,
+    .preset-btn,
+    .footer-version-btn,
+    .calendar-picker-cell,
+    .day-circle,
+    .day-chk-bubble,
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    input[type="time"],
+    select,
+    textarea {
+      border: 1px solid var(--md-sys-color-outline);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .card,
+    .habit-card,
+    .modal-box,
+    .m3-toast,
+    .menu-row,
+    .btn-reset-tonal,
+    .m3-chip-action,
+    .calendar-picker-cell,
+    .day-circle,
+    input,
+    select,
+    textarea {
+      border: 1px solid CanvasText;
+    }
+  }
+}

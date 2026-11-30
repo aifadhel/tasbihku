@@ -23,10 +23,10 @@
       --md-sys-color-surface-dim: #0b1410;
       --md-sys-color-surface-bright: #35453d;
       --md-sys-color-surface-container-lowest: #09110d;
-      --md-sys-color-surface-container-low: #15201b;
-      --md-sys-color-surface-container: #19251f;
-      --md-sys-color-surface-container-high: #233029;
-      --md-sys-color-surface-container-highest: #2a3831;
+      --md-sys-color-surface-container-low: #14201a;
+      --md-sys-color-surface-container: #1a2721;
+      --md-sys-color-surface-container-high: #23322b;
+      --md-sys-color-surface-container-highest: #2c3d35;
       --md-sys-color-surface-variant: #1e2d25;
       --md-sys-color-on-surface-variant: #c5cfc8;
       
@@ -44,7 +44,7 @@
       --md-sys-color-tertiary: #dcc48c;
       --md-sys-color-tertiary-container: #564519;
 
-      --md-sys-color-outline: #89938d;
+      --md-sys-color-outline: #9ca8a1;
       --md-sys-color-outline-variant: #404944;
       --md-sys-color-error: #ffb4ab;
       --md-sys-color-on-error: #690005;
@@ -96,15 +96,13 @@
       --md-sys-color-background: #000000;
       --md-sys-color-surface: #000000;
       
-      /* Kontainer dibuat sangat gelap tapi tetap terlihat sedikit */
+      /* Deep emerald-tinted charcoal surfaces over true black OLED canvas */
       --md-sys-color-surface-container-lowest: #000000;
-      --md-sys-color-surface-container-low: #000000;
-      --md-sys-color-surface-container: #0a0a0a; 
-      --md-sys-color-surface-container-high: #121212;
-      --md-sys-color-surface-container-highest: #1a1a1a;
-      
-      /* Menggelapkan varian outline agar tidak terlalu mencolok di background hitam */
-      --md-sys-color-outline-variant: #333333;
+      --md-sys-color-surface-container-low: #0d1511;
+      --md-sys-color-surface-container: #131f19;
+      --md-sys-color-surface-container-high: #1b2b23;
+      --md-sys-color-surface-container-highest: #23362c;
+      --md-sys-color-outline-variant: #2c3b33;
   }
 
   @supports (color: oklch(0.5 0.1 158)) {

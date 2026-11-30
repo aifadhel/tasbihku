@@ -10,7 +10,6 @@
       transition: transform var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-spring-standard),
                   background-color var(--md-sys-motion-duration-short) ease,
                   box-shadow var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-spring-standard);
-      border: 1px solid var(--md-sys-color-outline-variant);
       position: relative;
       overflow: hidden;
       container-type: inline-size;
@@ -109,12 +108,11 @@
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      border: 2px solid var(--md-sys-color-outline-variant);
       display: flex;
       align-items: center;
       justify-content: center;
       transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
-      background: transparent;
+      background: var(--md-sys-color-surface-container-highest);
       position: relative;
       overflow: hidden;
   }
@@ -129,7 +127,6 @@
   /* When completed, fill the circle with custom habit color */
   .habit-day-bubble.completed .day-circle {
       background-color: var(--habit-color);
-      border-color: var(--habit-color);
       transform: scale(1.05);
   }
 
@@ -143,10 +140,8 @@
   }
 
   .habit-day-bubble.skipped .day-circle {
-      border-style: dashed !important;
-      border-color: rgba(255, 255, 255, 0.12) !important;
-      background-color: transparent !important;
-      opacity: 0.4;
+      background-color: var(--md-sys-color-surface-container-low) !important;
+      opacity: 0.45;
       transform: none !important;
   }
 
@@ -163,8 +158,7 @@
       justify-content: center;
       text-align: center;
       padding: 40px 24px;
-      background: rgba(255,255,255,0.02);
-      border: 2px dashed var(--md-sys-color-outline-variant);
+      background: var(--md-sys-color-surface-container-low);
       border-radius: var(--shape-corner-lg);
       color: var(--md-sys-color-outline);
   }

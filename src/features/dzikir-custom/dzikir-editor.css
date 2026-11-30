@@ -12,14 +12,13 @@
       color: var(--md-sys-color-on-surface-variant);
       font-size: 0.85rem;
       font-weight: 700;
-      border: 1px solid var(--md-sys-color-outline);
+      border: none;
       cursor: pointer;
-      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   .m3-chip-action:hover {
       background: var(--md-sys-color-surface-container-highest);
-      border-color: var(--md-sys-color-primary);
       color: var(--md-sys-color-on-background);
   }
 
@@ -56,9 +55,8 @@
   .custom-dzikir-empty-card {
       padding: 36px 20px;
       text-align: center;
-      background: var(--md-sys-color-surface-container);
+      background: var(--md-sys-color-surface-container-low);
       border-radius: var(--shape-corner-xl);
-      border: 1px dashed var(--md-sys-color-outline-variant);
       margin-top: 12px;
       display: flex;
       flex-direction: column;
@@ -67,7 +65,7 @@
   }
 
   .editor-page-card { background: var(--md-sys-color-surface-container); border-radius: 16px; padding: 16px; margin-bottom: 12px; position: relative; }
-  .editor-page-card input, .editor-page-card textarea { width: 100%; background: var(--md-sys-color-surface-container); border: 1px solid var(--md-sys-color-outline-variant); color: var(--md-sys-color-on-background); padding: 12px; border-radius: var(--shape-corner-md); margin-bottom: 12px; font-family: inherit; }
+  .editor-page-card input, .editor-page-card textarea { width: 100%; background: var(--md-sys-color-surface-container-highest); border: none; border-bottom: 2px solid transparent; color: var(--md-sys-color-on-background); padding: 12px; border-radius: var(--shape-corner-md); margin-bottom: 12px; font-family: inherit; }
   .editor-page-card textarea { resize: vertical; min-height: 60px; }
   .editor-page-card .card-actions { display: flex; justify-content: flex-end; gap: 8px; }
 

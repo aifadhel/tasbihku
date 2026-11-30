@@ -111,4 +111,24 @@ describe('Architecture & Regression Suite', () => {
     expect(fs.existsSync(path.join(ROOT, 'src/ui'))).toBe(false);
     expect(fs.existsSync(path.join(ROOT, 'src/modules'))).toBe(false);
   });
+
+  it('enforces stroke-free tonal surface hierarchy, OLED charcoal ramp, and M3 switch/a11y exceptions', () => {
+    const tokensCss = readRel('src/styles/tokens.css');
+    ['#0d1511', '#131f19', '#1b2b23', '#23362c', '#9ca8a1'].forEach((hex) => {
+      expect(tokensCss).toContain(hex);
+    });
+
+    const overridesCss = readRel('src/styles/overrides.css');
+    expect(overridesCss).toContain('@layer overrides');
+    expect(overridesCss).toContain('prefers-contrast: more');
+    expect(overridesCss).toContain('forced-colors: active');
+
+    const overlaysCss = readRel('src/styles/primitives-overlays.css');
+    expect(overlaysCss).not.toContain('border: 1px solid var(--md-sys-color-outline-variant) !important');
+    expect(overlaysCss).not.toContain('border: none !important');
+    expect(overlaysCss).not.toContain('border-bottom: 2px solid transparent !important');
+
+    const settingsShellCss = readRel('src/features/settings-shell/settings-shell.css');
+    expect(settingsShellCss).toContain('border: 2px solid var(--md-sys-color-outline)');
+  });
 });
