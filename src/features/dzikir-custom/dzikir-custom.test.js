@@ -47,7 +47,7 @@ describe('dzikir-custom list and editor', () => {
     expect(mockContainer.children[0].children.some((c) => c.className === 'm3-btn-action')).toBe(true);
   });
 
-  it('renders M3 custom dzikir card with top play area and 3 toolbar actions', () => {
+  it('renders M3 custom dzikir card with native button play area, localized chips, and 3 toolbar actions', () => {
     const mockContainer = createMockElement('div');
     global.document = {
       getElementById: (id) => (id === 'custom-list-container' ? mockContainer : null),
@@ -59,7 +59,14 @@ describe('dzikir-custom list and editor', () => {
     expect(card.className).toBe('custom-dzikir-card');
     expect(card.children.length).toBe(2);
     const [topRow, toolbar] = card.children;
+    expect(topRow.tagName).toBe('BUTTON');
+    expect(topRow.type).toBe('button');
     expect(topRow.className).toBe('custom-dzikir-card-top');
+    const meta = topRow.children[0].children[1];
+    expect(meta.children[0].innerHTML).toContain('#icon-27');
+    expect(meta.children[0].innerHTML).toContain('2 Halaman');
+    expect(meta.children[1].innerHTML).toContain('#icon-7');
+    expect(meta.children[1].innerHTML).toContain('Target: 100');
     expect(toolbar.className).toBe('custom-dzikir-toolbar');
     expect(toolbar.children.length).toBe(3);
   });

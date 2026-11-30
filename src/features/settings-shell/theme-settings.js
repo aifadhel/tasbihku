@@ -68,13 +68,20 @@ export function updateVibrationInterval(val) {
 }
 
 export function updateArabicFontSize(size, shouldSave = true) {
-  state.arabicFontSize = parseFloat(size);
+  const num = parseFloat(size);
+  state.arabicFontSize = num;
   if (typeof document !== 'undefined') {
     document.documentElement.style.setProperty('--arabic-font-size', `${size}rem`);
     const label = document.getElementById('arabic-size-label');
     if (label) label.textContent = `${size}rem`;
     const slider = document.getElementById('slider-arabic-size');
-    if (slider) slider.value = size;
+    if (slider) {
+      slider.value = size;
+      if (slider.style && typeof slider.style.setProperty === 'function' && Number.isFinite(num)) {
+        const pct = Math.max(0, Math.min(100, ((num - 1.5) / 3) * 100));
+        slider.style.setProperty('--slider-pct', `${pct.toFixed(1)}%`);
+      }
+    }
   }
   if (shouldSave) saveState();
 }

@@ -210,248 +210,248 @@
         <!-- MENU PAGE -->
         <div id="page-menu" class="page">
             <div class="top-bar">
-                <button class="btn btn-icon" data-cmd="settings:go-back" data-arg="page-dashboard" aria-label="Kembali ke dashboard" data-i18n-aria="back_to_dashboard">
+                <button type="button" class="btn btn-icon" data-cmd="settings:go-back" data-arg="page-dashboard" aria-label="Kembali ke dashboard" data-i18n-aria="back_to_dashboard">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-10"></use></svg>
                 </button>
-                <h2 class="headline-large" id="menu-page-title" data-i18n="menu_title">Pilih Dzikir</h2>
-                <div class="top-bar-spacer"></div>
+                <h2 id="menu-page-title" data-i18n="menu_title">Pilih Dzikir</h2>
+                <div class="top-bar-spacer" aria-hidden="true"></div>
             </div>
 
             <div id="menu-tasbih-sections">
-                <!-- Bagian Wirid -->
-                <span class="label-large text-sub" style="margin-bottom: 12px; display: block;" data-i18n="section_daily_wirid">Wirid Harian</span>
-                
-                <!-- Guided Dzikir Pagi -->
-                <div class="dzikir-row">
-                    <button class="btn btn-list-item" data-cmd="dzikir:start-player" data-arg="pagi" style="flex: 1; margin:0;">
-                        <div class="dzikir-row-content">
-                            <span class="dzikir-row-title" data-i18n="dzikir_pagi_title">Dzikir Pagi</span>
-                            <span class="dzikir-row-desc" data-i18n="dzikir_pagi_desc">Dzikir pagi hari berdasarkan hadits sahih</span>
-                        </div>
-                    </button>
-                    <button class="btn btn-icon-edit" data-cmd="dzikir:open-editor" data-arg="pagi" aria-label="Edit Dzikir Pagi">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-11"></use></svg>
-                    </button>
-                </div>
+                <section class="menu-section menu-section--first" aria-labelledby="section-daily-wirid-heading">
+                    <span id="section-daily-wirid-heading" class="menu-section-title" data-i18n="section_daily_wirid">Wirid Harian</span>
 
-                <!-- Guided Dzikir Petang -->
-                <div class="dzikir-row">
-                    <button class="btn btn-list-item" data-cmd="dzikir:start-player" data-arg="petang" style="flex: 1; margin:0;">
-                        <div class="dzikir-row-content">
-                            <span class="dzikir-row-title" data-i18n="dzikir_petang_title">Dzikir Petang</span>
-                            <span class="dzikir-row-desc" data-i18n="dzikir_petang_desc">Dzikir sore hari berdasarkan hadits sahih</span>
-                        </div>
-                    </button>
-                    <button class="btn btn-icon-edit" data-cmd="dzikir:open-editor" data-arg="petang" aria-label="Edit Dzikir Petang">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-11"></use></svg>
-                    </button>
-                </div>
-
-                <!-- Wirid Shalat -->
-                <div class="dzikir-row">
-                    <button class="btn btn-list-item" data-cmd="dzikir:start-player" data-arg="wirid" style="flex: 1; margin:0;">
-                        <div class="dzikir-row-content">
-                            <span class="dzikir-row-title" data-i18n="wirid_title">Wirid Ba'da Shalat</span>
-                            <span class="dzikir-row-desc" data-i18n="wirid_desc">Tasbih, Tahmid, Takbir (33x) + Tahlil</span>
-                        </div>
-                    </button>
-                    <button class="btn btn-icon-edit" data-cmd="dzikir:open-editor" data-arg="wirid" aria-label="Edit Wirid Shalat">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-11"></use></svg>
-                    </button>
-                </div>
-
-                <!-- Bagian Custom -->
-                <div style="height: 24px;"></div>
-                
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap;">
-                    <span class="label-large text-sub" data-i18n="section_custom">Custom Dzikir</span>
-                    <div style="display: flex; gap: 6px; align-items: center;">
-                        <button class="m3-chip-action" data-cmd="dzikir:open-receive" data-i18n-aria="btn_receive_dzikir" aria-label="Terima Dzikir">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-35"></use></svg>
-                            <span data-i18n="btn_header_receive">Terima</span>
+                    <div class="dzikir-row">
+                        <button type="button" class="btn btn-list-item" data-cmd="dzikir:start-player" data-arg="pagi">
+                            <div class="dzikir-row-content">
+                                <span class="dzikir-row-title" data-i18n="dzikir_pagi_title">Dzikir Pagi</span>
+                                <span class="dzikir-row-desc" data-i18n="dzikir_pagi_desc">Dzikir pagi hari berdasarkan hadits sahih</span>
+                            </div>
                         </button>
-                        <button class="m3-btn-action" data-cmd="dzikir:open-editor" data-arg="new" data-i18n-aria="create_new" aria-label="Buat Baru">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
-                            <span data-i18n="btn_header_create">Buat Baru</span>
+                        <button type="button" class="btn btn-icon-edit" data-cmd="dzikir:open-editor" data-arg="pagi" aria-label="Edit Dzikir Pagi">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-11"></use></svg>
                         </button>
                     </div>
-                </div>
 
-                <div id="custom-list-container">
-                    <!-- Javascript will populate this -->
-                </div>
-            </div>
-
-            <!-- Bagian Pengaturan -->
-            <div style="height: 24px;"></div>
-            <span class="label-large text-sub" style="margin-bottom: 12px; display: block;" data-i18n="section_settings">Pengaturan</span>
-
-            <div id="language-setting-row" class="btn-list-item m3-setting-item">
-                <div class="m3-setting-text">
-                    <span id="language-label" class="m3-setting-title" data-i18n="setting_language">Bahasa / Language</span>
-                    <span class="m3-setting-desc" data-i18n="setting_language_desc">Pilih bahasa tampilan aplikasi</span>
-                </div>
-                <div class="m3-segmented-control" role="group" aria-labelledby="language-label">
-                    <button type="button" id="lang-btn-id" class="m3-segment-pill active" data-cmd="settings:set-language" data-arg="id" aria-label="Bahasa Indonesia">ID</button>
-                    <button type="button" id="lang-btn-en" class="m3-segment-pill" data-cmd="settings:set-language" data-arg="en" aria-label="English">EN</button>
-                </div>
-                <select id="select-language" data-cmd-change="settings:set-language" style="display: none;" aria-hidden="true">
-                    <option value="id" data-i18n="lang_id">Bahasa Indonesia</option>
-                    <option value="en" data-i18n="lang_en">English</option>
-                </select>
-            </div>
-
-            <div class="btn-list-item" style="display: flex; align-items: center; justify-content: space-between; cursor: default; margin-top: 8px;">
-                <div style="display: flex; flex-direction: column;">
-                    <span id="wakelock-label" style="font-weight: 800; color: var(--md-sys-color-on-background);" data-i18n="setting_wakelock">Layar Tetap Nyala</span>
-                    <span class="body-small" style="opacity: 0.6; margin-top: 4px;" data-i18n="setting_wakelock_desc">Cegah HP tidur saat dzikir</span>
-                </div>
-                <label class="switch">
-                    <input type="checkbox" id="toggle-wakelock" data-cmd-change="settings:toggle-wakelock" aria-labelledby="wakelock-label">
-                    <span class="slider"></span>
-                </label>
-            </div>
-
-            <div class="btn-list-item" style="display: flex; align-items: center; justify-content: space-between; cursor: default; margin-top: 8px;">
-                <div style="display: flex; flex-direction: column;">
-                    <span id="oled-label" style="font-weight: 800; color: var(--md-sys-color-on-background);" data-i18n="setting_oled">Mode Hemat OLED</span>
-                    <span class="body-small" style="opacity: 0.6; margin-top: 4px;" data-i18n="setting_oled_desc">Tema hitam pekat (#000000)</span>
-                </div>
-                <label class="switch">
-                    <input type="checkbox" id="toggle-oled" data-cmd-change="settings:toggle-oled" aria-labelledby="oled-label">
-                    <span class="slider"></span>
-                </label>
-            </div>
-
-            <div id="menu-item-sound" class="btn-list-item" style="display: flex; align-items: center; justify-content: space-between; cursor: default; margin-top: 8px;">
-                <div style="display: flex; flex-direction: column;">
-                    <span id="sound-label" style="font-weight: 800; color: var(--md-sys-color-on-background);" data-i18n="setting_sound">Suara Tasbih</span>
-                    <span class="body-small" style="opacity: 0.6; margin-top: 4px;" data-i18n="setting_sound_desc">Efek suara ketukan mekanis</span>
-                </div>
-                <label class="switch">
-                    <input type="checkbox" id="toggle-sound" data-cmd-change="settings:toggle-sound" aria-labelledby="sound-label">
-                    <span class="slider"></span>
-                </label>
-            </div>
-            <span id="sound-device-hint" style="display: none; font-size: 0.8rem; color: var(--md-sys-color-outline); margin-top: -4px; margin-bottom: 8px; padding: 6px 16px; background: var(--md-sys-color-surface-container-high); border-radius: var(--shape-corner-sm); border-left: 3px solid var(--md-sys-color-primary);"></span>
-
-            <div id="vibration-setting-row" class="btn-list-item" style="display: flex; align-items: center; justify-content: space-between; cursor: default; margin-top: 8px;">
-                <div style="display: flex; flex-direction: column;">
-                    <span id="vibration-label" style="font-weight: 800; color: var(--md-sys-color-on-background);" data-i18n="setting_vibration">Getaran (Haptic)</span>
-                    <span class="body-small" style="opacity: 0.6; margin-top: 4px;" data-i18n="setting_vibration_desc">Getar halus pada setiap tap</span>
-                </div>
-                <label class="switch">
-                    <input type="checkbox" id="toggle-vibration" data-cmd-change="settings:toggle-vibration" aria-labelledby="vibration-label">
-                    <span class="slider"></span>
-                </label>
-            </div>
-
-            <div id="vibration-interval-row" class="btn-list-item" style="display: flex; align-items: center; justify-content: space-between; cursor: default; margin-top: 8px;">
-                <div style="display: flex; flex-direction: column;">
-                    <span id="vibration-interval-label" style="font-weight: 800; color: var(--md-sys-color-on-background);" data-i18n="setting_vibration_interval">Interval Getar</span>
-                    <span class="body-small" style="opacity: 0.6; margin-top: 4px;" data-i18n="setting_vibration_interval_desc">Getar lebih kuat setiap kelipatan</span>
-                </div>
-                <select id="select-vibration-interval" data-cmd-change="settings:set-vibration-interval" style="padding: 8px 12px; font-family: inherit; font-size: 0.95rem; text-align-last: right;">
-                    <option value="0" data-i18n="vib_off">Mati (Off)</option>
-                    <option value="33" data-i18n="vib_33">Setiap 33</option>
-                    <option value="99" data-i18n="vib_99">Setiap 99</option>
-                    <option value="100" data-i18n="vib_100">Setiap 100</option>
-                </select>
-            </div>
-
-            <div id="menu-item-arabic-size" class="btn-list-item" style="display: flex; flex-direction: column; cursor: default; margin-top: 8px; height: auto;">
-                <div style="display: flex; justify-content: space-between; width: 100%;">
-                    <span style="font-weight: 800; color: var(--md-sys-color-on-background);" data-i18n="setting_arabic_size">Ukuran Teks Arab</span>
-                    <span id="arabic-size-label" style="font-weight: 700; color: var(--md-sys-color-primary);">2.5rem</span>
-                </div>
-                <input type="range" id="slider-arabic-size" min="1.5" max="4.5" step="0.1" value="2.5" style="margin: 12px 0 0 0;" data-cmd-input="settings:set-arabic-size">
-                <span class="body-small" style="opacity: 0.6; margin-top: 8px;" data-i18n="setting_arabic_size_desc">Sesuaikan kenyamanan membaca teks Arab</span>
-            </div>
-
-            <div class="btn-list-item" style="display: flex; align-items: center; justify-content: space-between; margin-top: 8px;" data-cmd="settings:show-page" data-arg="page-stats">
-                <div style="display: flex; flex-direction: column;">
-                    <span style="font-weight: 800; color: var(--md-sys-color-on-background);" data-i18n="setting_stats">Statistik & Riwayat</span>
-                    <span class="body-small" style="opacity: 0.6; margin-top: 4px;" data-i18n="setting_stats_desc">Lihat grafik aktivitas harian Anda</span>
-                </div>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" opacity="0.6"><use href="#icon-12"></use></svg>
-            </div>
-
-            <!-- Dzikir Reminders Section -->
-            <div id="menu-tasbih-reminders">
-                <div style="height: 24px;"></div>
-                <span class="label-large text-sub" style="margin-bottom: 12px; display: block;" data-i18n="section_reminders">Pengingat Dzikir</span>
-
-                <div class="btn-list-item" style="display: flex; align-items: center; justify-content: space-between; cursor: default; margin-top: 8px;">
-                    <div style="display: flex; flex-direction: column;">
-                        <span id="pagi-reminder-label" style="font-weight: 800; color: var(--md-sys-color-on-background);" data-i18n="reminder_pagi_title">Dzikir Pagi</span>
-                        <span class="body-small" style="opacity: 0.6; margin-top: 4px;" data-i18n="reminder_pagi_desc">Ingatkan dzikir pagi hari</span>
+                    <div class="dzikir-row">
+                        <button type="button" class="btn btn-list-item" data-cmd="dzikir:start-player" data-arg="petang">
+                            <div class="dzikir-row-content">
+                                <span class="dzikir-row-title" data-i18n="dzikir_petang_title">Dzikir Petang</span>
+                                <span class="dzikir-row-desc" data-i18n="dzikir_petang_desc">Dzikir sore hari berdasarkan hadits sahih</span>
+                            </div>
+                        </button>
+                        <button type="button" class="btn btn-icon-edit" data-cmd="dzikir:open-editor" data-arg="petang" aria-label="Edit Dzikir Petang">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-11"></use></svg>
+                        </button>
                     </div>
-                    <div style="display: flex; align-items: center; gap: 12px;">
-                        <input type="time" id="input-pagi-reminder-time" style="width: 100px; display: none; padding: 8px 12px; font-family: inherit; font-size: 0.95rem; margin-bottom: 0; box-sizing: border-box;" data-cmd-change="settings:set-pagi-time">
-                        <label class="switch">
-                            <input type="checkbox" id="toggle-pagi-reminder" data-cmd-change="settings:toggle-pagi-reminder" aria-labelledby="pagi-reminder-label">
+
+                    <div class="dzikir-row">
+                        <button type="button" class="btn btn-list-item" data-cmd="dzikir:start-player" data-arg="wirid">
+                            <div class="dzikir-row-content">
+                                <span class="dzikir-row-title" data-i18n="wirid_title">Wirid Ba'da Shalat</span>
+                                <span class="dzikir-row-desc" data-i18n="wirid_desc">Tasbih, Tahmid, Takbir (33x) + Tahlil</span>
+                            </div>
+                        </button>
+                        <button type="button" class="btn btn-icon-edit" data-cmd="dzikir:open-editor" data-arg="wirid" aria-label="Edit Wirid Shalat">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-11"></use></svg>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="menu-section" aria-labelledby="section-custom-heading">
+                    <div class="menu-section-header">
+                        <span id="section-custom-heading" class="menu-section-title" data-i18n="section_custom">Custom Dzikir</span>
+                        <div class="menu-section-actions">
+                            <button type="button" class="m3-chip-action" data-cmd="dzikir:open-receive" data-i18n-aria="btn_receive_dzikir" aria-label="Terima Dzikir">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-35"></use></svg>
+                                <span data-i18n="btn_header_receive">Terima</span>
+                            </button>
+                            <button type="button" class="m3-btn-action" data-cmd="dzikir:open-editor" data-arg="new" data-i18n-aria="create_new" aria-label="Buat Baru">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                                <span data-i18n="btn_header_create">Buat Baru</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="custom-list-container"></div>
+                </section>
+            </div>
+
+            <section class="menu-section" aria-labelledby="section-settings-heading">
+                <span id="section-settings-heading" class="menu-section-title" data-i18n="section_settings">Pengaturan</span>
+
+                <div class="menu-group">
+                    <div id="language-setting-row" class="menu-row">
+                        <div class="menu-row-copy">
+                            <span id="language-label" class="menu-row-title" data-i18n="setting_language">Bahasa / Language</span>
+                            <span class="menu-row-desc" data-i18n="setting_language_desc">Pilih bahasa tampilan aplikasi</span>
+                        </div>
+                        <div class="m3-segmented-control" role="group" aria-labelledby="language-label">
+                            <button type="button" id="lang-btn-id" class="m3-segment-pill active" data-cmd="settings:set-language" data-arg="id" aria-label="Bahasa Indonesia" aria-pressed="true">ID</button>
+                            <button type="button" id="lang-btn-en" class="m3-segment-pill" data-cmd="settings:set-language" data-arg="en" aria-label="English" aria-pressed="false">EN</button>
+                        </div>
+                        <select id="select-language" data-cmd-change="settings:set-language" hidden aria-hidden="true" tabindex="-1">
+                            <option value="id" data-i18n="lang_id">Bahasa Indonesia</option>
+                            <option value="en" data-i18n="lang_en">English</option>
+                        </select>
+                    </div>
+
+                    <label class="menu-row menu-row--toggle" for="toggle-wakelock">
+                        <span class="menu-row-copy">
+                            <span id="wakelock-label" class="menu-row-title" data-i18n="setting_wakelock">Layar Tetap Nyala</span>
+                            <span class="menu-row-desc" data-i18n="setting_wakelock_desc">Cegah HP tidur saat dzikir</span>
+                        </span>
+                        <span class="switch">
+                            <input type="checkbox" id="toggle-wakelock" data-cmd-change="settings:toggle-wakelock" aria-labelledby="wakelock-label">
                             <span class="slider"></span>
-                        </label>
-                    </div>
-                </div>
+                        </span>
+                    </label>
 
-                <div class="btn-list-item" style="display: flex; align-items: center; justify-content: space-between; cursor: default; margin-top: 8px;">
-                    <div style="display: flex; flex-direction: column;">
-                        <span id="petang-reminder-label" style="font-weight: 800; color: var(--md-sys-color-on-background);" data-i18n="reminder_petang_title">Dzikir Petang</span>
-                        <span class="body-small" style="opacity: 0.6; margin-top: 4px;" data-i18n="reminder_petang_desc">Ingatkan dzikir petang hari</span>
-                    </div>
-                    <div style="display: flex; align-items: center; gap: 12px;">
-                        <input type="time" id="input-petang-reminder-time" style="width: 100px; display: none; padding: 8px 12px; font-family: inherit; font-size: 0.95rem; margin-bottom: 0; box-sizing: border-box;" data-cmd-change="settings:set-petang-time">
-                        <label class="switch">
-                            <input type="checkbox" id="toggle-petang-reminder" data-cmd-change="settings:toggle-petang-reminder" aria-labelledby="petang-reminder-label">
+                    <label class="menu-row menu-row--toggle" for="toggle-oled">
+                        <span class="menu-row-copy">
+                            <span id="oled-label" class="menu-row-title" data-i18n="setting_oled">Mode Hemat OLED</span>
+                            <span class="menu-row-desc" data-i18n="setting_oled_desc">Tema hitam pekat (#000000)</span>
+                        </span>
+                        <span class="switch">
+                            <input type="checkbox" id="toggle-oled" data-cmd-change="settings:toggle-oled" aria-labelledby="oled-label">
                             <span class="slider"></span>
+                        </span>
+                    </label>
+
+                    <label id="menu-item-sound" class="menu-row menu-row--toggle" for="toggle-sound">
+                        <span class="menu-row-copy">
+                            <span id="sound-label" class="menu-row-title" data-i18n="setting_sound">Suara Tasbih</span>
+                            <span class="menu-row-desc" data-i18n="setting_sound_desc">Efek suara ketukan mekanis</span>
+                        </span>
+                        <span class="switch">
+                            <input type="checkbox" id="toggle-sound" data-cmd-change="settings:toggle-sound" aria-labelledby="sound-label">
+                            <span class="slider"></span>
+                        </span>
+                    </label>
+                    <div id="sound-device-hint" class="menu-inline-hint" role="status" aria-live="polite"></div>
+
+                    <label id="vibration-setting-row" class="menu-row menu-row--toggle" for="toggle-vibration">
+                        <span class="menu-row-copy">
+                            <span id="vibration-label" class="menu-row-title" data-i18n="setting_vibration">Getaran (Haptic)</span>
+                            <span class="menu-row-desc" data-i18n="setting_vibration_desc">Getar halus pada setiap tap</span>
+                        </span>
+                        <span class="switch">
+                            <input type="checkbox" id="toggle-vibration" data-cmd-change="settings:toggle-vibration" aria-labelledby="vibration-label">
+                            <span class="slider"></span>
+                        </span>
+                    </label>
+
+                    <div id="vibration-interval-row" class="menu-row">
+                        <label for="select-vibration-interval" class="menu-row-copy">
+                            <span id="vibration-interval-label" class="menu-row-title" data-i18n="setting_vibration_interval">Interval Getar</span>
+                            <span class="menu-row-desc" data-i18n="setting_vibration_interval_desc">Getar lebih kuat setiap kelipatan</span>
                         </label>
+                        <select id="select-vibration-interval" class="menu-select" data-cmd-change="settings:set-vibration-interval">
+                            <option value="0" data-i18n="vib_off">Mati (Off)</option>
+                            <option value="33" data-i18n="vib_33">Setiap 33</option>
+                            <option value="99" data-i18n="vib_99">Setiap 99</option>
+                            <option value="100" data-i18n="vib_100">Setiap 100</option>
+                        </select>
+                    </div>
+
+                    <div id="menu-item-arabic-size" class="menu-row menu-row--slider">
+                        <div class="menu-slider-head">
+                            <label for="slider-arabic-size" class="menu-row-title" data-i18n="setting_arabic_size">Ukuran Teks Arab</label>
+                            <span id="arabic-size-label" class="menu-slider-value">2.5rem</span>
+                        </div>
+                        <input type="range" id="slider-arabic-size" class="m3-slider" min="1.5" max="4.5" step="0.1" value="2.5" data-cmd-input="settings:set-arabic-size">
+                        <div class="menu-arabic-preview" aria-hidden="true">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</div>
+                        <span class="menu-row-desc" data-i18n="setting_arabic_size_desc">Sesuaikan kenyamanan membaca teks Arab</span>
+                    </div>
+
+                    <button type="button" class="menu-row menu-row--action" data-cmd="settings:show-page" data-arg="page-stats">
+                        <span class="menu-row-copy">
+                            <span class="menu-row-title" data-i18n="setting_stats">Statistik & Riwayat</span>
+                            <span class="menu-row-desc" data-i18n="setting_stats_desc">Lihat grafik aktivitas harian Anda</span>
+                        </span>
+                        <svg class="menu-row-trailing-icon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-33"></use></svg>
+                    </button>
+                </div>
+            </section>
+
+            <section id="menu-tasbih-reminders" class="menu-section" aria-labelledby="section-reminders-heading">
+                <span id="section-reminders-heading" class="menu-section-title" data-i18n="section_reminders">Pengingat Dzikir</span>
+
+                <div class="menu-group">
+                    <div class="menu-row">
+                        <label class="menu-row-hit" for="toggle-pagi-reminder">
+                            <span id="pagi-reminder-label" class="menu-row-title" data-i18n="reminder_pagi_title">Dzikir Pagi</span>
+                            <span class="menu-row-desc" data-i18n="reminder_pagi_desc">Ingatkan dzikir pagi hari</span>
+                        </label>
+                        <div class="menu-row-trailing">
+                            <input type="time" id="input-pagi-reminder-time" class="menu-time-input" style="display: none;" aria-label="Waktu pengingat dzikir pagi" data-cmd-change="settings:set-pagi-time">
+                            <label class="switch">
+                                <input type="checkbox" id="toggle-pagi-reminder" data-cmd-change="settings:toggle-pagi-reminder" aria-labelledby="pagi-reminder-label">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="menu-row">
+                        <label class="menu-row-hit" for="toggle-petang-reminder">
+                            <span id="petang-reminder-label" class="menu-row-title" data-i18n="reminder_petang_title">Dzikir Petang</span>
+                            <span class="menu-row-desc" data-i18n="reminder_petang_desc">Ingatkan dzikir petang hari</span>
+                        </label>
+                        <div class="menu-row-trailing">
+                            <input type="time" id="input-petang-reminder-time" class="menu-time-input" style="display: none;" aria-label="Waktu pengingat dzikir petang" data-cmd-change="settings:set-petang-time">
+                            <label class="switch">
+                                <input type="checkbox" id="toggle-petang-reminder" data-cmd-change="settings:toggle-petang-reminder" aria-labelledby="petang-reminder-label">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
                     </div>
                 </div>
-            </div>
+            </section>
 
-            <!-- Data Management Section -->
-            <div style="height: 24px;"></div>
-            <span class="label-large text-sub" style="margin-bottom: 12px; display: block;" data-i18n="section_data">Manajemen Data</span>
-            
-            <div style="display: flex; gap: 12px;">
-                <button class="btn btn-list-item" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; height: auto; min-height: 80px;" data-cmd="settings:export-data">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="var(--md-sys-color-primary)" style="margin-bottom: 8px;"><use href="#icon-13"></use></svg>
-                    <span class="label-medium" data-i18n="btn_backup">Backup</span>
-                </button>
-                
-                <button class="btn btn-list-item" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; height: auto; min-height: 80px;" data-cmd="settings:trigger-import">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="var(--md-sys-color-primary)" style="margin-bottom: 8px;"><use href="#icon-14"></use></svg>
-                    <span class="label-medium" data-i18n="btn_restore">Restore</span>
-                </button>
-                <input type="file" id="import-file" style="display:none" accept=".json" data-cmd-change="settings:import-data">
-            </div>
-            
-            <!-- Install & Landing Page Link Section -->
-            <div style="height: 24px;"></div>
-            <button type="button" id="install-app-row" class="btn btn-list-item install-app-row" data-cmd="settings:install-app">
-                <div class="install-app-copy">
-                    <span class="m3-setting-title" data-i18n="install_app">Install Aplikasi</span>
-                    <span class="m3-setting-desc" data-i18n="install_desc">Pasang TasbihKu agar bisa digunakan offline.</span>
-                </div>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="var(--md-sys-color-primary)" aria-hidden="true"><use href="#icon-13"></use></svg>
-            </button>
-            <a href="/about" target="_blank" rel="noopener noreferrer" class="btn-list-item" style="display: flex; align-items: center; justify-content: space-between; text-decoration: none; margin-top: 8px;">
-                <div style="display: flex; flex-direction: column;">
-                    <span style="font-weight: 800; color: var(--md-sys-color-on-background);" data-i18n="about_landing_title">Tentang & Landing Page</span>
-                    <span class="body-small" style="opacity: 0.6; margin-top: 4px;" data-i18n="about_landing_desc">Informasi aplikasi dan fitur lengkap</span>
-                </div>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" opacity="0.6"><use href="#icon-15"></use></svg>
-            </a>
+            <section class="menu-section" aria-labelledby="section-data-heading">
+                <span id="section-data-heading" class="menu-section-title" data-i18n="section_data">Manajemen Data</span>
 
-             <div class="footer-watermark">
-                 <button type="button" id="app-version" class="footer-version-btn" data-cmd="settings:check-update" aria-label="Periksa pembaruan aplikasi">
-                     <svg class="footer-version-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-18"></use></svg>
-                     <span id="app-version-text">tasbihku</span>
-                 </button>
-                 <div id="app-version-status" class="footer-version-status" aria-live="polite"></div>
-                 <p class="footer-made-with">Made with ❤️ for the Ummah</p>
-             </div>
+                <div class="menu-action-pair">
+                    <button type="button" class="menu-tile-btn" data-cmd="settings:export-data">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="var(--md-sys-color-primary)" aria-hidden="true"><use href="#icon-13"></use></svg>
+                        <span class="label-medium" data-i18n="btn_backup">Backup</span>
+                    </button>
+
+                    <button type="button" class="menu-tile-btn" data-cmd="settings:trigger-import">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="var(--md-sys-color-primary)" aria-hidden="true"><use href="#icon-14"></use></svg>
+                        <span class="label-medium" data-i18n="btn_restore">Restore</span>
+                    </button>
+                    <input type="file" id="import-file" hidden accept=".json" data-cmd-change="settings:import-data">
+                </div>
+            </section>
+
+            <section class="menu-section" aria-label="Aplikasi">
+                <div class="menu-group">
+                    <button type="button" id="install-app-row" class="menu-row menu-row--action" data-cmd="settings:install-app">
+                        <span class="menu-row-copy">
+                            <span class="menu-row-title" data-i18n="install_app">Install Aplikasi</span>
+                            <span class="menu-row-desc" data-i18n="install_desc">Pasang TasbihKu agar bisa digunakan offline.</span>
+                        </span>
+                        <svg class="menu-row-trailing-icon" width="22" height="22" viewBox="0 0 24 24" fill="var(--md-sys-color-primary)" aria-hidden="true"><use href="#icon-13"></use></svg>
+                    </button>
+                    <a href="/about" target="_blank" rel="noopener noreferrer" class="menu-row menu-row--action">
+                        <span class="menu-row-copy">
+                            <span class="menu-row-title" data-i18n="about_landing_title">Tentang & Landing Page</span>
+                            <span class="menu-row-desc" data-i18n="about_landing_desc">Informasi aplikasi dan fitur lengkap</span>
+                        </span>
+                        <svg class="menu-row-trailing-icon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-15"></use></svg>
+                    </a>
+                </div>
+            </section>
+
+            <div class="footer-watermark">
+                <button type="button" id="app-version" class="footer-version-btn" data-cmd="settings:check-update" aria-label="Periksa pembaruan aplikasi">
+                    <svg class="footer-version-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-18"></use></svg>
+                    <span id="app-version-text">tasbihku</span>
+                </button>
+                <div id="app-version-status" class="footer-version-status" aria-live="polite"></div>
+                <p class="footer-made-with">Made with ❤️ for the Ummah</p>
+            </div>
         </div>
 
 

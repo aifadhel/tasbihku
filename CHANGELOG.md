@@ -6,6 +6,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [tasbihku-v1.16.4] - 2026-11-30
+
+- **Highlight:** Refactored `#page-menu` to an authentic Material Design 3 Expressive native mobile menu & preferences architecture with WCAG AA contrast parity, `>=44px` touch targets, grouped preference containers, and a live Arabic font-size preview slider.
+
+### Specific UI & Component Changes
+- **M3 Expressive Grouped Preferences & Pinned App Bar (`index.html`, `style.css`, `src/features/settings-shell/{settings-menu.css,settings-shell.css}`):** Replaced inline-styled floating `.btn-list-item` pills in `#page-menu` with a sticky Small Top App Bar (`title-large`, `48x48px` back button, `safe-area-inset-top` + `safe-area-inset-bottom`), `.menu-group` segmented preference rows (`20px` outer / `4px` inner radii, `2px` seam, zero hover card-lift on static rows), native `<button>` for `Statistik & Riwayat`, `<label>` hit-areas for toggle rows, `#sound-device-hint` tonal callout (removing decorative left border), `>=44px` `.m3-segment-pill` language buttons with initial `aria-pressed`, and WCAG AA contrast (`--md-sys-color-on-surface-variant`, removing `opacity: 0.6` dimming on setting descriptions).
+- **Guided & Custom Dzikir Row Alignment (`src/features/dzikir-guided/dzikir-rows.css`, `src/features/dzikir-custom/{dzikir-custom.css,dzikir-editor.css,dzikir-list.js}`):** Styled Guided Dzikir rows as paired M3 split rows (`20px 6px 6px 20px` + `6px 20px 20px 6px` edit action), converted `.custom-dzikir-card-top` from `<div role="button">` to native `<button type="button">`, enforced `>=44px` targets on `.btn-tonal-mini`, `.m3-chip-action`, and `.m3-btn-action`, unified icons on `#icon-27` / `#icon-7`, and registered lazy bilingual chip strings (`dzikir_pages_count`, `dzikir_target_chip`) via `registerTranslations()`.
+
+### Core Logic & Workflows
+- **Arabic Font Slider Fill (`src/features/settings-shell/theme-settings.js`):** Synced `--slider-pct` in `updateArabicFontSize()` to drive the M3 active track fill alongside the live `.menu-arabic-preview` sample.
+
+### Dzikir & Habits Engine
+- No changes to Tasbih counter logic, guided/custom datasets, or Habit tracking behavior.
+
+### Test & Verification
+- Added unit tests in `src/features/settings-shell/settings-smoke.test.js` (`--slider-pct` sync) and updated `src/features/dzikir-custom/dzikir-custom.test.js` (native `<button>` + localized `#icon-27`/`#icon-7` chips).
+- Verified `npm run check`, `npm test` (`15` files, `73` tests), `npm run build`, `npm run size`, and headless Chromium verification (`390x844` & `900x800`, Emerald & OLED, ID & EN, `0` horizontal overflow, `0` sub-44px targets at rest).
+
 ## [tasbihku-v1.16.3] - 2026-11-27
 
 - **Highlight:** Fixed missed `beforeinstallprompt` and Service Worker `load` registration races at startup, added an accessible `"Install Application"` entry in Settings (`#install-app-row`), and added a platform-aware fallback install instructions pop-up modal.

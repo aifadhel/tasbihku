@@ -6,22 +6,19 @@
   /* M3 Expressive Custom Dzikir Card */
   .custom-dzikir-card {
       background-color: var(--md-sys-color-surface-container-high);
-      border-radius: var(--shape-corner-xl);
-      padding: 16px 20px;
-      margin-top: 12px;
+      border-radius: 20px;
+      padding: 16px 18px;
+      margin-top: 10px;
       display: flex;
       flex-direction: column;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
-      transition: transform var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-spring-standard),
-                  box-shadow var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-spring-standard),
-                  background-color var(--md-sys-motion-duration-short) ease;
+      box-shadow: var(--md-sys-elevation-level-1);
+      transition: background-color var(--md-sys-motion-duration-short) ease;
   }
 
-  .custom-dzikir-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+  .custom-dzikir-card:first-child {
+      margin-top: 0;
   }
 
   .custom-dzikir-card-top {
@@ -29,9 +26,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      min-height: 48px;
       cursor: pointer;
       user-select: none;
       background: transparent;
+      color: inherit;
+      font-family: inherit;
       border: none;
       padding: 0;
       width: 100%;
@@ -51,8 +51,8 @@
   }
 
   .custom-dzikir-title {
-      font-weight: 800;
-      font-size: 1.15rem;
+      font-weight: 700;
+      font-size: 1.08rem;
       color: var(--md-sys-color-primary);
       line-height: 1.3;
       word-break: break-word;
@@ -113,9 +113,10 @@
   }
 
   .btn-tonal-mini {
-      width: 40px;
-      height: 40px;
-      min-width: 40px;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
       border-radius: var(--shape-corner-full);
       background: var(--md-sys-color-surface-container);
       color: var(--md-sys-color-on-background);
@@ -129,20 +130,19 @@
 
   .btn-tonal-mini:hover {
       background: var(--md-sys-color-surface-container-highest);
-      transform: translateY(-1px);
   }
 
   .btn-tonal-mini:active {
-      transform: scale(0.92);
+      transform: scale(0.94);
   }
 
   .btn-danger-mini {
-      background: rgba(255, 180, 171, 0.12) !important;
-      color: #ffb4ab !important;
+      background: color-mix(in srgb, var(--md-sys-color-error) 14%, transparent) !important;
+      color: var(--md-sys-color-error) !important;
   }
 
   .btn-danger-mini:hover {
-      background: rgba(255, 180, 171, 0.22) !important;
+      background: color-mix(in srgb, var(--md-sys-color-error) 24%, transparent) !important;
   }
 
 }

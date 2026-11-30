@@ -2,9 +2,18 @@
 
 ## STATE
 - **Active plan**: None (Completed)
-- **Active milestone**: tasbihku-v1.16.3 PWA Install Prompt Capture & Fallback Install Modal (committed `911e1c9` + pushed; `.gitignore` updated for `.agents/skills/`, verified exit 0)
-- **Open issues**: 3 legacy E2E probes invoke removed `window.*` globals (`habits-ui.spec.js:274`, `tasbih-modes.spec.js:136,150`); 2 E2E clicks hit pre-existing `TAP_DEBOUNCE_MS = 60` (`tasbih-modes.spec.js:205,222`); 8 npm devDependency advisories (`tinypool` in `vitest@1.x`; 0 prod vulnerabilities via `npm audit --omit=dev`)
+- **Active milestone**: tasbihku-v1.16.4 page-menu M3 Expressive UI/UX Audit & Remediation (`npm run check`, `npm test`, `npm run build`, `npm run size` exit 0)
+- **Open issues**: `src/app/dom-bridge.js:146-149` globally intercepts `Enter`/`Space` with `e.preventDefault()`, suppressing native `<button>`/`<a href>` keyboard activation on non-dashboard/player pages (`#page-menu`, etc.); 3 legacy E2E probes invoke removed `window.*` globals (`habits-ui.spec.js:274`, `tasbih-modes.spec.js:136,150`); 2 E2E clicks hit pre-existing `TAP_DEBOUNCE_MS = 60` (`tasbih-modes.spec.js:205,222`); 8 npm devDependency advisories (`tinypool` in `vitest@1.x`; 0 prod vulnerabilities via `npm audit --omit=dev`)
 - **Do-not-touch**: `public/{sound.ogg,config.json,*.png,favicon.ico,manifest.json,404.html}`, `src/data/azkar.json`, `firebase.json`, `playwright.config.js`, `tests/e2e/*.spec.js`
+
+## Session: 2026-11-30 (v1.16.4 page-menu M3 Expressive UI/UX Audit & Refactor)
+- **Touched Files**: `index.html`, `style.css`, `src/features/settings-shell/{settings-menu.css,settings-shell.css,theme-settings.js,settings-smoke.test.js}`, `src/features/dzikir-guided/dzikir-rows.css`, `src/features/dzikir-custom/{dzikir-custom.css,dzikir-editor.css,dzikir-list.js,dzikir-custom.test.js}`, `package.json`, `src/app/version.js`, `public/sw.js`, `CHANGELOG.md`, `.agents/agent-progress.md`.
+- **Milestones Completed**:
+  - [✓] M3 Menu Architecture & Contrast (`index.html`, `style.css`, `settings-menu.css`, `settings-shell.css`, `theme-settings.js`): Replaced inline-styled floating pills with sticky Small Top App Bar, grouped preference containers (`20px` outer / `4px` inner / `2px` seam, zero hover card-lift), `<button>` for `Statistik & Riwayat`, `<label>` toggle hit areas, M3 slider fill + live Arabic preview, `>=44px` language pills, tonal `#sound-device-hint`, and WCAG AA contrast on setting descriptions (reverted `.footer-made-with` per owner override).
+  - [✓] Guided & Custom Dzikir Row Parity (`dzikir-rows.css`, `dzikir-custom.css`, `dzikir-editor.css`, `dzikir-list.js`): Paired split Guided Dzikir rows, converted `.custom-dzikir-card-top` to native `<button type="button">`, raised `.btn-tonal-mini`/`.m3-chip-action`/`.m3-btn-action` to `>=44px`, unified `#icon-27`/`#icon-7` SVG attributes, and registered lazy chip translations in `dzikir-list.js` (`index.js` `20.46 kB` gz <= `20 KB`).
+  - [✓] Verification & Release: Added regression assertions in `settings-smoke.test.js` & `dzikir-custom.test.js`, verified live Chromium (`390x844` & `900x800`, Emerald & OLED, ID & EN, `0` overflow, `0` sub-44px targets at rest), bumped `1.16.3` -> `1.16.4`, enriched `CHANGELOG.md`, and passed `npm run check`, `npm test` (`15/15` files, `73/73` tests), `npm run build`, and `npm run size` (`exit 0`).
+- **Double-Check & Lessons**:
+  - `[LESSON]` Global `document` keydown handlers (`src/app/dom-bridge.js:146-149`) that call `e.preventDefault()` on `Enter`/`Space` outside specific active pages block native `<button>` and `<a>` keyboard activation elsewhere; discovered during live Chromium audit and logged in `## STATE` for a dedicated fix outside the `#page-menu` Touch List.
 
 ## Session: 2026-11-29 (Ignore Local .agents/skills/)
 - **Touched Files**: `.gitignore`, `.agents/agent-progress.md`.

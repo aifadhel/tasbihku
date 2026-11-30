@@ -1,20 +1,32 @@
 import { dispatch } from '../../app/command-bus.js';
-import { t } from '../../shared/i18n.js';
+import { registerTranslations, t } from '../../shared/i18n.js';
 import { saveState, state } from '../../shared/store.js';
+
+registerTranslations({
+  id: {
+    dzikir_pages_count: '{count} Halaman',
+    dzikir_target_chip: 'Target: {target}'
+  },
+  en: {
+    dzikir_pages_count: '{count} Pages',
+    dzikir_target_chip: 'Target: {target}'
+  }
+});
 
 function createEmptyCard() {
   const emptyDiv = document.createElement('div');
   emptyDiv.className = 'custom-dzikir-empty-card';
   const emptyIcon = document.createElement('div');
-  emptyIcon.style.cssText = 'color: var(--md-sys-color-primary); opacity: 0.8;';
-  emptyIcon.innerHTML = '<svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-27"></use></svg>';
+  emptyIcon.style.cssText = 'color: var(--md-sys-color-primary); opacity: 0.85;';
+  emptyIcon.innerHTML = '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-27"></use></svg>';
   const emptySpan = document.createElement('span');
   emptySpan.className = 'text-sub body-medium';
   emptySpan.textContent = t('custom_empty_hint') || 'Belum ada dzikir custom tersimpan.';
   const btn = document.createElement('button');
+  btn.type = 'button';
   btn.className = 'm3-btn-action';
   btn.style.marginTop = '4px';
-  btn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg><span>${t('create_new')}</span>`;
+  btn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg><span>${t('btn_header_create')}</span>`;
   btn.onclick = () => dispatch('dzikir:open-editor', { type: 'new' }).catch(() => {});
   emptyDiv.appendChild(emptyIcon);
   emptyDiv.appendChild(emptySpan);
@@ -37,16 +49,12 @@ export function renderCustomList() {
     const card = document.createElement('div');
     card.className = 'custom-dzikir-card';
 
-    const topRow = document.createElement('div');
+    const topRow = document.createElement('button');
+    topRow.type = 'button';
     topRow.className = 'custom-dzikir-card-top';
-    topRow.setAttribute('role', 'button');
-    topRow.setAttribute('tabindex', '0');
     topRow.setAttribute('aria-label', `${item.name} - ${t('btn_launch_dzikir')}`);
     const launch = () => dispatch('dzikir:start-player', { type: 'custom', id: item.id }).catch(() => {});
     topRow.onclick = launch;
-    topRow.onkeydown = (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); launch(); }
-    };
 
     const infoDiv = document.createElement('div');
     infoDiv.className = 'custom-dzikir-info';
@@ -60,11 +68,11 @@ export function renderCustomList() {
 
     const pagesChip = document.createElement('span');
     pagesChip.className = 'custom-dzikir-meta-chip';
-    pagesChip.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg><span>${item.pages.length} Halaman</span>`;
+    pagesChip.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-27"></use></svg><span>${t('dzikir_pages_count', { count: item.pages.length })}</span>`;
 
     const targetChip = document.createElement('span');
     targetChip.className = 'custom-dzikir-meta-chip';
-    targetChip.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3"></circle></svg><span>Target: ${totalTarget}</span>`;
+    targetChip.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-7"></use></svg><span>${t('dzikir_target_chip', { target: totalTarget })}</span>`;
 
     metaDiv.appendChild(pagesChip);
     metaDiv.appendChild(targetChip);
@@ -83,6 +91,7 @@ export function renderCustomList() {
 
     const mkBtn = (cls, aria, title, icon, onClick) => {
       const b = document.createElement('button');
+      b.type = 'button';
       b.className = cls;
       b.setAttribute('aria-label', aria);
       b.setAttribute('title', title);

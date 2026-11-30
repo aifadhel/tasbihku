@@ -171,4 +171,15 @@ describe('settings-shell dashboard modes & tablist keyboard', () => {
     expect(els['menu-page-title'].innerText).toBe('Settings');
     expect(els['dashboard-mode-title'].innerText).toBe('Stopwatch');
   });
+
+  it('syncs Arabic font size label and slider fill percentage', async () => {
+    const docStyles = {};
+    global.document.documentElement.style = { setProperty: (k, v) => { docStyles[k] = v; } };
+    els['arabic-size-label'] = makeEl('arabic-size-label');
+    els['slider-arabic-size'] = makeEl('slider-arabic-size');
+    await dispatch('settings:set-arabic-size', { value: '3.0' });
+    expect(docStyles['--arabic-font-size']).toBe('3.0rem');
+    expect(els['arabic-size-label'].textContent).toBe('3.0rem');
+    expect(els['slider-arabic-size'].style.getPropertyValue('--slider-pct')).toBe('50.0%');
+  });
 });
