@@ -25,8 +25,14 @@ function swPrecacheManifestPlugin() {
         '/404.html',
         '/manifest.json',
         '/favicon.ico',
+        '/icon.svg',
+        '/icon-badge.svg',
         '/icon-192.png',
         '/icon-512.png',
+        '/icon-maskable-512.png',
+        '/apple-touch-icon.png',
+        '/notification-icon.png',
+        '/notification-badge.png',
         '/config.json',
         '/sound.ogg'
       ];

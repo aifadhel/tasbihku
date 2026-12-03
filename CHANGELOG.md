@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [tasbihku-v1.20.1] - 2026-12-03
+
+- **Highlight:** Replaced the opaque box notification icon/badge with a unified, backgroundless SVG tasbih silhouette (`public/icon.svg`, `public/icon-badge.svg`) and raster fallbacks (`public/notification-badge.png`, `public/notification-icon.png`), and regenerated all PWA/browser application icons (`icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`, `favicon.ico`) in visual harmony.
+
+### PWA Icons, Notifications & Manifest Changes
+- **Backgroundless SVG Logo & Monochrome Badge (`public/icon.svg`, `public/icon-badge.svg`, `public/notification-badge.png`, `public/notification-icon.png`):** Crafted a clean 18-division geometric tasbih mark without any background box (with `@media (prefers-color-scheme: light)` adaptive contrast in `icon.svg`), plus a `96x96` monochrome white transparent PNG (`notification-badge.png`, `1,554 B`) and `192x192` transparent color PNG (`notification-icon.png`, `9,501 B`) so Android and desktop PWA notifications display the crisp tasbih silhouette rather than a solid square box.
+- **Harmonious Application Icons & Fallbacks (`public/icon-192.png`, `public/icon-512.png`, `public/icon-maskable-512.png`, `public/apple-touch-icon.png`, `public/favicon.ico`):** Regenerated all raster app icons from the exact same vector mark on TasbihKu's `#0e1b15` emerald surface (including a full-bleed `512x512` `maskable` icon verified inside the 80% safe zone, `180x180` opaque `apple-touch-icon.png`, and `16/32/48` transparent `favicon.ico` reduced `109,586 B` -> `3,967 B`).
+- **Notification & PWA Shell Wiring (`src/features/habits-ui/habits-reminders.ts`, `index.html`, `public/manifest.json`, `public/sw.js`, `vite.config.js`):** Updated all reminder/dzikir/timer notifications to pass `icon: './notification-icon.png'` and `badge: './notification-badge.png'`, added SVG/icon links in `index.html`, added `id`, `maskable`, and `monochrome` entries to `manifest.json`, and updated SW/Vite precache lists.
+
+### Test & Verification
+- **Static, Unit & Dead-Code Gates:** `npm run check` (`exit 0`), `npm run typecheck` (`exit 0`), `npm run lint` (`131` files, `exit 0`), `npm run deadcode` (`exit 0`), and `npm test` (`17/17` files, `94/94` tests passing including new notification icon/badge regression coverage in `src/features/habits-ui/habits-ui.test.ts`).
+- **Build, Budget & Live Preview:** `npm run build` (`757ms`, `dist/assets/index.js` `11.28 kB` gz, `dist/assets/index.css` `76.67 kB` gz) and `npm run size` (`CHECK PASS scope=--size exit=0`); verified all 13 public/manifest/icon routes return HTTP `200` with `0` console/page errors on `vite preview` in headless Chromium.
+
 ## [tasbihku-v1.20.0] - 2026-12-03
 
 - **Highlight:** Completed the **Theme Customizer & Presets** feature end-to-end: wired dynamic OKLCH seed tokens across accents and non-OLED surfaces while preserving neutral Apple dark gray OLED surfaces, resolved the `fontScale` / `arabicFontSize` clobbering bug, upgraded `<SchemaForm />` with bilingual `id`/`en` localization and M3 sliders, added live palette swatches and CSS `@import`/size validation, and synced cross-tab `themeProfile` state.

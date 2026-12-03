@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <style>
+    .bead { fill: url(#tasbih-bead); }
+    .imam { fill: url(#tasbih-imam); }
+    .tassel { stroke: #d4b673; }
+    @media (prefers-color-scheme: light) {
+      .bead { fill: url(#tasbih-bead-light); }
+      .imam { fill: url(#tasbih-imam-light); }
+      .tassel { stroke: #b68422; }
+    }
+  </style>
+  <defs>
+    <radialGradient id="tasbih-bead" cx="35%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#b4f5d7"/>
+      <stop offset="60%" stop-color="#8cd6b5"/>
+      <stop offset="100%" stop-color="#64b692"/>
+    </radialGradient>
+    <linearGradient id="tasbih-imam" x1="20%" y1="15%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#f2dfb0"/>
+      <stop offset="60%" stop-color="#dcc48c"/>
+      <stop offset="100%" stop-color="#b99953"/>
+    </linearGradient>
+    <radialGradient id="tasbih-bead-light" cx="35%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#34b37f"/>
+      <stop offset="65%" stop-color="#178559"/>
+      <stop offset="100%" stop-color="#0f6643"/>
+    </radialGradient>
+    <linearGradient id="tasbih-imam-light" x1="20%" y1="15%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#deb04f"/>
+      <stop offset="60%" stop-color="#bd8a26"/>
+      <stop offset="100%" stop-color="#986c16"/>
+    </linearGradient>
+  </defs>
+  <circle cx="314.69" cy="385.88" r="17.20" class="bead"/>
+  <circle cx="256.99" cy="401.35" r="17.20" class="bead"/>
+  <circle cx="197.48" cy="396.14" r="17.20" class="bead"/>
+  <circle cx="143.34" cy="370.89" r="17.20" class="bead"/>
+  <circle cx="101.11" cy="328.66" r="17.20" class="bead"/>
+  <circle cx="75.86" cy="274.52" r="17.20" class="bead"/>
+  <circle cx="70.65" cy="215.01" r="17.20" class="bead"/>
+  <circle cx="86.12" cy="157.31" r="17.20" class="bead"/>
+  <circle cx="120.38" cy="108.38" r="17.20" class="bead"/>
+  <circle cx="169.31" cy="74.12" r="17.20" class="bead"/>
+  <circle cx="227.01" cy="58.65" r="17.20" class="bead"/>
+  <circle cx="286.52" cy="63.86" r="17.20" class="bead"/>
+  <circle cx="340.66" cy="89.11" r="17.20" class="bead"/>
+  <circle cx="382.89" cy="131.34" r="17.20" class="bead"/>
+  <circle cx="408.14" cy="185.48" r="17.20" class="bead"/>
+  <circle cx="413.35" cy="244.99" r="17.20" class="bead"/>
+  <circle cx="397.88" cy="302.69" r="17.20" class="bead"/>
+  <circle cx="363.62" cy="351.62" r="18.06" class="imam"/>
+  <rect x="383.77" y="363.27" width="29" height="46" rx="14.5" transform="rotate(-45 398.27 386.27)" class="imam"/>
+  <path d="M 413.12 401.12 C 433.12 421.12 431.12 445.12 403.12 463.12" class="tassel" stroke-width="13" stroke-linecap="round" fill="none"/>
+</svg>

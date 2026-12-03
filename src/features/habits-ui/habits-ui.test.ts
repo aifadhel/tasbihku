@@ -1,5 +1,5 @@
 import { h, render } from 'preact';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createMiniDocument, createMiniDomNode, type MiniDomNode } from '../../../tests/unit/preact-dom-shim.js';
 
 vi.mock('../../shared/storage.js', () => ({
@@ -22,31 +22,30 @@ import { openHabitModal } from './habits-modal.logic.js';
 import { HabitModalView } from './habits-modal.ui.js';
 import { toggleScheduleDaysView } from './habits-modal-presets.js';
 import { HabitStatsView, updateStreakBadge } from './habits-progress.ui.js';
+import { triggerDzikirNotification, triggerNotification, triggerTimerNotification } from './habits-reminders.js';
 import { initFeature } from './habits-ui.feature.js';
 import { habitForm, stackingToasts } from './habits-ui.store.js';
 import { StackingToastsView, StreakBadgeView } from './habits-widgets.ui.js';
 
-function makeHabit(id: string, name: string, routineSection = 'anytime'): Habit {
-  return {
-    id,
-    name,
-    scheduleType: 'daily',
-    scheduleDays: [0, 1, 2, 3, 4, 5, 6],
-    weeklyTarget: 3,
-    intervalDays: 2,
-    reminderEnabled: false,
-    reminderTime: '08:00',
-    isNumerical: false,
-    targetValue: 1,
-    targetUnit: 'kali',
-    routineSection,
-    linkedDzikirId: null,
-    archived: false,
-    currentStreak: 0,
-    bestStreak: 0,
-    strengthScore: 0
-  };
-}
+const makeHabit = (id: string, name: string, routineSection = 'anytime'): Habit => ({
+  id,
+  name,
+  routineSection,
+  scheduleType: 'daily',
+  scheduleDays: [0, 1, 2, 3, 4, 5, 6],
+  weeklyTarget: 3,
+  intervalDays: 2,
+  reminderEnabled: false,
+  reminderTime: '08:00',
+  isNumerical: false,
+  targetValue: 1,
+  targetUnit: 'kali',
+  linkedDzikirId: null,
+  archived: false,
+  currentStreak: 0,
+  bestStreak: 0,
+  strengthScore: 0
+});
 
 function collectText(node: MiniDomNode): string {
   if (node.nodeType === 3) return node.data;
@@ -63,6 +62,10 @@ describe('habits-ui feature', () => {
     const coreMod = await habitsCoreManifest.load();
     coreMod.initFeature();
     initFeature();
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
   });
 
   it('reorders habits cleanly via moveHabit within bounds', () => {
@@ -154,5 +157,36 @@ describe('habits-ui feature', () => {
     openHabitModal('edit', 'h_test_1');
     render(h(HabitModalView, null), modalHost as unknown as Element);
     expect(collectText(modalHost)).toContain('Edit Kebiasaan');
+    for (const host of [dashHost, streakHost, toastHost, statsHost, modalHost])
+      render(null, host as unknown as Element);
+  });
+
+  it('passes backgroundless notification icon and badge paths across SW and Notification fallback', async () => {
+    const calls: Array<[string, NotificationOptions]> = [];
+    const showNotification = vi.fn(async (title: string, opts: NotificationOptions) => calls.push([title, opts]));
+    class MockNotification {
+      static permission = 'granted';
+      constructor(title: string, opts: NotificationOptions) {
+        calls.push([title, opts]);
+      }
+    }
+    vi.stubGlobal('window', { Notification: MockNotification });
+    vi.stubGlobal('Notification', MockNotification);
+    const navSpy = vi
+      .spyOn(globalThis, 'navigator', 'get')
+      .mockReturnValue({ serviceWorker: { ready: Promise.resolve({ showNotification }) } } as unknown as Navigator);
+    try {
+      triggerNotification(makeHabit('h_notif', 'Dzikir Pagi'));
+      triggerDzikirNotification('pagi');
+      triggerTimerNotification();
+      await new Promise((r) => setTimeout(r, 0));
+      navSpy.mockReturnValue({} as unknown as Navigator);
+      triggerNotification(makeHabit('h_notif_2', 'Tilawah'));
+    } finally {
+      navSpy.mockRestore();
+    }
+    expect(calls).toHaveLength(4);
+    for (const [, opts] of calls)
+      expect([opts.icon, opts.badge]).toEqual(['./notification-icon.png', './notification-badge.png']);
   });
 });

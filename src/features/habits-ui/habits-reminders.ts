@@ -45,6 +45,9 @@ export function requestNotificationPermissionAndRegister(): void {
 
 type AppNotificationOptions = NotificationOptions & { vibrate?: number[]; renotify?: boolean };
 
+const NOTIFICATION_ICON = './notification-icon.png';
+const NOTIFICATION_BADGE = './notification-badge.png';
+
 function showAppNotification(title: string, options: AppNotificationOptions): void {
   if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
     navigator.serviceWorker.ready.then((reg) => reg.showNotification(title, options)).catch(() => {});
@@ -57,8 +60,8 @@ export function triggerNotification(habit: HabitItem): void {
   if (typeof window === 'undefined' || !('Notification' in window) || Notification.permission !== 'granted') return;
   showAppNotification('Ingat Kebiasaan Baik!', {
     body: t('notif_habit_reminder', { name: habit.name }),
-    icon: './icon-192.png',
-    badge: './icon-192.png',
+    icon: NOTIFICATION_ICON,
+    badge: NOTIFICATION_BADGE,
     vibrate: [200, 100, 200],
     tag: `reminder-${habit.id}`,
     renotify: true,
@@ -75,8 +78,8 @@ export function triggerDzikirNotification(type: 'pagi' | 'petang'): void {
       : 'Sudah masuk waktu petang, yuk luangkan waktu sejenak untuk berdzikir.';
   showAppNotification(title, {
     body,
-    icon: './icon-192.png',
-    badge: './icon-192.png',
+    icon: NOTIFICATION_ICON,
+    badge: NOTIFICATION_BADGE,
     vibrate: [300, 100, 300],
     tag: `dzikir-${type}`,
     renotify: true,
@@ -88,8 +91,8 @@ export function triggerTimerNotification(): void {
   if (typeof window === 'undefined' || !('Notification' in window) || Notification.permission !== 'granted') return;
   showAppNotification(t('notif_time_up'), {
     body: 'Waktu timer telah habis. Alhamdulillah!',
-    icon: './icon-192.png',
-    badge: './icon-192.png',
+    icon: NOTIFICATION_ICON,
+    badge: NOTIFICATION_BADGE,
     vibrate: [500, 200, 500],
     tag: 'timer-finished',
     renotify: true,

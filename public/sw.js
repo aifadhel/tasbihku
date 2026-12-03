@@ -1,5 +1,5 @@
 // NOTE: Update APP_VERSION in src/app/version.ts (or run node scripts/bump-version.js) when changing version
-const CACHE_NAME = 'tasbihku-v1.20.0';
+const CACHE_NAME = 'tasbihku-v1.20.1';
 
 // File utama yang WAJIB ada saat offline
 const urlsToCache = [
@@ -10,8 +10,14 @@ const urlsToCache = [
   '/assets/index.js',
   '/manifest.json',
   '/favicon.ico',
+  '/icon.svg',
+  '/icon-badge.svg',
   '/icon-192.png',
   '/icon-512.png',
+  '/icon-maskable-512.png',
+  '/apple-touch-icon.png',
+  '/notification-icon.png',
+  '/notification-badge.png',
   '/config.json',
   '/sound.ogg'
 ];

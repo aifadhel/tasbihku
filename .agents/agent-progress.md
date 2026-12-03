@@ -1,8 +1,20 @@
 ## STATE
-- **Active plan**: None (Repo Audit, Hygiene & AI-Context Optimization complete)
-- **Active milestone**: Released `tasbihku-v1.20.0`; completed phased repo audit, hygiene cleanup, `.geminiignore`/CI/`README`/`CONTRIBUTING`/`AGENTS.md` sync, and durable `.agents/rules/context-optimization.md` (`check`, `typecheck`, `lint`, `deadcode`, `test`, `build`, `size` exit `0`)
+- **Active plan**: None (`tasbihku-v1.20.1` PWA SVG logo, notification badge silhouette & harmonious app icons complete)
+- **Active milestone**: Released `tasbihku-v1.20.1`; replaced solid-box PWA notification icons/badges with backgroundless SVG & transparent PNG silhouettes and harmonized all app/manifest/favicon icons (`check`, `typecheck`, `lint`, `deadcode`, `test` `94/94`, `build`, `size` exit `0`)
 - **Open issues**: 3 legacy E2E probes invoke removed `window.*` globals (`habits-ui.spec.js:274`, `tasbih-modes.spec.js:136,150`); 2 E2E clicks hit `TAP_DEBOUNCE_MS = 60` (`tasbih-modes.spec.js:205,222`); 9 npm devDependency advisories (`npm audit --omit=dev` exit `0`, 0 prod vulnerabilities)
-- **Do-not-touch**: `public/{sound.ogg,config.json,*.png,favicon.ico,manifest.json,404.html}`, `src/data/azkar.json`, `firebase.json`, `playwright.config.js`, `tests/e2e/*.spec.js`
+- **Do-not-touch**: `public/{sound.ogg,config.json,404.html}`, `src/data/azkar.json`, `firebase.json`, `playwright.config.js`, `tests/e2e/*.spec.js`
+
+## Session: 2026-12-03 (v1.20.1 PWA SVG Logo, Notification Silhouette & Harmonious App Icons — Steps 1–6 Complete)
+- **Touched Files**: `public/{icon.svg,icon-badge.svg,notification-badge.png,notification-icon.png,icon-192.png,icon-512.png,icon-maskable-512.png,apple-touch-icon.png,favicon.ico,manifest.json,sw.js}`, `index.html`, `vite.config.js`, `src/features/habits-ui/{habits-reminders.ts,habits-ui.test.ts}`, `package.json`, `src/app/version.ts`, `CHANGELOG.md`, `.agents/agent-progress.md`.
+- **Milestones Completed**:
+  - [✓] Step 1 (Backgroundless Vector Mark): Authored `public/icon.svg` (transparent, 18-division tasbih geometry with light/dark `prefers-color-scheme` contrast adaptation) and `public/icon-badge.svg` (pure `#ffffff` monochrome silhouette, zero background).
+  - [✓] Step 2 (Harmonious Raster Assets): Rendered `notification-badge.png` (`96x96`, `1,554 B`, transparent monochrome silhouette), `notification-icon.png` (`192x192`, `9,501 B`, transparent balanced-contrast tasbih), `icon-192.png` / `icon-512.png` (`#0e1b15` squircle), `icon-maskable-512.png` (full-bleed `#0e1b15`, foreground `r=175.6px <= 204.8px` safe circle), `apple-touch-icon.png` (`180x180` opaque), and `favicon.ico` (`16/32/48` transparent, `3,967 B`).
+  - [✓] Step 3 (PWA & Notification Wiring): Updated `habits-reminders.ts` (`NOTIFICATION_ICON`/`NOTIFICATION_BADGE`), `index.html` `<link>` tags, `public/manifest.json` (`id`, `any`, `maskable`, `monochrome`), `public/sw.js`, and `vite.config.js` precache list.
+  - [✓] Step 4 (Regression Tests): Added notification icon/badge SW + constructor fallback test in `src/features/habits-ui/habits-ui.test.ts` (`<= 200L`).
+  - [✓] Step 5–6 (Verification & Release `v1.20.1`): Verified `check`, `typecheck`, `lint` (`131` files), `deadcode`, `test` (`17/17`, `94/94`), `build` (`index.js` `11.28 kB` gz, `index.css` `76.67 kB` gz), `size`, live Chromium `vite preview` HTTP `200` on all 13 routes with `0` console/page errors, adversarial subagent (`8b74829c`, `PASS`), bumped `1.20.0` -> `1.20.1`, and enriched `CHANGELOG.md`.
+- **Double-Check & Lessons**:
+  - `[LESSON]` Web Notification `badge` on Android masks strictly by alpha channel and Chromium `showNotification()` rejects raw SVG paths on several platforms; pair a backgroundless SVG source (`icon-badge.svg`) with a pre-rasterized transparent monochrome PNG (`notification-badge.png`) for `badge` and transparent PNG (`notification-icon.png`) for `icon`.
+  - `[LESSON]` When stubbing `Notification` in Vitest under Node 24, define `window.Notification` alongside `globalThis.Notification` and spy on the `globalThis.navigator` getter (`vi.spyOn(globalThis, 'navigator', 'get')`) rather than reassigning `navigator`.
 
 ## Session: 2026-12-03 (Repository Audit, Hygiene & AI-Context Optimization — Phases 0–4 Complete)
 - **Touched Files**: Deleted `.agents/harness-snapshot/` (`131L`, `25,202 B`) and `test-results/` (`6` files); updated `.gitignore`, `.geminiignore`, `.github/workflows/ci.yml`, `README.md`, `CONTRIBUTING.md`, `AGENTS.md`, `docs/ARCHITECTURE.md`, `.agents/PROJECT_MAP.md`, `.agents/rules/context-optimization.md`, `.agents/agent-progress.md`, `tests/unit/schema-form.test.ts`; created `.agents/archive/agent-progress.202612.md`.
