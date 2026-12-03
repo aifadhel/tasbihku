@@ -1,6 +1,6 @@
 {
   "name": "tasbihku",
-  "version": "1.20.1",
+  "version": "1.21.0",
   "description": "A progressive web app for tracking Tasbih counts and daily habits with advanced statistics.",
   "license": "MIT",
   "author": "aifadhel <iemedcahkudus@gmail.com>",
@@ -57,6 +57,7 @@
     "@preact/signals-core": "^1.14.5",
     "idb-keyval": "^6.2.5",
     "preact": "^11.2.0",
+    "qr": "^0.7.2",
     "valibot": "^1.5.0"
   }
 }

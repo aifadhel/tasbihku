@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [tasbihku-v1.21.0] - 2026-12-03
+
+- **Highlight:** Replaced raw long custom-dhikr share links with an offline-first **4:5 Share Card Studio** (`1080x1350` PNG featuring Arabic script, translation, dalil citation, the TasbihKu tasbih mark, and an on-the-fly QR code) paired with a compact `deflate-raw` v2 share codec (`#d=z.<token>`) and a 3-mode **Receive** modal supporting **QR Image Upload/Paste**, **Live Camera QR Scan**, and **Link/Code Paste**.
+
+### Specific UI & Component Changes
+- **4:5 Portrait Share Card Studio (`src/features/dzikir-custom/{dzikir-card-layout.ts,dzikir-share-card.ts,dzikir-share.ui.tsx,dzikir-share.css}`):** Added a lazy-loaded Canvas 2D card renderer (`1080x1350`, Deep Emerald & Warm Gold palette verified >= 9.8:1 WCAG AA) displaying strictly Arabic (`Amiri` / `Amiri Quran` RTL), translation, dalil citation (`reference`), repetition/page badge, official 18-bead tasbih mark, and a crisp integer-scaled QR code (`qr`). Includes live 4:5 preview, multi-page navigator, QR density scope banner, Web Share API file sharing (`Share Image`), `Download PNG`, and collapsible compact Link & Code drawer.
+- **3-Tab Receive & QR Scanner (`src/features/dzikir-custom/{dzikir-qr-scanner.ts,dzikir-receive-scanner.ui.tsx,dzikir-receive.ui.tsx,dzikir-receive.logic.ts,dzikir-share.i18n.json}`):** Built accessible ARIA tabs (`From Image` file picker, drag-drop, and clipboard paste; `Scan Camera` via `getUserMedia` with automatic track cleanup on decode, tab switch, modal close, unmount, or visibility hidden; `Link / Code` fallback) powered by native `BarcodeDetector` with lazy `qr/decode.js` fallback, and added dalil display to the Receive Preview cards.
+
+### Core Logic & Codec Upgrades
+- **Compact v2 Codec & Short Deep-Link Routing (`src/features/dzikir-custom/{dzikir-share-compact.ts,dzikir-share-codec.ts}`, `src/features/settings-shell/backup-routing.ts`):** Introduced compact positional tuple serialization + native `CompressionStream('deflate-raw')` (`z.` prefix with `c.` fallback and `262,144 B` decompression bomb limit), short `#d=` and `?d=` routing aliases while maintaining full backward compatibility with v1 `#dzikir=`/`?dzikir=` links, and adaptive QR density selection (`full` collection -> featured `page` -> `none` with Copy Link fallback).
+
+### Test & Verification
+- **Static, Unit & Bundle Gates:** `npm run check` (`exit 0`), `npm run typecheck` (`exit 0`), `npm run lint` (`138` files, `exit 0`), `npm run deadcode` (`exit 0`), `npm test` (`18/18` files, `99/99` tests passing including compact v2 compression/bomb-cap, synthetic pixel QR encode-decode round-trip, QR capacity tiering, adaptive typography, and 3-tab Receive UI coverage), `npm run build`, and `npm run size` (`index.js` `11.28 kB` gz <= `15 KB`, `index.css` `76.67 kB` gz <= `78 KB`, `dzikir-share-card.js` `2.83 kB` gz, QR encoder chunk `6.77 kB` gz, QR decoder chunk `16.41 kB` gz).
+- **Live Browser Verification (Playwright Chromium `375x812`, `768x1024`, `1280x800`, OLED mode):** Verified 1080x1350 PNG card generation & visual layout, multi-page switcher, downloaded PNG re-import via `#receive-qr-file` QR decoding back into custom collection with dalil, keyboard tab navigation, camera error fallback UI, `#d=` deep-link preview, `0px` horizontal overflow, `>= 44px` tap targets, and `0` console/page errors.
+
 ## [tasbihku-v1.20.1] - 2026-12-03
 
 - **Highlight:** Replaced the opaque box notification icon/badge with a unified, backgroundless SVG tasbih silhouette (`public/icon.svg`, `public/icon-badge.svg`) and raster fallbacks (`public/notification-badge.png`, `public/notification-icon.png`), and regenerated all PWA/browser application icons (`icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`, `favicon.ico`) in visual harmony.

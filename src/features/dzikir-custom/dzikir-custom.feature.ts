@@ -3,10 +3,13 @@ import { applyTranslations, registerTranslations } from '../../shared/i18n.js';
 import aiI18n from './dzikir-ai.i18n.json';
 import customI18n from './dzikir-custom.i18n.json';
 import { renderCustomList } from './dzikir-list.ui.js';
+import shareI18n from './dzikir-share.i18n.json';
 
 const loadEditor = () => import('./dzikir-editor.ui.js');
 const loadLibrary = () => import('./dzikir-library.ui.js');
-const loadShare = () => import('./dzikir-share.ui.js');
+const loadShareUi = () => import('./dzikir-share.ui.js');
+const loadShareLogic = () => import('./dzikir-share.logic.js');
+const loadReceiveLogic = () => import('./dzikir-receive.logic.js');
 let aiMod: typeof import('./dzikir-ai.ui.js') | null = null;
 async function withAi<T>(fn: (m: typeof import('./dzikir-ai.ui.js')) => T): Promise<T> {
   if (!aiMod) aiMod = await import('./dzikir-ai.ui.js');
@@ -27,6 +30,7 @@ const asObj = (p: unknown): CmdPayload => (p && typeof p === 'object' ? (p as Cm
 export function initFeature(): void {
   registerTranslations(customI18n);
   registerTranslations(aiI18n);
+  registerTranslations(shareI18n);
   applyTranslations();
   renderCustomList();
   registerCommand('dzikir:render-custom-list', renderCustomList);
@@ -50,19 +54,27 @@ export function initFeature(): void {
   registerCommand('dzikir:share', async (raw) => {
     const p = asObj(raw);
     const id = p.id ?? p.arg ?? (typeof raw === 'string' || typeof raw === 'number' ? raw : '');
-    await (await loadShare()).shareCustomDzikir(id);
+    const [ui, logic] = await Promise.all([loadShareUi(), loadShareLogic()]);
+    ui.mountDzikirShareModals();
+    await logic.shareCustomDzikir(id);
   });
-  registerCommand('dzikir:close-share', async () => (await loadShare()).closeShareDzikirModal(false));
-  registerCommand('dzikir:copy-share-link', async () => (await loadShare()).copyShareLink());
-  registerCommand('dzikir:copy-share-code', async () => (await loadShare()).copyShareCode());
-  registerCommand('dzikir:open-receive', async () => (await loadShare()).openReceiveDzikirModal());
-  registerCommand('dzikir:close-receive', async () => (await loadShare()).closeReceiveDzikirModal(false));
-  registerCommand('dzikir:receive-back', async () => (await loadShare()).backToReceiveInput());
-  registerCommand('dzikir:receive-preview', async () => (await loadShare()).previewDzikirFromInput());
-  registerCommand('dzikir:receive-save', async () => (await loadShare()).confirmSaveReceivedDzikir());
+  registerCommand('dzikir:close-share', async () => (await loadShareLogic()).closeShareDzikirModal(false));
+  registerCommand('dzikir:copy-share-link', async () => (await loadShareLogic()).copyShareLink());
+  registerCommand('dzikir:copy-share-code', async () => (await loadShareLogic()).copyShareCode());
+  registerCommand('dzikir:open-receive', async () => {
+    const [ui, logic] = await Promise.all([loadShareUi(), loadReceiveLogic()]);
+    ui.mountDzikirShareModals();
+    logic.openReceiveDzikirModal();
+  });
+  registerCommand('dzikir:close-receive', async () => (await loadReceiveLogic()).closeReceiveDzikirModal(false));
+  registerCommand('dzikir:receive-back', async () => (await loadReceiveLogic()).backToReceiveInput());
+  registerCommand('dzikir:receive-preview', async () => (await loadReceiveLogic()).previewDzikirFromInput());
+  registerCommand('dzikir:receive-save', async () => (await loadReceiveLogic()).confirmSaveReceivedDzikir());
   registerCommand('dzikir:handle-deeplink', async (raw) => {
     const token = asObj(raw).token ?? (typeof raw === 'string' ? raw : '');
-    return (await loadShare()).handleSharedDzikirDeepLink(token);
+    const [ui, logic] = await Promise.all([loadShareUi(), loadReceiveLogic()]);
+    ui.mountDzikirShareModals();
+    return logic.handleSharedDzikirDeepLink(token);
   });
   registerCommand('dzikir:open-ai', () => withAi((m) => m.openAiDzikirModal()));
   registerCommand('dzikir:close-ai', () => withAi((m) => m.closeAiDzikirModal(false)));

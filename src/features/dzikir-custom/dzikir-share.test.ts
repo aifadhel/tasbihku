@@ -6,9 +6,10 @@ import {
   findMiniNodeById,
   type MiniDomNode
 } from '../../../tests/unit/preact-dom-shim.js';
-import { getLocalizedText } from '../../shared/i18n.js';
+import { getLocalizedText, registerTranslations } from '../../shared/i18n.js';
+import { showReceivePreview } from './dzikir-receive.logic.js';
 import { DzikirReceiveModalView } from './dzikir-receive.ui.js';
-import { showReceivePreview } from './dzikir-share.logic.js';
+import shareI18n from './dzikir-share.i18n.json';
 import {
   decodeDzikirPayload,
   encodeDzikirPayload,
@@ -34,6 +35,7 @@ const collectText = (n: MiniDomNode | null): string => {
 describe('dzikir-custom Valibot share codec and Preact preview', () => {
   beforeAll(() => {
     vi.stubGlobal('document', createMiniDocument());
+    registerTranslations(shareI18n);
   });
 
   const sampleDzikir = {
@@ -67,10 +69,13 @@ describe('dzikir-custom Valibot share codec and Preact preview', () => {
     expect(() => decodeDzikirPayload('YWJj')).toThrow();
   });
 
-  it('extracts tokens from URLs, query params, WhatsApp text, raw JSON, and rejects invalid', () => {
+  it('extracts tokens from URLs, query params, short #d=/?d= links, WhatsApp text, raw JSON, and rejects invalid', () => {
     const token = encodeDzikirPayload(sampleDzikir);
     expect(extractDzikirPayloadFromInput(`https://tasbihku.app/#dzikir=${token}`)).toBe(token);
     expect(extractDzikirPayloadFromInput(`https://tasbihku.app/?dzikir=${token}&utm=1`)).toBe(token);
+    expect(extractDzikirPayloadFromInput(`https://tasbihku.app/#d=z.${token}.`)).toBe(`z.${token}`);
+    expect(extractDzikirPayloadFromInput(`https://tasbihku.app/?d=c.${token}&ref=wa`)).toBe(`c.${token}`);
+    expect(extractDzikirPayloadFromInput(`z.${token}`)).toBe(`z.${token}`);
     expect(extractDzikirPayloadFromInput(`Baca:\nhttps://tasbihku.app/#dzikir=${token}\nBerkah!`)).toBe(token);
     expect(extractDzikirPayloadFromInput(token)).toBe(token);
     const fromJson = extractDzikirPayloadFromInput(JSON.stringify(sampleDzikir));
@@ -129,7 +134,9 @@ describe('dzikir-custom Valibot share codec and Preact preview', () => {
     if (validated.valid) showReceivePreview(validated.sanitized);
     await new Promise((r) => setTimeout(r, 0));
 
-    expect(collectText(findMiniNodeById(host, 'receive-preview-list'))).toContain('ID teks');
+    const previewListText = collectText(findMiniNodeById(host, 'receive-preview-list'));
+    expect(previewListText).toContain('ID teks');
+    expect(previewListText).toContain('Ref');
     render(null, host as unknown as Element);
   });
 });

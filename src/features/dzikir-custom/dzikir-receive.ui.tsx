@@ -1,19 +1,24 @@
 import './dzikir-modals.css';
+import './dzikir-share.css';
 
 import type { JSX } from 'preact';
 import { useEffect, useRef } from 'preact/hooks';
 import { getLocalizedText, t } from '../../shared/i18n.js';
 import { stateSignals } from '../../shared/store.js';
-import { receiveModalState } from './dzikir-custom.store.js';
+import { type ReceiveInputTab, receiveModalState } from './dzikir-custom.store.js';
 import {
   backToReceiveInput,
   closeReceiveDzikirModal,
   confirmSaveReceivedDzikir,
-  previewDzikirFromInput
-} from './dzikir-share.logic.js';
+  modalOverlayHandlers,
+  previewDzikirFromInput,
+  setReceiveTab
+} from './dzikir-receive.logic.js';
+import { DzikirReceiveScannerPanel } from './dzikir-receive-scanner.ui.js';
 
 const CLOSE_PATH =
   'M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z';
+const TABS: readonly ReceiveInputTab[] = ['image', 'camera', 'link'];
 
 export function DzikirReceiveModalView(): JSX.Element {
   const lang = stateSignals.language.value === 'en' ? 'en' : 'id';
@@ -21,10 +26,23 @@ export function DzikirReceiveModalView(): JSX.Element {
   const recvInputRef = useRef<HTMLTextAreaElement | null>(null);
 
   useEffect(() => {
-    if (recv.open && recv.view === 'input' && recvInputRef.current) {
-      recvInputRef.current.focus();
-    }
-  }, [recv.open, recv.view]);
+    if (recv.open && recv.view === 'input' && recv.activeTab === 'link') recvInputRef.current?.focus();
+  }, [recv.open, recv.view, recv.activeTab]);
+
+  const handleTabKeyDown = (e: KeyboardEvent, idx: number): void => {
+    const keyMap: Record<string, number> = {
+      ArrowRight: (idx + 1) % TABS.length,
+      ArrowLeft: (idx - 1 + TABS.length) % TABS.length,
+      Home: 0,
+      End: TABS.length - 1
+    };
+    const nextIdx = keyMap[e.key];
+    const nextTab = nextIdx !== undefined ? TABS[nextIdx] : undefined;
+    if (!nextTab) return;
+    e.preventDefault();
+    setReceiveTab(nextTab);
+    document.getElementById(`recv-tab-${nextTab}`)?.focus();
+  };
 
   const totalTarget = recv.pending ? recv.pending.pages.reduce((acc, p) => acc + (p.target || 0), 0) : 0;
 
@@ -35,29 +53,17 @@ export function DzikirReceiveModalView(): JSX.Element {
       role="dialog"
       aria-modal="true"
       aria-labelledby="receive-dzikir-modal-title"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) {
-          e.stopPropagation();
-          closeReceiveDzikirModal(false);
-        }
-      }}
-      onKeyDown={(e) => {
-        if (e.key === 'Escape') {
-          e.stopPropagation();
-          closeReceiveDzikirModal(false);
-        }
-      }}
+      {...modalOverlayHandlers(() => closeReceiveDzikirModal(false))}
     >
       <div class="modal-box dzikir-recv-box">
-        <div class="dzikir-recv-head">
-          <h3 id="receive-dzikir-modal-title" class="modal-title" style={{ margin: 0, fontSize: '1.25rem' }}>
+        <div class="dzikir-modal-head">
+          <h3 id="receive-dzikir-modal-title" class="modal-title dzikir-modal-head-title">
             {t('receive_dzikir_title')}
           </h3>
           <button
             type="button"
-            class="btn btn-icon"
+            class="btn btn-icon dzikir-modal-close"
             aria-label={t('btn_close')}
-            style={{ background: 'transparent' }}
             onClick={() => closeReceiveDzikirModal(false)}
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -67,36 +73,67 @@ export function DzikirReceiveModalView(): JSX.Element {
         </div>
 
         <div id="receive-modal-input-view" style={{ display: recv.view === 'input' ? 'block' : 'none' }}>
-          <p class="body-medium text-sub" style={{ marginBottom: '16px' }}>
-            {t('receive_dzikir_desc')}
-          </p>
-          <textarea
-            ref={recvInputRef}
-            id="receive-dzikir-input"
-            class="dzikir-recv-input"
-            value={recv.inputText}
-            placeholder={t('receive_input_placeholder')}
-            aria-label={t('receive_input_placeholder')}
-            rows={4}
-            onInput={(e) => {
-              receiveModalState.value = {
-                ...receiveModalState.value,
-                inputText: (e.currentTarget as HTMLTextAreaElement).value
-              };
-            }}
-          />
-          <div class="modal-actions" style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
+          <div class="dzikir-recv-tabs" role="tablist" aria-label={t('receive_dzikir_title')}>
+            {TABS.map((tab, idx) => (
+              <button
+                key={tab}
+                type="button"
+                role="tab"
+                id={`recv-tab-${tab}`}
+                class="dzikir-recv-tab"
+                aria-selected={recv.activeTab === tab}
+                aria-controls={`recv-panel-${tab}`}
+                tabIndex={recv.activeTab === tab ? 0 : -1}
+                onClick={() => setReceiveTab(tab)}
+                onKeyDown={(e) => handleTabKeyDown(e as unknown as KeyboardEvent, idx)}
+              >
+                {t(`receive_tab_${tab}`)}
+              </button>
+            ))}
+          </div>
+
+          <DzikirReceiveScannerPanel recv={recv} />
+
+          <div role="tabpanel" id="recv-panel-link" aria-labelledby="recv-tab-link" hidden={recv.activeTab !== 'link'}>
+            <label class="dzikir-share-field-label" for="receive-dzikir-input">
+              {t('receive_dzikir_desc')}
+            </label>
+            <textarea
+              ref={recvInputRef}
+              id="receive-dzikir-input"
+              class="dzikir-recv-input"
+              value={recv.inputText}
+              placeholder={t('receive_input_placeholder')}
+              rows={4}
+              onInput={(e) => {
+                receiveModalState.value = {
+                  ...receiveModalState.value,
+                  error: '',
+                  inputText: (e.currentTarget as HTMLTextAreaElement).value
+                };
+              }}
+            />
+          </div>
+
+          {recv.error && (
+            <div class="dzikir-recv-alert" role="alert">
+              <span>{recv.error}</span>
+            </div>
+          )}
+
+          <div class="modal-actions dzikir-recv-footer">
             <button type="button" class="btn btn-text" onClick={() => closeReceiveDzikirModal(false)}>
               {t('btn_cancel')}
             </button>
-            <button
-              type="button"
-              class="btn btn-filled"
-              style={{ width: 'auto', padding: '0 24px' }}
-              onClick={() => previewDzikirFromInput()}
-            >
-              {t('btn_preview_dzikir')}
-            </button>
+            {recv.activeTab === 'link' && (
+              <button
+                type="button"
+                class="btn btn-filled dzikir-recv-preview-btn"
+                onClick={() => void previewDzikirFromInput()}
+              >
+                {t('btn_preview_dzikir')}
+              </button>
+            )}
           </div>
         </div>
 
@@ -115,13 +152,13 @@ export function DzikirReceiveModalView(): JSX.Element {
                 : '-'}
             </div>
           </div>
-
           <div class="label-medium text-sub" style={{ marginBottom: '8px' }}>
             {t('receive_preview_title')}
           </div>
           <div id="receive-preview-list" class="dzikir-recv-list">
             {(recv.pending?.pages ?? []).map((p, idx) => {
               const transText = getLocalizedText(p.translation, lang);
+              const refText = getLocalizedText(p.reference, lang);
               return (
                 <div key={`${idx}-${p.target}`} class="dzikir-recv-card">
                   <div class="dzikir-recv-card-head">
@@ -135,11 +172,11 @@ export function DzikirReceiveModalView(): JSX.Element {
                   )}
                   {p.latin && <div class="dzikir-recv-latin">{p.latin}</div>}
                   {transText && <div class="dzikir-recv-trans">{transText}</div>}
+                  {refText && <div class="dzikir-recv-ref">{t('receive_preview_reference', { ref: refText })}</div>}
                 </div>
               );
             })}
           </div>
-
           <div class="modal-actions dzikir-recv-actions">
             <button type="button" class="btn btn-text" onClick={() => backToReceiveInput()}>
               {t('btn_cancel')}

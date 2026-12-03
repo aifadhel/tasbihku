@@ -47,9 +47,17 @@ export interface CustomAzkarModalState {
 
 export interface ShareModalState {
   open: boolean;
+  itemId: string | number | null;
   title: string;
   url: string;
   code: string;
+  pageIndex: number;
+  totalPages: number;
+  rendering: boolean;
+  error: string;
+  previewUrl: string;
+  cardBlob: Blob | null;
+  qrMode: 'full' | 'page' | 'none';
 }
 
 export interface SanitizedSharePage {
@@ -65,10 +73,15 @@ export interface SanitizedSharePayload {
   pages: SanitizedSharePage[];
 }
 
+export type ReceiveInputTab = 'image' | 'camera' | 'link';
+
 export interface ReceiveModalState {
   open: boolean;
   view: 'input' | 'preview';
+  activeTab: ReceiveInputTab;
   inputText: string;
+  busy: boolean;
+  error: string;
   pending: SanitizedSharePayload | null;
 }
 
@@ -83,6 +96,31 @@ export interface AiModalState {
   feedbackTone: 'error' | 'success';
 }
 
+const INITIAL_SHARE_MODAL: ShareModalState = {
+  open: false,
+  itemId: null,
+  title: '',
+  url: '',
+  code: '',
+  pageIndex: 0,
+  totalPages: 0,
+  rendering: false,
+  error: '',
+  previewUrl: '',
+  cardBlob: null,
+  qrMode: 'full'
+};
+
+const INITIAL_RECEIVE_MODAL: ReceiveModalState = {
+  open: false,
+  view: 'input',
+  activeTab: 'image',
+  inputText: '',
+  busy: false,
+  error: '',
+  pending: null
+};
+
 export const editorState = signal<EditorStoreValue>({ type: null, id: null, session: null });
 export const libraryModalState = signal<LibraryModalState>({ open: false, query: '' });
 export const customAzkarModalState = signal<CustomAzkarModalState>({
@@ -94,13 +132,8 @@ export const customAzkarModalState = signal<CustomAzkarModalState>({
   transLang: 'id',
   translations: { id: '', en: '' }
 });
-export const shareModalState = signal<ShareModalState>({ open: false, title: '', url: '', code: '' });
-export const receiveModalState = signal<ReceiveModalState>({
-  open: false,
-  view: 'input',
-  inputText: '',
-  pending: null
-});
+export const shareModalState = signal<ShareModalState>({ ...INITIAL_SHARE_MODAL });
+export const receiveModalState = signal<ReceiveModalState>({ ...INITIAL_RECEIVE_MODAL });
 export const aiModalState = signal<AiModalState>({
   open: false,
   openSeq: 0,
@@ -132,8 +165,8 @@ export function resetDzikirCustomStore(): void {
     transLang: 'id',
     translations: { id: '', en: '' }
   };
-  shareModalState.value = { open: false, title: '', url: '', code: '' };
-  receiveModalState.value = { open: false, view: 'input', inputText: '', pending: null };
+  shareModalState.value = { ...INITIAL_SHARE_MODAL };
+  receiveModalState.value = { ...INITIAL_RECEIVE_MODAL };
   aiModalState.value = {
     open: false,
     openSeq: 0,

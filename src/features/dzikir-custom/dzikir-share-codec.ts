@@ -101,11 +101,11 @@ export function extractDzikirPayloadFromInput(input: unknown): string | null {
       }
     } catch (_) {}
   }
-  const hashMatch = trimmed.match(/#dzikir=([A-Za-z0-9_-]+)/);
+  const hashMatch = trimmed.match(/#(?:dzikir|d)=((?:[zc]\.)?[A-Za-z0-9_-]+)/);
   if (hashMatch?.[1]) return hashMatch[1];
-  const queryMatch = trimmed.match(/[?&]dzikir=([A-Za-z0-9_-]+)/);
+  const queryMatch = trimmed.match(/[?&](?:dzikir|d)=((?:[zc]\.)?[A-Za-z0-9_-]+)/);
   if (queryMatch?.[1]) return queryMatch[1];
-  const rawMatch = trimmed.match(/^[A-Za-z0-9_-]{8,}$/);
+  const rawMatch = trimmed.match(/^(?:[zc]\.)?[A-Za-z0-9_-]{8,}$/);
   return rawMatch?.[0] ?? null;
 }
 
