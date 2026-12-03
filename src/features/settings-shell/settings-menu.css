@@ -1,15 +1,12 @@
 @layer features {
-  #page-menu { padding: 0 20px max(24px, env(safe-area-inset-bottom)) 20px; }
+  #page-menu { padding-block: 0 max(24px, env(safe-area-inset-bottom)); padding-inline: 20px; }
 
   #page-menu .top-bar {
-      position: sticky;
-      top: 0;
-      z-index: 15;
+      position: sticky; top: 0; z-index: var(--z-sticky);
       background-color: var(--md-sys-color-background);
-      margin: 0 -20px 12px -20px;
-      padding: max(12px, env(safe-area-inset-top)) 16px 12px 16px;
-      min-height: 64px;
-      gap: 12px;
+      margin-block: 0 12px; margin-inline: -20px;
+      padding-block: max(12px, env(safe-area-inset-top)) 12px; padding-inline: 16px;
+      min-height: 64px; gap: 12px;
   }
   #page-menu .top-bar .btn-icon { width: 48px; height: 48px; min-width: 48px; }
 
@@ -66,12 +63,12 @@
       transition: background-color var(--md-sys-motion-duration-short) ease;
   }
   .menu-group > .menu-row:nth-child(1 of .menu-row:not([style*="display: none"])) {
-      border-top-left-radius: 20px;
-      border-top-right-radius: 20px;
+      border-top-left-radius: calc(var(--radius-base) * 1.25);
+      border-top-right-radius: calc(var(--radius-base) * 1.25);
   }
   .menu-group > .menu-row:nth-last-child(1 of .menu-row:not([style*="display: none"])) {
-      border-bottom-left-radius: 20px;
-      border-bottom-right-radius: 20px;
+      border-bottom-left-radius: calc(var(--radius-base) * 1.25);
+      border-bottom-right-radius: calc(var(--radius-base) * 1.25);
   }
 
   .menu-row--action, .menu-row--toggle, .menu-tile-btn { cursor: pointer; }
@@ -161,7 +158,7 @@
       cursor: pointer;
   }
   .menu-select { max-width: 48%; text-align-last: left; }
-  .menu-time-input { width: 108px; }
+  .menu-time-input { width: auto; min-width: 118px; }
 
   .menu-inline-hint {
       display: none;
@@ -184,7 +181,7 @@
       min-height: 76px;
       padding: 14px 12px;
       border: none;
-      border-radius: 20px;
+      border-radius: calc(var(--radius-base) * 1.25);
       background-color: var(--md-sys-color-surface-container-high);
       color: var(--md-sys-color-on-surface);
       font-family: inherit;

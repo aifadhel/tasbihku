@@ -27,6 +27,15 @@ jobs:
     - name: Run Structural Checks
       run: npm run check
 
+    - name: Run TypeScript Check
+      run: npm run typecheck
+
+    - name: Run Lint & Format Check
+      run: npm run lint
+
+    - name: Run Dead-Code Check
+      run: npm run deadcode
+
     - name: Run Unit Tests
       run: npm run test
 

@@ -53,7 +53,12 @@
     "modal_notif_blocked_title": "Izin Notifikasi Diblokir",
     "modal_notif_blocked_msg": "Izin notifikasi diblokir di pengaturan browser Anda. Silakan aktifkan secara manual di pengaturan situs.",
     "modal_delete_habit_title": "Hapus Kebiasaan",
-    "modal_delete_habit_msg": "Apakah Anda yakin ingin menghapus kebiasaan \"{name}\"?"
+    "modal_delete_habit_msg": "Apakah Anda yakin ingin menghapus kebiasaan \"{name}\"?",
+    "days": "Hari",
+    "modal_habit_deleted": "Kebiasaan dihapus",
+    "habit_export_csv_aria": "Ekspor CSV",
+    "habit_edit_aria": "Edit Kebiasaan",
+    "habit_chart_not_enough_data": "Belum cukup data. Lanjutkan selama 1 minggu untuk melihat grafik."
   },
   "en": {
     "mode_habit": "Habit Mode",
@@ -109,6 +114,11 @@
     "modal_notif_blocked_title": "Notification Permission Blocked",
     "modal_notif_blocked_msg": "Notification permission is blocked in your browser settings. Please enable it manually in site settings.",
     "modal_delete_habit_title": "Delete Habit",
-    "modal_delete_habit_msg": "Are you sure you want to delete habit \"{name}\"?"
+    "modal_delete_habit_msg": "Are you sure you want to delete habit \"{name}\"?",
+    "days": "Days",
+    "modal_habit_deleted": "Habit deleted",
+    "habit_export_csv_aria": "Export CSV",
+    "habit_edit_aria": "Edit Habit",
+    "habit_chart_not_enough_data": "Not enough data yet. Continue for 1 week to view the chart."
   }
 }

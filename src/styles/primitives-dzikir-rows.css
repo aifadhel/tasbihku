@@ -1,0 +1,102 @@
+@layer primitives {
+  /* Dzikir Row Layout (Paired M3 Expressive Split Row) */
+  .dzikir-row {
+      display: flex;
+      gap: 4px;
+      margin-top: 8px;
+      align-items: stretch;
+  }
+
+  .dzikir-row:first-of-type {
+      margin-top: 0;
+  }
+
+  .dzikir-row .btn-list-item {
+      flex: 1;
+      margin: 0;
+      min-height: 68px;
+      padding: 14px 18px;
+      border-radius: calc(var(--radius-base) * 1.25) var(--shape-corner-xs) var(--shape-corner-xs) calc(var(--radius-base) * 1.25);
+  }
+
+  .dzikir-row .btn-list-item:hover {
+      transform: none;
+      box-shadow: none;
+  }
+
+  .dzikir-row-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      width: 100%;
+  }
+
+  .dzikir-row-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--md-sys-color-primary);
+  }
+
+  .dzikir-row-desc {
+      font-size: 0.84rem;
+      color: var(--md-sys-color-on-surface-variant);
+      margin-top: 3px;
+  }
+
+  /* Edit Icon Button for Dzikir Rows (>=48dp paired target) */
+  .btn-icon-edit {
+      background: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface-variant);
+      width: 52px;
+      min-width: 52px;
+      min-height: 48px;
+      height: auto;
+      border-radius: var(--shape-corner-xs) calc(var(--radius-base) * 1.25) calc(var(--radius-base) * 1.25) var(--shape-corner-xs);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      align-self: stretch;
+      transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .btn-icon-edit:active {
+      transform: scale(0.95);
+  }
+
+  /* Dzikir Panel Container Queries */
+  @container dzikir-panel (max-width: 340px) {
+      .dzikir-row {
+          gap: 6px;
+          margin-top: 8px;
+      }
+      .dzikir-row-title {
+          font-size: 0.95rem;
+      }
+      .dzikir-row-desc {
+          font-size: 0.75rem;
+      }
+      .btn-icon-edit {
+          width: 44px;
+          min-width: 44px;
+          height: 44px;
+      }
+  }
+
+  @container dzikir-panel (min-width: 480px) {
+      .dzikir-row {
+          gap: 16px;
+      }
+      .dzikir-row-title {
+          font-size: 1.2rem;
+      }
+      .btn-icon-edit {
+          width: 60px;
+          min-width: 60px;
+          height: 60px;
+      }
+  }
+
+}

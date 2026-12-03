@@ -171,11 +171,11 @@
   }
 
   .m3-toast-action:hover {
-      background: rgba(140, 214, 181, 0.12);
+      background: color-mix(in oklab, var(--md-sys-color-primary) 12%, transparent);
   }
 
   .m3-toast-action:active {
-      background: rgba(140, 214, 181, 0.24);
+      background: color-mix(in oklab, var(--md-sys-color-primary) 24%, transparent);
   }
 
   /* M3 Expressive Nested Shape Math (outer - padding = inner radius) */

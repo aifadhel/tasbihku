@@ -23,7 +23,8 @@
     "modal_reset_confirm_msg": "Apakah Anda yakin ingin mengulang dzikir dari awal?",
     "celebration_session_completed": "Alhamdulillah, Sesi Selesai!",
     "modal_celebration_title": "Masya Allah!",
-    "modal_celebration_msg": "Alhamdulillah, Anda telah menyelesaikan sesi {name}."
+    "modal_celebration_msg": "Alhamdulillah, Anda telah menyelesaikan sesi {name}.",
+    "btn_tap": "TAP"
   },
   "en": {
     "section_daily_wirid": "Daily Wirid",
@@ -49,6 +50,7 @@
     "modal_reset_confirm_msg": "Are you sure you want to restart dzikir from the beginning?",
     "celebration_session_completed": "Alhamdulillah, Session Completed!",
     "modal_celebration_title": "Masha Allah!",
-    "modal_celebration_msg": "Alhamdulillah, you have completed the {name} session."
+    "modal_celebration_msg": "Alhamdulillah, you have completed the {name} session.",
+    "btn_tap": "TAP"
   }
 }

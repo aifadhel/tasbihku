@@ -1,5 +1,5 @@
-// NOTE: Update APP_VERSION in src/app/version.js (or run node scripts/bump-version.js) when changing version
-const CACHE_NAME = 'tasbihku-v1.17.1';
+// NOTE: Update APP_VERSION in src/app/version.ts (or run node scripts/bump-version.js) when changing version
+const CACHE_NAME = 'tasbihku-v1.20.0';
 
 // File utama yang WAJIB ada saat offline
 const urlsToCache = [

@@ -53,32 +53,32 @@
 
   .badge-apache {
       background: rgba(227, 116, 0, 0.15);
-      color: #fca34d;
+      color: var(--badge-apache-fg);
   }
 
   .badge-ofl {
       background: rgba(56, 189, 248, 0.15);
-      color: #38bdf8;
+      color: var(--badge-ofl-fg);
   }
 
   .badge-mit {
       background: rgba(52, 211, 153, 0.15);
-      color: #34d399;
+      color: var(--badge-mit-fg);
   }
 
   .badge-isc {
       background: rgba(167, 139, 250, 0.15);
-      color: #c4b5fd;
+      color: var(--badge-isc-fg);
   }
 
   .badge-cc {
       background: rgba(251, 191, 36, 0.15);
-      color: #fbbf24;
+      color: var(--badge-cc-fg);
   }
 
   .badge-heritage {
       background: rgba(16, 185, 129, 0.15);
-      color: #6ee7b7;
+      color: var(--badge-heritage-fg);
   }
 
   .about-license-desc {

@@ -1,0 +1,172 @@
+@layer features {
+  .customizer-panel {
+    margin-top: var(--spacing-sm);
+    padding: var(--spacing-lg);
+    border-radius: calc(var(--radius-base) * 1.25);
+    background-color: var(--md-sys-color-surface-container-high);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+  }
+
+  .customizer-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+    flex-wrap: wrap;
+  }
+
+  .customizer-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: var(--shape-corner-full);
+    background-color: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .customizer-presets-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-sm);
+  }
+
+  .customizer-preset-swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: var(--shape-corner-full);
+    background: var(--preset-swatch, var(--md-sys-color-primary));
+    border: 1px solid color-mix(in oklab, var(--md-sys-color-on-surface) 28%, transparent);
+    flex-shrink: 0;
+  }
+
+  .customizer-preview-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-sm);
+  }
+
+  .customizer-swatch-tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: var(--spacing-sm);
+    border-radius: var(--shape-corner-sm);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .customizer-swatch-tile--primary {
+    background-color: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+  }
+
+  .customizer-swatch-tile--container {
+    background-color: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+  }
+
+  .customizer-swatch-tile--secondary {
+    background-color: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+  }
+
+  .customizer-swatch-tile--surface {
+    background-color: var(--md-sys-color-surface-container-highest);
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .customizer-notice {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: var(--shape-corner-sm);
+    background-color: var(--md-sys-color-surface-container);
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+
+  .schema-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+  }
+
+  .schema-group {
+    border: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .schema-group-title {
+    color: var(--md-sys-color-primary);
+    margin-bottom: var(--spacing-xs);
+    font-weight: 700;
+  }
+
+  .schema-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+
+  .schema-field-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-sm);
+  }
+
+  .schema-toggle-row {
+    min-height: 44px;
+    padding-inline: 0;
+    background: transparent;
+  }
+
+  .schema-select,
+  .schema-input {
+    margin-bottom: 0;
+  }
+
+  .customizer-css-box {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .customizer-css-input {
+    font-family: var(--font-family-mono);
+    font-size: 0.85rem;
+    line-height: 1.45;
+    min-height: 88px;
+    margin-bottom: 0;
+    background-color: var(--md-sys-color-surface-container-highest);
+  }
+
+  .customizer-error {
+    margin: 0;
+    color: var(--md-sys-color-error);
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .customizer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+  }
+
+  .customizer-import-label {
+    cursor: pointer;
+  }
+}

@@ -33,7 +33,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      z-index: 2;
+      z-index: var(--z-raised);
       transition: transform var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-spring-enter),
                   background-color var(--md-sys-motion-duration-short) ease,
                   color var(--md-sys-motion-duration-short) ease,
@@ -61,8 +61,8 @@
   }
 
   .fab-large.is-paused:active {
-      background-color: #852221 !important;
-      color: #ffffff !important;
+      background-color: var(--md-sys-color-error-container) !important;
+      color: var(--md-sys-color-on-error-container) !important;
   }
 
   /* Dashboard Action Console & Mode-Aware Reset Button */
@@ -83,8 +83,8 @@
       min-width: 48px;
       min-height: 48px;
       border-radius: var(--shape-corner-full);
-      background-color: var(--md-sys-color-secondary-container, #334b40);
-      color: var(--md-sys-color-on-secondary-container, #cce8da);
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
       border: none;
       box-shadow: var(--md-sys-elevation-level-1);
       display: flex;
@@ -148,7 +148,7 @@
   }
 
   .count-pop-animation {
-    animation: m3-counter-pop var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+    animation: m3-counter-pop var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-spring-standard);
   }
 
 }

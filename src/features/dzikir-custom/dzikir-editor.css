@@ -1,72 +1,81 @@
 @layer features {
-  /* Custom Dzikir Section Header M3 Action Chips */
-  .m3-chip-action {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 44px;
-      padding: 8px 14px;
-      border-radius: var(--shape-corner-full);
-      background: var(--md-sys-color-surface-container-high);
-      color: var(--md-sys-color-on-surface-variant);
-      font-size: 0.85rem;
-      font-weight: 700;
-      border: none;
-      cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease;
+  .editor-ai-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    border-radius: var(--shape-corner-lg);
+    background: var(--md-sys-color-surface-container);
+  }
+  .editor-ai-card-main {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    flex: 1 1 220px;
+    min-width: 0;
+  }
+  .editor-ai-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--shape-corner-md);
+    background: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .editor-ai-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .editor-ai-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--md-sys-color-on-background);
+  }
+  .editor-ai-desc {
+    font-size: 0.82rem;
+    line-height: 1.35;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .editor-ai-card .m3-btn-action {
+    min-height: 44px;
+    padding: 8px 16px;
+    white-space: nowrap;
   }
 
-  .m3-chip-action:hover {
-      background: var(--md-sys-color-surface-container-highest);
-      color: var(--md-sys-color-on-background);
+  .editor-page-card {
+    background: var(--md-sys-color-surface-container);
+    border-radius: var(--shape-corner-md);
+    padding: 16px;
+    margin-bottom: 12px;
+    position: relative;
   }
-
-  .m3-chip-action:active {
-      transform: scale(0.96);
+  .editor-page-card input,
+  .editor-page-card textarea {
+    width: 100%;
+    background: var(--md-sys-color-surface-container-highest);
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--md-sys-color-on-background);
+    padding: 12px;
+    border-radius: var(--shape-corner-md);
+    margin-bottom: 12px;
+    font-family: inherit;
   }
-
-  .m3-btn-action {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 44px;
-      padding: 8px 16px;
-      border-radius: var(--shape-corner-full);
-      background: var(--md-sys-color-secondary-container);
-      color: var(--md-sys-color-on-secondary-container);
-      font-size: 0.85rem;
-      font-weight: 700;
-      border: none;
-      cursor: pointer;
-      transition: background-color 0.2s ease;
+  .editor-page-card textarea {
+    resize: vertical;
+    min-height: 60px;
   }
-
-  .m3-btn-action:hover {
-      background: color-mix(in srgb, var(--md-sys-color-secondary-container) 88%, var(--md-sys-color-on-secondary-container));
+  .editor-page-card .card-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
   }
-
-  .m3-btn-action:active {
-      transform: scale(0.96);
-  }
-
-  /* Custom Dzikir Empty State Card */
-  .custom-dzikir-empty-card {
-      padding: 36px 20px;
-      text-align: center;
-      background: var(--md-sys-color-surface-container-low);
-      border-radius: var(--shape-corner-xl);
-      margin-top: 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-  }
-
-  .editor-page-card { background: var(--md-sys-color-surface-container); border-radius: 16px; padding: 16px; margin-bottom: 12px; position: relative; }
-  .editor-page-card input, .editor-page-card textarea { width: 100%; background: var(--md-sys-color-surface-container-highest); border: none; border-bottom: 2px solid transparent; color: var(--md-sys-color-on-background); padding: 12px; border-radius: var(--shape-corner-md); margin-bottom: 12px; font-family: inherit; }
-  .editor-page-card textarea { resize: vertical; min-height: 60px; }
-  .editor-page-card .card-actions { display: flex; justify-content: flex-end; gap: 8px; }
-
 }

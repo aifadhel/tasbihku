@@ -139,4 +139,53 @@
       border-radius: var(--shape-corner-full);
   }
 
+  /* Progress Bar Primitive (shared by Habit Dashboard & Dzikir Player) */
+  .progress-track {
+      height: 12px;
+      background: var(--md-sys-color-surface-container-high);
+      width: 100%;
+      border-radius: 99px;
+      margin: 16px 0;
+      overflow: hidden;
+  }
+  .progress-fill {
+      height: 100%;
+      background: var(--md-sys-color-primary);
+      width: 0%;
+      border-radius: 99px;
+      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Shared M3 Action Chip & Tonal Action Pill */
+  .m3-chip-action,
+  .m3-btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      border-radius: var(--shape-corner-full);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  }
+  .m3-chip-action {
+      padding: 8px 14px;
+      background: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface-variant);
+  }
+  .m3-chip-action:hover { background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-background); }
+  .m3-chip-action.active { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); }
+  .m3-btn-action {
+      padding: 8px 16px;
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+  }
+  .m3-btn-action:hover { background: color-mix(in srgb, var(--md-sys-color-secondary-container) 88%, var(--md-sys-color-on-secondary-container)); }
+  .m3-chip-action:active,
+  .m3-btn-action:active { transform: scale(0.96); }
+
 }

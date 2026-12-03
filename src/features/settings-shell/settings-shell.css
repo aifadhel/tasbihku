@@ -173,7 +173,8 @@
   }
 
   #page-menu > * { flex-shrink: 0; }
-  #page-menu > span[data-i18n="section_settings"] { margin-top: 6px; }
+  #dashboard-shell-header .top-bar .btn-icon { width: 44px; height: 44px; min-width: 44px; }
+  #modal-overlay { z-index: var(--z-modal-top); }
   #vibration-interval-row { height: auto; gap: 12px; }
   #vibration-interval-row > div { flex: 1 1 auto; min-width: 0; }
 

@@ -1,6 +1,9 @@
 {
   "id": {
     "habit_tambah_kebiasaan": "Tambah Kebiasaan",
+    "habit_edit_kebiasaan": "Edit Kebiasaan",
+    "habit_library_group": "Pustaka Azkar",
+    "custom_azkar_group": "Dzikir Custom Anda",
     "habit_nama_kebiasaan": "Nama Kebiasaan",
     "habit_nama_placeholder": "Contoh: Baca Al-Qur'an 1 Lembar",
     "habit_deskripsi_label": "Deskripsi (Opsional)",
@@ -68,6 +71,9 @@
   },
   "en": {
     "habit_tambah_kebiasaan": "Add Habit",
+    "habit_edit_kebiasaan": "Edit Habit",
+    "habit_library_group": "Azkar Library",
+    "custom_azkar_group": "Your Custom Azkar",
     "habit_nama_kebiasaan": "Habit Name",
     "habit_nama_placeholder": "Example: Read 1 Page of Quran",
     "habit_deskripsi_label": "Description (Optional)",

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
+  "files": {
+    "includes": ["src/**/*.ts", "src/**/*.tsx", "tests/**/*.ts", "!src/vite-env.d.ts"]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 120
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "trailingCommas": "none"
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended"
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["src/features/**/*.ts", "src/features/**/*.tsx", "!src/features/**/*.test.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "../../shared/storage.js": "Use ports.storage from src/app/ports.js instead of direct shared/storage.",
+                  "../../shared/media.js": "Use ports.media from src/app/ports.js instead of direct shared/media.",
+                  "../../shared/system.js": "Use ports.system from src/app/ports.js instead of direct shared/system.",
+                  "../../shared/toast.js": "Use ports.notify.toast from src/app/ports.js instead of direct shared/toast."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

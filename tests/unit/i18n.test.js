@@ -1,6 +1,11 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { effect } from '@preact/signals-core';
+import aboutI18n from '../../src/features/settings-shell/settings-about.i18n.json';
+import menuI18n from '../../src/features/settings-shell/settings-menu.i18n.json';
+import shellI18n from '../../src/features/settings-shell/settings-shell.i18n.json';
+import tasbihI18n from '../../src/features/tasbih-counter/tasbih-counter.i18n.json';
+import { getLanguage, registerTranslations, setLanguage, t } from '../../src/shared/i18n.js';
 import { state } from '../../src/shared/store.js';
-import { t, setLanguage, getLanguage, translations } from '../../src/shared/i18n.js';
 
 vi.mock('../../src/shared/store.js', () => {
     const mockState = {
@@ -16,6 +21,13 @@ vi.mock('../../src/shared/store.js', () => {
 });
 
 describe('i18n Translation System Unit Tests', () => {
+    beforeAll(() => {
+        registerTranslations(shellI18n);
+        registerTranslations(menuI18n);
+        registerTranslations(aboutI18n);
+        registerTranslations(tasbihI18n);
+    });
+
     beforeEach(() => {
         state.language = 'id';
     });
@@ -89,5 +101,47 @@ describe('i18n Translation System Unit Tests', () => {
         expect(t('about_licenses_title')).toBe('Open Source Licenses & Attributions');
         expect(t('about_license_idb_desc')).toBe('High-performance local IndexedDB storage engine.');
         expect(t('about_license_category_sources')).toBe('Dzikir & Hadith Sources');
+    });
+
+    it('re-evaluates reactive t() subscribers when registerTranslations adds lazy bundle keys', () => {
+        const seen = [];
+        const dispose = effect(() => {
+            seen.push(t('late_lazy_key_demo'));
+        });
+        expect(seen).toEqual(['late_lazy_key_demo']);
+        registerTranslations({
+            id: { late_lazy_key_demo: 'Kunci Baru' },
+            en: { late_lazy_key_demo: 'New Key' }
+        });
+        expect(seen).toEqual(['late_lazy_key_demo', 'Kunci Baru']);
+        setLanguage('en');
+        expect(seen).toEqual(['late_lazy_key_demo', 'Kunci Baru', 'New Key']);
+        dispose();
+    });
+
+    it('resolves all menu-shell and shared core keys in ID and EN', () => {
+        const keys = [
+            'section_daily_wirid',
+            'dzikir_pagi_title',
+            'dzikir_pagi_desc',
+            'dzikir_petang_title',
+            'dzikir_petang_desc',
+            'wirid_title',
+            'wirid_desc',
+            'section_custom',
+            'btn_header_receive',
+            'btn_header_create',
+            'reminder_pagi_title',
+            'reminder_pagi_desc',
+            'reminder_petang_title',
+            'reminder_petang_desc',
+            'mode_tasbih',
+            'mode_habit',
+            'btn_undo'
+        ];
+        for (const lang of ['id', 'en']) {
+            setLanguage(lang);
+            for (const k of keys) expect(t(k)).not.toBe(k);
+        }
     });
 });

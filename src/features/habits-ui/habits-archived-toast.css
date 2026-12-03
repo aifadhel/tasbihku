@@ -83,7 +83,7 @@
       top: 24px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 9999;
+      z-index: var(--z-toast);
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -96,7 +96,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      background: #133121;
+      background: var(--color-toast-success-bg);
       border-radius: var(--shape-corner-md);
       padding: 12px 16px;
       box-shadow: var(--md-sys-elevation-level-3);
@@ -115,8 +115,8 @@
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      background: #2e8b57;
-      color: #ffffff;
+      background: var(--color-toast-success-badge);
+      color: var(--md-sys-color-on-accent-bright);
       font-size: 1rem;
   }
 
@@ -129,7 +129,7 @@
   .stacking-toast-title {
       font-size: 0.85rem;
       font-weight: 700;
-      color: #8cd6b5;
+      color: var(--color-toast-success-title);
       margin: 0;
   }
 

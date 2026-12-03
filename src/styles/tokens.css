@@ -49,29 +49,29 @@
       --md-sys-color-error: #ffb4ab;
       --md-sys-color-on-error: #690005;
 
-      /* M3 Expressive Spacing Scale */
-      --spacing-xs: 4px;
-      --spacing-sm: 8px;
-      --spacing-md: 12px;
-      --spacing-lg: 16px;
-      --spacing-xl: 24px;
-      --spacing-xxl: 32px;
-      --spacing-xxxl: 48px;
+      /* M3 Expressive Spacing Scale (density-derived) */
+      --spacing-xs: calc(4px * var(--density));
+      --spacing-sm: calc(8px * var(--density));
+      --spacing-md: calc(12px * var(--density));
+      --spacing-lg: calc(16px * var(--density));
+      --spacing-xl: calc(24px * var(--density));
+      --spacing-xxl: calc(32px * var(--density));
+      --spacing-xxxl: calc(48px * var(--density));
 
-      /* Expressive Shapes - Lebih bulat */
-      --shape-corner-xs: 4px;
-      --shape-corner-sm: 8px;
-      --shape-corner-md: 16px;
-      --shape-corner-lg: 24px;
-      --shape-corner-xl: 28px;
+      /* Expressive Shapes (radius-base derived) */
+      --shape-corner-xs: calc(var(--radius-base) * 0.25);
+      --shape-corner-sm: calc(var(--radius-base) * 0.5);
+      --shape-corner-md: var(--radius-base);
+      --shape-corner-lg: calc(var(--radius-base) * 1.5);
+      --shape-corner-xl: calc(var(--radius-base) * 1.75);
       --shape-corner-full: 9999px;
 
-      /* Material 3 Expressive Motion Tokens */
+      /* Material 3 Expressive Motion Tokens (motion-scale derived) */
       --md-sys-motion-easing-spring-enter: cubic-bezier(0.34, 1.56, 0.64, 1); /* spring overshoot */
       --md-sys-motion-easing-spring-standard: cubic-bezier(0.25, 1, 0.5, 1); /* spring standard */
-      --md-sys-motion-duration-short: 150ms;
-      --md-sys-motion-duration-medium: 350ms;
-      --md-sys-motion-duration-long: 500ms;
+      --md-sys-motion-duration-short: calc(150ms * var(--motion-scale));
+      --md-sys-motion-duration-medium: calc(350ms * var(--motion-scale));
+      --md-sys-motion-duration-long: calc(500ms * var(--motion-scale));
 
       /* Material 3 State Layers */
       --md-sys-state-hover-opacity: 0.08;
@@ -88,7 +88,38 @@
       --md-sys-elevation-level-5: 0 4px 4px 0 rgba(0, 0, 0, 0.3), 0 8px 12px 6px rgba(0, 0, 0, 0.15);
 
       /* Dynamic Variables */
-      --arabic-font-size: 2.5rem;
+      --arabic-font-base: 2.5rem;
+      --arabic-font-size: calc(var(--arabic-font-base) * var(--font-scale));
+
+      /* Semantic Z-Index Elevation Ladder */
+      --z-base: 1;
+      --z-raised: 2;
+      --z-header: 10;
+      --z-sticky: 15;
+      --z-dock: 20;
+      --z-drag: 100;
+      --z-modal: 1000;
+      --z-modal-high: 1150;
+      --z-modal-top: 1300;
+      --z-toast: 9999;
+
+      /* Semantic Feature Palette & Contrast Tokens */
+      --md-sys-color-on-accent-bright: #ffffff;
+      --md-sys-color-on-fill-dark: #000000;
+      --md-sys-color-error-container: #852221;
+      --md-sys-color-on-error-container: #ffffff;
+      --md-sys-color-streak-fire: #ff9a56;
+      --md-sys-color-primary-tint-soft: #6bc7a0;
+      --md-sys-color-primary-tint-deep: #5cb892;
+      --color-toast-success-bg: #133121;
+      --color-toast-success-badge: #247347;
+      --color-toast-success-title: #8cd6b5;
+      --badge-apache-fg: #fca34d;
+      --badge-ofl-fg: #38bdf8;
+      --badge-mit-fg: #34d399;
+      --badge-isc-fg: #c4b5fd;
+      --badge-cc-fg: #fbbf24;
+      --badge-heritage-fg: #6ee7b7;
   }
 
   /* --- OLED / PITCH BLACK THEME OVERRIDES --- */
@@ -109,8 +140,33 @@
 
   @supports (color: oklch(0.5 0.1 158)) {
     :root {
-      --md-sys-color-primary-tint: oklch(0.82 var(--seed-chroma) var(--seed-hue));
-      --md-sys-color-surface-mix: color-mix(in oklch, var(--md-sys-color-surface) 92%, var(--md-sys-color-primary) 8%);
+      --md-sys-color-primary: oklch(0.84 var(--seed-chroma) var(--seed-hue));
+      --md-sys-color-on-primary: oklch(0.24 calc(var(--seed-chroma) * 0.7) var(--seed-hue));
+      --md-sys-color-primary-container: oklch(0.36 calc(var(--seed-chroma) * 0.85) var(--seed-hue));
+      --md-sys-color-on-primary-container: oklch(0.92 calc(var(--seed-chroma) * 0.45) var(--seed-hue));
+      --md-sys-color-secondary-container: oklch(0.38 calc(var(--seed-chroma) * 0.30) var(--seed-hue));
+      --md-sys-color-on-secondary-container: oklch(0.90 calc(var(--seed-chroma) * 0.25) var(--seed-hue));
+      --md-sys-color-primary-tint: var(--md-sys-color-primary);
+      --md-sys-color-primary-container-tint: var(--md-sys-color-primary-container);
+      --md-sys-color-primary-tint-soft: oklch(0.76 calc(var(--seed-chroma) * 1.1) var(--seed-hue));
+      --md-sys-color-primary-tint-deep: oklch(0.71 calc(var(--seed-chroma) * 1.1) var(--seed-hue));
+      --color-toast-success-bg: oklch(0.28 calc(var(--seed-chroma) * 0.55) var(--seed-hue));
+      --color-toast-success-badge: oklch(0.44 calc(var(--seed-chroma) * 1.0) var(--seed-hue));
+      --color-toast-success-title: var(--md-sys-color-primary);
+      --md-sys-color-background: oklch(0.208 calc(var(--seed-chroma) * 0.26) var(--seed-hue));
+      --md-sys-color-surface: var(--md-sys-color-background);
+      --md-sys-color-surface-dim: oklch(0.181 calc(var(--seed-chroma) * 0.20) var(--seed-hue));
+      --md-sys-color-surface-container-lowest: oklch(0.168 calc(var(--seed-chroma) * 0.18) var(--seed-hue));
+      --md-sys-color-surface-container-low: oklch(0.230 calc(var(--seed-chroma) * 0.25) var(--seed-hue));
+      --md-sys-color-surface-container: oklch(0.258 calc(var(--seed-chroma) * 0.26) var(--seed-hue));
+      --md-sys-color-surface-variant: oklch(0.281 calc(var(--seed-chroma) * 0.28) var(--seed-hue));
+      --md-sys-color-surface-container-high: oklch(0.301 calc(var(--seed-chroma) * 0.28) var(--seed-hue));
+      --md-sys-color-surface-container-highest: oklch(0.342 calc(var(--seed-chroma) * 0.30) var(--seed-hue));
+      --md-sys-color-surface-bright: oklch(0.374 calc(var(--seed-chroma) * 0.28) var(--seed-hue));
+      --md-sys-color-outline-variant: oklch(0.396 calc(var(--seed-chroma) * 0.18) var(--seed-hue));
+      --md-sys-color-surface-mix: color-mix(in oklab, var(--md-sys-color-surface) 92%, var(--md-sys-color-primary) 8%);
+      --md-sys-color-surface-elevated-mix: color-mix(in oklab, var(--md-sys-color-surface-container) 94%, var(--md-sys-color-primary) 6%);
+      --md-sys-color-accent-soft: color-mix(in oklab, var(--md-sys-color-primary) 18%, transparent);
     }
   }
 

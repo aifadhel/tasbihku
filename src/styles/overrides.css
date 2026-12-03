@@ -35,6 +35,21 @@
     }
   }
 
+  :root[data-safe-mode="1"] {
+    --seed-hue: 158;
+    --seed-chroma: 0.08;
+    --radius-base: 16px;
+    --density: 1;
+    --font-scale: 1;
+    --motion-scale: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --motion-scale: 0;
+    }
+  }
+
   @media (forced-colors: active) {
     .card,
     .habit-card,

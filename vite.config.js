@@ -41,9 +41,40 @@ function swPrecacheManifestPlugin() {
   };
 }
 
+function tsExtensionFallbackPlugin() {
+  return {
+    name: 'ts-extension-fallback',
+    enforce: 'pre',
+    resolveId(source, importer) {
+      if (!importer || !source.endsWith('.js') || (!source.startsWith('.') && !source.startsWith('@/'))) {
+        return null;
+      }
+      const cleanImporter = importer.split('?')[0];
+      const basePath = source.startsWith('@/')
+        ? path.join(realCwd, 'src', source.slice(2))
+        : path.resolve(path.dirname(cleanImporter), source);
+      if (fs.existsSync(basePath)) return null;
+      for (const ext of ['.ts', '.tsx']) {
+        const candidate = `${basePath.slice(0, -3)}${ext}`;
+        if (fs.existsSync(candidate)) return candidate;
+      }
+      return null;
+    }
+  };
+}
+
 export default defineConfig({
   root: realCwd,
-  plugins: [swPrecacheManifestPlugin()],
+  resolve: {
+    alias: {
+      '@': path.join(realCwd, 'src')
+    }
+  },
+  esbuild: {
+    jsx: 'automatic',
+    jsxImportSource: 'preact'
+  },
+  plugins: [tsExtensionFallbackPlugin(), swPrecacheManifestPlugin()],
   server: {
     port: 3005,
     open: false,

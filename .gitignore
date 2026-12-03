@@ -8,6 +8,12 @@ node_modules/
 dist/
 build/
 .firebase/
+*.tsbuildinfo
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
 
 # Test & coverage outputs
 coverage/
@@ -52,5 +58,7 @@ ehthumbs.db
 *.temp
 *.cache
 
-# Local agent skills
+# Local agent skills, snapshots & scratchpad
 .agents/skills/
+.agents/harness-snapshot/
+.agents/scratch/

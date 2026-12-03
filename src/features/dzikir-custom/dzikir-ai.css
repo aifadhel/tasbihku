@@ -1,22 +1,5 @@
 @layer features {
-  .editor-ai-card {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 12px; flex-wrap: wrap; padding: 14px 16px; margin-bottom: 18px;
-    border-radius: var(--shape-corner-lg);
-    background: var(--md-sys-color-surface-container);
-  }
-  .editor-ai-card-main { display: flex; align-items: flex-start; gap: 12px; flex: 1 1 220px; min-width: 0; }
-  .editor-ai-icon {
-    width: 40px; height: 40px; border-radius: var(--shape-corner-md);
-    background: var(--md-sys-color-secondary-container);
-    color: var(--md-sys-color-on-secondary-container);
-    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-  }
-  .editor-ai-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .editor-ai-title { font-size: 0.95rem; font-weight: 700; color: var(--md-sys-color-on-background); }
-  .editor-ai-desc { font-size: 0.82rem; line-height: 1.35; color: var(--md-sys-color-on-surface-variant); }
-  .editor-ai-card .m3-btn-action { min-height: 44px; padding: 8px 16px; white-space: nowrap; }
-  #ai-dzikir-modal { z-index: 1150; }
+  #ai-dzikir-modal { z-index: var(--z-modal-high); }
   .ai-modal-box { max-width: 460px; width: 92%; max-height: 85vh; display: flex; flex-direction: column; }
   .ai-modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
   .ai-modal-header .modal-title { margin: 0; }

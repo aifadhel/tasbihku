@@ -6,7 +6,7 @@
       align-items: center;
       text-align: center;
       padding: 32px 20px;
-      background: radial-gradient(circle at 50% 0%, rgba(140, 214, 181, 0.15) 0%, rgba(25, 37, 31, 0) 75%), var(--md-sys-color-surface-container);
+      background: radial-gradient(circle at 50% 0%, color-mix(in oklab, var(--md-sys-color-primary) 15%, transparent) 0%, transparent 75%), var(--md-sys-color-surface-container);
       border-radius: var(--shape-corner-xl);
       margin-bottom: var(--spacing-xl);
       box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
@@ -20,7 +20,7 @@
       align-items: center;
       gap: 6px;
       padding: 6px 14px;
-      background: rgba(140, 214, 181, 0.14);
+      background: color-mix(in oklab, var(--md-sys-color-primary) 14%, transparent);
       border-radius: var(--shape-corner-full);
       color: var(--md-sys-color-primary);
       font-size: 0.8rem;
@@ -42,7 +42,7 @@
       display: inline-block;
       padding-bottom: 2px;
       color: var(--md-sys-color-primary);
-      background: linear-gradient(135deg, var(--md-sys-color-primary) 0%, #6bc7a0 100%);
+      background: linear-gradient(135deg, var(--md-sys-color-primary) 0%, var(--md-sys-color-primary-tint-soft) 100%);
       background-clip: text;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -73,7 +73,7 @@
       padding: 12px 20px;
       flex: 1 1 140px;
       max-width: 200px;
-      background: linear-gradient(135deg, var(--md-sys-color-primary) 0%, #5cb892 100%);
+      background: linear-gradient(135deg, var(--md-sys-color-primary) 0%, var(--md-sys-color-primary-tint-deep) 100%);
       color: var(--md-sys-color-on-primary);
       font-weight: 800;
       font-size: 0.9rem;
@@ -81,13 +81,13 @@
       text-decoration: none;
       border: none;
       cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      box-shadow: 0 4px 16px rgba(140, 214, 181, 0.3);
+      transition: transform var(--md-sys-motion-duration-short) ease, box-shadow var(--md-sys-motion-duration-short) ease;
+      box-shadow: 0 4px 16px color-mix(in oklab, var(--md-sys-color-primary) 30%, transparent);
   }
 
   .about-btn-cta:hover, .about-btn-cta:active {
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(140, 214, 181, 0.45);
+      box-shadow: 0 6px 20px color-mix(in oklab, var(--md-sys-color-primary) 45%, transparent);
   }
 
   .about-btn-secondary {
@@ -160,7 +160,7 @@
       min-width: 48px;
       height: 48px;
       border-radius: var(--shape-corner-md);
-      background: rgba(140, 214, 181, 0.1);
+      background: color-mix(in oklab, var(--md-sys-color-primary) 10%, transparent);
       color: var(--md-sys-color-primary);
       display: flex;
       align-items: center;

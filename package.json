@@ -1,6 +1,6 @@
 {
   "name": "tasbihku",
-  "version": "1.17.1",
+  "version": "1.20.0",
   "description": "A progressive web app for tracking Tasbih counts and daily habits with advanced statistics.",
   "license": "MIT",
   "author": "aifadhel <iemedcahkudus@gmail.com>",
@@ -23,6 +23,9 @@
     "url": "https://github.com/aifadhel/tasbihku/issues"
   },
   "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -32,17 +35,28 @@
     "test:e2e": "playwright test",
     "check": "node scripts/check.mjs",
     "codemap": "node scripts/codemap.mjs",
+    "new:feature": "node scripts/new-feature.mjs",
     "size": "node scripts/check.mjs --size",
+    "typecheck": "tsc --noEmit --pretty false",
+    "lint": "biome check --error-on-warnings --reporter=summary",
+    "deadcode": "node scripts/run-knip.mjs",
     "version:bump": "node scripts/bump-version.js"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
     "@playwright/test": "^1.60.0",
+    "knip": "^6.50.0",
+    "typescript": "^7.0.2",
     "vite": "^5.0.0",
     "vitest": "^1.0.0"
   },
   "dependencies": {
     "@fontsource-variable/google-sans-flex": "^5.2.3",
     "@fontsource/google-sans-code": "^5.2.4",
-    "idb-keyval": "^6.2.5"
+    "@preact/signals": "^2.11.4",
+    "@preact/signals-core": "^1.14.5",
+    "idb-keyval": "^6.2.5",
+    "preact": "^11.2.0",
+    "valibot": "^1.5.0"
   }
 }

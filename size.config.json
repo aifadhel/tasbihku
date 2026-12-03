@@ -1,5 +1,5 @@
 {
-  "shellJsMaxGzBytes": 20480,
-  "shellCssMaxGzBytes": 90112,
+  "shellJsMaxGzBytes": 15360,
+  "shellCssMaxGzBytes": 79872,
   "lazyChunkMaxGzBytes": 40960
 }

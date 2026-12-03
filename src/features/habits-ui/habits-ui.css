@@ -14,6 +14,8 @@
       overflow: hidden;
       container-type: inline-size;
       container-name: habit-card;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 150px;
   }
 
   .habit-card:hover {
@@ -68,7 +70,7 @@
   .habit-streak {
       font-size: 0.8rem;
       font-weight: 700;
-      color: #ff9a56;
+      color: var(--md-sys-color-streak-fire);
       margin-top: 4px;
       display: flex;
       align-items: center;
@@ -131,7 +133,7 @@
   }
 
   .habit-day-bubble.completed .checkmark-icon {
-      color: #000000; /* Dark checkmark on color fill */
+      color: var(--md-sys-color-on-fill-dark); /* Dark checkmark on color fill */
   }
 
   /* Skipped/Unscheduled Day Styling */

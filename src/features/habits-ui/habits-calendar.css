@@ -63,7 +63,7 @@
 
   .calendar-picker-cell.completed {
       background-color: var(--habit-color, var(--md-sys-color-primary)) !important;
-      color: #000000 !important;
+      color: var(--md-sys-color-on-fill-dark) !important;
       opacity: 1 !important;
   }
 

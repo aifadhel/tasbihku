@@ -39,6 +39,11 @@ Thank you for your interest in contributing to TasbihKu! 🙏
    # Structural, isolation, and i18n parity checks
    npm run check
 
+   # Strict TypeScript, Biome lint/format, and dead-code checks
+   npm run typecheck
+   npm run lint
+   npm run deadcode
+
    # Unit and feature tests
    npm run test
 
@@ -62,22 +67,22 @@ Thank you for your interest in contributing to TasbihKu! 🙏
 
 ### Architecture
 
-- **No frameworks** — This project uses Vanilla JavaScript with ES Modules. Do not introduce React, Vue, Angular, or similar.
-- **No build-step CSS** — Use plain CSS with `@layer` cascade rules and custom properties in `src/styles/tokens.css` (imported via `style.css`). Do not introduce Tailwind, Sass, or similar.
+- **Tier-1 minimal stack** — Vite 5, Strict TypeScript (`allowJs: false`), Preact, `@preact/signals`, and Valibot (lazy chunks). Do not introduce heavy SPA frameworks (React, Vue, Angular).
+- **Layered native CSS** — Use `@layer` cascade rules and custom properties in `src/styles/tokens.css` (feature CSS wraps rules in `@layer features` and loads lazily). Do not introduce Tailwind, Sass, or raw hex/`z-index` literals in features.
 - **Material 3 Expressive** — All UI must follow the Material 3 design token system in `src/styles/tokens.css`.
-- **Feature isolation** — Place feature code under depth-1 `src/features/<name>/` slices with `*.contract.js` manifests (`<=200L` per `.js`/`.css` file).
+- **Feature isolation** — Place feature code under depth-1 `src/features/<name>/` slices with `*.contract.ts` manifests (`<=200L` per `.ts`/`.tsx`/`.css` file, `<=150L` in `src/shared/`, `<=60L` per contract) using `src/app/ports.ts` for platform I/O.
 
 ### Code Style
 
-- Use ES Module `import`/`export` syntax.
+- Use strict TypeScript ES Module `import`/`export` syntax (`0` `.js` under `src/`).
 - Keep functions focused and small.
 - Use meaningful variable and function names.
-- Add JSDoc comments for exported functions.
+- Add concise docstrings/comments explaining *why* where behavior is non-obvious.
 - Preserve all existing comments that are unrelated to your changes.
 
 ### Testing
 
-- **Unit & feature tests** go in `tests/unit/` or co-located `src/features/<name>/*.test.js` and use [Vitest](https://vitest.dev/).
+- **Unit & feature tests** go in `tests/unit/` or co-located `src/features/<name>/*.test.ts` and use [Vitest](https://vitest.dev/).
 - **E2E tests** go in `tests/e2e/` and use [Playwright](https://playwright.dev/).
 - All PRs must pass the existing test suite. New features should include tests.
 

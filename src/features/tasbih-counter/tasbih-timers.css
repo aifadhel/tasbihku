@@ -2,14 +2,14 @@
   /* Stopwatch Display */
   .stopwatch-display {
     font-family: var(--font-family-mono);
-    text-shadow: 0 0 20px rgba(140, 214, 181, 0.2);
+    text-shadow: 0 0 20px color-mix(in oklab, var(--md-sys-color-primary) 20%, transparent);
   }
 
   /* Timer Display */
   .timer-display {
     font-family: var(--font-family-mono);
     color: var(--md-sys-color-tertiary);
-    text-shadow: 0 0 20px rgba(220, 196, 140, 0.2);
+    text-shadow: 0 0 20px color-mix(in oklab, var(--md-sys-color-tertiary) 20%, transparent);
     transition: transform var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-spring-standard);
   }
 
@@ -40,7 +40,7 @@
     background: var(--md-sys-color-surface-container-high);
     color: var(--md-sys-color-on-surface-variant);
     padding: 8px 16px;
-    border-radius: 20px;
+    border-radius: var(--shape-corner-full);
     font-size: 0.85rem;
     font-weight: 600;
   }
@@ -49,5 +49,18 @@
     background: var(--md-sys-color-primary-container);
     color: var(--md-sys-color-on-primary-container);
   }
+
+  /* Declarative Dashboard Layout & Controls */
+  .tasbih-dash-shell { margin-top: 0; flex-grow: 1; display: flex; flex-direction: column; }
+  .tasbih-dash-stage { flex-grow: 1; display: flex; flex-direction: column; justify-content: center; }
+  .tasbih-count-row { display: flex; justify-content: center; align-items: center; gap: 8px; }
+  .tasbih-count-btn { cursor: pointer; background: transparent; border: none; color: inherit; padding: 0; }
+  .tasbih-target-btn { text-align: center; margin: 4px auto 0 auto; color: var(--md-sys-color-on-surface-variant); cursor: pointer; background: transparent; border: none; }
+  .tasbih-sw-value { margin: 32px 0; }
+  .tasbih-timer-btn { margin: 16px auto; cursor: pointer; transition: opacity 0.2s; background: transparent; border: none; display: block; }
+  .tasbih-timer-setup { margin-bottom: 24px; }
+  .tasbih-timer-hint { color: var(--md-sys-color-outline); margin-top: 12px; text-align: center; }
+  .tasbih-main-emoji { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; }
+  .tasbih-main-label { font-weight: 800; letter-spacing: 1px; }
 
 }

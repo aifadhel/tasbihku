@@ -14,7 +14,7 @@
       text-align: center;
       font-variant-numeric: tabular-nums;
       margin: var(--spacing-lg) 0;
-      text-shadow: 0 4px 24px rgba(140, 214, 181, 0.1);
+      text-shadow: 0 4px 24px color-mix(in oklab, var(--md-sys-color-primary) 12%, transparent);
   }
 
   .display-medium {

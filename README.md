@@ -20,50 +20,55 @@ Offline-first Progressive Web App for digital tasbih counting, guided daily wiri
 
 | Component | Technology |
 |---|---|
-| Runtime | Vanilla JavaScript (ES Modules), HTML5, CSS3 |
-| Architecture | Thin shell (`src/app/`) + depth-1 feature slices (`src/features/*/`) decoupled over an async command/event bus |
+| UI & State | [Preact](https://preactjs.com/) + [`@preact/signals`](https://github.com/preactjs/signals) + Strict TypeScript (`allowJs: false`) |
+| Validation | [Valibot](https://valibot.dev/) (lazy-loaded schema validation & customizer forms) |
+| Architecture | Thin shell (`src/app/`) + depth-1 feature slices (`src/features/*/`) decoupled via command bus, `<Slot />`, and `ports` |
 | Styling | Cascade-layered CSS (`@layer`) with `oklch()` / `color-mix()` seed tokens and Material Design 3 hex fallbacks |
 | Storage | IndexedDB via [`idb-keyval`](https://github.com/nicedoc/idb-keyval), `<= 1 KB` `localStorage` boot cache, `BroadcastChannel` |
 | Build tool | [Vite](https://vitejs.dev/) with `closeBundle` service worker chunk manifest injection |
-| Quality gates | Custom structural and bundle budget checks (`scripts/check.mjs`, `size.config.json`) |
+| Quality gates | `scripts/check.mjs`, `tsc`, [Biome](https://biomejs.dev/), [Knip](https://knip.dev/), and `size.config.json` |
 | Testing | [Vitest](https://vitest.dev/) (unit & feature tests), [Playwright](https://playwright.dev/) (E2E) |
 | Hosting | Firebase Hosting (compatible with any static host) |
 
 ## Project Structure
 
 ```
-├── index.html                  # App shell HTML and declarative [data-cmd] bindings
-├── style.css                   # @layer manifest importing src/styles/* and feature stylesheets
+├── index.html                  # App shell landmarks, #app-modals-root, SVG defs
+├── style.css                   # @layer manifest importing src/styles/*
 ├── CODEMAP.md                  # Generated feature, slot, and command index
+├── PLATFORM.md                 # Shell & shared platform contract reference
 ├── size.config.json            # Gzipped shell and lazy-chunk size budgets
 ├── src/
-│   ├── main.js                 # Shell bootstrap and eager startup feature registration
-│   ├── app/                    # Command bus, lazy feature registry, modal/capability slots, DOM bridge, version
-│   ├── shared/                 # Split storage, reactive store + migrations, i18n loader, media, wake lock, UI helpers
-│   ├── styles/                 # Reset, oklch/M3 tokens, and shared CSS primitives
+│   ├── main.ts                 # Shell bootstrap, manifest boot, ?safe=1 recovery
+│   ├── app/                    # Command bus, feature registry, ports, slots, error boundary, shortcuts, version
+│   ├── shared/                 # Split storage, signal-backed store + migrations, i18n, customizer, schema-form, media
+│   ├── styles/                 # Reset, oklch/M3 tokens, shared CSS primitives, overrides
 │   ├── data/
 │   │   └── azkar.json          # Built-in Azkar library entries
 │   └── features/
 │       ├── tasbih-counter/     # Free counter, target limit, stopwatch, countdown timer
 │       ├── dzikir-guided/      # Wirid/pagi/petang JSON datasets and docked player engine
-│       ├── dzikir-custom/      # Custom list, lazy editor, Azkar library, share codec & UI
+│       ├── dzikir-custom/      # Custom list, lazy editor, Azkar library, share codec & AI prompt
 │       ├── habits-core/        # Date math, streaks, EMA strength scoring, CSV generation
 │       ├── habits-ui/          # Cards, drag/drop, modals, calendar, reminders, lazy charts
-│       └── settings-shell/     # Hash/popstate router, modal dialogs, OLED/audio/haptics, JSON backup
+│       └── settings-shell/     # Hash/popstate router, modal dialogs, theme customizer, OLED/audio/backup
 ├── public/                     # Static PWA assets, manifest.json, sw.js template, sound.ogg, config.json
 ├── scripts/
 │   ├── check.mjs               # Structural, isolation, line-limit, and gzip size verifier
-│   ├── codemap.mjs             # CODEMAP.md generator from *.contract.js headers
-│   └── bump-version.js         # Syncs package.json, src/app/version.js, public/sw.js, and CHANGELOG.md
+│   ├── check-graph.mjs         # DAG import-cycle, contract parity, and port isolation verifier
+│   ├── codemap.mjs             # CODEMAP.md generator from *.contract.ts headers
+│   ├── new-feature.mjs         # Scaffolds a new isolated feature slice
+│   ├── run-knip.mjs            # Junction-safe dead-code runner
+│   └── bump-version.js         # Syncs package.json, src/app/version.ts, public/sw.js, and CHANGELOG.md
 ├── docs/
 │   ├── ARCHITECTURE.md         # Layering rules, cross-feature contracts, discovery heuristics
 │   └── archive/                # Historical notes and changelogs
 ├── tests/
-│   ├── unit/                   # Cross-cutting architecture and i18n Vitest suites
+│   ├── unit/                   # Cross-cutting architecture, schema, shortcut, and i18n Vitest suites
 │   └── e2e/                    # Playwright browser suites (feature specs also live in src/features/*/)
 ├── .github/workflows/ci.yml    # GitHub Actions CI pipeline
-├── vite.config.js
-├── playwright.config.js
+├── tsconfig.json / biome.json / knip.json
+├── vite.config.js / playwright.config.js
 └── package.json
 ```
 
@@ -71,7 +76,7 @@ Offline-first Progressive Web App for digital tasbih counting, guided daily wiri
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) >= 18.x
+- [Node.js](https://nodejs.org/) >= 20.x
 - npm
 
 ### Installation
@@ -95,6 +100,11 @@ npm run dev
 ```bash
 # Run structural checks (file size limits, feature isolation, i18n parity, no inline JS/globals)
 npm run check
+
+# Run strict TypeScript, Biome lint/format, and Knip dead-code checks
+npm run typecheck
+npm run lint
+npm run deadcode
 
 # Regenerate CODEMAP.md from feature contract headers
 npm run codemap
@@ -147,6 +157,9 @@ MIT License. See [LICENSE](LICENSE) for details.
 
 | Package | Version | License | Maintainer | Purpose |
 |---|---|---|---|---|
+| [`preact`](https://preactjs.com/) | `^11.2.0` | [MIT](https://github.com/preactjs/preact/blob/main/LICENSE) | Preact Team | Lightweight JSX UI runtime |
+| [`@preact/signals`](https://github.com/preactjs/signals) | `^2.11.4` | [MIT](https://github.com/preactjs/signals/blob/main/LICENSE) | Preact Team | Fine-grained reactive state signals |
+| [`valibot`](https://valibot.dev/) | `^1.5.0` | [MIT](https://github.com/fabian-hiller/valibot/blob/main/LICENSE.md) | Fabian Hiller | Lazy schema validation and customizer metadata |
 | [`idb-keyval`](https://github.com/nicedoc/idb-keyval) | `6.2.5` | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) | Jake Archibald | IndexedDB key-value storage wrapper |
 
 ### Fonts
@@ -177,6 +190,9 @@ MIT License. See [LICENSE](LICENSE) for details.
 | Tool | Version | License | Purpose |
 |---|---|---|---|
 | [Vite](https://vitejs.dev/) | `^5.0.0` | [MIT](https://github.com/vitejs/vite/blob/main/LICENSE) | Development server and asset bundler |
+| [TypeScript](https://www.typescriptlang.org/) | `^7.0.2` | [Apache-2.0](https://github.com/microsoft/TypeScript/blob/main/LICENSE.txt) | Strict type checking (`allowJs: false`) |
+| [Biome](https://biomejs.dev/) | `^2.6.9` | [MIT](https://github.com/biomejs/biome/blob/main/LICENSE-MIT) | Linting, formatting, and import boundary checks |
+| [Knip](https://knip.dev/) | `^6.50.0` | [ISC](https://github.com/webpro-nl/knip/blob/main/LICENSE) | Dead-code and unused export detection |
 | [Vitest](https://vitest.dev/) | `^1.0.0` | [MIT](https://github.com/vitest-dev/vitest/blob/main/LICENSE) | Unit and feature test runner |
 | [Playwright](https://playwright.dev/) | `^1.60.0` | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) | End-to-end browser testing |
 

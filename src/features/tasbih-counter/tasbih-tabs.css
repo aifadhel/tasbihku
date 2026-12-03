@@ -34,13 +34,13 @@
     transform: translateX(calc(100% * var(--tab-active-index, 0)));
     transition: transform 0.26s cubic-bezier(0.25, 1, 0.5, 1);
     pointer-events: none;
-    z-index: 1;
+    z-index: var(--z-base);
   }
 
   /* Tab Segment Buttons */
   .apple-tab-view .segment-btn {
     position: relative;
-    z-index: 2;
+    z-index: var(--z-raised);
     flex: 1;
     min-width: 0;
     height: 100%;
@@ -67,7 +67,7 @@
 
   /* Active Segment Typography */
   .apple-tab-view .segment-btn.active {
-    color: #ffffff;
+    color: var(--md-sys-color-on-accent-bright);
     font-weight: 600;
   }
 
@@ -81,7 +81,7 @@
 
   .apple-tab-view .segment-btn.active .segment-icon {
     opacity: 1;
-    color: #ffffff;
+    color: var(--md-sys-color-on-accent-bright);
   }
 
   .apple-tab-view .segment-btn .segment-label {
@@ -98,7 +98,7 @@
 
   /* Accessible High-Contrast Focus Ring */
   .apple-tab-view .segment-btn:focus-visible {
-    outline: 2px solid var(--md-sys-color-primary, #4caf50);
+    outline: 2px solid var(--md-sys-color-primary);
     outline-offset: 2px;
   }
 

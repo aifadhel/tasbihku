@@ -36,16 +36,23 @@ coverage/
 test-results/
 playwright-report/
 blob-report/
+playwright/.cache/
 
-# 4. Tooling Caches & Logs
+# 4. Tooling Caches, Logs & Local DBs
 .vite/
 .eslintcache
+*.tsbuildinfo
 logs/
 *.log
 *.tmp
 *.temp
 *.cache
 *.bak
+*.db
+*.sqlite
+*.sqlite3
+*.js.map
+*.css.map
 
 # 5. Binary Fonts, Audio & Image Assets
 *.woff
@@ -61,8 +68,10 @@ logs/
 *.webp
 *.ico
 
-# 6. Historical Archives & Large Unloaded Skill References
+# 6. Historical Archives, Snapshots, Scratch & Unloaded Skill Assets
 .agents/archive/
+.agents/harness-snapshot/
+.agents/scratch/
 .agents/skills/*/references/
 .agents/skills/*/*.py
 .agents/skills/*/LICENSE*

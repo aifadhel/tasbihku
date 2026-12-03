@@ -66,7 +66,9 @@
     "receive_preview_subtitle": "{pages} Halaman • Total Target: {target}x",
     "btn_save_received_dzikir": "Simpan ke Koleksi",
     "toast_dzikir_imported": "Dzikir \"{name}\" berhasil ditambahkan!",
-    "modal_invalid_dzikir_code": "Kode atau tautan dzikir tidak valid atau rusak."
+    "modal_invalid_dzikir_code": "Kode atau tautan dzikir tidak valid atau rusak.",
+    "modal_azkar_deleted": "Azkar dihapus",
+    "custom_azkar_group": "Dzikir Custom Anda"
   },
   "en": {
     "section_custom": "Custom Dzikir",
@@ -135,6 +137,8 @@
     "receive_preview_subtitle": "{pages} Pages • Total Target: {target}x",
     "btn_save_received_dzikir": "Save to Collection",
     "toast_dzikir_imported": "Dhikr \"{name}\" added successfully!",
-    "modal_invalid_dzikir_code": "Invalid or corrupted dhikr link or code."
+    "modal_invalid_dzikir_code": "Invalid or corrupted dhikr link or code.",
+    "modal_azkar_deleted": "Azkar deleted",
+    "custom_azkar_group": "Your Custom Azkar"
   }
 }
