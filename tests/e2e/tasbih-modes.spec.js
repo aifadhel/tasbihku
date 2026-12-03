@@ -139,7 +139,7 @@ test.describe('TasbihKu Tasbih Mode Switching & Bug Regression Tests', () => {
     await expect(page.locator('#page-menu')).toHaveClass(/active/);
 
     // Open the editor for "Wirid Ba'da Shalat" (guided type)
-    await page.evaluate(() => window.openEditor('wirid'));
+    await page.click('button[aria-label="Edit Wirid Shalat"]');
     await page.waitForSelector('#page-editor.active');
 
     // The "Kembalikan ke Default" / restore button should be visible for guided types
@@ -153,9 +153,7 @@ test.describe('TasbihKu Tasbih Mode Switching & Bug Regression Tests', () => {
     await expect(page.locator('#page-menu')).toHaveClass(/active/);
 
     // Open editor for Wirid (a guided type)
-    const wiridEditBtn = page.locator('button[aria-label*="Edit"]').filter({ has: page.locator('svg') }).first();
-    // Navigate to wirid editor via the edit icon next to it
-    await page.evaluate(() => window.openEditor('wirid'));
+    await page.click('button[aria-label="Edit Wirid Shalat"]');
     await page.waitForSelector('#page-editor.active');
 
     // Edit something — change the first page target
@@ -169,7 +167,7 @@ test.describe('TasbihKu Tasbih Mode Switching & Bug Regression Tests', () => {
     await page.waitForSelector('#page-menu.active');
 
     // Re-open the editor for wirid
-    await page.evaluate(() => window.openEditor('wirid'));
+    await page.click('button[aria-label="Edit Wirid Shalat"]');
     await page.waitForSelector('#page-editor.active');
 
     // Verify the edited value persisted
@@ -190,7 +188,7 @@ test.describe('TasbihKu Tasbih Mode Switching & Bug Regression Tests', () => {
     await page.waitForSelector('#page-menu.active');
 
     // Re-open the editor to verify default data is restored
-    await page.evaluate(() => window.openEditor('wirid'));
+    await page.click('button[aria-label="Edit Wirid Shalat"]');
     await page.waitForSelector('#page-editor.active');
 
     // The first target should be back to the default value (3 for Astaghfirullah)
@@ -206,11 +204,11 @@ test.describe('TasbihKu Tasbih Mode Switching & Bug Regression Tests', () => {
     // Should be in counting mode by default
     await expect(page.locator('#free-counter')).toHaveText('0');
 
-    // Click the main FAB button
+    // Click the main FAB button (respecting TAP_DEBOUNCE_MS = 60)
     await page.click('#dashboard-main-btn');
     await expect(page.locator('#free-counter')).toHaveText('1');
 
-    // Click again
+    await page.waitForTimeout(80);
     await page.click('#dashboard-main-btn');
     await expect(page.locator('#free-counter')).toHaveText('2');
   });
@@ -220,9 +218,11 @@ test.describe('TasbihKu Tasbih Mode Switching & Bug Regression Tests', () => {
   // =========================================================================
 
   test('should persist free counter when switching modes and back', async ({ page }) => {
-    // Increment counter to 3
+    // Increment counter to 3 (respecting TAP_DEBOUNCE_MS = 60)
     await page.click('#dashboard-main-btn');
+    await page.waitForTimeout(80);
     await page.click('#dashboard-main-btn');
+    await page.waitForTimeout(80);
     await page.click('#dashboard-main-btn');
     await expect(page.locator('#free-counter')).toHaveText('3');
 

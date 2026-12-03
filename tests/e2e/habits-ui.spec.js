@@ -272,38 +272,45 @@ test.describe('TasbihKu E2E UI Tests', () => {
   });
 
   test('should trigger habit completion and show celebration toast via Dzikir Stacking', async ({ page }) => {
-    // 1. Switch to Habit mode
+    // 1. Shorten Wirid Ba'da Shalat to 1 page with target 1 via the UI editor
+    await page.click('button[aria-label="Buka menu dzikir"]');
+    await expect(page.locator('#page-menu')).toHaveClass(/active/);
+    await page.click('button[aria-label="Edit Wirid Shalat"]');
+    await page.waitForSelector('#page-editor.active');
+
+    const pageCards = page.locator('#editor-pages-container .editor-page-card');
+    while ((await pageCards.count()) > 1) {
+      await pageCards.last().locator('.card-actions button').click();
+      await page.click('#modal-btn-yes');
+    }
+    await page.locator('#editor-pages-container input[type="number"]').first().fill('1');
+    await page.click('#page-editor button:has-text("Simpan")');
+    await page.click('#modal-btn-yes');
+    await page.waitForSelector('#page-menu.active');
+    await page.click('#page-menu button[aria-label="Kembali ke dashboard"]');
+    await page.waitForSelector('#page-dashboard.active');
+
+    // 2. Switch to Habit mode and create a habit linked to guided-wirid
     await page.click('#mode-habit-btn');
     await expect(page.locator('#habit-dashboard-view')).toBeVisible();
-
-    // 2. Open habit creation modal
     await page.click('button:has-text("Tambah Kebiasaan")');
     await expect(page.locator('#habit-modal')).toBeVisible();
-
-    // 3. Fill and link a habit to Sesi Setelah Shalat (guided-wirid)
     await page.fill('#habit-input-name', 'Wirid Fardhu Stacking');
     await page.selectOption('#habit-input-linked-dzikir', 'guided-wirid');
     await page.click('#habit-modal button:has-text("Simpan")');
     await expect(page.locator('#habit-modal')).not.toBeVisible();
 
-    // 4. Verify habit card is created
+    // 3. Launch the linked dzikir from the habit card and complete it
     const habitCard = page.locator('.habit-card').first();
     await expect(habitCard).toBeVisible();
+    await habitCard.locator('.habit-launch-dzikir-btn').click();
+    await page.waitForSelector('#page-player.active');
+    await page.click('#player-main-btn');
 
-    // 5. Trigger the stacking completed call via window and show toast
-    await page.evaluate(() => {
-        const completed = window.checkAndTriggerLinkedHabit('guided-wirid');
-        if (completed && completed.length > 0) {
-            completed.forEach(name => window.showStackingCelebrationToast(name));
-        }
-    });
-
-    // 6. Verify celebration toast appears
+    // 4. Verify celebration toast appears and fades out
     const toast = page.locator('#stacking-toast-container .stacking-toast');
-    await expect(toast).toBeVisible();
+    await expect(toast).toBeVisible({ timeout: 5000 });
     await expect(toast.locator('.stacking-toast-body')).toContainText('Wirid Fardhu Stacking');
-
-    // 7. Wait for the toast to automatically fade out and be removed
     await expect(toast).not.toBeVisible({ timeout: 6000 });
   });
 });
