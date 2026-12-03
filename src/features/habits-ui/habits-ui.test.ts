@@ -172,19 +172,13 @@ describe('habits-ui feature', () => {
     }
     vi.stubGlobal('window', { Notification: MockNotification });
     vi.stubGlobal('Notification', MockNotification);
-    const navSpy = vi
-      .spyOn(globalThis, 'navigator', 'get')
-      .mockReturnValue({ serviceWorker: { ready: Promise.resolve({ showNotification }) } } as unknown as Navigator);
-    try {
-      triggerNotification(makeHabit('h_notif', 'Dzikir Pagi'));
-      triggerDzikirNotification('pagi');
-      triggerTimerNotification();
-      await new Promise((r) => setTimeout(r, 0));
-      navSpy.mockReturnValue({} as unknown as Navigator);
-      triggerNotification(makeHabit('h_notif_2', 'Tilawah'));
-    } finally {
-      navSpy.mockRestore();
-    }
+    vi.stubGlobal('navigator', { serviceWorker: { ready: Promise.resolve({ showNotification }) } });
+    triggerNotification(makeHabit('h_notif', 'Dzikir Pagi'));
+    triggerDzikirNotification('pagi');
+    triggerTimerNotification();
+    await new Promise((r) => setTimeout(r, 0));
+    vi.stubGlobal('navigator', {});
+    triggerNotification(makeHabit('h_notif_2', 'Tilawah'));
     expect(calls).toHaveLength(4);
     for (const [, opts] of calls)
       expect([opts.icon, opts.badge]).toEqual(['./notification-icon.png', './notification-badge.png']);
