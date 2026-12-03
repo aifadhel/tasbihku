@@ -9,6 +9,7 @@ import { shareModalState } from './dzikir-custom.store.js';
 import * as recvLogic from './dzikir-receive.logic.js';
 import { DzikirReceiveModalView } from './dzikir-receive.ui.js';
 import * as shareLogic from './dzikir-share.logic.js';
+import { sendFullDhikr } from './dzikir-share-actions.js';
 
 const CLOSE_PATH =
   'M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z';
@@ -23,6 +24,7 @@ export function DzikirShareModalsView(): JSX.Element {
   const share = shareModalState.value;
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const canShareFiles = shareLogic.canShareCardFiles();
+  const scope = shareLogic.cardImportLabel(share.qrMode, share.pageIndex + 1, share.totalPages);
 
   useEffect(() => {
     if (share.open) closeBtnRef.current?.focus();
@@ -72,7 +74,7 @@ export function DzikirShareModalsView(): JSX.Element {
                 src={share.previewUrl}
                 width={1080}
                 height={1350}
-                alt={t('share_card_alt', { title: share.title })}
+                alt={t('share_card_alt', { title: share.title, scope })}
                 class="dzikir-share-preview-img"
               />
             )}
@@ -104,44 +106,42 @@ export function DzikirShareModalsView(): JSX.Element {
             </div>
           )}
 
-          {share.qrMode !== 'full' && (
+          {!share.rendering && !share.error && share.qrMode !== 'full' && (
             <p class="dzikir-share-note" role="status">
-              {t(share.qrMode === 'page' ? 'share_card_qr_page_note' : 'share_card_qr_none_note')}
+              {t(share.qrMode === 'page' ? 'share_card_qr_page_note' : 'share_card_qr_none_note', {
+                num: share.pageIndex + 1,
+                total: share.totalPages
+              })}
             </p>
           )}
 
           <div class="dzikir-share-actions">
-            {canShareFiles && (
-              <button
-                type="button"
-                class="btn btn-filled"
-                disabled={!share.cardBlob || share.rendering}
-                onClick={() => void shareLogic.shareCardImage()}
-              >
-                {t('btn_share_image')}
-              </button>
-            )}
             <button
               type="button"
-              class={`btn ${canShareFiles ? 'btn-tonal' : 'btn-filled'}`}
+              class="btn btn-filled"
               disabled={!share.cardBlob || share.rendering}
-              onClick={() => shareLogic.downloadShareCardPng()}
+              onClick={() => void shareLogic.shareCardImage()}
             >
-              {t('btn_download_png')}
+              {t(canShareFiles ? 'btn_share_image' : 'btn_download_png')}
             </button>
-            <button
-              type="button"
-              class="btn btn-tonal"
-              disabled={!share.url}
-              onClick={() => void shareLogic.copyShareLink()}
-            >
-              {t('btn_copy_link')}
+            <button type="button" class="btn btn-tonal" disabled={!share.url} onClick={sendFullDhikr}>
+              {t('btn_send_full_dhikr')}
             </button>
           </div>
 
           <details class="dzikir-share-advanced">
             <summary>{t('share_advanced_toggle')}</summary>
             <div class="dzikir-share-adv-body">
+              {canShareFiles && (
+                <button
+                  type="button"
+                  class="btn btn-tonal"
+                  disabled={!share.cardBlob || share.rendering}
+                  onClick={() => shareLogic.downloadShareCardPng()}
+                >
+                  {t('btn_download_png')}
+                </button>
+              )}
               <label class="dzikir-share-field-label" for="share-link-input">
                 {t('share_link_label')}
               </label>

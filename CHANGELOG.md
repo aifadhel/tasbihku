@@ -6,6 +6,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [tasbihku-v1.21.1] - 2026-12-03
+
+### Added
+
+- **Send full dhikr** shares a link to every page from the card preview. Browsers without native link sharing offer a clipboard or manual-copy fallback. The link is available as soon as it is encoded, including when PNG export fails.
+
+### Changed
+
+- The 4:5 export reserves space for an integer-scaled QR with a four-module white margin. The footer and its Indonesian and English labels adapt to the code’s size.
+- Cards identify whether scanning imports a single dhikr, the whole sequence, or the selected page. A card without a QR tells the recipient how to request the link.
+
+### Verification
+
+- `npm.cmd run test:e2e -- dhikr-sharing.spec.ts` passed all 9 Chromium tests. The short card imported from its original PNG and 720, 540, and 360 px JPEGs at 80% quality. A dense 720 px JPEG imported only the selected page. Browser tests also exercised full-link preview, native sharing and cancellation with test doubles, clipboard fallback, and PNG export failure.
+- `npm.cmd run test:e2e -- dhikr-sharing.spec.ts --grep QR` passed all 6 matching tests.
+- In an isolated LF copy of the Windows worktree, `npm run check`, `npm run typecheck`, `npm run lint`, `npm run deadcode`, `npm test` (101 tests), `npm run build`, `npm run size`, and `npm run test:e2e -- dhikr-sharing.spec.ts` (9 tests) exited 0.
+
 ## [tasbihku-v1.21.0] - 2026-12-03
 
 - **Highlight:** Replaced raw long custom-dhikr share links with an offline-first **4:5 Share Card Studio** (`1080x1350` PNG featuring Arabic script, translation, dalil citation, the TasbihKu tasbih mark, and an on-the-fly QR code) paired with a compact `deflate-raw` v2 share codec (`#d=z.<token>`) and a 3-mode **Receive** modal supporting **QR Image Upload/Paste**, **Live Camera QR Scan**, and **Link/Code Paste**.

@@ -3,9 +3,17 @@ import { registerModalClose, registerModalOpen } from '../../app/slots.js';
 import { getLocalizedText, t } from '../../shared/i18n.js';
 import { state } from '../../shared/store.js';
 import { shareModalState } from './dzikir-custom.store.js';
-import { selectQrShareTarget } from './dzikir-share-compact.js';
+import { copyShareText } from './dzikir-share-actions.js';
+import { type QrShareMode, selectQrShareTarget } from './dzikir-share-compact.js';
 
 let renderSeq = 0;
+
+export function cardImportLabel(mode: QrShareMode, page: number, total: number): string {
+  if (mode === 'none') return t('share_card_no_qr_short');
+  if (total === 1) return t('share_card_scan_hint');
+  if (mode === 'page') return t('share_card_qr_page_short', { num: page });
+  return t('share_card_qr_full', { total });
+}
 
 function revokeUrl(url: string): void {
   if (url && typeof URL !== 'undefined' && typeof URL.revokeObjectURL === 'function') URL.revokeObjectURL(url);
@@ -20,25 +28,6 @@ function buildPngFilename(title: string): string {
   return `tasbihku-${slug || 'dzikir'}.png`;
 }
 
-async function copyText(text: string, fallbackInputId: string, toastKey: string): Promise<void> {
-  if (!text) return;
-  let copied = false;
-  if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-    try {
-      await navigator.clipboard.writeText(text);
-      copied = true;
-    } catch {
-      /* fallback below */
-    }
-  }
-  if (!copied && typeof document !== 'undefined') {
-    const el = document.getElementById(fallbackInputId) as HTMLInputElement | HTMLTextAreaElement | null;
-    el?.select?.();
-    document.execCommand?.('copy');
-  }
-  void ports.notify.toast(t(toastKey));
-}
-
 async function renderShareCardForPage(id: string | number, requestedPage: number): Promise<void> {
   const seq = ++renderSeq;
   const item = state.customList.find((i) => String(i.id) === String(id));
@@ -51,13 +40,12 @@ async function renderShareCardForPage(id: string | number, requestedPage: number
     typeof window !== 'undefined' ? `${window.location.origin || ''}${window.location.pathname || '/'}` : '';
 
   shareModalState.value = { ...shareModalState.value, pageIndex, rendering: true, error: '' };
-  let url = '';
-  let code = '';
   try {
     const target = await selectQrShareTarget(item, pageIndex, baseUrl);
-    url = target.fullUrl;
-    code = target.fullToken;
     if (seq !== renderSeq || !shareModalState.value.open) return;
+    const totalPages = Math.max(1, pages.length);
+    const qrMode = totalPages === 1 && target.qrMode === 'page' ? 'full' : target.qrMode;
+    shareModalState.value = { ...shareModalState.value, url: target.fullUrl, code: target.fullToken, qrMode };
 
     const page = pages[pageIndex] ?? { arabic: '', translation: '', reference: '', target: 33 };
     const { renderDzikirShareCard } = await import('./dzikir-share-card.js');
@@ -68,14 +56,12 @@ async function renderShareCardForPage(id: string | number, requestedPage: number
       reference: getLocalizedText(page.reference, lang),
       target: Number(page.target) || 33,
       pageNumber: pageIndex + 1,
-      totalPages: Math.max(1, pages.length),
+      totalPages,
       qrUrl: target.qrUrl,
       qrEcc: target.ecc,
-      qrMode: target.qrMode,
+      qrMode,
       brandTitle: 'TasbihKu',
-      scanLabel: t('share_card_scan_hint'),
-      pageQrNote: t('share_card_qr_page_short'),
-      noQrNote: t('share_card_no_qr_short')
+      importLabel: cardImportLabel(qrMode, pageIndex + 1, totalPages)
     });
     if (seq !== renderSeq || !shareModalState.value.open) return;
 
@@ -84,21 +70,16 @@ async function renderShareCardForPage(id: string | number, requestedPage: number
       typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function' ? URL.createObjectURL(rendered.blob) : '';
     shareModalState.value = {
       ...shareModalState.value,
-      url,
-      code,
       rendering: false,
       error: '',
       previewUrl,
-      cardBlob: rendered.blob,
-      qrMode: target.qrMode
+      cardBlob: rendered.blob
     };
   } catch (err) {
     console.error('Failed to render share card:', err);
     if (seq !== renderSeq || !shareModalState.value.open) return;
     shareModalState.value = {
       ...shareModalState.value,
-      url,
-      code,
       rendering: false,
       error: t('share_card_error'),
       cardBlob: null
@@ -192,7 +173,7 @@ export function closeShareDzikirModal(fromPopstate = false): void {
 }
 
 export const copyShareLink = (): Promise<void> =>
-  copyText(shareModalState.value.url, 'share-link-input', 'toast_share_link_copied');
+  copyShareText(shareModalState.value.url, 'share-link-input', 'toast_share_link_copied');
 
 export const copyShareCode = (): Promise<void> =>
-  copyText(shareModalState.value.code, 'share-code-input', 'toast_share_code_copied');
+  copyShareText(shareModalState.value.code, 'share-code-input', 'toast_share_code_copied');

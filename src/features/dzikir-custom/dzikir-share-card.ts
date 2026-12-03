@@ -1,4 +1,4 @@
-import { encodeQR } from 'qr';
+import { drawCardFooter } from './dzikir-card-footer.js';
 import {
   CARD_FONTS,
   CARD_HEIGHT,
@@ -6,8 +6,7 @@ import {
   CARD_WIDTH,
   type ComputedCardBlock,
   computeCardTypography,
-  drawRoundedBox,
-  drawTasbihMark
+  drawRoundedBox
 } from './dzikir-card-layout.js';
 import type { QrEccLevel, QrShareMode } from './dzikir-share-compact.js';
 
@@ -23,9 +22,7 @@ export interface RenderDzikirCardParams {
   qrEcc: QrEccLevel;
   qrMode: QrShareMode;
   brandTitle: string;
-  scanLabel: string;
-  pageQrNote: string;
-  noQrNote: string;
+  importLabel: string;
 }
 
 export interface RenderedDzikirCard {
@@ -67,37 +64,6 @@ function drawBlock(
   }
   ctx.restore();
   return curY;
-}
-
-function drawQrPlate(
-  ctx: CanvasRenderingContext2D,
-  qrUrl: string,
-  ecc: QrEccLevel,
-  rightX: number,
-  centerY: number
-): void {
-  const matrix = encodeQR(qrUrl, 'raw', { ecc, border: 2 });
-  const modules = matrix.length;
-  const cellPx = Math.max(2, Math.floor(204 / modules));
-  const drawSize = cellPx * modules;
-  const pad = Math.max(10, cellPx * 2);
-  const plateSize = drawSize + pad * 2;
-  const px = rightX - plateSize;
-  const py = Math.round(centerY - plateSize / 2);
-  const sx = px + pad;
-  const sy = py + pad;
-
-  ctx.save();
-  ctx.fillStyle = CARD_PALETTE.qrLight;
-  drawRoundedBox(ctx, px, py, plateSize, plateSize, 18);
-  ctx.fill();
-  ctx.fillStyle = CARD_PALETTE.qrDark;
-  for (let r = 0; r < modules; r++) {
-    const row = matrix[r];
-    if (!row) continue;
-    for (let c = 0; c < modules; c++) if (row[c]) ctx.fillRect(sx + c * cellPx, sy + r * cellPx, cellPx, cellPx);
-  }
-  ctx.restore();
 }
 
 function drawLine(ctx: CanvasRenderingContext2D, x1: number, y: number, x2: number): void {
@@ -154,14 +120,19 @@ export async function renderDzikirShareCard(params: RenderDzikirCardParams): Pro
   ctx.fillText(fitHeaderTitle(ctx, params.title, badgeX - 120), 96, 117);
   drawLine(ctx, 96, 174, CARD_WIDTH - 96);
 
+  const dividerY = drawCardFooter(ctx, params);
+  drawLine(ctx, 96, dividerY, CARD_WIDTH - 96);
+  const bodyTop = 204;
+  const bodyHeight = dividerY - 32 - bodyTop;
   const layout = computeCardTypography(
     { arabic: params.arabic, translation: params.translation, reference: params.reference },
     (fontSpec, text) => {
       ctx.font = fontSpec;
       return ctx.measureText(text).width;
-    }
+    },
+    bodyHeight
   );
-  let y = 212 + Math.max(0, Math.floor((796 - layout.totalHeight) / 2));
+  let y = bodyTop + Math.floor((bodyHeight - layout.totalHeight) / 2);
   if (layout.arabic) y = drawBlock(ctx, layout.arabic, y, CARD_PALETTE.textPrimary, true);
   if (layout.translation)
     y = drawBlock(ctx, layout.translation, y + (layout.arabic ? 30 : 0), CARD_PALETTE.textSecondary, false);
@@ -172,23 +143,6 @@ export async function renderDzikirShareCard(params: RenderDzikirCardParams): Pro
     }
     drawBlock(ctx, layout.reference, y, CARD_PALETTE.gold, false);
   }
-  drawLine(ctx, 96, 1034, CARD_WIDTH - 96);
-
-  drawTasbihMark(ctx, 96, 1070, 64);
-  ctx.fillStyle = CARD_PALETTE.textPrimary;
-  ctx.font = `700 30px ${CARD_FONTS.sans}`;
-  ctx.textAlign = 'left';
-  ctx.fillText(params.brandTitle, 176, 1102);
-  ctx.fillStyle = CARD_PALETTE.textSecondary;
-  ctx.font = `400 22px ${CARD_FONTS.sans}`;
-  ctx.textBaseline = 'top';
-  ctx.fillText(params.qrUrl ? params.scanLabel : params.noQrNote, 96, 1154);
-  if (params.qrUrl && params.qrMode === 'page') {
-    ctx.fillStyle = CARD_PALETTE.gold;
-    ctx.font = `600 19px ${CARD_FONTS.sans}`;
-    ctx.fillText(params.pageQrNote, 96, 1194);
-  }
-  if (params.qrUrl) drawQrPlate(ctx, params.qrUrl, params.qrEcc, CARD_WIDTH - 96, 1162);
 
   const blob = await new Promise<Blob>((resolve, reject) =>
     canvas.toBlob((res) => (res ? resolve(res) : reject(new Error('PNG export failed'))), 'image/png')

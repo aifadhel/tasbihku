@@ -7,9 +7,11 @@ import {
   type MiniDomNode
 } from '../../../tests/unit/preact-dom-shim.js';
 import { getLocalizedText, registerTranslations } from '../../shared/i18n.js';
+import { state } from '../../shared/store.js';
 import { showReceivePreview } from './dzikir-receive.logic.js';
 import { DzikirReceiveModalView } from './dzikir-receive.ui.js';
 import shareI18n from './dzikir-share.i18n.json';
+import { cardImportLabel } from './dzikir-share.logic.js';
 import {
   decodeDzikirPayload,
   encodeDzikirPayload,
@@ -36,6 +38,22 @@ describe('dzikir-custom Valibot share codec and Preact preview', () => {
   beforeAll(() => {
     vi.stubGlobal('document', createMiniDocument());
     registerTranslations(shareI18n);
+  });
+
+  it.each([
+    ['id', 'Pindai untuk mengimpor dzikir ini', 'seluruh 5 halaman', 'halaman 3 saja', 'minta tautan'],
+    ['en', 'Scan to import this dhikr', 'all 5 pages', 'page 3 only', 'ask the sender']
+  ] as const)('describes what the recipient can import in %s', (lang, single, full, page, none) => {
+    const previous = state.language;
+    try {
+      state.language = lang;
+      expect(cardImportLabel('full', 1, 1)).toBe(single);
+      expect(cardImportLabel('full', 3, 5)).toContain(full);
+      expect(cardImportLabel('page', 3, 5)).toContain(page);
+      expect(cardImportLabel('none', 3, 5)).toContain(none);
+    } finally {
+      state.language = previous;
+    }
   });
 
   const sampleDzikir = {

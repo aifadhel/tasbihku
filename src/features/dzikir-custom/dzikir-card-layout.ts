@@ -20,15 +20,6 @@ export const CARD_FONTS = {
   sans: '"Google Sans Flex Variable", "Google Sans Flex", system-ui, sans-serif'
 } as const;
 
-// Bead center coordinates [x0, y0, x1, y1, ...] (r=17.2) extracted from public/icon.svg (512x512 viewBox)
-const TASBIH_BEAD_RADIUS = 17.2;
-const TASBIH_BEAD_XY: readonly number[] = [
-  314.69, 385.88, 256.99, 401.35, 197.48, 396.14, 143.34, 370.89, 101.11, 328.66, 75.86, 274.52, 70.65, 215.01, 86.12,
-  157.31, 120.38, 108.38, 169.31, 74.12, 227.01, 58.65, 286.52, 63.86, 340.66, 89.11, 382.89, 131.34, 408.14, 185.48,
-  413.35, 244.99, 397.88, 302.69
-];
-const TASBIH_IMAM_BEAD: readonly [number, number, number] = [363.62, 351.62, 18.06];
-
 export function drawRoundedBox(
   ctx: CanvasRenderingContext2D,
   x: number,
@@ -40,36 +31,6 @@ export function drawRoundedBox(
   ctx.beginPath();
   if (typeof ctx.roundRect === 'function') ctx.roundRect(x, y, w, h, r);
   else ctx.rect(x, y, w, h);
-}
-
-export function drawTasbihMark(ctx: CanvasRenderingContext2D, x: number, y: number, size: number): void {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(size / 512, size / 512);
-  ctx.fillStyle = CARD_PALETTE.emerald;
-  for (let i = 0; i < TASBIH_BEAD_XY.length; i += 2) {
-    ctx.beginPath();
-    ctx.arc(TASBIH_BEAD_XY[i] ?? 0, TASBIH_BEAD_XY[i + 1] ?? 0, TASBIH_BEAD_RADIUS, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  ctx.fillStyle = CARD_PALETTE.gold;
-  ctx.beginPath();
-  ctx.arc(TASBIH_IMAM_BEAD[0], TASBIH_IMAM_BEAD[1], TASBIH_IMAM_BEAD[2], 0, Math.PI * 2);
-  ctx.fill();
-  ctx.save();
-  ctx.translate(398.27, 386.27);
-  ctx.rotate((-45 * Math.PI) / 180);
-  drawRoundedBox(ctx, -14.5, -23, 29, 46, 14.5);
-  ctx.fill();
-  ctx.restore();
-  ctx.strokeStyle = CARD_PALETTE.gold;
-  ctx.lineWidth = 13;
-  ctx.lineCap = 'round';
-  ctx.beginPath();
-  ctx.moveTo(413.12, 401.12);
-  ctx.bezierCurveTo(433.12, 421.12, 431.12, 445.12, 403.12, 463.12);
-  ctx.stroke();
-  ctx.restore();
 }
 
 export interface CardLayoutInput {
@@ -166,7 +127,11 @@ function stackHeight(ar: ComputedCardBlock | null, tr: ComputedCardBlock | null,
   return h;
 }
 
-export function computeCardTypography(input: CardLayoutInput, measure: TextMeasureFn): ComputedCardTypography {
+export function computeCardTypography(
+  input: CardLayoutInput,
+  measure: TextMeasureFn,
+  maxHeight = BODY_MAX_HEIGHT
+): ComputedCardTypography {
   let ar: ComputedCardBlock | null = null;
   let tr: ComputedCardBlock | null = null;
   let rf: ComputedCardBlock | null = null;
@@ -175,8 +140,7 @@ export function computeCardTypography(input: CardLayoutInput, measure: TextMeasu
     tr = buildBlock(input.translation, trSize, 400, CARD_FONTS.sans, 1.48, measure);
     rf = buildBlock(input.reference, rfSize, 600, CARD_FONTS.sans, 1.38, measure);
     const totalHeight = stackHeight(ar, tr, rf);
-    if (totalHeight <= BODY_MAX_HEIGHT)
-      return { arabic: ar, translation: tr, reference: rf, totalHeight, truncated: false };
+    if (totalHeight <= maxHeight) return { arabic: ar, translation: tr, reference: rf, totalHeight, truncated: false };
   }
 
   let truncated = false;
@@ -187,7 +151,7 @@ export function computeCardTypography(input: CardLayoutInput, measure: TextMeasu
     return res.block;
   };
   rf = trim(rf, 2);
-  const avail = BODY_MAX_HEIGHT - (rf ? rf.lines.length * rf.lineHeight + 38 : 0) - (ar && tr ? 30 : 0);
+  const avail = maxHeight - (rf ? rf.lines.length * rf.lineHeight + 38 : 0) - (ar && tr ? 30 : 0);
   if (ar) ar = trim(ar, Math.max(2, Math.floor((avail * (tr ? 0.58 : 1)) / ar.lineHeight)));
   if (tr) {
     const rem = Math.max(tr.lineHeight, avail - (ar ? ar.lines.length * ar.lineHeight : 0));
