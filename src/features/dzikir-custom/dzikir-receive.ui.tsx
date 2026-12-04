@@ -3,10 +3,11 @@ import './dzikir-share.css';
 
 import type { JSX } from 'preact';
 import { useEffect, useRef } from 'preact/hooks';
-import { getLocalizedText, t } from '../../shared/i18n.js';
+import { t } from '../../shared/i18n.js';
 import { stateSignals } from '../../shared/store.js';
 import { type ReceiveInputTab, receiveModalState } from './dzikir-custom.store.js';
 import * as recvLogic from './dzikir-receive.logic.js';
+import { DzikirReceivePreviewView } from './dzikir-receive-preview.ui.js';
 import { DzikirReceiveScannerPanel } from './dzikir-receive-scanner.ui.js';
 
 const CLOSE_PATH =
@@ -35,8 +36,6 @@ export function DzikirReceiveModalView(): JSX.Element {
     recvLogic.setReceiveTab(nextTab);
     document.getElementById(`recv-tab-${nextTab}`)?.focus();
   };
-
-  const totalTarget = recv.pending ? recv.pending.pages.reduce((acc, p) => acc + (p.target || 0), 0) : 0;
 
   return (
     <div
@@ -125,73 +124,7 @@ export function DzikirReceiveModalView(): JSX.Element {
           </div>
         </div>
 
-        <div
-          id="receive-modal-preview-view"
-          class="dzikir-recv-preview"
-          style={{ display: recv.view === 'preview' ? 'flex' : 'none' }}
-        >
-          <div class="dzikir-recv-summary">
-            <div id="receive-preview-name" class="dzikir-recv-name">
-              {recv.pending?.name ?? '-'}
-            </div>
-            <div id="receive-preview-subtitle" class="dzikir-recv-sub">
-              {recv.pending
-                ? t('receive_preview_subtitle', { pages: recv.pending.pages.length, target: totalTarget })
-                : '-'}
-            </div>
-          </div>
-          <div class="label-medium text-sub" style={{ marginBottom: '8px' }}>
-            {t('receive_preview_title')}
-          </div>
-          <div id="receive-preview-list" class="dzikir-recv-list">
-            {(recv.pending?.pages ?? []).map((p, idx) => {
-              const transText = getLocalizedText(p.translation, lang);
-              const refText = getLocalizedText(p.reference, lang);
-              return (
-                <div key={`${idx}-${p.target}`} class="dzikir-recv-card">
-                  <div class="dzikir-recv-card-head">
-                    <span>{`#${idx + 1}`}</span>
-                    <span>{`${p.target}x`}</span>
-                  </div>
-                  {p.arabic && (
-                    <div dir="rtl" class="dzikir-recv-arabic">
-                      {p.arabic}
-                    </div>
-                  )}
-                  {p.latin && <div class="dzikir-recv-latin">{p.latin}</div>}
-                  {transText && <div class="dzikir-recv-trans">{transText}</div>}
-                  {refText && <div class="dzikir-recv-ref">{t('receive_preview_reference', { ref: refText })}</div>}
-                </div>
-              );
-            })}
-          </div>
-          {recv.duplicateId !== null && (
-            <p class="dzikir-share-note" role="status">
-              {t('receive_duplicate_notice', { name: recv.duplicateName })}
-            </p>
-          )}
-          <div class="modal-actions dzikir-recv-actions">
-            <button type="button" class="btn btn-text" onClick={() => recvLogic.backToReceiveInput()}>
-              {t('btn_cancel')}
-            </button>
-            {recv.duplicateId !== null && (
-              <button
-                type="button"
-                class="btn btn-tonal"
-                onClick={() => recvLogic.confirmSaveReceivedDzikir('replace')}
-              >
-                {t('btn_replace_received_dzikir')}
-              </button>
-            )}
-            <button
-              type="button"
-              class="btn btn-filled dzikir-recv-save"
-              onClick={() => recvLogic.confirmSaveReceivedDzikir('new')}
-            >
-              {t(recv.duplicateId !== null ? 'btn_save_new_dzikir' : 'btn_save_received_dzikir')}
-            </button>
-          </div>
-        </div>
+        <DzikirReceivePreviewView recv={recv} lang={lang} />
       </div>
     </div>
   );

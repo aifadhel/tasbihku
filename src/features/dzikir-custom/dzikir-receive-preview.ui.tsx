@@ -1,0 +1,129 @@
+import type { JSX } from 'preact';
+import { getLocalizedText, t } from '../../shared/i18n.js';
+import { state } from '../../shared/store.js';
+import type { ReceiveModalState } from './dzikir-custom.store.js';
+import * as recvLogic from './dzikir-receive.logic.js';
+import { computeAppendPlan } from './dzikir-receive-merge.js';
+
+export function DzikirReceivePreviewView({ recv, lang }: { recv: ReceiveModalState; lang: 'id' | 'en' }): JSX.Element {
+  const totalTarget = recv.pending ? recv.pending.pages.reduce((acc, p) => acc + (p.target || 0), 0) : 0;
+  const existingList = state.customList ?? [];
+  const targetItem =
+    existingList.find((item) => String(item.id) === String(recv.appendTargetId)) ?? existingList[0] ?? null;
+  const plan = recv.pending && targetItem ? computeAppendPlan(targetItem, recv.pending) : null;
+
+  const appendStatusKey = plan
+    ? plan.capped
+      ? 'receive_append_limit'
+      : plan.addPages.length === 0
+        ? 'receive_append_all_dup'
+        : plan.skippedCount > 0
+          ? 'receive_append_skipped'
+          : 'receive_append_ready'
+    : '';
+
+  return (
+    <div
+      id="receive-modal-preview-view"
+      class="dzikir-recv-preview"
+      style={{ display: recv.view === 'preview' ? 'flex' : 'none' }}
+    >
+      <div class="dzikir-recv-summary">
+        <div id="receive-preview-name" class="dzikir-recv-name">
+          {recv.pending?.name ?? '-'}
+        </div>
+        <div id="receive-preview-subtitle" class="dzikir-recv-sub">
+          {recv.pending
+            ? t('receive_preview_subtitle', { pages: recv.pending.pages.length, target: totalTarget })
+            : '-'}
+        </div>
+      </div>
+
+      <div class="label-medium text-sub" style={{ marginBottom: '8px' }}>
+        {t('receive_preview_title')}
+      </div>
+      <div id="receive-preview-list" class="dzikir-recv-list">
+        {(recv.pending?.pages ?? []).map((p, idx) => {
+          const transText = getLocalizedText(p.translation, lang);
+          const refText = getLocalizedText(p.reference, lang);
+          return (
+            <div key={`${idx}-${p.target}`} class="dzikir-recv-card">
+              <div class="dzikir-recv-card-head">
+                <span>{`#${idx + 1}`}</span>
+                <span>{`${p.target}x`}</span>
+              </div>
+              {p.arabic && (
+                <div dir="rtl" class="dzikir-recv-arabic">
+                  {p.arabic}
+                </div>
+              )}
+              {p.latin && <div class="dzikir-recv-latin">{p.latin}</div>}
+              {transText && <div class="dzikir-recv-trans">{transText}</div>}
+              {refText && <div class="dzikir-recv-ref">{t('receive_preview_reference', { ref: refText })}</div>}
+            </div>
+          );
+        })}
+      </div>
+
+      {recv.duplicateId !== null && (
+        <p class="dzikir-share-note" role="status">
+          {t('receive_duplicate_notice', { name: recv.duplicateName })}
+        </p>
+      )}
+
+      {plan && (
+        <div class="dzikir-recv-append">
+          <label class="dzikir-share-field-label" for="receive-append-target">
+            {t('receive_append_label')}
+          </label>
+          <div class="dzikir-recv-append-row">
+            <select
+              id="receive-append-target"
+              class="dzikir-recv-select"
+              value={String(targetItem?.id ?? '')}
+              onChange={(e) => recvLogic.setAppendTargetId(e.currentTarget.value)}
+            >
+              {existingList.map((item) => (
+                <option key={String(item.id)} value={String(item.id)}>
+                  {t('receive_append_option', {
+                    name: getLocalizedText(item.name, lang) || '-',
+                    pages: item.pages?.length ?? 0
+                  })}
+                </option>
+              ))}
+            </select>
+            <button
+              type="button"
+              class="btn btn-tonal dzikir-recv-append-btn"
+              disabled={plan.addPages.length === 0 || plan.capped}
+              onClick={() => recvLogic.confirmAppendReceivedDzikir()}
+            >
+              {t('btn_append_received_dzikir', { added: plan.addPages.length })}
+            </button>
+          </div>
+          <p class="dzikir-recv-append-hint" role="status">
+            {t(appendStatusKey, { added: plan.addPages.length, skipped: plan.skippedCount })}
+          </p>
+        </div>
+      )}
+
+      <div class="modal-actions dzikir-recv-actions">
+        <button type="button" class="btn btn-text" onClick={() => recvLogic.backToReceiveInput()}>
+          {t('btn_cancel')}
+        </button>
+        {recv.duplicateId !== null && (
+          <button type="button" class="btn btn-tonal" onClick={() => recvLogic.confirmSaveReceivedDzikir('replace')}>
+            {t('btn_replace_received_dzikir')}
+          </button>
+        )}
+        <button
+          type="button"
+          class="btn btn-filled dzikir-recv-save"
+          onClick={() => recvLogic.confirmSaveReceivedDzikir('new')}
+        >
+          {t(recv.duplicateId !== null ? 'btn_save_new_dzikir' : 'btn_save_received_dzikir')}
+        </button>
+      </div>
+    </div>
+  );
+}

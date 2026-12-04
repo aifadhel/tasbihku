@@ -1,38 +1,25 @@
 import { ports } from '../../app/ports.js';
 import { registerModalClose, registerModalOpen } from '../../app/slots.js';
-import { getLocalizedText, t } from '../../shared/i18n.js';
+import { t } from '../../shared/i18n.js';
 import { saveState, state } from '../../shared/store.js';
 import { type ReceiveInputTab, receiveModalState, type SanitizedSharePayload } from './dzikir-custom.store.js';
+import { computeAppendPlan, findDuplicateCustomDzikir, mergePagesIntoTarget } from './dzikir-receive-merge.js';
 import { extractDzikirPayloadFromInput, regenerateDzikirIds, validateDzikirPayload } from './dzikir-share-codec.js';
 import { decodeAnyDzikirPayload } from './dzikir-share-compact.js';
 
-const CLEAR_PREVIEW = { busy: false, error: '', pending: null, duplicateId: null, duplicateName: '' } as const;
+export { findDuplicateCustomDzikir };
+
+const CLEAR_PREVIEW = {
+  busy: false,
+  error: '',
+  pending: null,
+  duplicateId: null,
+  duplicateName: '',
+  appendTargetId: null
+} as const;
 
 function revokeImageUrl(url: string): void {
   if (url && typeof URL !== 'undefined' && typeof URL.revokeObjectURL === 'function') URL.revokeObjectURL(url);
-}
-
-function normalizeArabicSeq(pages: ReadonlyArray<{ arabic?: unknown }> | undefined): string {
-  return (pages ?? [])
-    .map((p) => (p.arabic ? String(p.arabic).trim() : ''))
-    .filter(Boolean)
-    .join('\n');
-}
-
-export function findDuplicateCustomDzikir(
-  pending: SanitizedSharePayload
-): { id: string | number; name: string } | null {
-  const incomingName = pending.name.trim().toLowerCase();
-  const incomingArabic = normalizeArabicSeq(pending.pages);
-  const lang = state.language === 'en' ? 'en' : 'id';
-  for (const item of state.customList ?? []) {
-    const idName = getLocalizedText(item.name, 'id').trim().toLowerCase();
-    const enName = getLocalizedText(item.name, 'en').trim().toLowerCase();
-    const sameName = Boolean(incomingName && (incomingName === idName || incomingName === enName));
-    const sameArabic = Boolean(incomingArabic && incomingArabic === normalizeArabicSeq(item.pages));
-    if (sameName || sameArabic) return { id: item.id, name: getLocalizedText(item.name, lang) || incomingName };
-  }
-  return null;
 }
 
 export function modalOverlayHandlers(onClose: () => void): {
@@ -87,9 +74,15 @@ export function backToReceiveInput(): void {
   receiveModalState.value = { ...receiveModalState.value, view: 'input', ...CLEAR_PREVIEW };
 }
 
+export function setAppendTargetId(id: string): void {
+  const match = (state.customList ?? []).find((item) => String(item.id) === id);
+  if (match) receiveModalState.value = { ...receiveModalState.value, appendTargetId: match.id };
+}
+
 export function showReceivePreview(sanitizedData: SanitizedSharePayload): void {
   const wasOpen = receiveModalState.value.open;
   const dup = findDuplicateCustomDzikir(sanitizedData);
+  const appendTargetId = dup?.id ?? state.customList?.[0]?.id ?? null;
   revokeImageUrl(receiveModalState.value.imagePreviewUrl);
   receiveModalState.value = {
     ...receiveModalState.value,
@@ -100,7 +93,8 @@ export function showReceivePreview(sanitizedData: SanitizedSharePayload): void {
     error: '',
     pending: sanitizedData,
     duplicateId: dup?.id ?? null,
-    duplicateName: dup?.name ?? ''
+    duplicateName: dup?.name ?? '',
+    appendTargetId
   };
   if (!wasOpen) registerModalOpen('receive-dzikir-modal', closeReceiveDzikirModal);
 }
@@ -151,6 +145,22 @@ export async function importDzikirFromImageFile(file: File): Promise<void> {
   } catch {
     setReceiveError(t('receive_image_not_found'));
   }
+}
+
+export function confirmAppendReceivedDzikir(): void {
+  const { pending, appendTargetId } = receiveModalState.value;
+  if (!pending || appendTargetId === null) return;
+  const list = state.customList ?? [];
+  const idx = list.findIndex((item) => String(item.id) === String(appendTargetId));
+  const target = idx >= 0 ? list[idx] : undefined;
+  if (!target) return;
+  const plan = computeAppendPlan(target, pending);
+  if (plan.addPages.length === 0 || plan.capped) return;
+  list[idx] = mergePagesIntoTarget(target, plan.addPages);
+  saveState();
+  closeReceiveDzikirModal(false);
+  const key = plan.skippedCount > 0 ? 'toast_dzikir_appended_skipped' : 'toast_dzikir_appended';
+  void ports.notify.toast(t(key, { added: plan.addPages.length, skipped: plan.skippedCount, name: plan.targetName }));
 }
 
 export function confirmSaveReceivedDzikir(mode: 'new' | 'replace' = 'new'): void {

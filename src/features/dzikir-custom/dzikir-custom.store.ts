@@ -89,6 +89,7 @@ export interface ReceiveModalState {
   pending: SanitizedSharePayload | null;
   duplicateId: string | number | null;
   duplicateName: string;
+  appendTargetId: string | number | null;
 }
 
 export interface AiModalState {
@@ -130,7 +131,8 @@ const INITIAL_RECEIVE_MODAL: ReceiveModalState = {
   error: '',
   pending: null,
   duplicateId: null,
-  duplicateName: ''
+  duplicateName: '',
+  appendTargetId: null
 };
 
 export const editorState = signal<EditorStoreValue>({ type: null, id: null, session: null });

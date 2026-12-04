@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [tasbihku-v1.22.1] - 2026-12-04
+
+- **Highlight:** Added sequential **Append Pages** import in Receive Preview so single-page or partial QR cards can be merged cleanly onto any existing custom *dhikr* sequence with automatic exact-duplicate page filtering.
+
+### Receive Sequence Append & Deduplication
+- **Merge & Deduplication Engine (`src/features/dzikir-custom/{dzikir-receive-merge.ts,dzikir-custom.store.ts,dzikir-receive.logic.ts}`):** Extracted `findDuplicateCustomDzikir`, `pageSignature`, `computeAppendPlan`, and `mergePagesIntoTarget`. Automatically skips incoming pages whose normalized `(arabic, latin, translation, reference, target)` signature matches an existing page in the target sequence while preserving repeated Arabic verses with distinct Latin or target counts, assigns strictly monotonic collision-free page IDs, and enforces the 50-page sharing ceiling (`MAX_CUSTOM_PAGES = 50`).
+- **Extracted Preview UI & Sequence Picker (`src/features/dzikir-custom/{dzikir-receive-preview.ui.tsx,dzikir-receive.ui.tsx,dzikir-share.css,dzikir-share.i18n.json}`):** Added a target custom-sequence `<select>` picker (`appendTargetId`, auto-selected when a name or Arabic match exists), live add/skip/limit status feedback, and an **Append (+N)** action alongside **Replace Existing** and **Save as New** (`>= 44 px` touch targets across `375 px` phones).
+
+### Verification
+- **Static & Unit Gates:** `npm run check`, `npm run typecheck`, `npx biome check --error-on-warnings src/` (`142` files), `npm run deadcode`, `npm test` (`20` files, `109/109` passing including `dzikir-receive-append.test.ts`), `npm run build`, and `npm run size` (`index.js` `11.28 kB` gz, `index.css` `76.67 kB` gz, largest lazy chunk `18.46 kB` gz) all exited `0`.
+- **Browser & E2E:** `npx playwright test tests/e2e/dhikr-sharing.spec.ts` passed all `9/9` Chromium tests; live `vite preview` Chromium sequential append check confirmed Card 1 -> Save + Card 2 -> Append (+1) builds a 2-page sequence preserving the item ID, re-scanning Card 2 skips the duplicate and disables Append, `0 px` horizontal overflow at `375x812`, `>= 44 px` controls, and `0` console/page errors.
+
 ## [tasbihku-v1.22.0] - 2026-12-04
 
 - **Highlight:** Elevated the 4:5 Deep Emerald *dhikr* share card to match TasbihKu's *dhikr* player typography and colors while reducing PNG file size by ~6x (~193 KB), streamlined the Share Studio controls, and upgraded QR screenshot decoding, camera ergonomics, and duplicate import handling.

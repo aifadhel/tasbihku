@@ -46,10 +46,19 @@
     "receive_camera_unsupported": "Pemindaian kamera tidak tersedia di sini. Gunakan tab Dari Gambar.",
     "receive_camera_failed": "Gagal membuka kamera. Pastikan kamera tidak sedang dipakai aplikasi lain.",
     "receive_preview_reference": "Dalil: {ref}",
-    "receive_duplicate_notice": "Dzikir serupa sudah ada ({name}). Pilih ganti atau simpan sebagai salinan baru.",
+    "receive_duplicate_notice": "Dzikir serupa sudah ada ({name}). Pilih ganti, tambahkan halaman, atau simpan baru.",
+    "receive_append_label": "Tambahkan halaman ke rangkaian yang ada",
+    "receive_append_option": "{name} ({pages} hal)",
+    "receive_append_ready": "+{added} halaman baru siap ditambahkan.",
+    "receive_append_skipped": "+{added} halaman baru siap ditambahkan ({skipped} halaman identik dilewati).",
+    "receive_append_all_dup": "Semua halaman sudah ada dalam rangkaian ini.",
+    "receive_append_limit": "Melebihi batas maksimal 50 halaman per dzikir.",
+    "btn_append_received_dzikir": "Tambahkan (+{added})",
     "btn_replace_received_dzikir": "Ganti yang Ada",
     "btn_save_new_dzikir": "Simpan Baru",
-    "toast_dzikir_replaced": "Dzikir \"{name}\" berhasil diperbarui!"
+    "toast_dzikir_replaced": "Dzikir \"{name}\" berhasil diperbarui!",
+    "toast_dzikir_appended": "+{added} halaman ditambahkan ke \"{name}\"!",
+    "toast_dzikir_appended_skipped": "+{added} halaman ditambahkan ke \"{name}\" ({skipped} duplikat dilewati)."
   },
   "en": {
     "share_card_loading": "Generating card image...",
@@ -98,9 +107,18 @@
     "receive_camera_unsupported": "Camera scanning is unavailable here. Use the From Image tab instead.",
     "receive_camera_failed": "Could not open the camera. Make sure no other app is using it.",
     "receive_preview_reference": "Source: {ref}",
-    "receive_duplicate_notice": "A similar dhikr already exists ({name}). Replace it or save as a new copy.",
+    "receive_duplicate_notice": "A similar dhikr already exists ({name}). Replace it, append pages, or save as a new copy.",
+    "receive_append_label": "Append pages to existing sequence",
+    "receive_append_option": "{name} ({pages} pages)",
+    "receive_append_ready": "+{added} new page(s) ready to append.",
+    "receive_append_skipped": "+{added} new page(s) to append ({skipped} identical skipped).",
+    "receive_append_all_dup": "All incoming pages already exist in this sequence.",
+    "receive_append_limit": "Exceeds the 50-page maximum per dhikr sequence.",
+    "btn_append_received_dzikir": "Append (+{added})",
     "btn_replace_received_dzikir": "Replace Existing",
     "btn_save_new_dzikir": "Save as New",
-    "toast_dzikir_replaced": "Dhikr \"{name}\" updated!"
+    "toast_dzikir_replaced": "Dhikr \"{name}\" updated!",
+    "toast_dzikir_appended": "Added {added} page(s) to \"{name}\"!",
+    "toast_dzikir_appended_skipped": "Added {added} page(s) to \"{name}\" ({skipped} duplicate skipped)."
   }
 }
