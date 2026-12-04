@@ -1,12 +1,13 @@
 import { encodeQR } from 'qr';
+import { wrapTextLines } from './dzikir-card-layout.js';
 import {
   CARD_FONTS,
-  CARD_HEIGHT,
-  CARD_PALETTE,
-  CARD_WIDTH,
-  drawRoundedBox,
-  wrapTextLines
-} from './dzikir-card-layout.js';
+  CARD_FORMATS,
+  CARD_PALETTES,
+  type CardGeometry,
+  type CardPalette,
+  drawRoundedBox
+} from './dzikir-card-presets.js';
 import type { RenderDzikirCardParams } from './dzikir-share-card.js';
 
 // Bead center coordinates [x0, y0, x1, y1, ...] (r=17.2) extracted from public/icon.svg (512x512 viewBox)
@@ -18,17 +19,17 @@ const TASBIH_BEAD_XY: readonly number[] = [
 ];
 const TASBIH_IMAM_BEAD: readonly [number, number, number] = [363.62, 351.62, 18.06];
 
-function drawTasbihMark(ctx: CanvasRenderingContext2D, x: number, y: number, size: number): void {
+function drawTasbihMark(ctx: CanvasRenderingContext2D, x: number, y: number, size: number, palette: CardPalette): void {
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(size / 512, size / 512);
-  ctx.fillStyle = CARD_PALETTE.emerald;
+  ctx.fillStyle = palette.emerald;
   for (let i = 0; i < TASBIH_BEAD_XY.length; i += 2) {
     ctx.beginPath();
     ctx.arc(TASBIH_BEAD_XY[i] ?? 0, TASBIH_BEAD_XY[i + 1] ?? 0, TASBIH_BEAD_RADIUS, 0, Math.PI * 2);
     ctx.fill();
   }
-  ctx.fillStyle = CARD_PALETTE.gold;
+  ctx.fillStyle = palette.gold;
   ctx.beginPath();
   ctx.arc(TASBIH_IMAM_BEAD[0], TASBIH_IMAM_BEAD[1], TASBIH_IMAM_BEAD[2], 0, Math.PI * 2);
   ctx.fill();
@@ -38,7 +39,7 @@ function drawTasbihMark(ctx: CanvasRenderingContext2D, x: number, y: number, siz
   drawRoundedBox(ctx, -14.5, -23, 29, 46, 14.5);
   ctx.fill();
   ctx.restore();
-  ctx.strokeStyle = CARD_PALETTE.gold;
+  ctx.strokeStyle = palette.gold;
   ctx.lineWidth = 13;
   ctx.lineCap = 'round';
   ctx.beginPath();
@@ -48,17 +49,22 @@ function drawTasbihMark(ctx: CanvasRenderingContext2D, x: number, y: number, siz
   ctx.restore();
 }
 
-export function drawCardFooter(ctx: CanvasRenderingContext2D, params: RenderDzikirCardParams): number {
+export function drawCardFooter(
+  ctx: CanvasRenderingContext2D,
+  params: RenderDzikirCardParams,
+  geom: CardGeometry = CARD_FORMATS.feed,
+  palette: CardPalette = CARD_PALETTES.emerald
+): number {
   const left = 96;
-  const right = CARD_WIDTH - left;
-  const footerBottom = CARD_HEIGHT - 86;
+  const right = geom.width - left;
+  const footerBottom = geom.footerBottom;
   let labelRight = right;
   let qrLayout: { matrix: boolean[][]; cell: number; x: number; y: number; side: number; pad: number } | null = null;
 
   if (params.qrUrl) {
     const matrix = encodeQR(params.qrUrl, 'raw', { ecc: params.qrEcc, border: 4 });
     // Integer module sizes keep exported pixels sharp; the matrix includes its 4-module quiet zone.
-    const cell = Math.min(7, Math.floor(424 / matrix.length));
+    const cell = Math.min(7, Math.floor(geom.qrMaxSide / matrix.length));
     const side = matrix.length * cell;
     const pad = 8;
     const plateSide = side + pad * 2;
@@ -68,34 +74,35 @@ export function drawCardFooter(ctx: CanvasRenderingContext2D, params: RenderDzik
     labelRight = x - 36;
   }
 
-  const bandTop = qrLayout ? qrLayout.y - 26 : 1076;
+  const bandTop = qrLayout ? qrLayout.y - 26 : footerBottom - 188;
+  const pad = geom.innerPad;
   ctx.save();
   ctx.save();
-  drawRoundedBox(ctx, 54, 54, CARD_WIDTH - 108, CARD_HEIGHT - 108, 22);
+  drawRoundedBox(ctx, pad, pad, geom.width - pad * 2, geom.height - pad * 2, 22);
   ctx.clip();
-  ctx.fillStyle = CARD_PALETTE.footerBg;
-  ctx.fillRect(54, bandTop, CARD_WIDTH - 108, CARD_HEIGHT - 54 - bandTop);
+  ctx.fillStyle = palette.footerBg;
+  ctx.fillRect(pad, bandTop, geom.width - pad * 2, geom.height - pad - bandTop);
   ctx.restore();
 
-  ctx.strokeStyle = CARD_PALETTE.hairline;
+  ctx.strokeStyle = palette.hairline;
   ctx.lineWidth = 1.5;
   ctx.beginPath();
-  ctx.moveTo(54, bandTop);
-  ctx.lineTo(CARD_WIDTH - 54, bandTop);
+  ctx.moveTo(pad, bandTop);
+  ctx.lineTo(geom.width - pad, bandTop);
   ctx.stroke();
 
   if (qrLayout) {
-    const { matrix, cell, x, y, side, pad } = qrLayout;
-    ctx.fillStyle = CARD_PALETTE.qrLight;
+    const { matrix, cell, x, y, side, pad: qrPad } = qrLayout;
+    ctx.fillStyle = palette.qrLight;
     drawRoundedBox(ctx, x, y, side, side, 18);
     ctx.fill();
-    ctx.strokeStyle = CARD_PALETTE.hairline;
+    ctx.strokeStyle = palette.hairline;
     ctx.lineWidth = 1.5;
     ctx.stroke();
-    ctx.fillStyle = CARD_PALETTE.qrDark;
+    ctx.fillStyle = palette.qrDark;
     matrix.forEach((row, r) => {
       row.forEach((dark, c) => {
-        if (dark) ctx.fillRect(x + pad + c * cell, y + pad + r * cell, cell, cell);
+        if (dark) ctx.fillRect(x + qrPad + c * cell, y + qrPad + r * cell, cell, cell);
       });
     });
   }
@@ -105,14 +112,14 @@ export function drawCardFooter(ctx: CanvasRenderingContext2D, params: RenderDzik
   const lines = wrapTextLines(params.importLabel, labelRight - left, (_, text) => ctx.measureText(text).width, font);
   const stackH = 68 + lines.length * 40;
   const top = Math.round((bandTop + footerBottom - stackH) / 2) + 4;
-  drawTasbihMark(ctx, left, top, 54);
+  drawTasbihMark(ctx, left, top, 54, palette);
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  ctx.fillStyle = CARD_PALETTE.textPrimary;
+  ctx.fillStyle = palette.textPrimary;
   ctx.font = `700 29px ${CARD_FONTS.sans}`;
   ctx.fillText(params.brandTitle, left + 68, top + 27);
   ctx.font = font;
-  ctx.fillStyle = CARD_PALETTE.textSecondary;
+  ctx.fillStyle = palette.textSecondary;
   ctx.textBaseline = 'top';
   lines.forEach((line, i) => {
     ctx.fillText(line, left, top + 68 + i * 40);

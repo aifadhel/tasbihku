@@ -1,10 +1,11 @@
+import { isAllowedRasterImage, MAX_IMAGE_FILE_BYTES } from './dzikir-share.store.js';
+
 interface NativeDetectorLike {
   detect(source: ImageBitmapSource): Promise<Array<{ rawValue?: string }>>;
 }
 
 type NativeDetectorCtor = new (opts?: { formats?: string[] }) => NativeDetectorLike;
 
-const MAX_IMAGE_FILE_BYTES = 25 * 1024 * 1024;
 const MAX_DECODE_SIDE = 1400;
 
 async function detectWithNativeBarcode(canvas: HTMLCanvasElement): Promise<string | null> {
@@ -116,14 +117,21 @@ async function tryRegion(
 ): Promise<string | null> {
   if (sw < 80 || sh < 80) return null;
   const canvas = drawRegionToCanvas(source, sx, sy, sw, sh, maxSide);
-  const hit = await decodeQrFromCanvas(canvas);
-  if (hit) return hit;
-  if (!enhanceContrast || !stretchContrastInPlace(canvas)) return null;
-  return decodeQrFromCanvas(canvas);
+  try {
+    const hit = await decodeQrFromCanvas(canvas);
+    if (hit) return hit;
+    if (!enhanceContrast || !stretchContrastInPlace(canvas)) return null;
+    return await decodeQrFromCanvas(canvas);
+  } finally {
+    canvas.width = 0;
+    canvas.height = 0;
+  }
 }
 
 export async function decodeQrFromImageFile(file: File): Promise<string | null> {
-  if (!file || file.size > MAX_IMAGE_FILE_BYTES) throw new Error('File too large or missing');
+  if (!isAllowedRasterImage(file) || file.size > MAX_IMAGE_FILE_BYTES) {
+    throw new Error('Unsupported image format or file too large');
+  }
   const { source, width, height, cleanup } = await loadImageSource(file);
   try {
     const square = Math.min(width, height);

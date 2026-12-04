@@ -1,5 +1,8 @@
 import { signal } from '@preact/signals';
 import type { LocalizedText } from '../../shared/state.schema.js';
+import { receiveModalState, resetShareStores } from './dzikir-share.store.js';
+
+export { receiveModalState };
 
 export interface BilingualText {
   id: string;
@@ -45,53 +48,6 @@ export interface CustomAzkarModalState {
   translations: BilingualText;
 }
 
-export interface ShareModalState {
-  open: boolean;
-  itemId: string | number | null;
-  title: string;
-  url: string;
-  code: string;
-  pageIndex: number;
-  totalPages: number;
-  rendering: boolean;
-  sharingAll: boolean;
-  error: string;
-  previewUrl: string;
-  cardBlob: Blob | null;
-  qrMode: 'full' | 'page' | 'none';
-  qrScope: 'auto' | 'page';
-  canQrFitAll: boolean;
-}
-
-export interface SanitizedSharePage {
-  arabic: string;
-  latin: string;
-  translation: LocalizedText;
-  reference: LocalizedText;
-  target: number;
-}
-
-export interface SanitizedSharePayload {
-  name: string;
-  pages: SanitizedSharePage[];
-}
-
-export type ReceiveInputTab = 'image' | 'camera' | 'link';
-
-export interface ReceiveModalState {
-  open: boolean;
-  view: 'input' | 'preview';
-  activeTab: ReceiveInputTab;
-  inputText: string;
-  imagePreviewUrl: string;
-  busy: boolean;
-  error: string;
-  pending: SanitizedSharePayload | null;
-  duplicateId: string | number | null;
-  duplicateName: string;
-  appendTargetId: string | number | null;
-}
-
 export interface AiModalState {
   open: boolean;
   openSeq: number;
@@ -102,38 +58,6 @@ export interface AiModalState {
   feedback: string;
   feedbackTone: 'error' | 'success';
 }
-
-const INITIAL_SHARE_MODAL: ShareModalState = {
-  open: false,
-  itemId: null,
-  title: '',
-  url: '',
-  code: '',
-  pageIndex: 0,
-  totalPages: 0,
-  rendering: false,
-  sharingAll: false,
-  error: '',
-  previewUrl: '',
-  cardBlob: null,
-  qrMode: 'full',
-  qrScope: 'auto',
-  canQrFitAll: true
-};
-
-const INITIAL_RECEIVE_MODAL: ReceiveModalState = {
-  open: false,
-  view: 'input',
-  activeTab: 'image',
-  inputText: '',
-  imagePreviewUrl: '',
-  busy: false,
-  error: '',
-  pending: null,
-  duplicateId: null,
-  duplicateName: '',
-  appendTargetId: null
-};
 
 export const editorState = signal<EditorStoreValue>({ type: null, id: null, session: null });
 export const libraryModalState = signal<LibraryModalState>({ open: false, query: '' });
@@ -146,8 +70,6 @@ export const customAzkarModalState = signal<CustomAzkarModalState>({
   transLang: 'id',
   translations: { id: '', en: '' }
 });
-export const shareModalState = signal<ShareModalState>({ ...INITIAL_SHARE_MODAL });
-export const receiveModalState = signal<ReceiveModalState>({ ...INITIAL_RECEIVE_MODAL });
 export const aiModalState = signal<AiModalState>({
   open: false,
   openSeq: 0,
@@ -179,8 +101,7 @@ export function resetDzikirCustomStore(): void {
     transLang: 'id',
     translations: { id: '', en: '' }
   };
-  shareModalState.value = { ...INITIAL_SHARE_MODAL };
-  receiveModalState.value = { ...INITIAL_RECEIVE_MODAL };
+  resetShareStores();
   aiModalState.value = {
     open: false,
     openSeq: 0,

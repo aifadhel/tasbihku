@@ -1,7 +1,8 @@
 import * as v from 'valibot';
 import { getLocalizedText } from '../../shared/i18n.js';
 import type { LocalizedText } from '../../shared/state.schema.js';
-import type { EditorPageItem, EditorSessionState, SanitizedSharePayload } from './dzikir-custom.store.js';
+import type { EditorPageItem, EditorSessionState } from './dzikir-custom.store.js';
+import type { SanitizedSharePayload } from './dzikir-share.store.js';
 
 const LocalizedOrAnySchema = v.union([
   v.string(),
@@ -19,7 +20,8 @@ const RawSharePageSchema = v.looseObject({
 const RawSharePayloadSchema = v.looseObject({
   type: v.optional(v.unknown()),
   name: v.union([LocalizedOrAnySchema, v.unknown()]),
-  pages: v.array(RawSharePageSchema)
+  pages: v.array(RawSharePageSchema),
+  pageNumber: v.optional(v.unknown())
 });
 
 function normalizePortableField(val: unknown): LocalizedText {
@@ -144,10 +146,20 @@ export function validateDzikirPayload(payload: unknown): ShareValidationResult {
     if (!hasContent) return { valid: false, reason: `Page ${i + 1} must contain arabic, latin, or translation` };
   }
 
+  const pageNumber =
+    data.pages.length === 1 &&
+    typeof data.pageNumber === 'number' &&
+    Number.isInteger(data.pageNumber) &&
+    data.pageNumber >= 1 &&
+    data.pageNumber <= 50
+      ? data.pageNumber
+      : undefined;
+
   return {
     valid: true,
     sanitized: {
       name: rawName.slice(0, 100),
+      ...(pageNumber !== undefined ? { pageNumber } : {}),
       pages: data.pages.map((p) => ({
         arabic: (p.arabic ? String(p.arabic).trim() : '').slice(0, 1000),
         latin: (p.latin ? String(p.latin).trim() : '').slice(0, 1000),

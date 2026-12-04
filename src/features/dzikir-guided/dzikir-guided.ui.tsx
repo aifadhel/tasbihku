@@ -76,16 +76,30 @@ export function DzikirPlayerView(): JSX.Element {
             {`${pageIndex + 1} / ${totalPages}`}
           </span>
         </div>
-        <button
-          type="button"
-          class="btn btn-icon player-reset-btn"
-          aria-label={t('restart_dzikir_aria')}
-          onClick={() => confirmResetPlayer()}
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <use href="#icon-18" />
-          </svg>
-        </button>
+        <div class="player-header-actions">
+          {playerType === 'custom' && playerId !== null && (
+            <button
+              type="button"
+              class="btn btn-icon player-share-btn"
+              aria-label={t('player_share_aria')}
+              onClick={() => dispatch('dzikir:share', { id: playerId, pageIndex }).catch(() => {})}
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <use href="#icon-34" />
+              </svg>
+            </button>
+          )}
+          <button
+            type="button"
+            class="btn btn-icon player-reset-btn"
+            aria-label={t('restart_dzikir_aria')}
+            onClick={() => confirmResetPlayer()}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <use href="#icon-18" />
+            </svg>
+          </button>
+        </div>
       </div>
 
       <div

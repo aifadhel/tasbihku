@@ -1,9 +1,9 @@
 import type { JSX } from 'preact';
 import { getLocalizedText, t } from '../../shared/i18n.js';
 import { state } from '../../shared/store.js';
-import type { ReceiveModalState } from './dzikir-custom.store.js';
 import * as recvLogic from './dzikir-receive.logic.js';
 import { computeAppendPlan } from './dzikir-receive-merge.js';
+import type { ReceiveModalState } from './dzikir-share.store.js';
 
 export function DzikirReceivePreviewView({ recv, lang }: { recv: ReceiveModalState; lang: 'id' | 'en' }): JSX.Element {
   const totalTarget = recv.pending ? recv.pending.pages.reduce((acc, p) => acc + (p.target || 0), 0) : 0;
@@ -11,6 +11,7 @@ export function DzikirReceivePreviewView({ recv, lang }: { recv: ReceiveModalSta
   const targetItem =
     existingList.find((item) => String(item.id) === String(recv.appendTargetId)) ?? existingList[0] ?? null;
   const plan = recv.pending && targetItem ? computeAppendPlan(targetItem, recv.pending) : null;
+  const autoExpandAppend = recv.duplicateId !== null || (recv.pending?.pages.length ?? 0) === 1;
 
   const appendStatusKey = plan
     ? plan.capped
@@ -22,6 +23,39 @@ export function DzikirReceivePreviewView({ recv, lang }: { recv: ReceiveModalSta
           : 'receive_append_ready'
     : '';
 
+  const appendBody = plan ? (
+    <>
+      <div class="dzikir-recv-append-row">
+        <select
+          id="receive-append-target"
+          class="dzikir-recv-select"
+          value={String(targetItem?.id ?? '')}
+          onChange={(e) => recvLogic.setAppendTargetId(e.currentTarget.value)}
+        >
+          {existingList.map((item) => (
+            <option key={String(item.id)} value={String(item.id)}>
+              {t('receive_append_option', {
+                name: getLocalizedText(item.name, lang) || '-',
+                pages: item.pages?.length ?? 0
+              })}
+            </option>
+          ))}
+        </select>
+        <button
+          type="button"
+          class="btn btn-tonal dzikir-recv-append-btn"
+          disabled={plan.addPages.length === 0 || plan.capped}
+          onClick={() => recvLogic.confirmAppendReceivedDzikir()}
+        >
+          {t('btn_append_received_dzikir', { added: plan.addPages.length })}
+        </button>
+      </div>
+      <p class="dzikir-recv-append-hint" role="status">
+        {t(appendStatusKey, { added: plan.addPages.length, skipped: plan.skippedCount })}
+      </p>
+    </>
+  ) : null;
+
   return (
     <div
       id="receive-modal-preview-view"
@@ -29,15 +63,52 @@ export function DzikirReceivePreviewView({ recv, lang }: { recv: ReceiveModalSta
       style={{ display: recv.view === 'preview' ? 'flex' : 'none' }}
     >
       <div class="dzikir-recv-summary">
-        <div id="receive-preview-name" class="dzikir-recv-name">
-          {recv.pending?.name ?? '-'}
+        <div class="dzikir-recv-title-row">
+          <div id="receive-preview-name" class="dzikir-recv-name">
+            {recv.pending?.name ?? '-'}
+          </div>
+          <button
+            type="button"
+            class="btn btn-icon dzikir-recv-rename-btn"
+            aria-label={t('receive_rename_toggle')}
+            aria-expanded={recv.renaming}
+            onClick={() => recvLogic.toggleReceiveRenaming()}
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <use href="#icon-11" />
+            </svg>
+          </button>
         </div>
         <div id="receive-preview-subtitle" class="dzikir-recv-sub">
           {recv.pending
             ? t('receive_preview_subtitle', { pages: recv.pending.pages.length, target: totalTarget })
             : '-'}
         </div>
+        {recv.renaming && (
+          <div class="dzikir-recv-rename-panel">
+            <label class="dzikir-share-field-label" for="receive-rename-input">
+              {t('receive_rename_label')}
+            </label>
+            <input
+              id="receive-rename-input"
+              type="text"
+              maxLength={100}
+              value={recv.customName}
+              aria-describedby="receive-rename-hint"
+              onInput={(e) => recvLogic.setReceiveCustomName(e.currentTarget.value)}
+            />
+            <span id="receive-rename-hint" class="dzikir-recv-append-hint">
+              {t('receive_rename_hint')}
+            </span>
+          </div>
+        )}
       </div>
+
+      {recv.batchNotice && (
+        <p class="dzikir-recv-note" role="status">
+          {recv.batchNotice}
+        </p>
+      )}
 
       <div class="label-medium text-sub" style={{ marginBottom: '8px' }}>
         {t('receive_preview_title')}
@@ -66,46 +137,25 @@ export function DzikirReceivePreviewView({ recv, lang }: { recv: ReceiveModalSta
       </div>
 
       {recv.duplicateId !== null && (
-        <p class="dzikir-share-note" role="status">
+        <p class="dzikir-recv-note" role="status">
           {t('receive_duplicate_notice', { name: recv.duplicateName })}
         </p>
       )}
 
-      {plan && (
-        <div class="dzikir-recv-append">
-          <label class="dzikir-share-field-label" for="receive-append-target">
-            {t('receive_append_label')}
-          </label>
-          <div class="dzikir-recv-append-row">
-            <select
-              id="receive-append-target"
-              class="dzikir-recv-select"
-              value={String(targetItem?.id ?? '')}
-              onChange={(e) => recvLogic.setAppendTargetId(e.currentTarget.value)}
-            >
-              {existingList.map((item) => (
-                <option key={String(item.id)} value={String(item.id)}>
-                  {t('receive_append_option', {
-                    name: getLocalizedText(item.name, lang) || '-',
-                    pages: item.pages?.length ?? 0
-                  })}
-                </option>
-              ))}
-            </select>
-            <button
-              type="button"
-              class="btn btn-tonal dzikir-recv-append-btn"
-              disabled={plan.addPages.length === 0 || plan.capped}
-              onClick={() => recvLogic.confirmAppendReceivedDzikir()}
-            >
-              {t('btn_append_received_dzikir', { added: plan.addPages.length })}
-            </button>
+      {plan &&
+        (autoExpandAppend ? (
+          <div class="dzikir-recv-append">
+            <label class="dzikir-share-field-label" for="receive-append-target">
+              {t('receive_append_label')}
+            </label>
+            {appendBody}
           </div>
-          <p class="dzikir-recv-append-hint" role="status">
-            {t(appendStatusKey, { added: plan.addPages.length, skipped: plan.skippedCount })}
-          </p>
-        </div>
-      )}
+        ) : (
+          <details class="dzikir-recv-append">
+            <summary>{t('receive_append_toggle')}</summary>
+            {appendBody}
+          </details>
+        ))}
 
       <div class="modal-actions dzikir-recv-actions">
         <button type="button" class="btn btn-text" onClick={() => recvLogic.backToReceiveInput()}>

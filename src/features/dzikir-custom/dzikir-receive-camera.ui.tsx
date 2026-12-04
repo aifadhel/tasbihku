@@ -1,19 +1,29 @@
 import type { JSX } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { t } from '../../shared/i18n.js';
-import type { ReceiveModalState } from './dzikir-custom.store.js';
 import type { CameraScannerHandle } from './dzikir-qr-camera.js';
 import { importDzikirFromCameraScan, setReceiveError, setReceiveTab } from './dzikir-receive.logic.js';
+import type { ReceiveModalState } from './dzikir-share.store.js';
 
 export function DzikirReceiveCameraPanel({ recv }: { recv: ReceiveModalState }): JSX.Element {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const scannerRef = useRef<CameraScannerHandle | null>(null);
+  const hintTimerRef = useRef<number | null>(null);
+  const lastInvalidAtRef = useRef(0);
   const [camStatus, setCamStatus] = useState<'idle' | 'starting' | 'active' | 'error'>('idle');
   const [hasTorch, setHasTorch] = useState(false);
   const [torchOn, setTorchOn] = useState(false);
+  const [invalidHint, setInvalidHint] = useState(false);
   const [camNonce, setCamNonce] = useState(0);
 
+  const clearInvalidHint = (): void => {
+    if (hintTimerRef.current !== null && typeof window !== 'undefined') window.clearTimeout(hintTimerRef.current);
+    hintTimerRef.current = null;
+    setInvalidHint(false);
+  };
+
   const stopCamera = (): void => {
+    clearInvalidHint();
     scannerRef.current?.stop();
     scannerRef.current = null;
     setHasTorch(false);
@@ -36,11 +46,25 @@ export function DzikirReceiveCameraPanel({ recv }: { recv: ReceiveModalState }):
         const { startCameraQrScanner } = await import('./dzikir-qr-camera.js');
         if (cancelled || !videoRef.current) return;
         const handle = await startCameraQrScanner(videoRef.current, {
-          onDetect: (rawText) => {
-            if (cancelled) return;
-            stopCamera();
-            setCamStatus('idle');
-            void importDzikirFromCameraScan(rawText);
+          onDetect: async (rawText) => {
+            if (cancelled) return false;
+            const ok = await importDzikirFromCameraScan(rawText);
+            if (cancelled) return false;
+            if (ok) {
+              stopCamera();
+              setCamStatus('idle');
+              return true;
+            }
+            const now = Date.now();
+            if (now - lastInvalidAtRef.current >= 2000) {
+              lastInvalidAtRef.current = now;
+              clearInvalidHint();
+              setInvalidHint(true);
+              if (typeof window !== 'undefined') {
+                hintTimerRef.current = window.setTimeout(() => setInvalidHint(false), 2000);
+              }
+            }
+            return false;
           },
           onError: (kind) => {
             if (cancelled) return;
@@ -81,6 +105,11 @@ export function DzikirReceiveCameraPanel({ recv }: { recv: ReceiveModalState }):
   }, [recv.open, recv.view, recv.activeTab, camNonce]);
 
   const showFeed = camStatus === 'starting' || camStatus === 'active';
+  const pillKey = invalidHint
+    ? 'receive_camera_invalid_qr'
+    : camStatus === 'starting'
+      ? 'receive_camera_starting'
+      : 'receive_camera_scanning_pill';
 
   return (
     <div role="tabpanel" id="recv-panel-camera" aria-labelledby="recv-tab-camera" hidden={recv.activeTab !== 'camera'}>
@@ -95,8 +124,8 @@ export function DzikirReceiveCameraPanel({ recv }: { recv: ReceiveModalState }):
             <span class="dzikir-reticle-c dzikir-reticle-br" />
           </div>
         )}
-        <div class="dzikir-camera-pill">
-          {t(camStatus === 'starting' ? 'receive_camera_starting' : 'receive_camera_scanning_pill')}
+        <div class="dzikir-camera-pill" role="status" aria-live="polite">
+          {t(pillKey)}
         </div>
       </div>
 

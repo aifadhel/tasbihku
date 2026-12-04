@@ -1,7 +1,8 @@
 import { getLocalizedText } from '../../shared/i18n.js';
 import type { CustomDzikir } from '../../shared/state.schema.js';
 import { state } from '../../shared/store.js';
-import type { EditorPageItem, SanitizedSharePayload } from './dzikir-custom.store.js';
+import type { EditorPageItem } from './dzikir-custom.store.js';
+import type { SanitizedSharePayload } from './dzikir-share.store.js';
 import { regenerateDzikirIds } from './dzikir-share-codec.js';
 
 export const MAX_CUSTOM_PAGES = 50;

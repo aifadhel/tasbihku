@@ -2,12 +2,19 @@ import { ports } from '../../app/ports.js';
 import { registerModalClose, registerModalOpen } from '../../app/slots.js';
 import { t } from '../../shared/i18n.js';
 import { saveState, state } from '../../shared/store.js';
-import { type ReceiveInputTab, receiveModalState, type SanitizedSharePayload } from './dzikir-custom.store.js';
 import { computeAppendPlan, findDuplicateCustomDzikir, mergePagesIntoTarget } from './dzikir-receive-merge.js';
+import {
+  cancelReceiveBatchScan,
+  INITIAL_RECEIVE_MODAL,
+  patchReceiveState,
+  type ReceiveInputTab,
+  receiveModalState,
+  type SanitizedSharePayload
+} from './dzikir-share.store.js';
 import { extractDzikirPayloadFromInput, regenerateDzikirIds, validateDzikirPayload } from './dzikir-share-codec.js';
 import { decodeAnyDzikirPayload } from './dzikir-share-compact.js';
 
-export { findDuplicateCustomDzikir };
+export { cancelReceiveBatchScan, findDuplicateCustomDzikir };
 
 const CLEAR_PREVIEW = {
   busy: false,
@@ -15,12 +22,16 @@ const CLEAR_PREVIEW = {
   pending: null,
   duplicateId: null,
   duplicateName: '',
-  appendTargetId: null
+  appendTargetId: null,
+  batchProgress: null,
+  batchNotice: '',
+  customName: '',
+  renaming: false
 } as const;
 
-function revokeImageUrl(url: string): void {
+const revokeImageUrl = (url: string): void => {
   if (url && typeof URL !== 'undefined' && typeof URL.revokeObjectURL === 'function') URL.revokeObjectURL(url);
-}
+};
 
 export function modalOverlayHandlers(onClose: () => void): {
   onClick: (e: MouseEvent) => void;
@@ -43,63 +54,67 @@ export function modalOverlayHandlers(onClose: () => void): {
 }
 
 export function openReceiveDzikirModal(): void {
-  revokeImageUrl(receiveModalState.value.imagePreviewUrl);
-  receiveModalState.value = {
-    open: true,
-    view: 'input',
-    activeTab: 'image',
-    inputText: '',
-    imagePreviewUrl: '',
-    ...CLEAR_PREVIEW
-  };
+  const cur = receiveModalState.value;
+  if (!cur.open && cur.busy) {
+    patchReceiveState({ open: true });
+    registerModalOpen('receive-dzikir-modal', closeReceiveDzikirModal);
+    return;
+  }
+  cancelReceiveBatchScan();
+  revokeImageUrl(cur.imagePreviewUrl);
+  receiveModalState.value = { ...INITIAL_RECEIVE_MODAL, open: true };
   registerModalOpen('receive-dzikir-modal', closeReceiveDzikirModal);
 }
 
 export function closeReceiveDzikirModal(fromPopstate = false): void {
+  cancelReceiveBatchScan();
   revokeImageUrl(receiveModalState.value.imagePreviewUrl);
-  receiveModalState.value = { ...receiveModalState.value, open: false, imagePreviewUrl: '', ...CLEAR_PREVIEW };
+  receiveModalState.value = { ...INITIAL_RECEIVE_MODAL };
   registerModalClose('receive-dzikir-modal', fromPopstate);
 }
 
 export function setReceiveTab(tab: ReceiveInputTab): void {
+  cancelReceiveBatchScan();
   revokeImageUrl(receiveModalState.value.imagePreviewUrl);
-  receiveModalState.value = { ...receiveModalState.value, activeTab: tab, imagePreviewUrl: '', busy: false, error: '' };
+  patchReceiveState({ activeTab: tab, imagePreviewUrl: '', busy: false, error: '', batchProgress: null });
 }
 
-export function setReceiveError(message: string): void {
-  receiveModalState.value = { ...receiveModalState.value, busy: false, error: message };
-}
-
-export function backToReceiveInput(): void {
-  receiveModalState.value = { ...receiveModalState.value, view: 'input', ...CLEAR_PREVIEW };
-}
-
-export function setAppendTargetId(id: string): void {
+export const setReceiveError = (error: string): void => patchReceiveState({ busy: false, error, batchProgress: null });
+export const backToReceiveInput = (): void => {
+  cancelReceiveBatchScan();
+  patchReceiveState({ view: 'input', ...CLEAR_PREVIEW });
+};
+export const setAppendTargetId = (id: string): void => {
   const match = (state.customList ?? []).find((item) => String(item.id) === id);
-  if (match) receiveModalState.value = { ...receiveModalState.value, appendTargetId: match.id };
-}
+  if (match) patchReceiveState({ appendTargetId: match.id });
+};
+export const setReceiveCustomName = (customName: string): void => patchReceiveState({ customName });
+export const toggleReceiveRenaming = (): void => {
+  const cur = receiveModalState.value;
+  patchReceiveState({ renaming: !cur.renaming, customName: cur.customName || cur.pending?.name || '' });
+};
 
-export function showReceivePreview(sanitizedData: SanitizedSharePayload): void {
+export function showReceivePreview(sanitizedData: SanitizedSharePayload, batchNotice = ''): void {
   const wasOpen = receiveModalState.value.open;
   const dup = findDuplicateCustomDzikir(sanitizedData);
   const appendTargetId = dup?.id ?? state.customList?.[0]?.id ?? null;
   revokeImageUrl(receiveModalState.value.imagePreviewUrl);
-  receiveModalState.value = {
-    ...receiveModalState.value,
+  patchReceiveState({
     open: true,
     view: 'preview',
     imagePreviewUrl: '',
-    busy: false,
-    error: '',
+    ...CLEAR_PREVIEW,
     pending: sanitizedData,
     duplicateId: dup?.id ?? null,
     duplicateName: dup?.name ?? '',
-    appendTargetId
-  };
+    appendTargetId,
+    batchNotice,
+    customName: sanitizedData.name
+  });
   if (!wasOpen) registerModalOpen('receive-dzikir-modal', closeReceiveDzikirModal);
 }
 
-async function decodeAndValidateToken(token: string): Promise<SanitizedSharePayload | null> {
+export async function decodeAndValidateToken(token: string): Promise<SanitizedSharePayload | null> {
   try {
     const validation = validateDzikirPayload(await decodeAnyDzikirPayload(token));
     return validation.valid ? validation.sanitized : null;
@@ -121,31 +136,16 @@ export async function importDzikirFromRawText(rawVal: string): Promise<boolean> 
 }
 
 export async function importDzikirFromCameraScan(rawText: string): Promise<boolean> {
+  const token = extractDzikirPayloadFromInput(rawText);
+  const sanitized = token ? await decodeAndValidateToken(token) : null;
+  if (!sanitized) return false;
   ports.media.vibrate(40);
-  return importDzikirFromRawText(rawText);
+  showReceivePreview(sanitized);
+  return true;
 }
 
-export function previewDzikirFromInput(explicitInput?: string): Promise<boolean> {
-  const rawVal = explicitInput !== undefined ? explicitInput : receiveModalState.value.inputText;
-  return importDzikirFromRawText(rawVal);
-}
-
-export async function importDzikirFromImageFile(file: File): Promise<void> {
-  revokeImageUrl(receiveModalState.value.imagePreviewUrl);
-  const imagePreviewUrl =
-    typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function' ? URL.createObjectURL(file) : '';
-  receiveModalState.value = { ...receiveModalState.value, imagePreviewUrl, busy: true, error: '' };
-  try {
-    const { decodeQrFromImageFile } = await import('./dzikir-qr-scanner.js');
-    const decoded = await decodeQrFromImageFile(file);
-    if (!receiveModalState.value.open || receiveModalState.value.activeTab !== 'image') return;
-    if (!decoded || !(await importDzikirFromRawText(decoded))) {
-      setReceiveError(t('receive_image_not_found'));
-    }
-  } catch {
-    setReceiveError(t('receive_image_not_found'));
-  }
-}
+export const previewDzikirFromInput = (explicitInput?: string): Promise<boolean> =>
+  importDzikirFromRawText(explicitInput !== undefined ? explicitInput : receiveModalState.value.inputText);
 
 export function confirmAppendReceivedDzikir(): void {
   const { pending, appendTargetId } = receiveModalState.value;
@@ -164,20 +164,22 @@ export function confirmAppendReceivedDzikir(): void {
 }
 
 export function confirmSaveReceivedDzikir(mode: 'new' | 'replace' = 'new'): void {
-  const { pending, duplicateId } = receiveModalState.value;
+  const { pending, duplicateId, customName, renaming } = receiveModalState.value;
   if (!pending) return;
-  const freshItem = regenerateDzikirIds(pending);
   if (!Array.isArray(state.customList)) state.customList = [];
   if (mode === 'replace' && duplicateId !== null) {
+    const freshReplace = regenerateDzikirIds(pending);
     const idx = state.customList.findIndex((item) => String(item.id) === String(duplicateId));
     if (idx >= 0) {
-      state.customList[idx] = { ...freshItem, id: state.customList[idx]?.id ?? freshItem.id };
+      state.customList[idx] = { ...freshReplace, id: state.customList[idx]?.id ?? freshReplace.id };
       saveState();
       closeReceiveDzikirModal(false);
-      void ports.notify.toast(t('toast_dzikir_replaced', { name: freshItem.name }));
+      void ports.notify.toast(t('toast_dzikir_replaced', { name: freshReplace.name }));
       return;
     }
   }
+  const chosenName = renaming ? customName.trim().slice(0, 100) : '';
+  const freshItem = regenerateDzikirIds(chosenName ? { ...pending, name: chosenName } : pending);
   state.customList.push(freshItem);
   saveState();
   closeReceiveDzikirModal(false);

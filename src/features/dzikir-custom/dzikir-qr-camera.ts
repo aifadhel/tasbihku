@@ -1,6 +1,8 @@
 import { decodeQrFromCanvas } from './dzikir-qr-scanner.js';
 
 const CAMERA_SCAN_INTERVAL_MS = 220;
+const CAMERA_INVALID_DELAY_MS = 450;
+const CAMERA_MAX_SIDE = 960;
 
 export type CameraScannerErrorKind = 'unsupported' | 'permission' | 'failed';
 
@@ -22,7 +24,7 @@ const NOOP_HANDLE: CameraScannerHandle = {
 export async function startCameraQrScanner(
   videoEl: HTMLVideoElement,
   handlers: {
-    onDetect: (rawText: string) => void;
+    onDetect: (rawText: string) => Promise<boolean> | boolean;
     onError: (kind: CameraScannerErrorKind) => void;
   }
 ): Promise<CameraScannerHandle> {
@@ -33,6 +35,8 @@ export async function startCameraQrScanner(
   let stopped = false;
   let timerId: number | null = null;
   let stream: MediaStream | null = null;
+  let passIdx = 0;
+  const canvas = document.createElement('canvas');
 
   const stop = (): void => {
     if (stopped) return;
@@ -45,6 +49,8 @@ export async function startCameraQrScanner(
     }
     videoEl.pause();
     videoEl.srcObject = null;
+    canvas.width = 0;
+    canvas.height = 0;
   };
 
   try {
@@ -84,29 +90,39 @@ export async function startCameraQrScanner(
     }
   };
 
-  const canvas = document.createElement('canvas');
   const tick = async (): Promise<void> => {
     if (stopped) return;
+    let nextDelay = CAMERA_SCAN_INTERVAL_MS;
     try {
       if (videoEl.readyState >= 2 && videoEl.videoWidth > 0 && videoEl.videoHeight > 0) {
-        const scale = Math.min(1, 720 / Math.max(videoEl.videoWidth, videoEl.videoHeight));
-        canvas.width = Math.max(1, Math.round(videoEl.videoWidth * scale));
-        canvas.height = Math.max(1, Math.round(videoEl.videoHeight * scale));
+        const vw = videoEl.videoWidth;
+        const vh = videoEl.videoHeight;
+        const useCrop = passIdx++ % 2 === 1 && vw >= 300 && vh >= 300;
+        const sx = useCrop ? Math.floor(vw * 0.2) : 0;
+        const sy = useCrop ? Math.floor(vh * 0.2) : 0;
+        const sw = useCrop ? Math.floor(vw * 0.6) : vw;
+        const sh = useCrop ? Math.floor(vh * 0.6) : vh;
+        const scale = Math.min(1, CAMERA_MAX_SIDE / Math.max(sw, sh));
+        canvas.width = Math.max(1, Math.round(sw * scale));
+        canvas.height = Math.max(1, Math.round(sh * scale));
         const ctx = canvas.getContext('2d', { willReadFrequently: true });
         if (ctx) {
-          ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+          ctx.drawImage(videoEl, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
           const hit = await decodeQrFromCanvas(canvas);
           if (hit && !stopped) {
-            stop();
-            handlers.onDetect(hit);
-            return;
+            const accepted = await Promise.resolve(handlers.onDetect(hit));
+            if (accepted && !stopped) {
+              stop();
+              return;
+            }
+            nextDelay = CAMERA_INVALID_DELAY_MS;
           }
         }
       }
     } catch {
       /* continue scanning */
     }
-    if (!stopped) timerId = window.setTimeout(() => void tick(), CAMERA_SCAN_INTERVAL_MS);
+    if (!stopped) timerId = window.setTimeout(() => void tick(), nextDelay);
   };
   timerId = window.setTimeout(() => void tick(), CAMERA_SCAN_INTERVAL_MS);
   return { stop, hasTorch, setTorch };

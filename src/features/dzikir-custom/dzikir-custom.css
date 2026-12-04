@@ -157,4 +157,13 @@
       gap: 12px;
   }
 
+  .custom-dzikir-empty-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 4px;
+  }
+
 }

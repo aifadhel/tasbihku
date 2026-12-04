@@ -8,7 +8,7 @@ const LOW_ECC_QR_MAX_CHARS = 750;
 
 type CompactLoc = string | [string, string];
 type CompactPage = [string, string, CompactLoc, CompactLoc, number];
-type CompactPayload = [string, CompactPage[]];
+type CompactPayload = [string, CompactPage[]] | [string, CompactPage[], number];
 
 export type QrShareMode = 'full' | 'page' | 'none';
 export type QrEccLevel = 'medium' | 'low';
@@ -58,7 +58,9 @@ function expandLocalized(val: unknown): LocalizedText {
   return val ? String(val).trim() : '';
 }
 
-function buildCompactTuple(item: EncodableDzikir | null | undefined): CompactPayload {
+const isValidPageNum = (n: unknown): n is number => typeof n === 'number' && Number.isInteger(n) && n >= 1 && n <= 50;
+
+function buildCompactTuple(item: EncodableDzikir | null | undefined, pageNumber?: number): CompactPayload {
   if (!item?.name || !Array.isArray(item.pages)) throw new Error('Invalid item structure');
   const rawName =
     typeof item.name === 'object' && item.name !== null ? getLocalizedText(item.name) || '' : String(item.name).trim();
@@ -69,28 +71,30 @@ function buildCompactTuple(item: EncodableDzikir | null | undefined): CompactPay
     compactLocalized(p.reference),
     Math.max(1, Math.min(99999, Number.parseInt(String(p.target ?? ''), 10) || 33))
   ]);
-  return [rawName, pages];
+  return isValidPageNum(pageNumber) && pages.length === 1 ? [rawName, pages, pageNumber] : [rawName, pages];
 }
 
 function expandCompactTuple(decoded: unknown): Record<string, unknown> {
   if (!Array.isArray(decoded) || decoded.length < 2 || !Array.isArray(decoded[1])) {
     throw new Error('Invalid compact dzikir tuple');
   }
+  const validNum = decoded[1].length === 1 && decoded.length >= 3 && isValidPageNum(decoded[2]);
   return {
     v: 1,
     type: 'tasbihku_dzikir',
     name: typeof decoded[0] === 'string' ? decoded[0] : '',
-    pages: decoded[1].map((row) =>
-      Array.isArray(row)
-        ? {
-            arabic: row[0] ? String(row[0]) : '',
-            latin: row[1] ? String(row[1]) : '',
-            translation: expandLocalized(row[2]),
-            reference: expandLocalized(row[3]),
-            target: row[4] ?? 33
-          }
-        : {}
-    )
+    ...(validNum ? { pageNumber: decoded[2] } : {}),
+    pages: decoded[1].map((row) => {
+      if (!Array.isArray(row)) return {};
+      const [ar, la, tr, rf, tgt] = row;
+      return {
+        arabic: ar ? String(ar) : '',
+        latin: la ? String(la) : '',
+        translation: expandLocalized(tr),
+        reference: expandLocalized(rf),
+        target: tgt ?? 33
+      };
+    })
   };
 }
 
@@ -134,8 +138,11 @@ async function runDeflateTransform(
   return out;
 }
 
-export async function encodeCompactDzikirPayload(item: EncodableDzikir | null | undefined): Promise<string> {
-  const utf8 = new TextEncoder().encode(JSON.stringify(buildCompactTuple(item)));
+export async function encodeCompactDzikirPayload(
+  item: EncodableDzikir | null | undefined,
+  pageNumber?: number
+): Promise<string> {
+  const utf8 = new TextEncoder().encode(JSON.stringify(buildCompactTuple(item, pageNumber)));
   if (typeof CompressionStream === 'function') {
     try {
       const compressed = await runDeflateTransform(new CompressionStream('deflate-raw'), utf8, MAX_DECOMPRESSED_BYTES);
@@ -180,12 +187,11 @@ export async function selectQrShareTarget(
   }
   const featured = pages[pageIndex] ?? pages[0];
   if (!featured) return { fullToken, fullUrl, qrUrl: null, qrMode: 'none', ecc: 'medium', canQrFitAll };
-  const pageUrl = `${baseUrl}#d=${await encodeCompactDzikirPayload({ name: item.name, pages: [featured] })}`;
-  if (pageUrl.length <= FULL_QR_MAX_CHARS) {
-    return { fullToken, fullUrl, qrUrl: pageUrl, qrMode: 'page', ecc: 'medium', canQrFitAll };
+  const pageNumHint = pages.length > 1 ? pageIndex + 1 : undefined;
+  const pageUrl = `${baseUrl}#d=${await encodeCompactDzikirPayload({ name: item.name, pages: [featured] }, pageNumHint)}`;
+  if (pageUrl.length > LOW_ECC_QR_MAX_CHARS) {
+    return { fullToken, fullUrl, qrUrl: null, qrMode: 'none', ecc: 'medium', canQrFitAll };
   }
-  if (pageUrl.length <= LOW_ECC_QR_MAX_CHARS) {
-    return { fullToken, fullUrl, qrUrl: pageUrl, qrMode: 'page', ecc: 'low', canQrFitAll };
-  }
-  return { fullToken, fullUrl, qrUrl: null, qrMode: 'none', ecc: 'medium', canQrFitAll };
+  const ecc: QrEccLevel = pageUrl.length <= FULL_QR_MAX_CHARS ? 'medium' : 'low';
+  return { fullToken, fullUrl, qrUrl: pageUrl, qrMode: 'page', ecc, canQrFitAll };
 }

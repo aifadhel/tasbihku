@@ -1,9 +1,10 @@
 import type { JSX } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { t } from '../../shared/i18n.js';
-import type { ReceiveModalState } from './dzikir-custom.store.js';
-import { importDzikirFromImageFile } from './dzikir-receive.logic.js';
+import { cancelReceiveBatchScan } from './dzikir-receive.logic.js';
+import { importDzikirFromImageFiles } from './dzikir-receive-batch.js';
 import { DzikirReceiveCameraPanel } from './dzikir-receive-camera.ui.js';
+import type { ReceiveModalState } from './dzikir-share.store.js';
 
 export function DzikirReceiveScannerPanel({ recv }: { recv: ReceiveModalState }): JSX.Element {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -21,8 +22,8 @@ export function DzikirReceiveScannerPanel({ recv }: { recv: ReceiveModalState })
     const onDrop = (e: Event): void => {
       e.preventDefault();
       setDragging(false);
-      const file = (e as DragEvent).dataTransfer?.files?.[0];
-      if (file) void importDzikirFromImageFile(file);
+      const files = (e as DragEvent).dataTransfer?.files;
+      if (files && files.length > 0) void importDzikirFromImageFiles(files);
     };
     zone.addEventListener('dragover', onDragOver);
     zone.addEventListener('dragleave', onDragLeave);
@@ -38,14 +39,15 @@ export function DzikirReceiveScannerPanel({ recv }: { recv: ReceiveModalState })
     const pasteAllowed = recv.open && recv.view === 'input' && recv.activeTab === 'image';
     if (!pasteAllowed || typeof document?.addEventListener !== 'function') return;
     const onPaste = (e: ClipboardEvent): void => {
+      const imgs: File[] = [];
       for (const item of e.clipboardData?.items ?? []) {
         if (!item.type.startsWith('image/')) continue;
         const file = item.getAsFile();
-        if (file) {
-          e.preventDefault();
-          void importDzikirFromImageFile(file);
-          return;
-        }
+        if (file) imgs.push(file);
+      }
+      if (imgs.length > 0) {
+        e.preventDefault();
+        void importDzikirFromImageFiles(imgs);
       }
     };
     document.addEventListener('paste', onPaste);
@@ -61,12 +63,12 @@ export function DzikirReceiveScannerPanel({ recv }: { recv: ReceiveModalState })
             ref={fileInputRef}
             id="receive-qr-file"
             type="file"
-            accept="image/*"
+            multiple
+            accept="image/png,image/jpeg,image/webp,image/gif,image/avif"
             class="dzikir-sr-only"
             onChange={(e) => {
               const input = e.currentTarget as HTMLInputElement;
-              const file = input.files?.[0];
-              if (file) void importDzikirFromImageFile(file);
+              if (input.files && input.files.length > 0) void importDzikirFromImageFiles(input.files);
               input.value = '';
             }}
           />
@@ -81,6 +83,19 @@ export function DzikirReceiveScannerPanel({ recv }: { recv: ReceiveModalState })
           >
             {recv.busy ? t('receive_image_scanning') : t('receive_image_pick')}
           </button>
+          {recv.batchProgress && (
+            <div class="dzikir-recv-batch-bar" role="status" aria-live="polite">
+              <span>
+                {t('receive_batch_progress', {
+                  current: recv.batchProgress.current,
+                  total: recv.batchProgress.total
+                })}
+              </span>
+              <button type="button" class="btn btn-text" onClick={() => cancelReceiveBatchScan()}>
+                {t('receive_batch_cancel')}
+              </button>
+            </div>
+          )}
           <span class="body-small text-sub">{t('receive_image_drop_hint')}</span>
         </div>
       </div>

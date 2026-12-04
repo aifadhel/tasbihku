@@ -5,10 +5,10 @@ import { useEffect, useRef } from 'preact/hooks';
 import { registerSlot } from '../../app/slots.js';
 import { t } from '../../shared/i18n.js';
 import { stateSignals } from '../../shared/store.js';
-import { shareModalState } from './dzikir-custom.store.js';
 import * as recvLogic from './dzikir-receive.logic.js';
 import { DzikirReceiveModalView } from './dzikir-receive.ui.js';
 import * as shareLogic from './dzikir-share.logic.js';
+import { shareModalState } from './dzikir-share.store.js';
 import { DzikirShareControls } from './dzikir-share-controls.ui.js';
 
 const CLOSE_PATH =
@@ -18,11 +18,20 @@ export function DzikirShareModalsView(): JSX.Element {
   void stateSignals.language.value;
   const share = shareModalState.value;
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const lastFocusRef = useRef<HTMLElement | null>(null);
+  const wasOpenRef = useRef(false);
   const canShareFiles = shareLogic.canShareCardFiles();
   const scope = shareLogic.cardImportLabel(share.qrMode, share.pageIndex + 1, share.totalPages);
 
   useEffect(() => {
-    if (share.open) closeBtnRef.current?.focus();
+    if (share.open && !wasOpenRef.current) {
+      lastFocusRef.current = typeof document !== 'undefined' ? (document.activeElement as HTMLElement | null) : null;
+      closeBtnRef.current?.focus?.();
+    } else if (!share.open && wasOpenRef.current) {
+      lastFocusRef.current?.focus?.({ preventScroll: true });
+      lastFocusRef.current = null;
+    }
+    wasOpenRef.current = share.open;
   }, [share.open]);
 
   return (
@@ -56,7 +65,7 @@ export function DzikirShareModalsView(): JSX.Element {
             </button>
           </div>
 
-          <div class="dzikir-share-stage" aria-live="polite">
+          <div class="dzikir-share-stage" data-format={share.format} aria-live="polite">
             {share.rendering && <div class="dzikir-share-state">{t('share_card_loading')}</div>}
             {!share.rendering && share.error && (
               <div class="dzikir-share-state" role="alert">
@@ -70,7 +79,7 @@ export function DzikirShareModalsView(): JSX.Element {
               <img
                 src={share.previewUrl}
                 width={1080}
-                height={1350}
+                height={share.format === 'story' ? 1920 : 1350}
                 alt={t('share_card_alt', { title: share.title, scope })}
                 class="dzikir-share-preview-img"
               />

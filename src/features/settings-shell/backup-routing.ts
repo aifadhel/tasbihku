@@ -79,6 +79,14 @@ export function handleHashRouting(): void {
     setTimeout(() => dispatch('dzikir:handle-deeplink', { token }).catch(() => {}), 150);
   };
 
+  if (hash === '#share-target=1') {
+    switchAppMode('tasbih', false);
+    if (typeof history !== 'undefined') history.replaceState({ pageId: 'page-menu' }, '', '#page-menu');
+    showPage('page-menu', false);
+    void dispatch('dzikir:handle-share-target').catch(() => {});
+    return;
+  }
+
   const hashToken = hash?.startsWith('#d=') ? hash.slice(3) : hash?.startsWith('#dzikir=') ? hash.slice(8) : null;
   if (hashToken) {
     routeDeepLink(hashToken);

@@ -1,8 +1,9 @@
 import type { JSX } from 'preact';
 import { t } from '../../shared/i18n.js';
-import type { ShareModalState } from './dzikir-custom.store.js';
 import * as shareLogic from './dzikir-share.logic.js';
-import { copyShareCaption, sendFullDhikr, shareAllCardPages } from './dzikir-share-actions.js';
+import type { ShareModalState } from './dzikir-share.store.js';
+import { canCopyCardImage, copyCardImage, copyShareCaption, sendFullDhikr } from './dzikir-share-actions.js';
+import { DzikirShareAdvanced, DzikirShareOpts } from './dzikir-share-advanced.ui.js';
 
 const arrowSvg = (id: string): JSX.Element => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -17,8 +18,24 @@ export function DzikirShareControls({
   share: ShareModalState;
   canShareFiles: boolean;
 }): JSX.Element {
+  const busy = share.rendering || share.sharingAll;
+  const canImgCopy = canCopyCardImage();
+  const capped = share.totalPages > 10;
+  const carouselCount = Math.min(share.totalPages, 10);
+  const carouselLabel =
+    share.carouselStatus === 'preparing'
+      ? t('share_all_progress', { done: share.carouselProgress, total: share.carouselTotal })
+      : share.carouselStatus === 'ready'
+        ? t('btn_send_ready_cards', { count: share.preparedFiles?.length ?? carouselCount })
+        : t(capped ? 'btn_prepare_capped_pages' : 'btn_prepare_all_pages', {
+            count: carouselCount,
+            total: share.totalPages
+          });
+
   return (
     <>
+      <DzikirShareOpts share={share} busy={busy} />
+
       {share.totalPages > 1 && (
         <>
           <div class="dzikir-share-pager">
@@ -26,7 +43,7 @@ export function DzikirShareControls({
               type="button"
               class="btn btn-icon"
               aria-label={t('share_prev_page')}
-              disabled={share.pageIndex <= 0 || share.rendering || share.sharingAll}
+              disabled={share.pageIndex <= 0 || busy}
               onClick={() => shareLogic.stepSharePage(-1)}
             >
               {arrowSvg('#icon-32')}
@@ -38,20 +55,19 @@ export function DzikirShareControls({
               type="button"
               class="btn btn-icon"
               aria-label={t('share_next_page')}
-              disabled={share.pageIndex >= share.totalPages - 1 || share.rendering || share.sharingAll}
+              disabled={share.pageIndex >= share.totalPages - 1 || busy}
               onClick={() => shareLogic.stepSharePage(1)}
             >
               {arrowSvg('#icon-33')}
             </button>
           </div>
-
           {share.canQrFitAll && (
             <fieldset class="dzikir-share-scope" aria-label={t('share_qr_scope_label')}>
               <button
                 type="button"
                 class="dzikir-share-scope-btn"
                 aria-pressed={share.qrScope === 'auto'}
-                disabled={share.rendering || share.sharingAll}
+                disabled={busy}
                 onClick={() => shareLogic.setShareQrScope('auto')}
               >
                 {t('share_qr_scope_all')}
@@ -60,7 +76,7 @@ export function DzikirShareControls({
                 type="button"
                 class="dzikir-share-scope-btn"
                 aria-pressed={share.qrScope === 'page'}
-                disabled={share.rendering || share.sharingAll}
+                disabled={busy}
                 onClick={() => shareLogic.setShareQrScope('page')}
               >
                 {t('share_qr_scope_page')}
@@ -78,12 +94,17 @@ export function DzikirShareControls({
           })}
         </p>
       )}
+      {!share.rendering && !share.error && share.truncated && (
+        <p class="dzikir-share-trunc-note" role="status">
+          {t(share.format === 'feed' ? 'share_truncated_story_hint' : 'share_truncated_note')}
+        </p>
+      )}
 
       <div class="dzikir-share-actions">
         <button
           type="button"
           class="btn btn-filled"
-          disabled={!share.cardBlob || share.rendering || share.sharingAll}
+          disabled={!share.cardBlob || busy}
           onClick={() => void shareLogic.shareCardImage()}
         >
           {t(canShareFiles ? 'btn_share_image' : 'btn_download_png')}
@@ -102,75 +123,46 @@ export function DzikirShareControls({
         <button
           type="button"
           class="btn btn-tonal"
-          disabled={share.itemId === null || share.rendering || share.sharingAll}
+          disabled={share.itemId === null || busy}
           onClick={() => void copyShareCaption()}
         >
           {t('btn_copy_caption')}
         </button>
-        {share.totalPages > 1 && canShareFiles && (
+        {canImgCopy && (
           <button
             type="button"
             class="btn btn-tonal"
-            disabled={share.rendering || share.sharingAll}
-            onClick={() => void shareAllCardPages()}
+            disabled={!share.cardBlob || busy}
+            onClick={() => void copyCardImage()}
           >
-            {share.sharingAll ? t('share_all_rendering') : t('btn_share_all_pages', { total: share.totalPages })}
+            {t('btn_copy_image')}
+          </button>
+        )}
+        {share.totalPages > 1 && canShareFiles && (
+          <button
+            type="button"
+            class={`btn ${share.carouselStatus === 'ready' ? 'btn-filled' : 'btn-tonal'}`}
+            disabled={share.rendering || share.carouselStatus === 'preparing'}
+            onClick={() => shareLogic.triggerCarouselAction()}
+          >
+            {carouselLabel}
           </button>
         )}
       </div>
 
-      <details class="dzikir-share-advanced">
-        <summary>{t('share_advanced_toggle')}</summary>
-        <div class="dzikir-share-adv-body">
-          {canShareFiles && (
-            <button
-              type="button"
-              class="btn btn-tonal dzikir-share-adv-dl"
-              disabled={!share.cardBlob || share.rendering || share.sharingAll}
-              onClick={() => shareLogic.downloadShareCardPng()}
-            >
-              {t('btn_download_png')}
-            </button>
-          )}
-          <label class="dzikir-share-field-label" for="share-link-input">
-            {t('share_link_label')}
-          </label>
-          <div class="dzikir-share-link-row">
-            <input
-              id="share-link-input"
-              type="text"
-              readOnly
-              value={share.url}
-              onClick={(e) => e.currentTarget.select()}
-            />
-            <button
-              type="button"
-              class="btn btn-tonal dzikir-share-copy-btn"
-              onClick={() => void shareLogic.copyShareLink()}
-            >
-              {t('btn_copy_link')}
-            </button>
-          </div>
-          <label class="dzikir-share-field-label" for="share-code-input">
-            {t('share_code_label')}
-          </label>
-          <textarea
-            id="share-code-input"
-            class="dzikir-share-code-area"
-            readOnly
-            rows={2}
-            value={share.code}
-            onClick={(e) => e.currentTarget.select()}
-          />
-          <button
-            type="button"
-            class="btn btn-text dzikir-share-text-btn"
-            onClick={() => void shareLogic.copyShareCode()}
-          >
-            {t('btn_copy_code')}
-          </button>
-        </div>
-      </details>
+      {share.totalPages > 1 &&
+        canShareFiles &&
+        (share.carouselStatus === 'ready' || share.carouselStatus === 'preparing' || capped) && (
+          <p class="dzikir-share-trunc-note" aria-live="polite" role="status">
+            {share.carouselStatus === 'ready'
+              ? t('share_all_ready_note', { count: share.preparedFiles?.length ?? carouselCount })
+              : share.carouselStatus === 'preparing'
+                ? t('share_all_progress', { done: share.carouselProgress, total: share.carouselTotal })
+                : t('share_all_capped_note', { total: share.totalPages })}
+          </p>
+        )}
+
+      <DzikirShareAdvanced share={share} canShareFiles={canShareFiles} busy={busy} />
     </>
   );
 }

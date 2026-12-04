@@ -2,17 +2,20 @@ import { ports } from '../../app/ports.js';
 import { registerModalClose, registerModalOpen } from '../../app/slots.js';
 import { getLocalizedText, t } from '../../shared/i18n.js';
 import { state } from '../../shared/store.js';
-import { shareModalState } from './dzikir-custom.store.js';
+import type { CardFormat, CardTheme } from './dzikir-card-presets.js';
+import { INITIAL_SHARE_MODAL, patchShareState, shareModalState } from './dzikir-share.store.js';
+import { buildPngFilename, cardImportLabel, copyShareText, renderPageCardBlob } from './dzikir-share-actions.js';
 import {
-  buildPngFilename,
-  cardImportLabel,
-  copyShareText,
-  getShareBaseUrl,
-  renderPageCardBlob
-} from './dzikir-share-actions.js';
-import { type QrScopePreference, selectQrShareTarget } from './dzikir-share-compact.js';
+  clearShareSessionCaches,
+  getCachedShareBlob,
+  makeShareCacheKey,
+  resolveSessionQrTarget,
+  setCachedShareBlob,
+  triggerCarouselAction
+} from './dzikir-share-carousel.js';
+import type { QrScopePreference } from './dzikir-share-compact.js';
 
-export { cardImportLabel };
+export { cardImportLabel, triggerCarouselAction };
 
 let renderSeq = 0;
 
@@ -20,100 +23,119 @@ function revokeUrl(url: string): void {
   if (url && typeof URL !== 'undefined' && typeof URL.revokeObjectURL === 'function') URL.revokeObjectURL(url);
 }
 
-async function renderShareCardForPage(
-  id: string | number,
-  requestedPage: number,
-  qrScope = shareModalState.value.qrScope
-): Promise<void> {
+interface RenderOpts {
+  qrScope: QrScopePreference;
+  format: CardFormat;
+  theme: CardTheme;
+  showLatin: boolean;
+}
+
+async function renderShareCardForPage(id: string | number, requestedPage: number, opts?: RenderOpts): Promise<void> {
   const seq = ++renderSeq;
   const item = state.customList.find((i) => String(i.id) === String(id));
   if (!item) return;
+  const cur = shareModalState.value;
+  const o: RenderOpts = opts ?? {
+    qrScope: cur.qrScope,
+    format: cur.format,
+    theme: cur.theme,
+    showLatin: cur.showLatin
+  };
   const pages = item.pages || [];
   const pageIndex = Math.max(0, Math.min(requestedPage, Math.max(0, pages.length - 1)));
   const lang = state.language === 'en' ? 'en' : 'id';
+  const hasLatin = Boolean(pages[pageIndex]?.latin && String(pages[pageIndex].latin).trim());
+  const effectiveLatin = hasLatin && o.showLatin;
 
-  shareModalState.value = { ...shareModalState.value, pageIndex, qrScope, rendering: true, error: '' };
+  patchShareState({ pageIndex, ...o, hasLatin, rendering: true, error: '' });
   try {
-    const target = await selectQrShareTarget(item, pageIndex, getShareBaseUrl(), qrScope);
+    const target = await resolveSessionQrTarget(item, id, pageIndex, o.qrScope);
     if (seq !== renderSeq || !shareModalState.value.open) return;
     const totalPages = Math.max(1, pages.length);
     const qrMode = totalPages === 1 && target.qrMode === 'page' ? 'full' : target.qrMode;
-    shareModalState.value = {
-      ...shareModalState.value,
-      url: target.fullUrl,
-      code: target.fullToken,
-      qrMode,
-      canQrFitAll: target.canQrFitAll
-    };
+    patchShareState({ url: target.fullUrl, code: target.fullToken, qrMode, canQrFitAll: target.canQrFitAll });
 
-    const rendered = await renderPageCardBlob(item, pageIndex, qrScope, lang, target);
-    if (seq !== renderSeq || !shareModalState.value.open) return;
+    const key = makeShareCacheKey(pageIndex, o.qrScope, o.format, o.theme, effectiveLatin);
+    const cached = getCachedShareBlob(key);
+    let blob: Blob;
+    let truncated: boolean;
+    if (cached) {
+      blob = cached.blob;
+      truncated = cached.truncated;
+    } else {
+      const rendered = await renderPageCardBlob(item, pageIndex, o.qrScope, lang, {
+        format: o.format,
+        theme: o.theme,
+        showLatin: effectiveLatin,
+        precomputedTarget: target
+      });
+      if (seq !== renderSeq || !shareModalState.value.open) return;
+      blob = rendered.blob;
+      truncated = rendered.truncated;
+      setCachedShareBlob(key, blob, truncated);
+    }
 
     revokeUrl(shareModalState.value.previewUrl);
     const previewUrl =
-      typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function' ? URL.createObjectURL(rendered.blob) : '';
-    shareModalState.value = {
-      ...shareModalState.value,
-      rendering: false,
-      error: '',
-      previewUrl,
-      cardBlob: rendered.blob
-    };
+      typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function' ? URL.createObjectURL(blob) : '';
+    patchShareState({ rendering: false, error: '', truncated, previewUrl, cardBlob: blob });
   } catch (err) {
     console.error('Failed to render share card:', err);
     if (seq !== renderSeq || !shareModalState.value.open) return;
-    shareModalState.value = {
-      ...shareModalState.value,
-      rendering: false,
-      error: t('share_card_error'),
-      cardBlob: null
-    };
+    patchShareState({ rendering: false, error: t('share_card_error'), cardBlob: null });
   }
 }
 
-export async function shareCustomDzikir(id: string | number): Promise<void> {
+export async function shareCustomDzikir(id: string | number, initialPageIndex = 0): Promise<void> {
   const item = state.customList.find((i) => String(i.id) === String(id));
   if (!item) return;
+  const pages = item.pages || [];
+  const safePage = Math.max(0, Math.min(initialPageIndex, Math.max(0, pages.length - 1)));
   const title = getLocalizedText(item.name, state.language || 'id');
   revokeUrl(shareModalState.value.previewUrl);
+  clearShareSessionCaches();
   shareModalState.value = {
+    ...INITIAL_SHARE_MODAL,
     open: true,
     itemId: id,
     title,
-    url: '',
-    code: '',
-    pageIndex: 0,
-    totalPages: (item.pages || []).length,
-    rendering: true,
-    sharingAll: false,
-    error: '',
-    previewUrl: '',
-    cardBlob: null,
-    qrMode: 'full',
-    qrScope: 'auto',
-    canQrFitAll: true
+    pageIndex: safePage,
+    totalPages: pages.length,
+    hasLatin: Boolean(pages[safePage]?.latin && String(pages[safePage].latin).trim()),
+    rendering: true
   };
   registerModalOpen('share-dzikir-modal', closeShareDzikirModal);
-  await renderShareCardForPage(id, 0, 'auto');
+  await renderShareCardForPage(id, safePage);
 }
 
 export function stepSharePage(delta: number): void {
   const s = shareModalState.value;
   if (!s.open || s.itemId === null || s.totalPages <= 1) return;
   const next = Math.max(0, Math.min(s.totalPages - 1, s.pageIndex + delta));
-  if (next !== s.pageIndex) void renderShareCardForPage(s.itemId, next, s.qrScope);
+  if (next !== s.pageIndex) void renderShareCardForPage(s.itemId, next);
 }
 
-export function setShareQrScope(scope: QrScopePreference): void {
+function updateCardOption(patch: Partial<RenderOpts>): void {
   const s = shareModalState.value;
-  if (!s.open || s.itemId === null || s.qrScope === scope) return;
-  void renderShareCardForPage(s.itemId, s.pageIndex, scope);
+  if (!s.open || s.itemId === null) return;
+  const next: RenderOpts = {
+    qrScope: patch.qrScope ?? s.qrScope,
+    format: patch.format ?? s.format,
+    theme: patch.theme ?? s.theme,
+    showLatin: patch.showLatin ?? s.showLatin
+  };
+  shareModalState.value = { ...s, carouselStatus: 'idle', preparedFiles: null };
+  void renderShareCardForPage(s.itemId, s.pageIndex, next);
 }
 
-export function retryShareCardRender(): void {
+export const setShareQrScope = (qrScope: QrScopePreference): void => updateCardOption({ qrScope });
+export const setShareCardFormat = (format: CardFormat): void => updateCardOption({ format });
+export const setShareCardTheme = (theme: CardTheme): void => updateCardOption({ theme });
+export const toggleShareLatin = (): void => updateCardOption({ showLatin: !shareModalState.value.showLatin });
+export const retryShareCardRender = (): void => {
   const s = shareModalState.value;
-  if (s.open && s.itemId !== null) void renderShareCardForPage(s.itemId, s.pageIndex, s.qrScope);
-}
+  if (s.open && s.itemId !== null) void renderShareCardForPage(s.itemId, s.pageIndex);
+};
 
 export function downloadShareCardPng(): void {
   const s = shareModalState.value;
@@ -121,7 +143,7 @@ export function downloadShareCardPng(): void {
   const href = URL.createObjectURL(s.cardBlob);
   const a = document.createElement('a');
   a.href = href;
-  a.download = buildPngFilename(s.title);
+  a.download = buildPngFilename(s.title, s.totalPages > 1 ? `p${s.pageIndex + 1}` : '');
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -130,9 +152,8 @@ export function downloadShareCardPng(): void {
 }
 
 export function canShareCardFiles(): boolean {
-  if (typeof navigator === 'undefined' || typeof navigator.share !== 'function' || typeof File !== 'function') {
+  if (typeof navigator === 'undefined' || typeof navigator.share !== 'function' || typeof File !== 'function')
     return false;
-  }
   if (typeof navigator.canShare !== 'function') return true;
   try {
     return navigator.canShare({ files: [new File(['x'], 'card.png', { type: 'image/png' })] });
@@ -140,12 +161,12 @@ export function canShareCardFiles(): boolean {
     return false;
   }
 }
-
 export async function shareCardImage(): Promise<void> {
   const s = shareModalState.value;
   if (!s.cardBlob) return;
   if (typeof navigator !== 'undefined' && typeof navigator.share === 'function' && typeof File === 'function') {
-    const file = new File([s.cardBlob], buildPngFilename(s.title), { type: 'image/png' });
+    const suffix = s.totalPages > 1 ? `p${s.pageIndex + 1}` : '';
+    const file = new File([s.cardBlob], buildPngFilename(s.title, suffix), { type: 'image/png' });
     if (typeof navigator.canShare !== 'function' || navigator.canShare({ files: [file] })) {
       try {
         await navigator.share({ title: `TasbihKu: ${s.title}`, text: s.title, files: [file] });
@@ -161,19 +182,12 @@ export async function shareCardImage(): Promise<void> {
 export function closeShareDzikirModal(fromPopstate = false): void {
   renderSeq++;
   revokeUrl(shareModalState.value.previewUrl);
-  shareModalState.value = {
-    ...shareModalState.value,
-    open: false,
-    rendering: false,
-    sharingAll: false,
-    previewUrl: '',
-    cardBlob: null
-  };
+  clearShareSessionCaches();
+  shareModalState.value = { ...INITIAL_SHARE_MODAL };
   registerModalClose('share-dzikir-modal', fromPopstate);
 }
 
 export const copyShareLink = (): Promise<void> =>
   copyShareText(shareModalState.value.url, 'share-link-input', 'toast_share_link_copied');
-
 export const copyShareCode = (): Promise<void> =>
   copyShareText(shareModalState.value.code, 'share-code-input', 'toast_share_code_copied');

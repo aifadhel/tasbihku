@@ -1,45 +1,10 @@
-export const CARD_WIDTH = 1080;
-export const CARD_HEIGHT = 1350;
+import { CARD_FONTS, CARD_PALETTE } from './dzikir-card-presets.js';
 
-export const CARD_PALETTE = {
-  bg: '#0e1b15',
-  panel: '#12211a',
-  footerBg: '#0c1812',
-  badgeBg: '#182b22',
-  arabic: '#dcc48c',
-  translation: '#c5cfc8',
-  reference: '#9ca8a1',
-  textPrimary: '#e1e3df',
-  textSecondary: '#c5cfc8',
-  gold: '#dcc48c',
-  emerald: '#8cd6b5',
-  qrDark: '#0e1b15',
-  qrLight: '#f4efe2',
-  hairline: 'rgba(220, 196, 140, 0.30)',
-  innerHairline: 'rgba(140, 214, 181, 0.16)',
-  surfaceBorder: 'rgba(140, 214, 181, 0.24)'
-} as const;
-
-export const CARD_FONTS = {
-  arabic: '"Amiri Quran", "Amiri", "Traditional Arabic", serif',
-  sans: '"Google Sans Flex Variable", "Google Sans Flex", system-ui, sans-serif'
-} as const;
-
-export function drawRoundedBox(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  r: number
-): void {
-  ctx.beginPath();
-  if (typeof ctx.roundRect === 'function') ctx.roundRect(x, y, w, h, r);
-  else ctx.rect(x, y, w, h);
-}
+export { CARD_PALETTE };
 
 export interface CardLayoutInput {
   arabic: string;
+  latin?: string;
   translation: string;
   reference: string;
 }
@@ -53,6 +18,7 @@ export interface ComputedCardBlock {
 
 export interface ComputedCardTypography {
   arabic: ComputedCardBlock | null;
+  latin: ComputedCardBlock | null;
   translation: ComputedCardBlock | null;
   reference: ComputedCardBlock | null;
   totalHeight: number;
@@ -142,23 +108,29 @@ function clampLines(block: ComputedCardBlock, maxLines: number): { block: Comput
 }
 
 function buildBlock(
-  text: string,
+  text: string | undefined,
   size: number,
   fontPrefix: string,
   family: string,
   mult: number,
   m: TextMeasureFn
 ): ComputedCardBlock | null {
-  const clean = text.trim();
+  const clean = (text ?? '').trim();
   if (!clean) return null;
   const fontSpec = `${fontPrefix} ${size}px ${family}`;
   const lines = wrapBalancedLines(clean, BODY_CONTENT_WIDTH, m, fontSpec);
   return lines.length > 0 ? { lines, fontSize: size, lineHeight: Math.round(size * mult), fontSpec } : null;
 }
 
-function stackHeight(ar: ComputedCardBlock | null, tr: ComputedCardBlock | null, rf: ComputedCardBlock | null): number {
+function stackHeight(
+  ar: ComputedCardBlock | null,
+  la: ComputedCardBlock | null,
+  tr: ComputedCardBlock | null,
+  rf: ComputedCardBlock | null
+): number {
   let h = ar ? ar.lines.length * ar.lineHeight : 0;
-  if (tr) h += (h > 0 ? 30 : 0) + tr.lines.length * tr.lineHeight;
+  if (la) h += (h > 0 ? 22 : 0) + la.lines.length * la.lineHeight;
+  if (tr) h += (h > 0 ? (la ? 24 : 30) : 0) + tr.lines.length * tr.lineHeight;
   if (rf) h += (h > 0 ? 38 : 0) + rf.lines.length * rf.lineHeight;
   return h;
 }
@@ -169,14 +141,18 @@ export function computeCardTypography(
   maxHeight = BODY_MAX_HEIGHT
 ): ComputedCardTypography {
   let ar: ComputedCardBlock | null = null;
+  let la: ComputedCardBlock | null = null;
   let tr: ComputedCardBlock | null = null;
   let rf: ComputedCardBlock | null = null;
   for (const [arSize, trSize, rfSize] of SIZE_PRESETS) {
     ar = buildBlock(input.arabic, arSize, '400', CARD_FONTS.arabic, 1.92, measure);
+    la = buildBlock(input.latin, Math.max(18, Math.round(trSize * 0.92)), 'italic 500', CARD_FONTS.sans, 1.46, measure);
     tr = buildBlock(input.translation, trSize, 'italic 500', CARD_FONTS.sans, 1.52, measure);
     rf = buildBlock(input.reference, rfSize, '500', CARD_FONTS.sans, 1.42, measure);
-    const totalHeight = stackHeight(ar, tr, rf);
-    if (totalHeight <= maxHeight) return { arabic: ar, translation: tr, reference: rf, totalHeight, truncated: false };
+    const totalHeight = stackHeight(ar, la, tr, rf);
+    if (totalHeight <= maxHeight) {
+      return { arabic: ar, latin: la, translation: tr, reference: rf, totalHeight, truncated: false };
+    }
   }
 
   let truncated = false;
@@ -187,11 +163,19 @@ export function computeCardTypography(
     return res.block;
   };
   rf = trim(rf, 2);
-  const avail = maxHeight - (rf ? rf.lines.length * rf.lineHeight + 38 : 0) - (ar && tr ? 30 : 0);
-  if (ar) ar = trim(ar, Math.max(2, Math.floor((avail * (tr ? 0.58 : 1)) / ar.lineHeight)));
+  const gapLa = ar && la ? 22 : 0;
+  const gapTr = tr && (ar || la) ? (la ? 24 : 30) : 0;
+  const avail = maxHeight - (rf ? rf.lines.length * rf.lineHeight + 38 : 0) - gapLa - gapTr;
+  const arShare = la && tr ? 0.5 : tr || la ? 0.58 : 1;
+  if (ar) ar = trim(ar, Math.max(2, Math.floor((avail * arShare) / ar.lineHeight)));
+  if (la) {
+    const laAvail = Math.max(la.lineHeight, avail - (ar ? ar.lines.length * ar.lineHeight : 0));
+    la = trim(la, Math.max(1, Math.floor((laAvail * (tr ? 0.45 : 1)) / la.lineHeight)));
+  }
   if (tr) {
-    const rem = Math.max(tr.lineHeight, avail - (ar ? ar.lines.length * ar.lineHeight : 0));
+    const used = (ar ? ar.lines.length * ar.lineHeight : 0) + (la ? la.lines.length * la.lineHeight : 0);
+    const rem = Math.max(tr.lineHeight, avail - used);
     tr = trim(tr, Math.max(1, Math.floor(rem / tr.lineHeight)));
   }
-  return { arabic: ar, translation: tr, reference: rf, totalHeight: stackHeight(ar, tr, rf), truncated };
+  return { arabic: ar, latin: la, translation: tr, reference: rf, totalHeight: stackHeight(ar, la, tr, rf), truncated };
 }

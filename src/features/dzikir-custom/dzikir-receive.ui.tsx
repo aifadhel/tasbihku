@@ -1,14 +1,17 @@
 import './dzikir-modals.css';
-import './dzikir-share.css';
+import './dzikir-receive.css';
 
 import type { JSX } from 'preact';
 import { useEffect, useRef } from 'preact/hooks';
-import { t } from '../../shared/i18n.js';
+import { registerTranslations, t } from '../../shared/i18n.js';
 import { stateSignals } from '../../shared/store.js';
-import { type ReceiveInputTab, receiveModalState } from './dzikir-custom.store.js';
+import receiveI18n from './dzikir-receive.i18n.json';
 import * as recvLogic from './dzikir-receive.logic.js';
 import { DzikirReceivePreviewView } from './dzikir-receive-preview.ui.js';
 import { DzikirReceiveScannerPanel } from './dzikir-receive-scanner.ui.js';
+import { type ReceiveInputTab, receiveModalState } from './dzikir-share.store.js';
+
+registerTranslations(receiveI18n);
 
 const CLOSE_PATH =
   'M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z';
@@ -18,9 +21,20 @@ export function DzikirReceiveModalView(): JSX.Element {
   const lang = stateSignals.language.value === 'en' ? 'en' : 'id';
   const recv = receiveModalState.value;
   const recvInputRef = useRef<HTMLTextAreaElement | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const lastFocusRef = useRef<HTMLElement | null>(null);
+  const wasOpenRef = useRef(false);
 
   useEffect(() => {
-    if (recv.open && recv.view === 'input' && recv.activeTab === 'link') recvInputRef.current?.focus();
+    if (recv.open && !wasOpenRef.current) {
+      lastFocusRef.current = typeof document !== 'undefined' ? (document.activeElement as HTMLElement | null) : null;
+      if (recv.view === 'input' && recv.activeTab === 'link') recvInputRef.current?.focus?.();
+      else closeBtnRef.current?.focus?.();
+    } else if (!recv.open && wasOpenRef.current) {
+      lastFocusRef.current?.focus?.({ preventScroll: true });
+      lastFocusRef.current = null;
+    }
+    wasOpenRef.current = recv.open;
   }, [recv.open, recv.view, recv.activeTab]);
 
   const handleTabKeyDown = (e: KeyboardEvent, idx: number): void => {
@@ -52,6 +66,7 @@ export function DzikirReceiveModalView(): JSX.Element {
             {t('receive_dzikir_title')}
           </h3>
           <button
+            ref={closeBtnRef}
             type="button"
             class="btn btn-icon dzikir-modal-close"
             aria-label={t('btn_close')}
