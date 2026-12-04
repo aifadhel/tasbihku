@@ -51,45 +51,72 @@ function drawTasbihMark(ctx: CanvasRenderingContext2D, x: number, y: number, siz
 export function drawCardFooter(ctx: CanvasRenderingContext2D, params: RenderDzikirCardParams): number {
   const left = 96;
   const right = CARD_WIDTH - left;
-  const bottom = CARD_HEIGHT - 80;
+  const footerBottom = CARD_HEIGHT - 86;
   let labelRight = right;
-  let dividerY = 1034;
-  ctx.save();
+  let qrLayout: { matrix: boolean[][]; cell: number; x: number; y: number; side: number; pad: number } | null = null;
+
   if (params.qrUrl) {
     const matrix = encodeQR(params.qrUrl, 'raw', { ecc: params.qrEcc, border: 4 });
-    // Integer module sizes keep the exported pixels sharp. The matrix includes the quiet zone.
-    const cell = Math.min(7, Math.floor(432 / matrix.length));
+    // Integer module sizes keep exported pixels sharp; the matrix includes its 4-module quiet zone.
+    const cell = Math.min(7, Math.floor(424 / matrix.length));
     const side = matrix.length * cell;
-    const x = right - side;
-    const y = bottom - side;
+    const pad = 8;
+    const plateSide = side + pad * 2;
+    const x = right - plateSide;
+    const y = footerBottom - plateSide;
+    qrLayout = { matrix, cell, x, y, side: plateSide, pad };
+    labelRight = x - 36;
+  }
+
+  const bandTop = qrLayout ? qrLayout.y - 26 : 1076;
+  ctx.save();
+  ctx.save();
+  drawRoundedBox(ctx, 54, 54, CARD_WIDTH - 108, CARD_HEIGHT - 108, 22);
+  ctx.clip();
+  ctx.fillStyle = CARD_PALETTE.footerBg;
+  ctx.fillRect(54, bandTop, CARD_WIDTH - 108, CARD_HEIGHT - 54 - bandTop);
+  ctx.restore();
+
+  ctx.strokeStyle = CARD_PALETTE.hairline;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(54, bandTop);
+  ctx.lineTo(CARD_WIDTH - 54, bandTop);
+  ctx.stroke();
+
+  if (qrLayout) {
+    const { matrix, cell, x, y, side, pad } = qrLayout;
     ctx.fillStyle = CARD_PALETTE.qrLight;
-    ctx.fillRect(x, y, side, side);
+    drawRoundedBox(ctx, x, y, side, side, 18);
+    ctx.fill();
+    ctx.strokeStyle = CARD_PALETTE.hairline;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
     ctx.fillStyle = CARD_PALETTE.qrDark;
     matrix.forEach((row, r) => {
       row.forEach((dark, c) => {
-        if (dark) ctx.fillRect(x + c * cell, y + r * cell, cell, cell);
+        if (dark) ctx.fillRect(x + pad + c * cell, y + pad + r * cell, cell, cell);
       });
     });
-    labelRight = x - 40;
-    dividerY = y - 24;
   }
 
-  const font = `600 32px ${CARD_FONTS.sans}`;
+  const font = `600 30px ${CARD_FONTS.sans}`;
   ctx.font = font;
   const lines = wrapTextLines(params.importLabel, labelRight - left, (_, text) => ctx.measureText(text).width, font);
-  const top = Math.round((dividerY + bottom - 72 - lines.length * 42) / 2);
-  drawTasbihMark(ctx, left, top, 56);
+  const stackH = 68 + lines.length * 40;
+  const top = Math.round((bandTop + footerBottom - stackH) / 2) + 4;
+  drawTasbihMark(ctx, left, top, 54);
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
   ctx.fillStyle = CARD_PALETTE.textPrimary;
-  ctx.font = `700 30px ${CARD_FONTS.sans}`;
-  ctx.fillText(params.brandTitle, left + 70, top + 28);
+  ctx.font = `700 29px ${CARD_FONTS.sans}`;
+  ctx.fillText(params.brandTitle, left + 68, top + 27);
   ctx.font = font;
   ctx.fillStyle = CARD_PALETTE.textSecondary;
   ctx.textBaseline = 'top';
   lines.forEach((line, i) => {
-    ctx.fillText(line, left, top + 72 + i * 42);
+    ctx.fillText(line, left, top + 68 + i * 40);
   });
   ctx.restore();
-  return dividerY;
+  return bandTop;
 }

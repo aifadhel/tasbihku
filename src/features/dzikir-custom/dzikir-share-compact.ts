@@ -12,6 +12,7 @@ type CompactPayload = [string, CompactPage[]];
 
 export type QrShareMode = 'full' | 'page' | 'none';
 export type QrEccLevel = 'medium' | 'low';
+export type QrScopePreference = 'auto' | 'page';
 
 export interface QrShareTarget {
   fullToken: string;
@@ -19,6 +20,7 @@ export interface QrShareTarget {
   qrUrl: string | null;
   qrMode: QrShareMode;
   ecc: QrEccLevel;
+  canQrFitAll: boolean;
 }
 
 function bytesToBase64Url(bytes: Uint8Array): string {
@@ -166,16 +168,24 @@ export async function decodeAnyDzikirPayload(token: string): Promise<Record<stri
 export async function selectQrShareTarget(
   item: EncodableDzikir,
   pageIndex: number,
-  baseUrl: string
+  baseUrl: string,
+  preferredScope: QrScopePreference = 'auto'
 ): Promise<QrShareTarget> {
   const fullToken = await encodeCompactDzikirPayload(item);
   const fullUrl = `${baseUrl}#d=${fullToken}`;
-  if (fullUrl.length <= FULL_QR_MAX_CHARS) return { fullToken, fullUrl, qrUrl: fullUrl, qrMode: 'full', ecc: 'medium' };
   const pages = item.pages || [];
+  const canQrFitAll = fullUrl.length <= FULL_QR_MAX_CHARS;
+  if ((preferredScope === 'auto' || pages.length <= 1) && canQrFitAll) {
+    return { fullToken, fullUrl, qrUrl: fullUrl, qrMode: 'full', ecc: 'medium', canQrFitAll };
+  }
   const featured = pages[pageIndex] ?? pages[0];
-  if (!featured) return { fullToken, fullUrl, qrUrl: null, qrMode: 'none', ecc: 'medium' };
+  if (!featured) return { fullToken, fullUrl, qrUrl: null, qrMode: 'none', ecc: 'medium', canQrFitAll };
   const pageUrl = `${baseUrl}#d=${await encodeCompactDzikirPayload({ name: item.name, pages: [featured] })}`;
-  if (pageUrl.length <= FULL_QR_MAX_CHARS) return { fullToken, fullUrl, qrUrl: pageUrl, qrMode: 'page', ecc: 'medium' };
-  if (pageUrl.length <= LOW_ECC_QR_MAX_CHARS) return { fullToken, fullUrl, qrUrl: pageUrl, qrMode: 'page', ecc: 'low' };
-  return { fullToken, fullUrl, qrUrl: null, qrMode: 'none', ecc: 'medium' };
+  if (pageUrl.length <= FULL_QR_MAX_CHARS) {
+    return { fullToken, fullUrl, qrUrl: pageUrl, qrMode: 'page', ecc: 'medium', canQrFitAll };
+  }
+  if (pageUrl.length <= LOW_ECC_QR_MAX_CHARS) {
+    return { fullToken, fullUrl, qrUrl: pageUrl, qrMode: 'page', ecc: 'low', canQrFitAll };
+  }
+  return { fullToken, fullUrl, qrUrl: null, qrMode: 'none', ecc: 'medium', canQrFitAll };
 }

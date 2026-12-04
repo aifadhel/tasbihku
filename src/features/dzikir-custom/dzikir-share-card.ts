@@ -36,9 +36,10 @@ async function awaitCardFonts(): Promise<void> {
   if (typeof document === 'undefined' || !('fonts' in document)) return;
   const timeout = new Promise<void>((resolve) => setTimeout(resolve, 2000));
   const loaders = Promise.allSettled([
-    document.fonts.load('700 64px "Amiri"'),
-    document.fonts.load('400 64px "Amiri Quran"'),
-    document.fonts.load('600 28px "Google Sans Flex"'),
+    document.fonts.load('400 72px "Amiri Quran"'),
+    document.fonts.load('400 72px "Amiri"'),
+    document.fonts.load('italic 500 32px "Google Sans Flex"'),
+    document.fonts.load('700 30px "Google Sans Flex"'),
     document.fonts.ready
   ]).then(() => {});
   await Promise.race([loaders, timeout]);
@@ -66,12 +67,52 @@ function drawBlock(
   return curY;
 }
 
-function drawLine(ctx: CanvasRenderingContext2D, x1: number, y: number, x2: number): void {
+function drawGoldDiamond(ctx: CanvasRenderingContext2D, cx: number, cy: number, r: number): void {
+  ctx.beginPath();
+  ctx.moveTo(cx, cy - r);
+  ctx.lineTo(cx + r, cy);
+  ctx.lineTo(cx, cy + r);
+  ctx.lineTo(cx - r, cy);
+  ctx.closePath();
+  ctx.fill();
+}
+
+function drawOrnamentDivider(ctx: CanvasRenderingContext2D, x1: number, y: number, x2: number, r = 5): void {
+  const cx = (x1 + x2) / 2;
+  const gap = r + 10;
+  ctx.save();
   ctx.strokeStyle = CARD_PALETTE.hairline;
+  ctx.lineWidth = 1.5;
   ctx.beginPath();
   ctx.moveTo(x1, y);
+  ctx.lineTo(cx - gap, y);
+  ctx.moveTo(cx + gap, y);
   ctx.lineTo(x2, y);
   ctx.stroke();
+  ctx.fillStyle = CARD_PALETTE.gold;
+  drawGoldDiamond(ctx, cx, y, r);
+  ctx.restore();
+}
+
+function drawCornerOrnaments(ctx: CanvasRenderingContext2D): void {
+  ctx.save();
+  ctx.strokeStyle = CARD_PALETTE.hairline;
+  ctx.fillStyle = CARD_PALETTE.gold;
+  ctx.lineWidth = 2;
+  for (const [cx, cy, dx, dy] of [
+    [72, 72, 1, 1],
+    [CARD_WIDTH - 72, 72, -1, 1],
+    [72, CARD_HEIGHT - 72, 1, -1],
+    [CARD_WIDTH - 72, CARD_HEIGHT - 72, -1, -1]
+  ] as const) {
+    ctx.beginPath();
+    ctx.moveTo(cx, cy + dy * 18);
+    ctx.lineTo(cx, cy);
+    ctx.lineTo(cx + dx * 18, cy);
+    ctx.stroke();
+    drawGoldDiamond(ctx, cx, cy, 3.5);
+  }
+  ctx.restore();
 }
 
 function fitHeaderTitle(ctx: CanvasRenderingContext2D, raw: string, maxWidth: number): string {
@@ -89,14 +130,19 @@ export async function renderDzikirShareCard(params: RenderDzikirCardParams): Pro
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas 2D context unavailable');
 
-  const grad = ctx.createRadialGradient(CARD_WIDTH / 2, 460, 80, CARD_WIDTH / 2, 675, 860);
-  grad.addColorStop(0, CARD_PALETTE.cardSurface);
-  grad.addColorStop(1, CARD_PALETTE.bgVignette);
-  ctx.fillStyle = grad;
+  // Layered flat Deep Emerald surfaces minimize PNG entropy for compact sharing
+  ctx.fillStyle = CARD_PALETTE.bg;
   ctx.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT);
   ctx.strokeStyle = CARD_PALETTE.hairline;
   ctx.lineWidth = 2;
-  drawRoundedBox(ctx, 48, 48, CARD_WIDTH - 96, CARD_HEIGHT - 96, 28);
+  drawRoundedBox(ctx, 42, 42, CARD_WIDTH - 84, CARD_HEIGHT - 84, 28);
+  ctx.stroke();
+
+  ctx.fillStyle = CARD_PALETTE.panel;
+  drawRoundedBox(ctx, 54, 54, CARD_WIDTH - 108, CARD_HEIGHT - 108, 22);
+  ctx.fill();
+  ctx.strokeStyle = CARD_PALETTE.innerHairline;
+  ctx.lineWidth = 1.5;
   ctx.stroke();
 
   const meta =
@@ -104,26 +150,26 @@ export async function renderDzikirShareCard(params: RenderDzikirCardParams): Pro
   ctx.font = `700 24px ${CARD_FONTS.sans}`;
   const badgeW = Math.ceil(ctx.measureText(meta).width + 36);
   const badgeX = CARD_WIDTH - 96 - badgeW;
-  ctx.fillStyle = CARD_PALETTE.cardSurface;
-  drawRoundedBox(ctx, badgeX, 94, badgeW, 46, 23);
+  ctx.fillStyle = CARD_PALETTE.badgeBg;
+  drawRoundedBox(ctx, badgeX, 91, badgeW, 46, 23);
   ctx.fill();
   ctx.strokeStyle = CARD_PALETTE.surfaceBorder;
   ctx.stroke();
   ctx.fillStyle = CARD_PALETTE.gold;
   ctx.textBaseline = 'middle';
   ctx.textAlign = 'center';
-  ctx.fillText(meta, badgeX + badgeW / 2, 117);
+  ctx.fillText(meta, badgeX + badgeW / 2, 114);
 
-  ctx.font = `700 30px ${CARD_FONTS.sans}`;
+  ctx.font = `700 29px ${CARD_FONTS.sans}`;
   ctx.fillStyle = CARD_PALETTE.emerald;
   ctx.textAlign = 'left';
-  ctx.fillText(fitHeaderTitle(ctx, params.title, badgeX - 120), 96, 117);
-  drawLine(ctx, 96, 174, CARD_WIDTH - 96);
+  ctx.fillText(fitHeaderTitle(ctx, params.title, badgeX - 120), 96, 114);
+  drawOrnamentDivider(ctx, 96, 166, CARD_WIDTH - 96, 5);
 
   const dividerY = drawCardFooter(ctx, params);
-  drawLine(ctx, 96, dividerY, CARD_WIDTH - 96);
-  const bodyTop = 204;
-  const bodyHeight = dividerY - 32 - bodyTop;
+  drawCornerOrnaments(ctx);
+  const bodyTop = 194;
+  const bodyHeight = dividerY - 26 - bodyTop;
   const layout = computeCardTypography(
     { arabic: params.arabic, translation: params.translation, reference: params.reference },
     (fontSpec, text) => {
@@ -133,15 +179,15 @@ export async function renderDzikirShareCard(params: RenderDzikirCardParams): Pro
     bodyHeight
   );
   let y = bodyTop + Math.floor((bodyHeight - layout.totalHeight) / 2);
-  if (layout.arabic) y = drawBlock(ctx, layout.arabic, y, CARD_PALETTE.textPrimary, true);
+  if (layout.arabic) y = drawBlock(ctx, layout.arabic, y, CARD_PALETTE.arabic, true);
   if (layout.translation)
-    y = drawBlock(ctx, layout.translation, y + (layout.arabic ? 30 : 0), CARD_PALETTE.textSecondary, false);
+    y = drawBlock(ctx, layout.translation, y + (layout.arabic ? 30 : 0), CARD_PALETTE.translation, false);
   if (layout.reference) {
     if (layout.arabic || layout.translation) {
-      drawLine(ctx, CARD_WIDTH / 2 - 44, y + 18, CARD_WIDTH / 2 + 44);
+      drawOrnamentDivider(ctx, CARD_WIDTH / 2 - 58, y + 18, CARD_WIDTH / 2 + 58, 4);
       y += 38;
     }
-    drawBlock(ctx, layout.reference, y, CARD_PALETTE.gold, false);
+    drawBlock(ctx, layout.reference, y, CARD_PALETTE.reference, false);
   }
 
   const blob = await new Promise<Blob>((resolve, reject) =>

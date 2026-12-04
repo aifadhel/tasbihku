@@ -155,7 +155,8 @@ describe('dzikir compact v2 codec, QR round-trip, card typography, and Share/Rec
       { arabic: 'سُبْحَانَ اللَّهِ', translation: 'Maha Suci Allah', reference: '' },
       measure
     );
-    expect(shortLayout.arabic?.fontSize).toBe(64);
+    expect(shortLayout.arabic?.fontSize).toBe(72);
+    expect(shortLayout.arabic?.fontSpec).toMatch(/^400 72px /);
     expect(shortLayout.reference).toBeNull();
     expect(shortLayout.truncated).toBe(false);
 

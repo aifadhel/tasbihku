@@ -54,10 +54,13 @@ export interface ShareModalState {
   pageIndex: number;
   totalPages: number;
   rendering: boolean;
+  sharingAll: boolean;
   error: string;
   previewUrl: string;
   cardBlob: Blob | null;
   qrMode: 'full' | 'page' | 'none';
+  qrScope: 'auto' | 'page';
+  canQrFitAll: boolean;
 }
 
 export interface SanitizedSharePage {
@@ -80,9 +83,12 @@ export interface ReceiveModalState {
   view: 'input' | 'preview';
   activeTab: ReceiveInputTab;
   inputText: string;
+  imagePreviewUrl: string;
   busy: boolean;
   error: string;
   pending: SanitizedSharePayload | null;
+  duplicateId: string | number | null;
+  duplicateName: string;
 }
 
 export interface AiModalState {
@@ -105,10 +111,13 @@ const INITIAL_SHARE_MODAL: ShareModalState = {
   pageIndex: 0,
   totalPages: 0,
   rendering: false,
+  sharingAll: false,
   error: '',
   previewUrl: '',
   cardBlob: null,
-  qrMode: 'full'
+  qrMode: 'full',
+  qrScope: 'auto',
+  canQrFitAll: true
 };
 
 const INITIAL_RECEIVE_MODAL: ReceiveModalState = {
@@ -116,9 +125,12 @@ const INITIAL_RECEIVE_MODAL: ReceiveModalState = {
   view: 'input',
   activeTab: 'image',
   inputText: '',
+  imagePreviewUrl: '',
   busy: false,
   error: '',
-  pending: null
+  pending: null,
+  duplicateId: null,
+  duplicateName: ''
 };
 
 export const editorState = signal<EditorStoreValue>({ type: null, id: null, session: null });

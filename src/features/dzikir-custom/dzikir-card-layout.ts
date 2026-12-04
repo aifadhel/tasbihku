@@ -3,16 +3,21 @@ export const CARD_HEIGHT = 1350;
 
 export const CARD_PALETTE = {
   bg: '#0e1b15',
-  bgVignette: '#09110d',
-  cardSurface: '#14201a',
+  panel: '#12211a',
+  footerBg: '#0c1812',
+  badgeBg: '#182b22',
+  arabic: '#dcc48c',
+  translation: '#c5cfc8',
+  reference: '#9ca8a1',
   textPrimary: '#e1e3df',
   textSecondary: '#c5cfc8',
   gold: '#dcc48c',
   emerald: '#8cd6b5',
   qrDark: '#0e1b15',
-  qrLight: '#ffffff',
-  hairline: 'rgba(220, 196, 140, 0.28)',
-  surfaceBorder: 'rgba(140, 214, 181, 0.22)'
+  qrLight: '#f4efe2',
+  hairline: 'rgba(220, 196, 140, 0.30)',
+  innerHairline: 'rgba(140, 214, 181, 0.16)',
+  surfaceBorder: 'rgba(140, 214, 181, 0.24)'
 } as const;
 
 export const CARD_FONTS = {
@@ -55,14 +60,15 @@ export interface ComputedCardTypography {
 }
 
 export type TextMeasureFn = (fontSpec: string, text: string) => number;
-const BODY_CONTENT_WIDTH = 860;
+const BODY_CONTENT_WIDTH = 840;
 const BODY_MAX_HEIGHT = 768;
 const SIZE_PRESETS: readonly [number, number, number][] = [
-  [64, 30, 24],
-  [54, 28, 23],
-  [46, 25, 22],
-  [38, 23, 21],
-  [32, 21, 19]
+  [72, 32, 24],
+  [60, 29, 23],
+  [50, 26, 22],
+  [42, 24, 20],
+  [35, 22, 19],
+  [30, 20, 18]
 ];
 
 export function wrapTextLines(text: string, maxWidth: number, measure: TextMeasureFn, fontSpec: string): string[] {
@@ -97,6 +103,36 @@ export function wrapTextLines(text: string, maxWidth: number, measure: TextMeasu
   return out;
 }
 
+export function wrapBalancedLines(text: string, maxWidth: number, measure: TextMeasureFn, fontSpec: string): string[] {
+  const clean = text.trim();
+  if (!clean) return [];
+  const out: string[] = [];
+  for (const para of clean.split(/\r?\n/)) {
+    const trimmed = para.trim();
+    if (!trimmed) continue;
+    const base = wrapTextLines(trimmed, maxWidth, measure, fontSpec);
+    if (base.length <= 1) {
+      out.push(...base);
+      continue;
+    }
+    let widestWord = 0;
+    for (const w of trimmed.split(/\s+/)) widestWord = Math.max(widestWord, measure(fontSpec, w));
+    let lo = Math.max(Math.floor(maxWidth * 0.52), Math.ceil(widestWord));
+    let hi = maxWidth;
+    let best = base;
+    for (let i = 0; i < 7 && lo <= hi; i++) {
+      const mid = Math.floor((lo + hi) / 2);
+      const trial = wrapTextLines(trimmed, mid, measure, fontSpec);
+      if (trial.length <= base.length) {
+        best = trial;
+        hi = mid - 1;
+      } else lo = mid + 1;
+    }
+    out.push(...best);
+  }
+  return out;
+}
+
 function clampLines(block: ComputedCardBlock, maxLines: number): { block: ComputedCardBlock; clipped: boolean } {
   if (block.lines.length <= maxLines) return { block, clipped: false };
   const lines = block.lines.slice(0, Math.max(1, maxLines));
@@ -108,15 +144,15 @@ function clampLines(block: ComputedCardBlock, maxLines: number): { block: Comput
 function buildBlock(
   text: string,
   size: number,
-  weight: number,
+  fontPrefix: string,
   family: string,
   mult: number,
   m: TextMeasureFn
 ): ComputedCardBlock | null {
   const clean = text.trim();
   if (!clean) return null;
-  const fontSpec = `${weight} ${size}px ${family}`;
-  const lines = wrapTextLines(clean, BODY_CONTENT_WIDTH, m, fontSpec);
+  const fontSpec = `${fontPrefix} ${size}px ${family}`;
+  const lines = wrapBalancedLines(clean, BODY_CONTENT_WIDTH, m, fontSpec);
   return lines.length > 0 ? { lines, fontSize: size, lineHeight: Math.round(size * mult), fontSpec } : null;
 }
 
@@ -136,9 +172,9 @@ export function computeCardTypography(
   let tr: ComputedCardBlock | null = null;
   let rf: ComputedCardBlock | null = null;
   for (const [arSize, trSize, rfSize] of SIZE_PRESETS) {
-    ar = buildBlock(input.arabic, arSize, 700, CARD_FONTS.arabic, 1.88, measure);
-    tr = buildBlock(input.translation, trSize, 400, CARD_FONTS.sans, 1.48, measure);
-    rf = buildBlock(input.reference, rfSize, 600, CARD_FONTS.sans, 1.38, measure);
+    ar = buildBlock(input.arabic, arSize, '400', CARD_FONTS.arabic, 1.92, measure);
+    tr = buildBlock(input.translation, trSize, 'italic 500', CARD_FONTS.sans, 1.52, measure);
+    rf = buildBlock(input.reference, rfSize, '500', CARD_FONTS.sans, 1.42, measure);
     const totalHeight = stackHeight(ar, tr, rf);
     if (totalHeight <= maxHeight) return { arabic: ar, translation: tr, reference: rf, totalHeight, truncated: false };
   }

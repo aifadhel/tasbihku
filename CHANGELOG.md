@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [tasbihku-v1.22.0] - 2026-12-04
+
+- **Highlight:** Elevated the 4:5 Deep Emerald *dhikr* share card to match TasbihKu's *dhikr* player typography and colors while reducing PNG file size by ~6x (~193 KB), streamlined the Share Studio controls, and upgraded QR screenshot decoding, camera ergonomics, and duplicate import handling.
+
+### Visual & Share Card Studio (`Pass 1`)
+- **Enhanced Deep Emerald Manuscript Card (`src/features/dzikir-custom/{dzikir-card-layout.ts,dzikir-share-card.ts,dzikir-card-footer.ts}`):** Replaced full-canvas gradient shading with flat layered Emerald surfaces (`#0e1b15` ground, `#12211a` recessed panel, `#0c1812` footer band) to cut exported PNG size down to ~193 KB while preserving crisp edges across chat compression; added double hairline framing, geometric corner ornaments, gold diamond dividers, a rounded Warm Ivory (`#f4efe2`) QR plate, and balanced orphan-free line wrapping (`wrapBalancedLines`). Matched the app's *dhikr* player styles (`Amiri Quran` 400 in Warm Gold `#dcc48c` for Arabic, `italic 500` Muted Sage `#c5cfc8` for translation, quiet `500` Sage `#9ca8a1` for *dalil*; strictly zero Latin).
+- **Card-First Share Studio & Controls (`src/features/dzikir-custom/{dzikir-share-compact.ts,dzikir-custom.store.ts,dzikir-share-actions.ts,dzikir-share.logic.ts,dzikir-share.ui.tsx,dzikir-share-controls.ui.tsx}`):** Streamlined the modal header to a single compact line so the 4:5 card leads immediately on mobile; added an explicit **All Pages / This Page Only** QR scope toggle whenever a multi-page set fits full QR capacity (`<= 560` chars), added **Copy Caption** (formatted social text omitting Latin), added multi-card **Share All** carousel support (up to 10 PNGs via Web Share Level 2), and populated the full transfer URL before Canvas PNG generation so link sharing stays resilient on PNG failure.
+
+### QR Scanner & Receive Ergonomics (`Pass 2`)
+- **Multi-Pass Screenshot Decoding & Camera Torch (`src/features/dzikir-custom/{dzikir-qr-scanner.ts,dzikir-qr-camera.ts,dzikir-receive-camera.ui.tsx,dzikir-receive-scanner.ui.tsx}`):** Added centered-square and tall-portrait crops plus high-contrast luminance normalization in `decodeQrFromImageFile`, uploaded image thumbnail previews in the Image tab, a compact camera idle/error status card replacing the empty black 4:3 frame, four-corner Emerald alignment brackets with a live scanning status pill, hardware-gated Torch/Flashlight toggle, and haptic tick feedback (`ports.media.vibrate(40)`) on scan detection.
+- **Duplicate-Aware Import (`src/features/dzikir-custom/{dzikir-receive.logic.ts,dzikir-receive.ui.tsx,dzikir-share.css,dzikir-share.i18n.json}`):** Detects incoming *dhikr* matching an existing custom entry by normalized title or Arabic sequence and offers **Replace Existing** (preserving item ID) alongside **Save as New**.
+
+### Verification
+- **Static & Unit Gates:** `npm run check`, `npm run typecheck`, `npm run deadcode`, `npm test` (`19` files, `105` tests passing), `npm run build`, and `npm run size` (`index.js` `11.28 kB` gz, `index.css` `76.67 kB` gz, largest lazy chunk `18.46 kB` gz) all exited `0`.
+- **Feature Lint & Playwright E2E:** `npx biome check --error-on-warnings src/features/dzikir-custom/` passed cleanly; `npx playwright test tests/e2e/dhikr-sharing.spec.ts` passed all `9/9` Chromium tests (`1080/720/540/360 px` JPEG QR round-trips, dense page-3 QR import, Send full dhikr, no-QR link fallback, cancel share sheet, and PNG failure recovery); live `vite preview` audit confirmed `1080x1350` Emerald manuscript PNG export (`192,834 B`), `0 px` horizontal overflow across `375x812`/`768x1024`/`1280x800` + OLED mode, `>= 44 px` touch targets, duplicate `Replace Existing` flow, and `0` console/page errors.
+
 ## [tasbihku-v1.21.1] - 2026-12-03
 
 ### Added

@@ -6,14 +6,7 @@ import { useEffect, useRef } from 'preact/hooks';
 import { getLocalizedText, t } from '../../shared/i18n.js';
 import { stateSignals } from '../../shared/store.js';
 import { type ReceiveInputTab, receiveModalState } from './dzikir-custom.store.js';
-import {
-  backToReceiveInput,
-  closeReceiveDzikirModal,
-  confirmSaveReceivedDzikir,
-  modalOverlayHandlers,
-  previewDzikirFromInput,
-  setReceiveTab
-} from './dzikir-receive.logic.js';
+import * as recvLogic from './dzikir-receive.logic.js';
 import { DzikirReceiveScannerPanel } from './dzikir-receive-scanner.ui.js';
 
 const CLOSE_PATH =
@@ -31,16 +24,15 @@ export function DzikirReceiveModalView(): JSX.Element {
 
   const handleTabKeyDown = (e: KeyboardEvent, idx: number): void => {
     const keyMap: Record<string, number> = {
-      ArrowRight: (idx + 1) % TABS.length,
-      ArrowLeft: (idx - 1 + TABS.length) % TABS.length,
+      ArrowRight: (idx + 1) % 3,
+      ArrowLeft: (idx + 2) % 3,
       Home: 0,
-      End: TABS.length - 1
+      End: 2
     };
-    const nextIdx = keyMap[e.key];
-    const nextTab = nextIdx !== undefined ? TABS[nextIdx] : undefined;
+    const nextTab = TABS[keyMap[e.key] ?? -1];
     if (!nextTab) return;
     e.preventDefault();
-    setReceiveTab(nextTab);
+    recvLogic.setReceiveTab(nextTab);
     document.getElementById(`recv-tab-${nextTab}`)?.focus();
   };
 
@@ -53,7 +45,7 @@ export function DzikirReceiveModalView(): JSX.Element {
       role="dialog"
       aria-modal="true"
       aria-labelledby="receive-dzikir-modal-title"
-      {...modalOverlayHandlers(() => closeReceiveDzikirModal(false))}
+      {...recvLogic.modalOverlayHandlers(() => recvLogic.closeReceiveDzikirModal(false))}
     >
       <div class="modal-box dzikir-recv-box">
         <div class="dzikir-modal-head">
@@ -64,7 +56,7 @@ export function DzikirReceiveModalView(): JSX.Element {
             type="button"
             class="btn btn-icon dzikir-modal-close"
             aria-label={t('btn_close')}
-            onClick={() => closeReceiveDzikirModal(false)}
+            onClick={() => recvLogic.closeReceiveDzikirModal(false)}
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d={CLOSE_PATH} />
@@ -84,7 +76,7 @@ export function DzikirReceiveModalView(): JSX.Element {
                 aria-selected={recv.activeTab === tab}
                 aria-controls={`recv-panel-${tab}`}
                 tabIndex={recv.activeTab === tab ? 0 : -1}
-                onClick={() => setReceiveTab(tab)}
+                onClick={() => recvLogic.setReceiveTab(tab)}
                 onKeyDown={(e) => handleTabKeyDown(e as unknown as KeyboardEvent, idx)}
               >
                 {t(`receive_tab_${tab}`)}
@@ -106,11 +98,7 @@ export function DzikirReceiveModalView(): JSX.Element {
               placeholder={t('receive_input_placeholder')}
               rows={4}
               onInput={(e) => {
-                receiveModalState.value = {
-                  ...receiveModalState.value,
-                  error: '',
-                  inputText: (e.currentTarget as HTMLTextAreaElement).value
-                };
+                receiveModalState.value = { ...receiveModalState.value, error: '', inputText: e.currentTarget.value };
               }}
             />
           </div>
@@ -122,14 +110,14 @@ export function DzikirReceiveModalView(): JSX.Element {
           )}
 
           <div class="modal-actions dzikir-recv-footer">
-            <button type="button" class="btn btn-text" onClick={() => closeReceiveDzikirModal(false)}>
+            <button type="button" class="btn btn-text" onClick={() => recvLogic.closeReceiveDzikirModal(false)}>
               {t('btn_cancel')}
             </button>
             {recv.activeTab === 'link' && (
               <button
                 type="button"
                 class="btn btn-filled dzikir-recv-preview-btn"
-                onClick={() => void previewDzikirFromInput()}
+                onClick={() => void recvLogic.previewDzikirFromInput()}
               >
                 {t('btn_preview_dzikir')}
               </button>
@@ -177,12 +165,30 @@ export function DzikirReceiveModalView(): JSX.Element {
               );
             })}
           </div>
+          {recv.duplicateId !== null && (
+            <p class="dzikir-share-note" role="status">
+              {t('receive_duplicate_notice', { name: recv.duplicateName })}
+            </p>
+          )}
           <div class="modal-actions dzikir-recv-actions">
-            <button type="button" class="btn btn-text" onClick={() => backToReceiveInput()}>
+            <button type="button" class="btn btn-text" onClick={() => recvLogic.backToReceiveInput()}>
               {t('btn_cancel')}
             </button>
-            <button type="button" class="btn btn-filled dzikir-recv-save" onClick={() => confirmSaveReceivedDzikir()}>
-              {t('btn_save_received_dzikir')}
+            {recv.duplicateId !== null && (
+              <button
+                type="button"
+                class="btn btn-tonal"
+                onClick={() => recvLogic.confirmSaveReceivedDzikir('replace')}
+              >
+                {t('btn_replace_received_dzikir')}
+              </button>
+            )}
+            <button
+              type="button"
+              class="btn btn-filled dzikir-recv-save"
+              onClick={() => recvLogic.confirmSaveReceivedDzikir('new')}
+            >
+              {t(recv.duplicateId !== null ? 'btn_save_new_dzikir' : 'btn_save_received_dzikir')}
             </button>
           </div>
         </div>

@@ -6,12 +6,6 @@ type NativeDetectorCtor = new (opts?: { formats?: string[] }) => NativeDetectorL
 
 const MAX_IMAGE_FILE_BYTES = 25 * 1024 * 1024;
 const MAX_DECODE_SIDE = 1400;
-const CAMERA_SCAN_INTERVAL_MS = 220;
-
-export type CameraScannerErrorKind = 'unsupported' | 'permission' | 'failed';
-export interface CameraScannerHandle {
-  stop: () => void;
-}
 
 async function detectWithNativeBarcode(canvas: HTMLCanvasElement): Promise<string | null> {
   const ctor = (globalThis as { BarcodeDetector?: NativeDetectorCtor }).BarcodeDetector;
@@ -60,6 +54,32 @@ function drawRegionToCanvas(
   return canvas;
 }
 
+function stretchContrastInPlace(canvas: HTMLCanvasElement): boolean {
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  if (!ctx || canvas.width <= 0 || canvas.height <= 0) return false;
+  const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const { data } = imgData;
+  let minL = 255;
+  let maxL = 0;
+  for (let i = 0; i < data.length; i += 4) {
+    const lum = Math.round((data[i] ?? 0) * 0.299 + (data[i + 1] ?? 0) * 0.587 + (data[i + 2] ?? 0) * 0.114);
+    if (lum < minL) minL = lum;
+    if (lum > maxL) maxL = lum;
+  }
+  const span = maxL - minL;
+  if (span < 12) return false;
+  const scale = 255 / span;
+  for (let i = 0; i < data.length; i += 4) {
+    const lum = (data[i] ?? 0) * 0.299 + (data[i + 1] ?? 0) * 0.587 + (data[i + 2] ?? 0) * 0.114;
+    const v = Math.max(0, Math.min(255, Math.round((lum - minL) * scale)));
+    data[i] = v;
+    data[i + 1] = v;
+    data[i + 2] = v;
+  }
+  ctx.putImageData(imgData, 0, 0);
+  return true;
+}
+
 async function loadImageSource(file: File): Promise<{
   source: CanvasImageSource;
   width: number;
@@ -85,100 +105,57 @@ async function loadImageSource(file: File): Promise<{
   }
 }
 
+async function tryRegion(
+  source: CanvasImageSource,
+  sx: number,
+  sy: number,
+  sw: number,
+  sh: number,
+  maxSide: number,
+  enhanceContrast: boolean
+): Promise<string | null> {
+  if (sw < 80 || sh < 80) return null;
+  const canvas = drawRegionToCanvas(source, sx, sy, sw, sh, maxSide);
+  const hit = await decodeQrFromCanvas(canvas);
+  if (hit) return hit;
+  if (!enhanceContrast || !stretchContrastInPlace(canvas)) return null;
+  return decodeQrFromCanvas(canvas);
+}
+
 export async function decodeQrFromImageFile(file: File): Promise<string | null> {
   if (!file || file.size > MAX_IMAGE_FILE_BYTES) throw new Error('File too large or missing');
-  const loaded = await loadImageSource(file);
+  const { source, width, height, cleanup } = await loadImageSource(file);
   try {
-    const directHit = await decodeQrFromCanvas(
-      drawRegionToCanvas(loaded.source, 0, 0, loaded.width, loaded.height, MAX_DECODE_SIDE)
-    );
-    if (directHit) return directHit;
+    const square = Math.min(width, height);
+    const passes: Array<readonly [number, number, number, number, number, boolean]> = [
+      [0, 0, width, height, MAX_DECODE_SIDE, false],
+      [
+        Math.floor(width * 0.45),
+        Math.floor(height * 0.52),
+        Math.ceil(width * 0.55),
+        Math.ceil(height * 0.48),
+        900,
+        true
+      ]
+    ];
+    if (height > width * 1.35) {
+      passes.push([
+        Math.floor(width * 0.35),
+        Math.floor(height * 0.34),
+        Math.ceil(width * 0.65),
+        Math.ceil(height * 0.46),
+        900,
+        true
+      ]);
+    }
+    passes.push([Math.floor((width - square) / 2), Math.floor((height - square) / 2), square, square, 1000, true]);
 
-    // Lower-right crop helps recover QR from compressed phone screenshots of a 4:5 card
-    const cropX = Math.floor(loaded.width * 0.45);
-    const cropY = Math.floor(loaded.height * 0.52);
-    const cropW = loaded.width - cropX;
-    const cropH = loaded.height - cropY;
-    if (cropW >= 120 && cropH >= 120) {
-      return await decodeQrFromCanvas(drawRegionToCanvas(loaded.source, cropX, cropY, cropW, cropH, 900));
+    for (const [sx, sy, sw, sh, maxSide, enhance] of passes) {
+      const hit = await tryRegion(source, sx, sy, sw, sh, maxSide, enhance);
+      if (hit) return hit;
     }
     return null;
   } finally {
-    loaded.cleanup();
+    cleanup();
   }
-}
-
-export async function startCameraQrScanner(
-  videoEl: HTMLVideoElement,
-  handlers: {
-    onDetect: (rawText: string) => void;
-    onError: (kind: CameraScannerErrorKind) => void;
-  }
-): Promise<CameraScannerHandle> {
-  if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia) {
-    handlers.onError('unsupported');
-    return { stop: () => {} };
-  }
-  let stopped = false;
-  let timerId: number | null = null;
-  let stream: MediaStream | null = null;
-
-  const stop = (): void => {
-    if (stopped) return;
-    stopped = true;
-    if (timerId !== null) window.clearTimeout(timerId);
-    timerId = null;
-    if (stream) {
-      for (const track of stream.getTracks()) track.stop();
-      stream = null;
-    }
-    videoEl.pause();
-    videoEl.srcObject = null;
-  };
-
-  try {
-    stream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
-      audio: false
-    });
-    if (stopped) {
-      for (const track of stream.getTracks()) track.stop();
-      stream = null;
-      return { stop };
-    }
-    videoEl.srcObject = stream;
-    await videoEl.play().catch(() => {});
-  } catch (err) {
-    stop();
-    const name = (err as { name?: string } | null)?.name ?? '';
-    handlers.onError(name === 'NotAllowedError' || name === 'PermissionDeniedError' ? 'permission' : 'failed');
-    return { stop };
-  }
-
-  const canvas = document.createElement('canvas');
-  const tick = async (): Promise<void> => {
-    if (stopped) return;
-    try {
-      if (videoEl.readyState >= 2 && videoEl.videoWidth > 0 && videoEl.videoHeight > 0) {
-        const scale = Math.min(1, 720 / Math.max(videoEl.videoWidth, videoEl.videoHeight));
-        canvas.width = Math.max(1, Math.round(videoEl.videoWidth * scale));
-        canvas.height = Math.max(1, Math.round(videoEl.videoHeight * scale));
-        const ctx = canvas.getContext('2d', { willReadFrequently: true });
-        if (ctx) {
-          ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
-          const hit = await decodeQrFromCanvas(canvas);
-          if (hit && !stopped) {
-            stop();
-            handlers.onDetect(hit);
-            return;
-          }
-        }
-      }
-    } catch {
-      /* continue scanning */
-    }
-    if (!stopped) timerId = window.setTimeout(() => void tick(), CAMERA_SCAN_INTERVAL_MS);
-  };
-  timerId = window.setTimeout(() => void tick(), CAMERA_SCAN_INTERVAL_MS);
-  return { stop };
 }
