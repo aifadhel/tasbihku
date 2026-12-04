@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [tasbihku-v1.24.1] - 2026-12-05
+
+- **Highlight:** Restore the intentional `❤️` heart emoji in footer copy across Indonesian (`id`) and English (`en`) translations.
+
+### Fixed
+- Restored `❤️` in [src/features/settings-shell/settings-shell.i18n.json](src/features/settings-shell/settings-shell.i18n.json) (`"made_with"`: `"Dibuat dengan ❤️ untuk Ummah"` / `"Made with ❤️ for the Ummah"`), preserving localized `{t('made_with')}` rendering in [src/features/settings-shell/settings-menu-footer.ui.tsx](src/features/settings-shell/settings-menu-footer.ui.tsx) and AA contrast.
+- Restored `❤️` in [src/features/settings-shell/settings-about.i18n.json](src/features/settings-shell/settings-about.i18n.json) (`"about_footer_info"`: `"Dibuat dengan ❤️ untuk Ummah &bull; Lisensi Open Source (MIT)"` / `"Made with ❤️ for the Ummah &bull; Open Source License (MIT)"`).
+
+### Test & Verification
+- Static, i18n, CSS, type, lint & deadcode gates (`node scripts/check.mjs`, `npm run typecheck`, `npx biome check src/ tests/unit/ --error-on-warnings --reporter=summary` across `154` files, `npm run deadcode`): exit `0`.
+- Unit & feature test suite (`npx vitest run src/ tests/unit/ --pool=forks --reporter=dot`): `22` test files (`117` tests) passed.
+- Production build & gzip budgets (`npm run build && npm run size`): exit `0` (`dist/assets/index.js` `11.29 kB` gzip, `dist/assets/index.css` `76.93 kB` gzip, `public/sw.js` synced to `tasbihku-v1.24.1`).
+
 ## [tasbihku-v1.24.0] - 2026-12-05
 
 - **Highlight:** Comprehensive Material Design 3 & Native UI/UX alignment across global tokens/primitives, Tasbih dashboard, Settings & About pages, Guided Player, Custom *Dzikir* Editor/Library/Share modals, and Habits tracker—fixing contrast, tap-target sizing, keyboard focus visibility, and removing AI-slop clutter.
