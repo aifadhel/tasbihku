@@ -16,6 +16,11 @@
     "reminder_pagi_desc": "Ingatkan dzikir pagi hari",
     "reminder_petang_title": "Dzikir Petang",
     "reminder_petang_desc": "Ingatkan dzikir petang hari",
+    "edit_dzikir_pagi": "Edit Dzikir Pagi",
+    "edit_dzikir_petang": "Edit Dzikir Petang",
+    "edit_wirid": "Edit Wirid Shalat",
+    "time_pagi_aria": "Waktu pengingat dzikir pagi",
+    "time_petang_aria": "Waktu pengingat dzikir petang",
     "customizer_aria": "Kustomisasi Tema",
     "customizer_entry_title": "Kustomisasi Tema & Preset",
     "customizer_entry_desc": "Atur warna seed, kepadatan, sudut & CSS kustom"
@@ -37,6 +42,11 @@
     "reminder_pagi_desc": "Morning dzikir reminder",
     "reminder_petang_title": "Evening Dzikir",
     "reminder_petang_desc": "Evening dzikir reminder",
+    "edit_dzikir_pagi": "Edit Morning Dzikir",
+    "edit_dzikir_petang": "Edit Evening Dzikir",
+    "edit_wirid": "Edit Post-Prayer Wirid",
+    "time_pagi_aria": "Morning dzikir reminder time",
+    "time_petang_aria": "Evening dzikir reminder time",
     "customizer_aria": "Theme Customizer",
     "customizer_entry_title": "Theme Customizer & Presets",
     "customizer_entry_desc": "Adjust seed hue, density, corner radius & CSS overrides"

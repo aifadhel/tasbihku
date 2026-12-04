@@ -35,11 +35,21 @@ const TIMER_PRESETS = [
   [1800, '30m']
 ] as const;
 
+function onTabKeyDown(e: KeyboardEvent, mode: (typeof DASHBOARD_MODES)[number]): void {
+  const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+  const cur = Math.max(0, DASHBOARD_MODES.indexOf(mode));
+  const nextIdx = step !== 0 ? (cur + step + 3) % 3 : e.key === 'Home' ? 0 : e.key === 'End' ? 2 : -1;
+  const next = DASHBOARD_MODES[nextIdx];
+  if (!next) return;
+  e.preventDefault();
+  dispatch('settings:switch-dashboard-mode', { arg: next }).catch(console.error);
+  (e.currentTarget as HTMLElement).querySelector<HTMLButtonElement>(`#tab-${next}`)?.focus();
+}
+
 export function TasbihDashboardView(): JSX.Element {
   const counterRef = useRef<HTMLButtonElement | null>(null);
   void stateSignals.language.value;
   const mode = stateSignals.dashboardMode.value || 'counting';
-  const activeIdx = Math.max(0, DASHBOARD_MODES.indexOf(mode));
   const swRun = stopwatchRunning.value;
   const tmRun = timerRunning.value;
 
@@ -69,43 +79,31 @@ export function TasbihDashboardView(): JSX.Element {
   return (
     <div class="text-center tasbih-dash-shell" data-feature="tasbih-counter" data-part="dashboard">
       <div
-        class="segmented-fab-container apple-tab-view"
+        class="segmented-fab-container m3-segmented-tabs"
         id="dashboard-mode-switcher"
         role="tablist"
-        aria-label="Mode Tampilan Tasbih"
-        data-active-index={activeIdx}
-        style={{ '--tab-active-index': activeIdx } as Record<string, number>}
+        aria-label={t('mode_switcher_aria')}
+        onKeyDown={(e) => onTabKeyDown(e, mode)}
       >
-        <div class="apple-tab-indicator" aria-hidden="true" />
-        {MODE_TABS.map(([m, icon, key, controls]) => {
-          const isActive = mode === m;
-          return (
-            <button
-              key={m}
-              type="button"
-              class={`segment-btn${isActive ? ' active' : ''}`}
-              id={`tab-${m}`}
-              role="tab"
-              aria-selected={isActive ? 'true' : 'false'}
-              aria-controls={controls}
-              tabIndex={isActive ? 0 : -1}
-              data-mode={m}
-              onClick={() => dispatch('settings:switch-dashboard-mode', { arg: m }).catch(console.error)}
-            >
-              <svg
-                class="segment-icon"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <use href={icon} />
-              </svg>
-              <span class="segment-label">{t(key)}</span>
-            </button>
-          );
-        })}
+        {MODE_TABS.map(([m, icon, key, controls]) => (
+          <button
+            key={m}
+            type="button"
+            class={`segment-btn${mode === m ? ' active' : ''}`}
+            id={`tab-${m}`}
+            role="tab"
+            aria-selected={mode === m ? 'true' : 'false'}
+            aria-controls={controls}
+            tabIndex={mode === m ? 0 : -1}
+            data-mode={m}
+            onClick={() => dispatch('settings:switch-dashboard-mode', { arg: m }).catch(console.error)}
+          >
+            <svg class="segment-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <use href={icon} />
+            </svg>
+            <span class="segment-label">{t(key)}</span>
+          </button>
+        ))}
       </div>
 
       <div class="tasbih-dash-stage" data-part="stage">
@@ -131,7 +129,7 @@ export function TasbihDashboardView(): JSX.Element {
               {stateSignals.freeCount}
             </button>
           </div>
-          <button type="button" class="body-medium tasbih-target-btn" onClick={() => promptTargetLimit()}>
+          <button type="button" class="m3-chip-action tasbih-target-btn" onClick={() => promptTargetLimit()}>
             {t('target_prefix')}
             <span id="free-target-display" class="title-small">
               {freeTargetDisplay}
@@ -172,7 +170,7 @@ export function TasbihDashboardView(): JSX.Element {
           <div id="timer-setup-area" class="tasbih-timer-setup" style={{ display: tmRun ? 'none' : 'block' }}>
             <div class="preset-buttons">
               {TIMER_PRESETS.map(([sec, label]) => (
-                <button key={sec} type="button" class="btn btn-text" onClick={() => setTimerPreset(sec)}>
+                <button key={sec} type="button" class="m3-chip-action" onClick={() => setTimerPreset(sec)}>
                   {label}
                 </button>
               ))}
@@ -188,7 +186,6 @@ export function TasbihDashboardView(): JSX.Element {
 }
 
 let slotRegistered = false;
-
 export function mountTasbihDashboard(): void {
   if (slotRegistered) return;
   slotRegistered = true;

@@ -1,6 +1,7 @@
 import './dzikir-modals.css';
 
 import type { JSX } from 'preact';
+import { useEffect, useRef } from 'preact/hooks';
 import { registerSlot } from '../../app/slots.js';
 import azkarData from '../../data/azkar.json';
 import { getLocalizedText, t } from '../../shared/i18n.js';
@@ -33,6 +34,20 @@ function matchesQuery(zkr: AzkarLibraryEntry, title: string, lower: string): boo
 export function DzikirLibraryModalsView(): JSX.Element {
   const lang = stateSignals.language.value === 'en' ? 'en' : 'id';
   const lib = libraryModalState.value;
+  const searchRef = useRef<HTMLInputElement | null>(null);
+  const prevFocusRef = useRef<{ focus?: () => void } | null>(null);
+
+  useEffect(() => {
+    if (lib.open) {
+      prevFocusRef.current =
+        typeof document !== 'undefined' ? (document.activeElement as { focus?: () => void } | null) : null;
+      searchRef.current?.focus?.();
+      return;
+    }
+    prevFocusRef.current?.focus?.();
+    prevFocusRef.current = null;
+  }, [lib.open]);
+
   const customAzkar = (stateSignals.customAzkar.value || []) as unknown as AzkarLibraryEntry[];
   const lower = lib.query.toLowerCase().trim();
 
@@ -73,10 +88,15 @@ export function DzikirLibraryModalsView(): JSX.Element {
           <h3 id="library-modal-title" class="modal-title" style={{ textAlign: 'center', marginBottom: '16px' }}>
             {t('library_title')}
           </h3>
-          <button type="button" class="btn btn-filled dzikir-lib-new-btn" onClick={() => openCustomAzkarModal()}>
+          <button
+            type="button"
+            class="btn btn-tonal btn-block dzikir-lib-new-btn"
+            onClick={() => openCustomAzkarModal()}
+          >
             {t('library_btn_new')}
           </button>
           <input
+            ref={searchRef}
             type="text"
             id="library-search-input"
             class="dzikir-lib-search"
@@ -109,9 +129,9 @@ export function DzikirLibraryModalsView(): JSX.Element {
                     </button>
                     <button
                       type="button"
-                      class="btn btn-icon"
+                      class="btn btn-icon btn-icon--plain btn-danger"
                       aria-label={`${t('btn_delete')} ${title}`}
-                      style={{ background: 'transparent', color: 'var(--md-sys-color-error)', flexShrink: 0 }}
+                      style={{ flexShrink: 0 }}
                       onClick={() => deleteCustomAzkar(idx)}
                     >
                       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -124,12 +144,7 @@ export function DzikirLibraryModalsView(): JSX.Element {
             )}
           </div>
           <div class="modal-actions" style={{ marginTop: '16px' }}>
-            <button
-              type="button"
-              class="btn btn-text"
-              style={{ width: '100%' }}
-              onClick={() => closeLibraryModal(false)}
-            >
+            <button type="button" class="btn btn-text btn-block" onClick={() => closeLibraryModal(false)}>
               {t('btn_close')}
             </button>
           </div>

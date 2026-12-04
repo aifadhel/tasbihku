@@ -165,8 +165,8 @@ export function DzikirPlayerView(): JSX.Element {
             <button
               type="button"
               id="player-main-btn"
-              class="btn fab-large player-deck-tap-btn"
-              aria-label="Tap untuk menambah hitungan dzikir"
+              class="btn btn-fab-extended player-deck-tap-btn"
+              aria-label={t('player_tap_aria')}
               onClick={() => incrementPlayer()}
             >
               <span class="fab-emoji player-deck-emoji">

@@ -9,36 +9,6 @@ import {
   updateEditorPageTranslation
 } from './dzikir-editor.logic.js';
 
-const MOVE_BTN_STYLE = { width: '32px', height: '32px', minWidth: '32px' };
-const DEL_BTN_STYLE = {
-  backgroundColor: 'rgba(255, 180, 171, 0.1)',
-  color: '#ffb4ab',
-  width: '48px',
-  height: '48px',
-  minWidth: '48px'
-};
-const TRANS_SELECT_STYLE = {
-  background: 'var(--md-sys-color-surface-container-highest)',
-  border: 'none',
-  color: 'var(--md-sys-color-on-background)',
-  borderRadius: '8px',
-  padding: '4px 8px',
-  fontSize: '0.75rem'
-};
-const TRANS_TEXTAREA_STYLE = {
-  width: '100%',
-  background: 'var(--md-sys-color-surface-container-highest)',
-  border: 'none',
-  color: 'var(--md-sys-color-on-background)',
-  padding: '10px',
-  borderRadius: '8px',
-  fontFamily: 'inherit',
-  fontSize: '0.9rem',
-  resize: 'vertical' as const,
-  minHeight: '50px',
-  boxSizing: 'border-box' as const
-};
-
 export interface EditorPageCardProps {
   page: EditorPageItem;
   index: number;
@@ -52,7 +22,7 @@ export function EditorPageCard({ page, index, total, appLang }: EditorPageCardPr
 
   return (
     <div class="editor-page-card">
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '12px' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
         <span style={{ fontWeight: 700, color: 'var(--md-sys-color-primary)' }}>
           {t('editor_page_number', { num: index + 1 })}
         </span>
@@ -60,9 +30,8 @@ export function EditorPageCard({ page, index, total, appLang }: EditorPageCardPr
           {index > 0 && (
             <button
               type="button"
-              class="btn btn-icon"
-              style={MOVE_BTN_STYLE}
-              aria-label="Move page up"
+              class="btn btn-icon btn-icon--plain"
+              aria-label={t('editor_move_up')}
               onClick={() => moveEditorPage(index, -1)}
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -73,9 +42,8 @@ export function EditorPageCard({ page, index, total, appLang }: EditorPageCardPr
           {index < total - 1 && (
             <button
               type="button"
-              class="btn btn-icon"
-              style={MOVE_BTN_STYLE}
-              aria-label="Move page down"
+              class="btn btn-icon btn-icon--plain"
+              aria-label={t('editor_move_down')}
               onClick={() => moveEditorPage(index, 1)}
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -86,45 +54,61 @@ export function EditorPageCard({ page, index, total, appLang }: EditorPageCardPr
         </div>
       </div>
 
+      <label class="label-medium editor-field-label" for={`editor-target-${page.id}`}>
+        {t('editor_target_label')}
+      </label>
       <input
+        id={`editor-target-${page.id}`}
         type="number"
         value={page.target}
-        placeholder="Target Jumlah (*)"
-        aria-label="Target Jumlah"
+        placeholder={t('editor_target_label')}
         onInput={(e) =>
           updateEditorPage(index, { target: Number.parseInt((e.currentTarget as HTMLInputElement).value, 10) || 1 })
         }
       />
+
+      <label class="label-medium editor-field-label" for={`editor-arabic-${page.id}`}>
+        {t('editor_arabic_label')}
+      </label>
       <input
+        id={`editor-arabic-${page.id}`}
         type="text"
+        dir="rtl"
         value={page.arabic}
-        placeholder="Teks Arab"
-        aria-label="Teks Arab"
+        placeholder={t('editor_arabic_label')}
         onInput={(e) => updateEditorPage(index, { arabic: (e.currentTarget as HTMLInputElement).value })}
       />
+
+      <label class="label-medium editor-field-label" for={`editor-latin-${page.id}`}>
+        {t('editor_latin_label')}
+      </label>
       <input
+        id={`editor-latin-${page.id}`}
         type="text"
         value={page.latin}
-        placeholder="Teks Latin"
-        aria-label="Teks Latin"
+        placeholder={t('editor_latin_label')}
         onInput={(e) => updateEditorPage(index, { latin: (e.currentTarget as HTMLInputElement).value })}
       />
+
+      <label class="label-medium editor-field-label" for={`editor-ref-${page.id}`}>
+        {t('editor_reference_label')}
+      </label>
       <input
+        id={`editor-ref-${page.id}`}
         type="text"
         value={refValue}
-        placeholder="Referensi"
-        aria-label="Referensi"
+        placeholder={t('editor_reference_label')}
         onInput={(e) => updateEditorPage(index, { reference: (e.currentTarget as HTMLInputElement).value })}
       />
 
       <div style={{ marginTop: '4px', marginBottom: '12px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-          <label class="label-medium" style={{ opacity: 0.8 }} for={`editor-trans-${page.id}`}>
+          <label class="label-medium editor-field-label" style={{ marginBottom: 0 }} for={`editor-trans-${page.id}`}>
             {t('custom_azkar_trans_label')}
           </label>
           <select
-            aria-label="Translation language"
-            style={TRANS_SELECT_STYLE}
+            class="editor-select"
+            aria-label={t('custom_azkar_trans_label')}
             value={transLang}
             onChange={(e) => setTransLang((e.currentTarget as HTMLSelectElement).value === 'en' ? 'en' : 'id')}
           >
@@ -134,8 +118,7 @@ export function EditorPageCard({ page, index, total, appLang }: EditorPageCardPr
         </div>
         <textarea
           id={`editor-trans-${page.id}`}
-          placeholder="Terjemahan..."
-          style={TRANS_TEXTAREA_STYLE}
+          placeholder={t('editor_translation_label')}
           value={page.translation[transLang] || ''}
           onInput={(e) => updateEditorPageTranslation(index, transLang, (e.currentTarget as HTMLTextAreaElement).value)}
         />
@@ -144,9 +127,8 @@ export function EditorPageCard({ page, index, total, appLang }: EditorPageCardPr
       <div class="card-actions">
         <button
           type="button"
-          class="btn btn-icon-edit"
-          style={DEL_BTN_STYLE}
-          aria-label={t('btn_delete')}
+          class="btn btn-icon btn-tonal-danger"
+          aria-label={t('editor_delete_page')}
           onClick={() => requestDeleteEditorPage(index)}
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

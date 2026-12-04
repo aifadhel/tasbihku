@@ -43,6 +43,7 @@
       /* Tertiary: Golden Accent for completion/highlights */
       --md-sys-color-tertiary: #dcc48c;
       --md-sys-color-tertiary-container: #564519;
+      --md-sys-color-on-tertiary-container: #f9dfa5;
 
       --md-sys-color-outline: #9ca8a1;
       --md-sys-color-outline-variant: #404944;
@@ -67,6 +68,7 @@
       --shape-corner-full: 9999px;
 
       /* Material 3 Expressive Motion Tokens (motion-scale derived) */
+      --md-sys-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
       --md-sys-motion-easing-spring-enter: cubic-bezier(0.34, 1.56, 0.64, 1); /* spring overshoot */
       --md-sys-motion-easing-spring-standard: cubic-bezier(0.25, 1, 0.5, 1); /* spring standard */
       --md-sys-motion-duration-short: calc(150ms * var(--motion-scale));
@@ -111,6 +113,11 @@
       --md-sys-color-streak-fire: #ff9a56;
       --md-sys-color-primary-tint-soft: #6bc7a0;
       --md-sys-color-primary-tint-deep: #5cb892;
+      --md-sys-color-scrim: rgba(0, 0, 0, 0.62);
+      --md-sys-color-surface-tint-subtle: color-mix(in oklab, var(--md-sys-color-on-surface) 6%, transparent);
+      --md-sys-color-primary-tint-subtle: color-mix(in oklab, var(--md-sys-color-primary) 14%, transparent);
+      --md-sys-color-error-tint: color-mix(in oklab, var(--md-sys-color-error) 14%, transparent);
+      --md-sys-color-error-tint-hover: color-mix(in oklab, var(--md-sys-color-error) 22%, transparent);
       --color-toast-success-bg: #133121;
       --color-toast-success-badge: #247347;
       --color-toast-success-title: #8cd6b5;
@@ -120,6 +127,12 @@
       --badge-isc-fg: #c4b5fd;
       --badge-cc-fg: #fbbf24;
       --badge-heritage-fg: #6ee7b7;
+      --badge-apache-bg: color-mix(in oklab, var(--badge-apache-fg) 15%, transparent);
+      --badge-ofl-bg: color-mix(in oklab, var(--badge-ofl-fg) 15%, transparent);
+      --badge-mit-bg: color-mix(in oklab, var(--badge-mit-fg) 15%, transparent);
+      --badge-isc-bg: color-mix(in oklab, var(--badge-isc-fg) 15%, transparent);
+      --badge-cc-bg: color-mix(in oklab, var(--badge-cc-fg) 15%, transparent);
+      --badge-heritage-bg: color-mix(in oklab, var(--badge-heritage-fg) 15%, transparent);
   }
 
   /* --- OLED / PITCH BLACK THEME OVERRIDES --- */
@@ -146,6 +159,7 @@
       --md-sys-color-on-primary-container: oklch(0.92 calc(var(--seed-chroma) * 0.45) var(--seed-hue));
       --md-sys-color-secondary-container: oklch(0.38 calc(var(--seed-chroma) * 0.30) var(--seed-hue));
       --md-sys-color-on-secondary-container: oklch(0.90 calc(var(--seed-chroma) * 0.25) var(--seed-hue));
+      --md-sys-color-on-tertiary-container: oklch(0.92 0.06 85);
       --md-sys-color-primary-tint: var(--md-sys-color-primary);
       --md-sys-color-primary-container-tint: var(--md-sys-color-primary-container);
       --md-sys-color-primary-tint-soft: oklch(0.76 calc(var(--seed-chroma) * 1.1) var(--seed-hue));

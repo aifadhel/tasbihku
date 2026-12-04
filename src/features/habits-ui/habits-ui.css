@@ -1,5 +1,17 @@
 @layer features {
   /* --- HABIT TRACKER STYLES --- */
+  .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      border: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+  }
+
   .habit-card {
       background-color: var(--md-sys-color-surface-container);
       border-radius: var(--shape-corner-lg);
@@ -7,24 +19,12 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
-      transition: transform var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-spring-standard),
-                  background-color var(--md-sys-motion-duration-short) ease,
-                  box-shadow var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-spring-standard);
       position: relative;
       overflow: hidden;
       container-type: inline-size;
       container-name: habit-card;
       content-visibility: auto;
       contain-intrinsic-size: auto 150px;
-  }
-
-  .habit-card:hover {
-      transform: translateY(-2px) scale(1.01);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
-  }
-
-  .habit-card:active {
-      transform: translateY(0) scale(0.98);
   }
 
   .habit-info {
@@ -50,8 +50,8 @@
   }
 
   .habit-title {
-      font-weight: 800;
-      font-size: 1.1rem;
+      font-weight: 700;
+      font-size: 1.08rem;
       color: var(--md-sys-color-on-background);
       overflow: hidden;
       text-overflow: ellipsis;
@@ -59,8 +59,8 @@
   }
 
   .habit-desc {
-      font-size: 0.8rem;
-      opacity: 0.6;
+      font-size: 0.82rem;
+      color: var(--md-sys-color-on-surface-variant);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -68,52 +68,67 @@
   }
 
   .habit-streak {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--md-sys-color-streak-fire);
       margin-top: 4px;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 4px;
+      flex-wrap: wrap;
+      gap: 6px;
   }
 
   .habit-days-strip {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
   }
 
   .habit-day-bubble {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      gap: 5px;
       flex: 1;
+      min-width: 44px;
+      min-height: 48px;
+      padding: 4px 0;
+      border: none;
+      border-radius: var(--shape-corner-md);
+      background: transparent;
+      font-family: inherit;
       cursor: pointer;
       user-select: none;
   }
 
+  .habit-day-bubble:focus-visible { outline: none; }
+  .habit-day-bubble:focus-visible .day-circle {
+      outline: 3px solid var(--md-sys-color-primary);
+      outline-offset: 2px;
+  }
+
   .day-label {
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: var(--md-sys-color-outline);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--md-sys-color-on-surface-variant);
       text-transform: uppercase;
   }
 
   .habit-day-bubble.today .day-label {
       color: var(--md-sys-color-primary);
-      font-weight: 800;
+      font-weight: 700;
   }
 
   .day-circle {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+      transition: background-color var(--md-sys-motion-duration-short) ease, transform var(--md-sys-motion-duration-short) ease;
       background: var(--md-sys-color-surface-container-highest);
       position: relative;
       overflow: hidden;
@@ -121,34 +136,30 @@
 
   .checkmark-icon {
       font-size: 1rem;
-      font-weight: bold;
+      font-weight: 700;
       color: transparent;
       transition: color 0.15s ease-in-out;
   }
 
-  /* When completed, fill the circle with custom habit color */
   .habit-day-bubble.completed .day-circle {
       background-color: var(--habit-color);
-      transform: scale(1.05);
+      transform: scale(1.04);
   }
 
   .habit-day-bubble.completed .checkmark-icon {
-      color: var(--md-sys-color-on-fill-dark); /* Dark checkmark on color fill */
+      color: var(--md-sys-color-on-fill-dark);
   }
 
-  /* Skipped/Unscheduled Day Styling */
-  .habit-day-bubble.skipped {
-      cursor: default;
-  }
-
+  /* Skipped/Unscheduled Day Styling (readable >= 4.5:1 muted contrast) */
+  .habit-day-bubble.skipped { cursor: default; }
   .habit-day-bubble.skipped .day-circle {
-      background-color: var(--md-sys-color-surface-container-low) !important;
-      opacity: 0.45;
-      transform: none !important;
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px dashed var(--md-sys-color-outline-variant);
+      transform: none;
   }
 
   .habit-day-bubble.skipped .checkmark-icon {
-      color: rgba(255, 255, 255, 0.2) !important;
+      color: var(--md-sys-color-on-surface-variant);
       font-size: 0.9rem;
   }
 
@@ -159,15 +170,16 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 40px 24px;
+      padding: 36px 24px;
       background: var(--md-sys-color-surface-container-low);
+      border: 1px solid var(--md-sys-color-outline-variant);
       border-radius: var(--shape-corner-lg);
-      color: var(--md-sys-color-outline);
+      color: var(--md-sys-color-on-surface-variant);
   }
 
   .habit-empty-icon {
-      font-size: 3rem;
+      font-size: 2.75rem;
       margin-bottom: 12px;
+      color: var(--md-sys-color-primary);
   }
-
 }

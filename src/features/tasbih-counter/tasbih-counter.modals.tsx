@@ -7,25 +7,32 @@ import { applyNumberInputModal, closeNumberInputModal } from './tasbih-counter.l
 import { numberModalState, timeModalState } from './tasbih-counter.store.js';
 import { applyTimeInputModal, closeTimeInputModal } from './tasbih-counter.timers.js';
 
-const SAVE_BTN_STYLE = {
-  width: 'auto',
-  padding: '0 24px',
-  background: 'var(--md-sys-color-primary-container)',
-  color: 'var(--md-sys-color-on-primary-container)'
-};
+const LABEL_STYLE = { color: 'var(--md-sys-color-on-surface-variant)', marginTop: '8px' };
+
+function useModalFocusRestore(open: boolean, focusRef: { current: HTMLInputElement | null }, selectAll = false): void {
+  const prevFocusRef = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    if (open) {
+      prevFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      if (focusRef.current) {
+        focusRef.current.focus();
+        if (selectAll) focusRef.current.select();
+      }
+      return;
+    }
+    prevFocusRef.current?.focus();
+    prevFocusRef.current = null;
+  }, [open, focusRef, selectAll]);
+}
 
 export function TasbihModalsView(): JSX.Element {
   void stateSignals.language.value;
   const numModal = numberModalState.value;
   const timeModal = timeModalState.value;
   const numInputRef = useRef<HTMLInputElement | null>(null);
-
-  useEffect(() => {
-    if (numModal.open && numInputRef.current) {
-      numInputRef.current.focus();
-      numInputRef.current.select();
-    }
-  }, [numModal.open]);
+  const timeInputRef = useRef<HTMLInputElement | null>(null);
+  useModalFocusRestore(numModal.open, numInputRef, true);
+  useModalFocusRestore(timeModal.open, timeInputRef, false);
 
   const onTimeEnter = (e: KeyboardEvent): void => {
     if (e.key === 'Enter') applyTimeInputModal();
@@ -62,7 +69,7 @@ export function TasbihModalsView(): JSX.Element {
             class="body-small"
             style={{
               textAlign: 'center',
-              opacity: 0.7,
+              color: 'var(--md-sys-color-on-surface-variant)',
               marginBottom: '16px',
               display: numModal.desc ? 'block' : 'none'
             }}
@@ -91,7 +98,7 @@ export function TasbihModalsView(): JSX.Element {
             <button type="button" class="btn btn-text" onClick={() => closeNumberInputModal(false)}>
               {t('btn_cancel')}
             </button>
-            <button type="button" class="btn btn-filled" style={SAVE_BTN_STYLE} onClick={() => applyNumberInputModal()}>
+            <button type="button" class="btn btn-filled" onClick={() => applyNumberInputModal()}>
               {t('btn_save')}
             </button>
           </div>
@@ -123,6 +130,7 @@ export function TasbihModalsView(): JSX.Element {
           >
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
               <input
+                ref={timeInputRef}
                 type="number"
                 id="time-input-m"
                 min={0}
@@ -137,11 +145,12 @@ export function TasbihModalsView(): JSX.Element {
                 }}
                 onKeyDown={onTimeEnter}
               />
-              <span class="label-medium" style={{ opacity: 0.6, marginTop: '8px' }}>
+              <label for="time-input-m" class="label-medium" style={LABEL_STYLE}>
                 {t('habit_menit')}
-              </span>
+              </label>
             </div>
             <span
+              aria-hidden="true"
               style={{ fontSize: '2rem', fontWeight: 'bold', marginTop: '6px', color: 'var(--md-sys-color-outline)' }}
             >
               :
@@ -162,16 +171,16 @@ export function TasbihModalsView(): JSX.Element {
                 }}
                 onKeyDown={onTimeEnter}
               />
-              <span class="label-medium" style={{ opacity: 0.6, marginTop: '8px' }}>
+              <label for="time-input-s" class="label-medium" style={LABEL_STYLE}>
                 {t('habit_detik')}
-              </span>
+              </label>
             </div>
           </div>
           <div class="modal-actions">
             <button type="button" class="btn btn-text" onClick={() => closeTimeInputModal(false)}>
               {t('btn_cancel')}
             </button>
-            <button type="button" class="btn btn-filled" style={SAVE_BTN_STYLE} onClick={() => applyTimeInputModal()}>
+            <button type="button" class="btn btn-filled" onClick={() => applyTimeInputModal()}>
               {t('btn_save')}
             </button>
           </div>

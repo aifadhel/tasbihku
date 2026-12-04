@@ -1,5 +1,5 @@
 @layer features {
-  /* Habit Card Container Queries */
+  /* Habit Card Container Queries (button stays >=44x48 even when circle scales down) */
   @container habit-card (max-width: 340px) {
     .habit-card {
       padding: 12px;
@@ -9,20 +9,20 @@
       font-size: 0.95rem;
     }
     .habit-desc {
-      font-size: 0.75rem;
+      font-size: 0.78rem;
     }
     .habit-days-strip {
       gap: 4px;
     }
     .day-circle {
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
     }
     .day-label {
-      font-size: 0.6rem;
+      font-size: 0.65rem;
     }
     .checkmark-icon {
-      font-size: 0.8rem;
+      font-size: 0.85rem;
     }
   }
 

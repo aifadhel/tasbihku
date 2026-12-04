@@ -31,6 +31,7 @@
     border-radius: var(--shape-corner-md); background: var(--md-sys-color-surface-container);
   }
   .dzikir-share-pill {
+    position: relative; overflow: hidden;
     min-width: 44px; min-height: 44px; border: none; border-radius: var(--shape-corner-sm);
     background: transparent; color: var(--md-sys-color-on-surface-variant); cursor: pointer;
     font-family: inherit; font-size: 0.78rem; font-weight: 700; padding: 0 10px;
@@ -47,6 +48,7 @@
     border-radius: var(--shape-corner-md); background: var(--md-sys-color-surface-container);
   }
   .dzikir-share-scope-btn {
+    position: relative; overflow: hidden;
     min-height: 44px; border: none; border-radius: var(--shape-corner-sm); background: transparent;
     color: var(--md-sys-color-on-surface-variant); font-family: inherit; font-size: 0.82rem; font-weight: 700;
     cursor: pointer; padding: 6px 8px;
@@ -66,7 +68,7 @@
   }
   .dzikir-share-actions .btn:disabled, .dzikir-share-pager .btn:disabled,
   .dzikir-share-scope-btn:disabled, .dzikir-share-pill:disabled {
-    opacity: 0.5; cursor: not-allowed; transform: none;
+    opacity: 0.38; cursor: not-allowed; transform: none;
   }
   .dzikir-share-advanced { background: var(--md-sys-color-surface-container); border-radius: var(--shape-corner-md); padding: 6px 12px; }
   .dzikir-share-advanced summary {
@@ -81,7 +83,7 @@
   .dzikir-share-copy-btn { width: auto; padding: 0 14px; min-height: 44px; border-radius: var(--shape-corner-full); cursor: pointer; }
   .dzikir-share-text-btn { min-height: 44px; cursor: pointer; }
   .dzikir-share-code-area { width: 100%; font-family: var(--font-family-mono); font-size: 0.78rem; margin-bottom: var(--spacing-sm); resize: none; }
-  .dzikir-share-box :focus-visible { outline: 2px solid var(--md-sys-color-primary); outline-offset: 2px; }
+  .dzikir-share-box :focus-visible { outline: 3px solid var(--md-sys-color-primary); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) {
     .dzikir-share-box * { transition: none; animation: none; }
   }

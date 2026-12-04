@@ -87,10 +87,11 @@ export function HabitStatsView(): VNode {
           style={{
             display: 'flex',
             justifyContent: 'flex-end',
+            alignItems: 'center',
             gap: '8px',
             marginTop: '12px',
-            fontSize: '0.7rem',
-            opacity: 0.5
+            fontSize: '0.75rem',
+            color: 'var(--md-sys-color-on-surface-variant)'
           }}
         >
           <span>{t('stats_less')}</span>
@@ -129,18 +130,14 @@ export function HabitStatsView(): VNode {
         </span>
         <div id="stats-summary" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
           <div class="flex-col m3-card-tile" style={{ padding: '12px' }}>
-            <span class="body-small" style={{ opacity: 0.6 }}>
-              {t('stats_total_sessions')}
-            </span>
+            <span class="body-small habit-stat-label">{t('stats_total_sessions')}</span>
             <span id="stat-total-sessions" class="title-large">
               {uniqueDates.length}
             </span>
           </div>
           <div class="flex-col m3-card-tile" style={{ padding: '12px' }}>
-            <span class="body-small" style={{ opacity: 0.6 }}>
-              {t('stats_current_streak')}
-            </span>
-            <span id="stat-current-streak" class="title-large" style={{ color: '#ff9a56' }}>
+            <span class="body-small habit-stat-label">{t('stats_current_streak')}</span>
+            <span id="stat-current-streak" class="title-large habit-streak-value">
               {currentStreak}
             </span>
           </div>

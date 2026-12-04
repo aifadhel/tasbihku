@@ -6,16 +6,15 @@ import { closeHabitDetailModal } from './habits-detail.logic.js';
 import type { HabitItem } from './habits-ui.types.js';
 
 export function HabitDetailHeader({ habit }: { habit: HabitItem | undefined }): VNode {
-  const actionBtnBase = { width: '48px', height: '48px', minWidth: '48px', background: 'transparent' };
   const ellipsis = { whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' } as const;
   return (
     <div class="habit-detail-header">
       <div class="habit-detail-header-left">
         <button
           type="button"
-          class="btn btn-icon"
+          class="btn btn-icon btn-icon--plain"
           aria-label={t('btn_back')}
-          style={{ background: 'transparent', color: 'var(--md-sys-color-on-surface)' }}
+          style={{ color: 'var(--md-sys-color-on-surface)' }}
           onClick={() => closeHabitDetailModal(false)}
         >
           <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -33,7 +32,12 @@ export function HabitDetailHeader({ habit }: { habit: HabitItem | undefined }): 
           <p
             id="habit-detail-desc"
             class="text-sub body-small"
-            style={{ margin: '2px 0 0 0', opacity: 0.7, maxWidth: '280px', ...ellipsis }}
+            style={{
+              margin: '2px 0 0 0',
+              color: 'var(--md-sys-color-on-surface-variant)',
+              maxWidth: '280px',
+              ...ellipsis
+            }}
           >
             {habit ? habit.description || t('no_description') : t('habit_detail_desc')}
           </p>
@@ -42,9 +46,9 @@ export function HabitDetailHeader({ habit }: { habit: HabitItem | undefined }): 
       <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
         <button
           type="button"
-          class="btn btn-icon"
+          class="btn btn-icon btn-icon--plain"
           id="habit-detail-csv-btn"
-          style={{ ...actionBtnBase, color: 'var(--md-sys-color-tertiary)' }}
+          style={{ color: 'var(--md-sys-color-tertiary)' }}
           aria-label={t('habit_export_csv_aria')}
           onClick={() => {
             if (habit) dispatch('habits:export-csv', { habitId: habit.id }).catch(() => {});
@@ -56,9 +60,9 @@ export function HabitDetailHeader({ habit }: { habit: HabitItem | undefined }): 
         </button>
         <button
           type="button"
-          class="btn btn-icon"
+          class="btn btn-icon btn-icon--plain"
           id="habit-detail-edit-btn"
-          style={{ ...actionBtnBase, color: 'var(--md-sys-color-primary)' }}
+          style={{ color: 'var(--md-sys-color-primary)' }}
           aria-label={t('habit_edit_aria')}
           onClick={() => {
             if (!habit) return;
@@ -99,33 +103,25 @@ export function HabitDetailStatsGrid({
   return (
     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '20px' }}>
       <div class="flex-col m3-card-tile" style={{ padding: '12px' }}>
-        <span class="body-small" style={{ opacity: 0.6 }}>
-          {t('habit_streak_saat_ini')}
-        </span>
-        <span id="habit-detail-streak" class="title-large" style={{ color: '#ff9a56' }}>
+        <span class="body-small habit-stat-label">{t('habit_streak_saat_ini')}</span>
+        <span id="habit-detail-streak" class="title-large habit-streak-value">
           {`${currentStreak}${suffix}`}
         </span>
       </div>
       <div class="flex-col m3-card-tile" style={{ padding: '12px' }}>
-        <span class="body-small" style={{ opacity: 0.6 }}>
-          {t('habit_streak_terbaik')}
-        </span>
+        <span class="body-small habit-stat-label">{t('habit_streak_terbaik')}</span>
         <span id="habit-detail-best-streak" class="title-large" style={{ color: 'var(--md-sys-color-primary)' }}>
           {`${bestStreak}${suffix}`}
         </span>
       </div>
       <div class="flex-col m3-card-tile" style={{ padding: '12px' }}>
-        <span class="body-small" style={{ opacity: 0.6 }}>
-          {t('habit_total_penyelesaian')}
-        </span>
+        <span class="body-small habit-stat-label">{t('habit_total_penyelesaian')}</span>
         <span id="habit-detail-completions" class="title-large">
           {completedCount}
         </span>
       </div>
       <div class="flex-col m3-card-tile" style={{ padding: '12px' }}>
-        <span class="body-small" style={{ opacity: 0.6 }}>
-          {t('habit_skor_konsistensi')}
-        </span>
+        <span class="body-small habit-stat-label">{t('habit_skor_konsistensi')}</span>
         <span id="habit-detail-rate" class="title-large" style={{ color: 'var(--md-sys-color-tertiary)' }}>
           {`${strengthRate}%`}
         </span>
@@ -149,7 +145,10 @@ export function HabitDetailNotes({ habit, reps, locale }: HabitDetailNotesProps)
         {t('habit_log_note')}
       </span>
       {sortedNoteDates.length === 0 ? (
-        <div class="text-sub" style={{ fontSize: '0.85rem', opacity: 0.6, padding: '8px 4px' }}>
+        <div
+          class="text-sub"
+          style={{ fontSize: '0.85rem', color: 'var(--md-sys-color-on-surface-variant)', padding: '8px 4px' }}
+        >
           {t('habit_log_empty')}
         </div>
       ) : (

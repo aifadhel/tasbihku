@@ -100,7 +100,7 @@ export function MenuBottomSections(): JSX.Element {
             time={pagiTime}
             titleKey="reminder_pagi_title"
             descKey="reminder_pagi_desc"
-            timeAria="Waktu pengingat dzikir pagi"
+            timeAria={t('time_pagi_aria')}
           />
           <ReminderRow
             kind="petang"
@@ -108,7 +108,7 @@ export function MenuBottomSections(): JSX.Element {
             time={petangTime}
             titleKey="reminder_petang_title"
             descKey="reminder_petang_desc"
-            timeAria="Waktu pengingat dzikir petang"
+            timeAria={t('time_petang_aria')}
           />
         </div>
       </section>
@@ -143,7 +143,7 @@ export function MenuBottomSections(): JSX.Element {
         </div>
       </section>
 
-      <section class="menu-section" aria-label="Aplikasi">
+      <section class="menu-section" aria-label={t('app_section_aria')}>
         <div class="menu-group">
           <button
             type="button"
@@ -175,7 +175,7 @@ export function MenuBottomSections(): JSX.Element {
           class={btnCls}
           disabled={updater.checking}
           aria-busy={updater.checking ? 'true' : 'false'}
-          aria-label={updater.ariaLabel || 'Periksa pembaruan aplikasi'}
+          aria-label={updater.ariaLabel || t('check_update_aria')}
           onClick={() => void checkForAppUpdate()}
         >
           <FooterIcon href="#icon-18" size={14} cls="footer-version-icon" />
@@ -184,7 +184,7 @@ export function MenuBottomSections(): JSX.Element {
         <div id="app-version-status" class={statusCls} aria-live="polite">
           {updater.statusText}
         </div>
-        <p class="footer-made-with">Made with ❤️ for the Ummah</p>
+        <p class="footer-made-with">{t('made_with')}</p>
       </div>
     </>
   );

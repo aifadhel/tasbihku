@@ -55,10 +55,9 @@ export function HabitModalScheduleFields(): VNode {
             <label key={d.val} class="day-checkbox-label" style={{ flex: 1, textAlign: 'center' }}>
               <input
                 type="checkbox"
-                class="habit-day-chk"
+                class="habit-day-chk sr-only"
                 value={d.val}
                 checked={f.scheduleDays.includes(d.val)}
-                style={{ display: 'none' }}
                 onChange={() => toggleDay(d.val)}
               />
               <div class="day-chk-bubble">{t(d.key)}</div>

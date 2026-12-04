@@ -1,4 +1,5 @@
 import type { JSX } from 'preact';
+import { useEffect, useRef } from 'preact/hooks';
 import { t } from '../../shared/i18n.js';
 import { stateSignals } from '../../shared/store.js';
 import { customAzkarModalState } from './dzikir-custom.store.js';
@@ -7,16 +8,23 @@ import { closeCustomAzkarModal, saveCustomAzkar } from './dzikir-library.logic.j
 const FIELD_STYLE = { width: '100%', padding: '12px', marginBottom: '16px', fontFamily: 'inherit' };
 const TEXTAREA_STYLE = { ...FIELD_STYLE, resize: 'vertical' as const, minHeight: '60px' };
 const ARABIC_STYLE = { ...TEXTAREA_STYLE, fontFamily: "'Amiri', serif", fontSize: '1.2rem' };
-const SAVE_STYLE = {
-  width: 'auto',
-  padding: '0 24px',
-  background: 'var(--md-sys-color-primary-container)',
-  color: 'var(--md-sys-color-on-primary-container)'
-};
 
 export function CustomAzkarModalView(): JSX.Element {
   void stateSignals.language.value;
   const form = customAzkarModalState.value;
+  const nameRef = useRef<HTMLInputElement | null>(null);
+  const prevFocusRef = useRef<{ focus?: () => void } | null>(null);
+
+  useEffect(() => {
+    if (form.open) {
+      prevFocusRef.current =
+        typeof document !== 'undefined' ? (document.activeElement as { focus?: () => void } | null) : null;
+      nameRef.current?.focus?.();
+      return;
+    }
+    prevFocusRef.current?.focus?.();
+    prevFocusRef.current = null;
+  }, [form.open]);
 
   const patch = (next: Partial<typeof form>): void => {
     customAzkarModalState.value = { ...customAzkarModalState.value, ...next };
@@ -51,6 +59,7 @@ export function CustomAzkarModalView(): JSX.Element {
           {t('custom_azkar_name_label')}
         </label>
         <input
+          ref={nameRef}
           type="text"
           id="custom-azkar-name"
           value={form.name}
@@ -89,16 +98,9 @@ export function CustomAzkarModalView(): JSX.Element {
           </label>
           <select
             id="custom-azkar-trans-lang"
-            aria-label="Translation language"
+            class="editor-select"
+            aria-label={t('custom_azkar_trans_label')}
             value={form.transLang}
-            style={{
-              background: 'var(--md-sys-color-surface-container-highest)',
-              border: 'none',
-              color: 'var(--md-sys-color-on-background)',
-              borderRadius: 'var(--shape-corner-sm)',
-              padding: '4px 8px',
-              fontSize: '0.8rem'
-            }}
             onChange={(e) => patch({ transLang: (e.currentTarget as HTMLSelectElement).value === 'en' ? 'en' : 'id' })}
           >
             <option value="id">{t('custom_azkar_trans_lang_id')}</option>
@@ -136,7 +138,7 @@ export function CustomAzkarModalView(): JSX.Element {
           <button type="button" class="btn btn-text" onClick={() => closeCustomAzkarModal(false)}>
             {t('btn_cancel')}
           </button>
-          <button type="button" class="btn btn-filled" style={SAVE_STYLE} onClick={() => saveCustomAzkar()}>
+          <button type="button" class="btn btn-filled" onClick={() => saveCustomAzkar()}>
             {t('btn_save')}
           </button>
         </div>

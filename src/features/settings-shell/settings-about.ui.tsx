@@ -6,7 +6,7 @@ import { registerSlot } from '../../app/slots.js';
 import { APP_VERSION } from '../../app/version.js';
 import { t } from '../../shared/i18n.js';
 import { stateSignals } from '../../shared/store.js';
-import { showPage } from './router-nav.js';
+import { goBack, showPage } from './router-nav.js';
 import { ABOUT_CHIPS, ABOUT_FEATURES, ABOUT_LICENSES } from './settings-about.data.js';
 
 function renderHeroTitle(raw: string): JSX.Element {
@@ -27,24 +27,27 @@ export function SettingsAboutView(): JSX.Element {
 
   return (
     <>
-      <div class="top-bar" data-feature="settings-shell" data-part="about-header" style={{ justifyContent: 'center' }}>
-        <h2 class="title-medium" style={{ textAlign: 'center', width: '100%' }}>
-          {t('about_title')}
-        </h2>
+      <div class="top-bar" data-feature="settings-shell" data-part="about-header">
+        <button
+          type="button"
+          class="btn btn-icon"
+          aria-label={t('back_to_dashboard')}
+          onClick={() => goBack('page-dashboard')}
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <use href="#icon-10" />
+          </svg>
+        </button>
+        <span class="title-medium">{t('about_title')}</span>
+        <div class="top-bar-spacer" aria-hidden="true" />
       </div>
 
       <div class="about-hero mt-2">
-        <div class="about-hero-badge">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <use href="#icon-21" />
-          </svg>
-          {t('about_companion_badge')}
-        </div>
         <h1 class="about-hero-title">{renderHeroTitle(t('about_hero_title'))}</h1>
         <p class="about-hero-subtitle">{t('about_hero_subtitle')}</p>
 
         <div class="about-hero-actions">
-          <button type="button" class="about-btn-cta" onClick={() => showPage('page-dashboard')}>
+          <button type="button" class="btn btn-filled" onClick={() => showPage('page-dashboard')}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <use href="#icon-22" />
             </svg>
@@ -54,7 +57,7 @@ export function SettingsAboutView(): JSX.Element {
             href="https://github.com/aifadhel/tasbihku"
             target="_blank"
             rel="noopener noreferrer"
-            class="about-btn-secondary"
+            class="btn btn-outlined"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <use href="#icon-23" />
@@ -63,20 +66,10 @@ export function SettingsAboutView(): JSX.Element {
           </a>
         </div>
 
-        <div class="about-chips-row">
-          {ABOUT_CHIPS.map((key) => (
-            <span key={key} class="about-chip">
-              {t(key)}
-            </span>
-          ))}
-        </div>
+        <p class="about-hero-meta">{ABOUT_CHIPS.map((key) => t(key)).join(' • ')}</p>
       </div>
 
-      <div style={{ marginBottom: 'var(--spacing-md)', textAlign: 'center' }}>
-        <span class="label-large text-sub" style={{ display: 'block', marginBottom: '12px', textAlign: 'center' }}>
-          {t('about_features_title')}
-        </span>
-      </div>
+      <h2 class="about-section-heading">{t('about_features_title')}</h2>
 
       <div class="about-features-grid">
         {ABOUT_FEATURES.map((card) => (
@@ -96,12 +89,10 @@ export function SettingsAboutView(): JSX.Element {
 
       <div class="about-licenses-section">
         <div style={{ marginBottom: 'var(--spacing-md)', textAlign: 'center' }}>
-          <span class="label-large text-sub" style={{ display: 'block', marginBottom: '6px', textAlign: 'center' }}>
+          <h2 class="about-section-heading" style={{ marginBottom: '6px' }}>
             {t('about_licenses_title')}
-          </span>
-          <p class="body-small text-sub" style={{ margin: '0 auto', maxWidth: '480px', opacity: 0.8 }}>
-            {t('about_licenses_subtitle')}
-          </p>
+          </h2>
+          <p class="body-small about-licenses-subtitle">{t('about_licenses_subtitle')}</p>
         </div>
 
         <div class="about-licenses-container" id="about-licenses-container">
@@ -128,9 +119,7 @@ export function SettingsAboutView(): JSX.Element {
         <span class="about-version-badge" id="about-app-version">
           {`TasbihKu v${APP_VERSION}`}
         </span>
-        <p class="body-small" style={{ margin: '4px 0 0 0', opacity: 0.7 }}>
-          {footerInfo}
-        </p>
+        <p class="body-small about-footer-copy">{footerInfo}</p>
       </div>
     </>
   );

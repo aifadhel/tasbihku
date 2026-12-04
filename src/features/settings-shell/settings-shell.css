@@ -1,24 +1,32 @@
 @layer features {
-  /* --- MATERIAL 3 SWITCH (Toggle) --- */
+  /* --- MATERIAL 3 SWITCH (Toggle >=44px hit target + focus ring) --- */
   .switch {
       position: relative;
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       width: 52px;
-      height: 32px;
+      min-height: 44px;
       flex-shrink: 0;
   }
-  .switch input { opacity: 0; width: 0; height: 0; }
+
+  .switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: var(--z-raised); }
+  .switch input:focus-visible { outline: none; }
 
   .slider {
-      position: absolute;
+      position: relative;
+      display: block;
       cursor: pointer;
-      top: 0; left: 0; right: 0; bottom: 0;
+      width: 52px;
+      height: 32px;
       background-color: var(--md-sys-color-surface-container-high);
       border: 2px solid var(--md-sys-color-outline);
       transition: background-color var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-spring-standard),
                   border-color var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-spring-standard);
-      border-radius: 32px;
+      border-radius: var(--shape-corner-full);
   }
+
+  .switch input:focus-visible + .slider { outline: 3px solid var(--md-sys-color-primary); outline-offset: 3px; }
 
   .slider:before {
       position: absolute;
@@ -52,31 +60,23 @@
   }
 
   .btn-list-item input[type="time"] {
-      background: var(--md-sys-color-surface-container-highest) !important;
+      background: var(--md-sys-color-surface-container-highest);
       border: none;
-      color: var(--md-sys-color-on-background) !important;
-      border-radius: var(--shape-corner-md) !important;
+      color: var(--md-sys-color-on-background);
+      border-radius: var(--shape-corner-md);
   }
 
   .btn-list-item select {
-      background: var(--md-sys-color-surface-container-highest) !important;
+      background: var(--md-sys-color-surface-container-highest);
       border: none;
-      color: var(--md-sys-color-on-background) !important;
-      border-radius: var(--shape-corner-md) !important;
-      width: auto !important;
+      color: var(--md-sys-color-on-background);
+      border-radius: var(--shape-corner-md);
+      width: auto;
       max-width: 48%;
       min-height: 44px;
-      margin-bottom: 0 !important;
+      margin-bottom: 0;
       flex-shrink: 0;
       cursor: pointer;
-  }
-
-  .m3-card-tile,
-  #stats-summary > div,
-  .habit-detail-grid .flex-col {
-      background: var(--md-sys-color-surface-container-highest) !important;
-      border: none;
-      border-radius: var(--shape-corner-md) !important;
   }
 
   /* M3 Expressive Settings Item (Single-row side-by-side layout, zero clipping) */
@@ -125,29 +125,32 @@
       white-space: normal;
   }
 
-  /* M3 Expressive Segmented Control (Compact & Touch-Friendly) */
+  /* M3 Connected Segmented Control (Language ID | EN) */
   .m3-segmented-control {
       display: inline-flex;
-      align-items: center;
+      align-items: stretch;
       flex-shrink: 0;
       background: var(--md-sys-color-surface-container);
+      border: 1px solid var(--md-sys-color-outline-variant);
       border-radius: var(--shape-corner-full);
-      padding: 3px;
-      gap: 2px;
+      padding: 0;
+      margin: 0;
+      overflow: hidden;
   }
 
   .m3-segment-pill {
+      position: relative;
+      overflow: hidden;
       border: none;
-      outline: none;
       background: transparent;
       color: var(--md-sys-color-on-surface-variant);
-      padding: 8px 14px;
+      padding: 0 14px;
       min-width: 44px;
       min-height: 44px;
       text-align: center;
-      border-radius: var(--shape-corner-full);
+      border-radius: 0;
       font-size: 0.85rem;
-      font-weight: 700;
+      font-weight: 500;
       cursor: pointer;
       transition: background-color var(--md-sys-motion-duration-short) ease,
                   color var(--md-sys-motion-duration-short) ease;
@@ -156,20 +159,23 @@
       line-height: 1;
   }
 
-  .m3-segment-pill:hover {
-      color: var(--md-sys-color-on-background);
-      background: rgba(255, 255, 255, 0.05);
+  .m3-segment-pill + .m3-segment-pill {
+      border-inline-start: 1px solid var(--md-sys-color-outline-variant);
+  }
+
+  .m3-segment-pill:focus-visible {
+      outline: 3px solid var(--md-sys-color-primary);
+      outline-offset: -3px;
   }
 
   .m3-segment-pill:active {
-      transform: scale(0.95);
+      transform: scale(0.96);
   }
 
   .m3-segment-pill.active {
-      background: var(--md-sys-color-primary) !important;
-      color: var(--md-sys-color-on-primary) !important;
-      font-weight: 800;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      font-weight: 700;
   }
 
   #page-menu > * { flex-shrink: 0; }

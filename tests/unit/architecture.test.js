@@ -221,4 +221,33 @@ describe('Architecture & Regression Suite', () => {
     const allCss = `${stylesAll}\n${readDirCss('src/features/settings-shell')}\n${readDirCss('src/features/tasbih-counter')}\n${readDirCss('src/features/habits-ui')}`;
     expect(allCss).not.toMatch(/140,\s*214,\s*181/);
   });
+
+  it('enforces complete MD3 button primitives, oklab mixes, zero raw rgba in feature CSS, and zero undefined --md-sys tokens', () => {
+    const controlsCss = readRel('src/styles/primitives-controls.css');
+    [
+      '.btn-filled',
+      '.btn-tonal',
+      '.btn-outlined',
+      '.btn-text',
+      '.btn-fab-extended',
+      '--md-sys-state-hover-opacity',
+      '--md-sys-state-focus-opacity',
+      '--md-sys-state-pressed-opacity',
+      'cursor: not-allowed'
+    ].forEach((tok) => {
+      expect(controlsCss).toContain(tok);
+    });
+
+    const featureDirs = ['settings-shell', 'tasbih-counter', 'habits-ui', 'dzikir-guided', 'dzikir-custom'];
+    const allFeatureCss = featureDirs.map((d) => readDirCss(`src/features/${d}`)).join('\n');
+    expect(allFeatureCss).not.toMatch(/\brgba\s*\(/i);
+
+    const allSrcCss = `${stylesAll}\n${allFeatureCss}`;
+    expect(allSrcCss).not.toMatch(/color-mix\(\s*in\s+srgb/i);
+
+    const definedSysVars = new Set(Array.from(readRel('src/styles/tokens.css').matchAll(/(--md-sys-[a-z0-9-]+)\s*:/g), (m) => m[1]));
+    const referencedSysVars = Array.from(allSrcCss.matchAll(/var\(\s*(--md-sys-[a-z0-9-]+)/g), (m) => m[1]);
+    const undefinedSysVars = [...new Set(referencedSysVars)].filter((v) => !definedSysVars.has(v));
+    expect(undefinedSysVars).toEqual([]);
+  });
 });

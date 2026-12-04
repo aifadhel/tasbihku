@@ -55,7 +55,7 @@ export function MenuLanguageRow({ lang }: { lang: 'id' | 'en' }): JSX.Element {
         </span>
         <span class="menu-row-desc">{t('setting_language_desc')}</span>
       </div>
-      <fieldset class="m3-segmented-control" aria-labelledby="language-label" style={{ border: 'none', margin: 0 }}>
+      <fieldset class="m3-segmented-control" aria-labelledby="language-label">
         <button
           type="button"
           id="lang-btn-id"

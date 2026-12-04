@@ -53,7 +53,7 @@ export function CustomDzikirListView(): JSX.Element {
           </button>
           <button
             type="button"
-            class="m3-chip-action"
+            class="btn btn-outlined"
             aria-label={t('btn_receive_dzikir')}
             onClick={() => dispatch('dzikir:open-receive').catch(() => {})}
           >

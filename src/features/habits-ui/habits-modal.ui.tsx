@@ -1,4 +1,5 @@
 import type { VNode } from 'preact';
+import { useEffect, useRef } from 'preact/hooks';
 import azkarData from '../../data/azkar.json';
 import { getLocalizedText, t } from '../../shared/i18n.js';
 import type { LocalizedText } from '../../shared/state.schema.js';
@@ -29,6 +30,19 @@ export function HabitModalView(): VNode {
   const mode = habitModalMode.value;
   const f = habitForm.value;
   const customAzkar = (stateSignals.customAzkar.value || []) as unknown as AzkarOption[];
+  const nameRef = useRef<HTMLInputElement | null>(null);
+  const prevFocusRef = useRef<{ focus?: () => void } | null>(null);
+
+  useEffect(() => {
+    if (open) {
+      prevFocusRef.current =
+        typeof document !== 'undefined' ? (document.activeElement as { focus?: () => void } | null) : null;
+      nameRef.current?.focus?.();
+      return;
+    }
+    prevFocusRef.current?.focus?.();
+    prevFocusRef.current = null;
+  }, [open]);
 
   return (
     <div
@@ -36,6 +50,7 @@ export function HabitModalView(): VNode {
       class={`m3-modal-overlay${open ? ' active' : ''}`}
       role="dialog"
       aria-modal="true"
+      aria-labelledby="habit-modal-title"
       onClick={(e) => {
         if (e.target === e.currentTarget) closeHabitModal(false);
       }}
@@ -50,7 +65,6 @@ export function HabitModalView(): VNode {
         <h3 class="modal-title" id="habit-modal-title">
           {mode === 'edit' ? t('habit_edit_kebiasaan') : t('habit_tambah_kebiasaan')}
         </h3>
-
         <div class="habit-preset-container">
           {PRESETS.map((p) => (
             <button
@@ -77,11 +91,11 @@ export function HabitModalView(): VNode {
             </button>
           ))}
         </div>
-
         <label class="label-large" style={{ display: 'block', marginBottom: '8px' }} for="habit-input-name">
           {t('habit_nama_kebiasaan')}
         </label>
         <input
+          ref={nameRef}
           type="text"
           id="habit-input-name"
           value={f.name}
@@ -92,7 +106,6 @@ export function HabitModalView(): VNode {
             habitForm.value = { ...habitForm.value, name: (e.currentTarget as HTMLInputElement).value };
           }}
         />
-
         <label class="label-large" style={{ display: 'block', marginBottom: '8px' }} for="habit-input-desc">
           {t('habit_deskripsi_label')}
         </label>
@@ -105,7 +118,6 @@ export function HabitModalView(): VNode {
             habitForm.value = { ...habitForm.value, description: (e.currentTarget as HTMLTextAreaElement).value };
           }}
         />
-
         <label class="label-large" style={{ display: 'block', marginBottom: '8px' }} for="habit-input-tags">
           {t('habit_label_kategori')}
         </label>
@@ -120,7 +132,6 @@ export function HabitModalView(): VNode {
             habitForm.value = { ...habitForm.value, tagsText: (e.currentTarget as HTMLInputElement).value };
           }}
         />
-
         <label class="label-large" style={{ display: 'block', marginBottom: '8px' }} for="habit-input-routine">
           {t('habit_bagian_rutinitas')}
         </label>
@@ -152,20 +163,24 @@ export function HabitModalView(): VNode {
           }}
         >
           <option value="">{t('habit_tidak_ada_link')}</option>
-          <option value="guided-pagi">{`☀️ ${t('habit_sesi_dzikir_pagi')}`}</option>
-          <option value="guided-petang">{`🌙 ${t('habit_sesi_dzikir_petang')}`}</option>
-          <option value="guided-wirid">{`📿 ${t('habit_sesi_wirid')}`}</option>
+          <option value="guided-pagi">{t('habit_sesi_dzikir_pagi')}</option>
+          <option value="guided-petang">{t('habit_sesi_dzikir_petang')}</option>
+          <option value="guided-wirid">{t('habit_sesi_wirid')}</option>
           {Array.isArray(azkarData) && (
             <optgroup label={t('habit_library_group')}>
               {(azkarData as AzkarOption[]).map((z) => (
-                <option key={`lib-${z.id}`} value={`library-${z.id}`}>{`📿 ${getLocalizedText(z.name)}`}</option>
+                <option key={`lib-${z.id}`} value={`library-${z.id}`}>
+                  {getLocalizedText(z.name)}
+                </option>
               ))}
             </optgroup>
           )}
           {customAzkar.length > 0 && (
             <optgroup label={t('custom_azkar_group')}>
               {customAzkar.map((z) => (
-                <option key={`cust-${z.id}`} value={`custom-${z.id}`}>{`✏️ ${getLocalizedText(z.name)}`}</option>
+                <option key={`cust-${z.id}`} value={`custom-${z.id}`}>
+                  {getLocalizedText(z.name)}
+                </option>
               ))}
             </optgroup>
           )}

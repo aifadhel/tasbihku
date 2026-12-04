@@ -1,37 +1,23 @@
 @layer features {
-  /* --- ABOUT / LANDING PAGE STYLES --- */
+  /* --- ABOUT PAGE STYLES (Calm Grounded MD3) --- */
   .about-hero {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 32px 20px;
-      background: radial-gradient(circle at 50% 0%, color-mix(in oklab, var(--md-sys-color-primary) 15%, transparent) 0%, transparent 75%), var(--md-sys-color-surface-container);
+      padding: 28px 20px;
+      background: var(--md-sys-color-surface-container);
+      border: 1px solid var(--md-sys-color-outline-variant);
       border-radius: var(--shape-corner-xl);
       margin-bottom: var(--spacing-xl);
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
       position: relative;
       box-sizing: border-box;
       width: 100%;
   }
 
-  .about-hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 14px;
-      background: color-mix(in oklab, var(--md-sys-color-primary) 14%, transparent);
-      border-radius: var(--shape-corner-full);
-      color: var(--md-sys-color-primary);
-      font-size: 0.8rem;
-      font-weight: 700;
-      margin-bottom: var(--spacing-md);
-      letter-spacing: 0.5px;
-  }
-
   .about-hero-title {
-      font-size: clamp(1.75rem, 5.5vw, 2.25rem);
-      font-weight: 800;
+      font-size: clamp(1.65rem, 5vw, 2.15rem);
+      font-weight: 700;
       line-height: 1.3;
       color: var(--md-sys-color-on-background);
       margin: 0 0 var(--spacing-md) 0;
@@ -40,20 +26,15 @@
 
   .about-hero-title span {
       display: inline-block;
-      padding-bottom: 2px;
       color: var(--md-sys-color-primary);
-      background: linear-gradient(135deg, var(--md-sys-color-primary) 0%, var(--md-sys-color-primary-tint-soft) 100%);
-      background-clip: text;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
   }
 
   .about-hero-subtitle {
-      font-size: 0.92rem;
+      font-size: 0.9375rem;
       color: var(--md-sys-color-on-surface-variant);
-      max-width: 380px;
+      max-width: 420px;
       line-height: 1.55;
-      margin: 0 0 var(--spacing-xl) 0;
+      margin: 0 0 var(--spacing-lg) 0;
       padding: 0 4px;
   }
 
@@ -65,102 +46,58 @@
       width: 100%;
   }
 
-  .about-btn-cta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 20px;
-      flex: 1 1 140px;
-      max-width: 200px;
-      background: linear-gradient(135deg, var(--md-sys-color-primary) 0%, var(--md-sys-color-primary-tint-deep) 100%);
-      color: var(--md-sys-color-on-primary);
-      font-weight: 800;
-      font-size: 0.9rem;
-      border-radius: var(--shape-corner-lg);
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      transition: transform var(--md-sys-motion-duration-short) ease, box-shadow var(--md-sys-motion-duration-short) ease;
-      box-shadow: 0 4px 16px color-mix(in oklab, var(--md-sys-color-primary) 30%, transparent);
+  .about-hero-actions > :is(.btn-filled, .btn-outlined) {
+      flex: 0 1 auto;
+      min-width: 148px;
   }
 
-  .about-btn-cta:hover, .about-btn-cta:active {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px color-mix(in oklab, var(--md-sys-color-primary) 45%, transparent);
-  }
-
-  .about-btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 18px;
-      flex: 1 1 140px;
-      max-width: 200px;
-      background: var(--md-sys-color-surface-container-high);
-      color: var(--md-sys-color-on-background);
-      font-weight: 700;
-      font-size: 0.88rem;
-      border-radius: var(--shape-corner-lg);
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      transition: background-color 0.2s ease;
-  }
-
-  .about-btn-secondary:hover, .about-btn-secondary:active {
-      background: var(--md-sys-color-surface-container-highest);
-  }
-
-  .about-chips-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-      margin-top: var(--spacing-xl);
-  }
-
-  .about-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      background: rgba(255, 255, 255, 0.04);
-      border-radius: var(--shape-corner-md);
-      font-size: 0.78rem;
-      font-weight: 600;
+  .about-hero-meta {
+      margin: var(--spacing-lg) 0 0 0;
+      font-size: 0.8125rem;
       color: var(--md-sys-color-on-surface-variant);
+      line-height: 1.5;
   }
 
-  /* Feature Showcase Cards */
+  .about-section-heading {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--md-sys-color-primary);
+      text-align: center;
+      margin: 0 0 12px 0;
+  }
+
+  /* Grouped MD3 Surface List for Capabilities */
   .about-features-grid {
       display: flex;
       flex-direction: column;
-      gap: var(--spacing-md);
+      gap: 2px;
       margin-bottom: var(--spacing-xl);
   }
 
   .about-feature-card {
-      background: var(--md-sys-color-surface-container);
-      border-radius: var(--shape-corner-lg);
-      padding: var(--spacing-lg);
+      background: var(--md-sys-color-surface-container-high);
+      border-radius: var(--shape-corner-xs);
+      padding: 16px 18px;
       display: flex;
-      gap: var(--spacing-lg);
+      gap: 14px;
       align-items: flex-start;
-      transition: transform 0.2s ease, background-color 0.2s ease;
   }
 
-  .about-feature-card:hover {
-      background: var(--md-sys-color-surface-container-high);
+  .about-feature-card:first-child {
+      border-top-left-radius: var(--shape-corner-xl);
+      border-top-right-radius: var(--shape-corner-xl);
+  }
+
+  .about-feature-card:last-child {
+      border-bottom-left-radius: var(--shape-corner-xl);
+      border-bottom-right-radius: var(--shape-corner-xl);
   }
 
   .about-feature-icon {
-      width: 48px;
-      min-width: 48px;
-      height: 48px;
-      border-radius: var(--shape-corner-md);
-      background: color-mix(in oklab, var(--md-sys-color-primary) 10%, transparent);
+      width: 28px;
+      min-width: 28px;
+      height: 28px;
+      margin-top: 2px;
       color: var(--md-sys-color-primary);
       display: flex;
       align-items: center;
@@ -173,17 +110,15 @@
   }
 
   .about-feature-title {
-      font-size: 1.05rem;
-      font-weight: 800;
+      font-size: 0.98rem;
+      font-weight: 700;
       color: var(--md-sys-color-on-background);
       margin-bottom: 4px;
   }
 
   .about-feature-desc {
       font-size: 0.85rem;
-      color: var(--md-sys-color-outline);
+      color: var(--md-sys-color-on-surface-variant);
       line-height: 1.45;
   }
-
-
 }

@@ -3,7 +3,7 @@
   #modal-overlay, #time-input-modal, .m3-modal-overlay {
       position: fixed;
       top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(0, 0, 0, 0.6);
+      background: var(--md-sys-color-scrim);
       backdrop-filter: blur(4px);
       display: flex;
       justify-content: center;
@@ -53,34 +53,27 @@
   }
 
   /* Standardized M3 Component Shape Corner tokens & Surface Styling for forms and overlays */
-  .modal-box input,
-  .modal-box textarea,
-  .modal-box select,
-  .editor-page-card input,
-  .editor-page-card textarea,
+  :is(.modal-box, .editor-page-card) :is(input:not(.sr-only, .dzikir-sr-only, [type="checkbox"], [type="radio"], [type="range"]), textarea, select),
   .m3-input,
   .m3-select,
   .m3-textarea {
-      background: var(--md-sys-color-surface-container-highest) !important;
-      color: var(--md-sys-color-on-background) !important;
+      background: var(--md-sys-color-surface-container-highest);
+      color: var(--md-sys-color-on-background);
       border: none;
       border-bottom: 2px solid transparent;
-      border-radius: var(--shape-corner-md) !important;
-      padding: 12px !important;
+      border-radius: var(--shape-corner-md);
+      padding: 12px;
+      min-height: 44px;
       box-sizing: border-box;
       font-family: inherit;
       transition: border-bottom-color var(--md-sys-motion-duration-short) ease,
                   background-color var(--md-sys-motion-duration-short) ease;
   }
 
-  .modal-box input:focus,
-  .modal-box textarea:focus,
-  .modal-box select:focus,
-  .m3-input:focus,
-  .m3-select:focus,
-  .m3-textarea:focus {
+  :is(.modal-box, .m3-input, .m3-select, .m3-textarea):focus,
+  .modal-box :is(input:not(.sr-only, .dzikir-sr-only, [type="checkbox"], [type="radio"], [type="range"]), textarea, select):focus {
       border-bottom-color: var(--md-sys-color-primary);
-      background-color: var(--md-sys-color-surface-container-highest) !important;
+      background-color: var(--md-sys-color-surface-container-highest);
   }
 
 
@@ -92,7 +85,7 @@
   }
 
   .modal-text {
-      color: var(--md-sys-color-outline);
+      color: var(--md-sys-color-on-surface-variant);
       margin-bottom: 24px;
       line-height: 1.5;
       font-size: 0.95rem;
@@ -161,21 +154,22 @@
       border: none;
       color: var(--md-sys-color-primary);
       font-weight: 700;
-      font-size: 0.9rem;
-      padding: 6px 12px;
+      font-size: 0.875rem;
+      min-height: 44px;
+      padding: 8px 14px;
+      display: inline-flex;
+      align-items: center;
       border-radius: var(--shape-corner-full);
       cursor: pointer;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
       transition: background-color 0.2s ease;
   }
 
   .m3-toast-action:hover {
-      background: color-mix(in oklab, var(--md-sys-color-primary) 12%, transparent);
+      background: var(--md-sys-color-primary-tint-subtle);
   }
 
   .m3-toast-action:active {
-      background: color-mix(in oklab, var(--md-sys-color-primary) 24%, transparent);
+      background: color-mix(in oklab, var(--md-sys-color-primary) 22%, transparent);
   }
 
   /* M3 Expressive Nested Shape Math (outer - padding = inner radius) */

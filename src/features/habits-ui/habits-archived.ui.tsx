@@ -13,7 +13,7 @@ export function ArchivedHabitsSection({ archived }: { archived: HabitItem[] }): 
       <button
         type="button"
         class="archived-section-header"
-        style={{ width: '100%', border: 'none', background: 'transparent', textAlign: 'left', font: 'inherit' }}
+        aria-expanded={expanded ? 'true' : 'false'}
         onClick={() => toggleArchivedSection()}
       >
         <span class="archived-section-title">{t('archived_title', { count: archived.length })}</span>

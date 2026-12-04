@@ -19,7 +19,6 @@
 
   .heatmap-tile.active {
     background: var(--md-sys-color-primary);
-    box-shadow: 0 0 8px color-mix(in oklab, var(--md-sys-color-primary) 30%, transparent);
   }
 
   .heatmap-tile.active-low {
@@ -60,7 +59,7 @@
     padding: 20px 16px;
     background: var(--md-sys-color-surface-container-low);
     border-radius: var(--shape-corner-md);
-    color: var(--md-sys-color-outline);
+    color: var(--md-sys-color-on-surface-variant);
     font-size: 0.85rem;
     font-weight: 500;
     text-align: center;
@@ -68,9 +67,9 @@
 
   .chart-bar-label {
     font-size: 9px;
-    fill: var(--md-sys-color-outline);
+    fill: var(--md-sys-color-on-surface-variant);
     font-family: var(--font-family-base);
-    font-weight: 600;
+    font-weight: 500;
   }
 
   .chart-bar-value {
@@ -84,7 +83,6 @@
     font-size: 9px;
     fill: var(--md-sys-color-tertiary);
     font-family: var(--font-family-base);
-    font-weight: 600;
-    opacity: 0.8;
+    font-weight: 500;
   }
 }

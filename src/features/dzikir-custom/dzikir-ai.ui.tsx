@@ -21,9 +21,16 @@ export function DzikirAiModalView(): JSX.Element {
   const ai = aiModalState.value;
   const bodyRef = useRef<HTMLDivElement | null>(null);
   const reqRef = useRef<HTMLInputElement | null>(null);
+  const prevFocusRef = useRef<{ focus?: () => void } | null>(null);
 
   useLayoutEffect(() => {
-    if (!ai.open) return;
+    if (!ai.open) {
+      prevFocusRef.current?.focus?.();
+      prevFocusRef.current = null;
+      return;
+    }
+    prevFocusRef.current =
+      typeof document !== 'undefined' ? (document.activeElement as { focus?: () => void } | null) : null;
     if (bodyRef.current) bodyRef.current.scrollTop = 0;
     const reqEl = reqRef.current;
     if (reqEl && typeof reqEl.focus === 'function') {
@@ -84,7 +91,7 @@ export function DzikirAiModalView(): JSX.Element {
             <select
               id="ai-dhikr-lang"
               class="ai-lang-select"
-              aria-label="Prompt language"
+              aria-label={t('ai_request_label')}
               value={ai.lang}
               onChange={(e) =>
                 updateAiPromptPreview(undefined, (e.currentTarget as HTMLSelectElement).value === 'en' ? 'en' : 'id')

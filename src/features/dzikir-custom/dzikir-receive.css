@@ -12,6 +12,7 @@
     padding: 4px; border-radius: var(--shape-corner-md);
   }
   .dzikir-recv-tab {
+    position: relative; overflow: hidden;
     min-height: 44px; border: none; border-radius: var(--shape-corner-sm); background: transparent;
     color: var(--md-sys-color-on-surface-variant); font-family: inherit; font-size: 0.82rem; font-weight: 700;
     cursor: pointer; padding: 6px 8px;
@@ -81,7 +82,7 @@
     font-family: inherit; font-size: 0.85rem;
   }
   .dzikir-recv-append-btn { width: 100%; min-height: 44px; border-radius: var(--shape-corner-full); padding: 0 16px; cursor: pointer; }
-  .dzikir-recv-append-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .dzikir-recv-append-btn:disabled { opacity: 0.38; cursor: not-allowed; }
   .dzikir-recv-append-hint { margin: 8px 0 0; font-size: 0.78rem; color: var(--md-sys-color-on-surface-variant); }
   .dzikir-recv-footer { display: flex; justify-content: flex-end; gap: 8px; }
   .dzikir-recv-actions {
@@ -91,7 +92,7 @@
   }
   .dzikir-recv-actions .btn { min-height: 44px; border-radius: var(--shape-corner-full); padding: 0 12px; width: auto; font-size: 0.85rem; cursor: pointer; }
   .dzikir-recv-preview-btn { width: auto; padding: 0 24px; min-height: 44px; cursor: pointer; }
-  .dzikir-recv-box :focus-visible { outline: 2px solid var(--md-sys-color-primary); outline-offset: 2px; }
+  .dzikir-recv-box :focus-visible { outline: 3px solid var(--md-sys-color-primary); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) {
     .dzikir-recv-box * { transition: none; animation: none; }
   }

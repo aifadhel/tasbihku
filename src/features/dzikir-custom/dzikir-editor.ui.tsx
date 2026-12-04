@@ -17,18 +17,6 @@ import { EditorPageCard } from './dzikir-editor-card.ui.js';
 
 export { addEditorPage, confirmRestoreGuided, saveEditorSession };
 
-const NAME_INPUT_STYLE = {
-  width: '100%',
-  background: 'var(--md-sys-color-surface-container)',
-  border: 'none',
-  color: 'var(--md-sys-color-on-background)',
-  padding: '12px',
-  borderRadius: '8px',
-  marginBottom: '24px',
-  fontFamily: 'inherit',
-  fontSize: '1rem'
-};
-
 export function DzikirEditorView(): JSX.Element {
   const appLang: 'id' | 'en' = stateSignals.language.value === 'en' ? 'en' : 'id';
   const { type, session } = editorState.value;
@@ -52,9 +40,9 @@ export function DzikirEditorView(): JSX.Element {
         </h2>
         <button
           type="button"
-          class="btn btn-icon"
+          class="btn btn-icon btn-danger"
           id="editor-btn-restore"
-          style={{ display: !isCustomOrNew && type ? 'inline-flex' : 'none', color: 'var(--md-sys-color-error)' }}
+          style={{ display: !isCustomOrNew && type ? 'inline-flex' : 'none' }}
           aria-label={t('editor_btn_restore')}
           onClick={() => confirmRestoreGuided()}
         >
@@ -62,14 +50,24 @@ export function DzikirEditorView(): JSX.Element {
             <use href="#icon-20" />
           </svg>
         </button>
-        <div style={{ width: '48px', display: isCustomOrNew ? 'block' : 'none' }} id="editor-spacer" />
+        <div class="top-bar-spacer" style={{ display: isCustomOrNew ? 'block' : 'none' }} id="editor-spacer" />
       </div>
 
       <div style={{ marginTop: '20px' }}>
         <div id="editor-ai-card" class="editor-ai-card" style={{ display: isCustomOrNew ? 'flex' : 'none' }}>
           <div class="editor-ai-card-main">
             <div class="editor-ai-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
                 <use href="#icon-27" />
               </svg>
             </div>
@@ -93,34 +91,25 @@ export function DzikirEditorView(): JSX.Element {
         <input
           type="text"
           id="editor-input-name"
+          class="editor-session-input"
           value={session?.name ?? ''}
           disabled={!isCustomOrNew}
           placeholder={t('editor_session_placeholder')}
           autoComplete="off"
-          style={NAME_INPUT_STYLE}
           onInput={(e) => setEditorSessionName((e.currentTarget as HTMLInputElement).value)}
         />
 
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            marginBottom: '12px',
-            padding: '0 8px'
-          }}
-        >
+        <div class="editor-pages-bar">
           <span class="label-large text-sub">{t('editor_pages_label')}</span>
-          <div>
+          <div class="editor-pages-actions">
             <button
               type="button"
-              class="btn btn-text"
-              style={{ marginRight: '8px' }}
+              class="m3-chip-action"
               onClick={() => dispatch('dzikir:open-library').catch(() => {})}
             >
               {t('editor_btn_library')}
             </button>
-            <button type="button" class="btn btn-text" onClick={() => addEditorPage()}>
+            <button type="button" class="m3-chip-action" onClick={() => addEditorPage()}>
               {t('editor_btn_add')}
             </button>
           </div>
@@ -139,7 +128,7 @@ export function DzikirEditorView(): JSX.Element {
         </div>
 
         <div style={{ marginTop: '40px', marginBottom: '40px' }}>
-          <button type="button" class="btn btn-filled" style={{ width: '100%' }} onClick={() => saveEditorSession()}>
+          <button type="button" class="btn btn-filled btn-block" onClick={() => saveEditorSession()}>
             {t('editor_btn_save')}
           </button>
         </div>

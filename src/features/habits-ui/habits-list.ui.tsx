@@ -101,28 +101,12 @@ export function HabitsDashboardView(): VNode {
               <button
                 type="button"
                 class="routine-section-header"
-                style={{ width: '100%', border: 'none', background: 'transparent', textAlign: 'left', font: 'inherit' }}
+                aria-expanded={isCollapsed ? 'false' : 'true'}
                 onClick={() => toggleRoutineSection(secKey)}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span
-                    class="routine-section-title"
-                    style={{ fontWeight: 800, fontSize: '1.1rem', color: 'var(--md-sys-color-primary)' }}
-                  >
-                    {sectionTitle[secKey]}
-                  </span>
-                  <span
-                    class="routine-section-count"
-                    style={{
-                      fontSize: '0.8rem',
-                      background: 'rgba(255,255,255,0.05)',
-                      padding: '2px 8px',
-                      borderRadius: '12px',
-                      opacity: 0.8
-                    }}
-                  >
-                    {`${done}/${habitsInSec.length}`}
-                  </span>
+                  <span class="routine-section-title">{sectionTitle[secKey]}</span>
+                  <span class="routine-section-count">{`${done}/${habitsInSec.length}`}</span>
                 </div>
                 <svg
                   class={`routine-section-chevron${isCollapsed ? '' : ' expanded'}`}

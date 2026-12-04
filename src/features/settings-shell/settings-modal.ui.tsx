@@ -1,20 +1,27 @@
 import type { JSX } from 'preact';
+import { useEffect, useRef } from 'preact/hooks';
 import { registerSlot } from '../../app/slots.js';
 import { t } from '../../shared/i18n.js';
 import { stateSignals } from '../../shared/store.js';
 import { closeModal, confirmActiveModal } from './router-nav.js';
 import { modalState } from './settings-shell.store.js';
 
-const YES_BTN_STYLE = {
-  width: 'auto',
-  padding: '0 24px',
-  background: 'var(--md-sys-color-primary-container)',
-  color: 'var(--md-sys-color-on-primary-container)'
-};
-
 export function SettingsModalView(): JSX.Element {
   void stateSignals.language.value;
   const modal = modalState.value;
+  const confirmRef = useRef<HTMLButtonElement | null>(null);
+  const prevFocusRef = useRef<{ focus?: () => void } | null>(null);
+
+  useEffect(() => {
+    if (modal.open) {
+      prevFocusRef.current =
+        typeof document !== 'undefined' ? (document.activeElement as { focus?: () => void } | null) : null;
+      confirmRef.current?.focus?.();
+      return;
+    }
+    prevFocusRef.current?.focus?.();
+    prevFocusRef.current = null;
+  }, [modal.open]);
 
   return (
     <div
@@ -51,10 +58,10 @@ export function SettingsModalView(): JSX.Element {
             </button>
           )}
           <button
+            ref={confirmRef}
             type="button"
             class="btn btn-filled"
             id="modal-btn-yes"
-            style={YES_BTN_STYLE}
             onClick={() => confirmActiveModal()}
           >
             {modal.isAlert ? t('modal_ok') : t('modal_yes')}

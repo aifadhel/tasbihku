@@ -8,7 +8,7 @@
       padding-block: max(12px, env(safe-area-inset-top)) 12px; padding-inline: 16px;
       min-height: 64px; gap: 12px;
   }
-  #page-menu .top-bar .btn-icon { width: 48px; height: 48px; min-width: 48px; }
+  #page-menu .top-bar .btn-icon { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
 
   #menu-page-title {
       margin: 0;
@@ -21,23 +21,8 @@
 
   .menu-section { margin-top: 24px; }
   .menu-section--first { margin-top: 4px; }
-  .menu-section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-      padding: 0 4px;
-  }
-  .menu-section-title {
-      display: block;
-      margin: 0 0 10px 4px;
-      font-size: 0.875rem;
-      font-weight: 700;
-      letter-spacing: 0.25px;
-      color: var(--md-sys-color-primary);
-  }
+  .menu-section-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; padding: 0 4px; }
+  .menu-section-title { display: block; margin: 0 0 10px 4px; font-size: 0.875rem; font-weight: 700; letter-spacing: 0.25px; color: var(--md-sys-color-primary); }
   .menu-section-header .menu-section-title { margin: 0; }
   .menu-section-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
@@ -85,6 +70,12 @@
   .menu-row--action:hover::before, .menu-row--toggle:hover::before, .menu-tile-btn:hover::before {
       opacity: var(--md-sys-state-hover-opacity);
   }
+  .menu-row--action:focus-visible::before, .menu-row--toggle:focus-visible::before, .menu-tile-btn:focus-visible::before {
+      opacity: var(--md-sys-state-focus-opacity);
+  }
+  .menu-row:focus-visible, .menu-tile-btn:focus-visible {
+      outline-offset: -3px;
+  }
   .menu-row--action:active::before, .menu-row--toggle:active::before, .menu-tile-btn:active::before {
       opacity: var(--md-sys-state-pressed-opacity);
   }
@@ -129,6 +120,8 @@
   .m3-slider::-moz-range-track { height: 10px; border-radius: var(--shape-corner-full); background: var(--md-sys-color-surface-container); border: none; }
   .m3-slider::-moz-range-progress { height: 10px; border-radius: var(--shape-corner-full); background: var(--md-sys-color-primary); }
   .m3-slider::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--md-sys-color-primary); border: none; box-shadow: 0 0 0 3px var(--md-sys-color-surface-container-high), var(--md-sys-elevation-level-1); }
+  .m3-slider:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 6px var(--md-sys-color-primary-tint-subtle), 0 0 0 2px var(--md-sys-color-primary); }
+  .m3-slider:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 6px var(--md-sys-color-primary-tint-subtle), 0 0 0 2px var(--md-sys-color-primary); }
 
   .menu-arabic-preview {
       padding: 10px 14px;
@@ -157,6 +150,7 @@
       flex-shrink: 0;
       cursor: pointer;
   }
+  .menu-select:disabled, .menu-time-input:disabled { opacity: 0.38; cursor: not-allowed; }
   .menu-select { max-width: 48%; text-align-last: left; }
   .menu-time-input { width: auto; min-width: 118px; }
 
@@ -172,22 +166,7 @@
   }
 
   .menu-action-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .menu-tile-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 76px;
-      padding: 14px 12px;
-      border: none;
-      border-radius: calc(var(--radius-base) * 1.25);
-      background-color: var(--md-sys-color-surface-container-high);
-      color: var(--md-sys-color-on-surface);
-      font-family: inherit;
-      position: relative;
-      overflow: hidden;
-  }
+  .menu-tile-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 76px; padding: 14px 12px; border: none; border-radius: calc(var(--radius-base) * 1.25); background-color: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface); font-family: inherit; position: relative; overflow: hidden; }
 
   @media (prefers-reduced-motion: reduce) {
       .menu-row, .menu-row::before, .menu-tile-btn::before { transition: none; }

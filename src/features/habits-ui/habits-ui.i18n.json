@@ -58,6 +58,8 @@
     "modal_habit_deleted": "Kebiasaan dihapus",
     "habit_export_csv_aria": "Ekspor CSV",
     "habit_edit_aria": "Edit Kebiasaan",
+    "toast_stacking_title": "Alhamdulillah! Stacking Dzikir",
+    "habit_drag_aria": "Atur urutan kebiasaan",
     "habit_chart_not_enough_data": "Belum cukup data. Lanjutkan selama 1 minggu untuk melihat grafik."
   },
   "en": {
@@ -119,6 +121,8 @@
     "modal_habit_deleted": "Habit deleted",
     "habit_export_csv_aria": "Export CSV",
     "habit_edit_aria": "Edit Habit",
+    "toast_stacking_title": "Alhamdulillah! Stacking Dzikir",
+    "habit_drag_aria": "Reorder habit",
     "habit_chart_not_enough_data": "Not enough data yet. Continue for 1 week to view the chart."
   }
 }

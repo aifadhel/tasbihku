@@ -5,8 +5,8 @@
       margin-bottom: 4px;
   }
   .fab-label {
-      font-weight: 800;
-      letter-spacing: 1px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
       font-size: 1rem;
   }
 
@@ -56,13 +56,13 @@
   }
 
   .fab-large.is-paused {
-      background-color: var(--md-sys-color-error) !important;
-      color: var(--md-sys-color-on-error) !important;
+      background-color: var(--md-sys-color-error);
+      color: var(--md-sys-color-on-error);
   }
 
   .fab-large.is-paused:active {
-      background-color: var(--md-sys-color-error-container) !important;
-      color: var(--md-sys-color-on-error-container) !important;
+      background-color: var(--md-sys-color-error-container);
+      color: var(--md-sys-color-on-error-container);
   }
 
   /* Dashboard Action Console & Mode-Aware Reset Button */
@@ -101,23 +101,20 @@
       -webkit-user-select: none;
   }
 
-  .btn-reset-tonal:hover:not(.is-disabled):not(:disabled) {
+  .btn-reset-tonal:hover:not(.is-disabled, :disabled) {
       box-shadow: var(--md-sys-elevation-level-2);
-      filter: brightness(1.08);
   }
 
-  .btn-reset-tonal:active:not(.is-disabled):not(:disabled) {
+  .btn-reset-tonal:active:not(.is-disabled, :disabled) {
       transform: scale(0.92);
       box-shadow: var(--md-sys-elevation-level-0);
-      filter: brightness(0.95);
   }
 
-  .btn-reset-tonal.is-disabled,
-  .btn-reset-tonal:disabled {
-      opacity: 0.35 !important;
-      pointer-events: none !important;
-      box-shadow: none !important;
-      cursor: default !important;
+  .btn-reset-tonal:is(.is-disabled, :disabled) {
+      opacity: 0.38;
+      box-shadow: none;
+      transform: none;
+      cursor: not-allowed;
   }
 
   .fab-dock-balance-anchor {
@@ -132,9 +129,9 @@
 
   /* --- ANIMATIONS --- */
   @keyframes progress-complete-glow {
-    0% { filter: brightness(1); }
-    50% { filter: brightness(1.25) drop-shadow(0 0 8px var(--md-sys-color-primary)); }
-    100% { filter: brightness(1); }
+    0% { transform: scaleY(1); }
+    50% { transform: scaleY(1.04); }
+    100% { transform: scaleY(1); }
   }
 
   .progress-complete-glow {

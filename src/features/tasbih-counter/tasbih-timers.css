@@ -2,65 +2,70 @@
   /* Stopwatch Display */
   .stopwatch-display {
     font-family: var(--font-family-mono);
-    text-shadow: 0 0 20px color-mix(in oklab, var(--md-sys-color-primary) 20%, transparent);
+    font-variant-numeric: tabular-nums;
   }
 
   /* Timer Display */
   .timer-display {
     font-family: var(--font-family-mono);
+    font-variant-numeric: tabular-nums;
     color: var(--md-sys-color-tertiary);
-    text-shadow: 0 0 20px color-mix(in oklab, var(--md-sys-color-tertiary) 20%, transparent);
     transition: transform var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-spring-standard);
   }
 
-  /* Expressive Running status indicator pulse for Stopwatch and Timer */
+  /* Calm Running State Indicator (no infinite pulse) */
   .timer-running {
-      animation: m3-timer-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    color: var(--md-sys-color-primary);
   }
 
-  @keyframes m3-timer-pulse {
-      0%, 100% {
-          opacity: 1;
-          transform: scale(1);
-      }
-      50% {
-          opacity: 0.85;
-          transform: scale(1.02);
-      }
-  }
-
-  /* Preset Buttons */
+  /* Timer Preset Chips */
   .preset-buttons {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
     justify-content: center;
   }
 
-  .preset-buttons .btn-text {
-    background: var(--md-sys-color-surface-container-high);
-    color: var(--md-sys-color-on-surface-variant);
-    padding: 8px 16px;
-    border-radius: var(--shape-corner-full);
-    font-size: 0.85rem;
-    font-weight: 600;
-  }
-
-  .preset-buttons .btn-text:hover {
-    background: var(--md-sys-color-primary-container);
-    color: var(--md-sys-color-on-primary-container);
+  .tasbih-preset-chip {
+    font-weight: 500;
   }
 
   /* Declarative Dashboard Layout & Controls */
   .tasbih-dash-shell { margin-top: 0; flex-grow: 1; display: flex; flex-direction: column; }
   .tasbih-dash-stage { flex-grow: 1; display: flex; flex-direction: column; justify-content: center; }
   .tasbih-count-row { display: flex; justify-content: center; align-items: center; gap: 8px; }
-  .tasbih-count-btn { cursor: pointer; background: transparent; border: none; color: inherit; padding: 0; }
-  .tasbih-target-btn { text-align: center; margin: 4px auto 0 auto; color: var(--md-sys-color-on-surface-variant); cursor: pointer; background: transparent; border: none; }
+  .tasbih-count-btn {
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    color: inherit;
+    padding: 4px 16px;
+    min-height: 56px;
+    border-radius: var(--shape-corner-lg);
+    font-family: inherit;
+    font-variant-numeric: tabular-nums;
+  }
+  .tasbih-target-btn {
+    margin: 8px auto 0 auto;
+    min-height: 44px;
+    padding: 8px 16px;
+  }
   .tasbih-sw-value { margin: 32px 0; }
-  .tasbih-timer-btn { margin: 16px auto; cursor: pointer; transition: opacity 0.2s; background: transparent; border: none; display: block; }
+  .tasbih-timer-btn {
+    margin: 16px auto;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    padding: 4px 16px;
+    min-height: 56px;
+    border-radius: var(--shape-corner-lg);
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
   .tasbih-timer-setup { margin-bottom: 24px; }
-  .tasbih-timer-hint { color: var(--md-sys-color-outline); margin-top: 12px; text-align: center; }
+  .tasbih-timer-hint { color: var(--md-sys-color-on-surface-variant); margin-top: 12px; text-align: center; }
   .tasbih-main-emoji { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; }
-  .tasbih-main-label { font-weight: 800; letter-spacing: 1px; }
-
+  .tasbih-main-label { font-weight: 700; letter-spacing: 0.5px; }
 }

@@ -62,15 +62,7 @@ export function HabitsCalendarView({ habit }: { habit: HabitItem }): VNode | nul
   const dayHeaders = ['day_sun', 'day_mon', 'day_tue', 'day_wed', 'day_thu', 'day_fri', 'day_sat'];
 
   return (
-    <div
-      class="calendar-picker-wrapper"
-      style={{
-        marginBottom: '20px',
-        background: 'var(--md-sys-color-surface-container)',
-        padding: '12px',
-        borderRadius: 'var(--shape-corner-md)'
-      }}
-    >
+    <div class="calendar-picker-wrapper">
       <div
         class="calendar-picker-header"
         style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}
@@ -106,9 +98,9 @@ export function HabitsCalendarView({ habit }: { habit: HabitItem }): VNode | nul
           display: 'grid',
           gridTemplateColumns: 'repeat(7, 1fr)',
           textAlign: 'center',
-          fontSize: '0.75rem',
-          fontWeight: 'bold',
-          opacity: 0.6,
+          fontSize: '0.78rem',
+          fontWeight: 700,
+          color: 'var(--md-sys-color-on-surface-variant)',
           marginBottom: '8px'
         }}
       >
@@ -117,11 +109,7 @@ export function HabitsCalendarView({ habit }: { habit: HabitItem }): VNode | nul
         ))}
       </div>
 
-      <div
-        id="calendar-picker-grid"
-        class="calendar-picker-grid"
-        style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '6px', textAlign: 'center' }}
-      >
+      <div id="calendar-picker-grid" class="calendar-picker-grid">
         {cells.map((c) => {
           const isFuture = c.dStr > todayStr;
           if (isFuture) {

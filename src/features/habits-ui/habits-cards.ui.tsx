@@ -25,10 +25,10 @@ export function HabitCard({ habit, recentDates, todayStr }: HabitCardProps): VNo
   let targetText = '';
   let suffix = t('suffix_days');
   if (habit.scheduleType === 'weekly') {
-    targetText = `  •  🎯 ${habit.weeklyTarget}${t('target_weekly')}`;
+    targetText = ` • ${habit.weeklyTarget}${t('target_weekly')}`;
     suffix = t('suffix_weeks');
   } else if (habit.scheduleType === 'interval') {
-    targetText = `  •  🎯 ${t('target_interval', { days: habit.intervalDays || 2 })}`;
+    targetText = ` • ${t('target_interval', { days: habit.intervalDays || 2 })}`;
   }
   const todayVal = reps[todayStr]?.value || 0;
 
@@ -61,7 +61,12 @@ export function HabitCard({ habit, recentDates, todayStr }: HabitCardProps): VNo
             viewBox="0 0 24 24"
             fill="currentColor"
             aria-hidden="true"
-            style={{ verticalAlign: 'middle', opacity: 0.4, cursor: 'grab', padding: '2px' }}
+            style={{
+              verticalAlign: 'middle',
+              color: 'var(--md-sys-color-on-surface-variant)',
+              cursor: 'grab',
+              padding: '2px'
+            }}
           >
             <path d="M11 18c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2zm-2-8c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm6 4c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" />
           </svg>
@@ -90,11 +95,16 @@ export function HabitCard({ habit, recentDates, todayStr }: HabitCardProps): VNo
               <span class="habit-title">{habit.name}</span>
               <span class="habit-desc">{habit.description || t('no_description')}</span>
               <span class="habit-streak">
-                {`🔥 ${habit.currentStreak ?? 0}${suffix}  •  ⚡ ${habit.strengthScore ?? 0}%${targetText}`}
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <use href="#icon-4" />
+                </svg>
+                <span>{`${habit.currentStreak ?? 0}${suffix}`}</span>
+                <span aria-hidden="true">•</span>
+                <span>{`${habit.strengthScore ?? 0}%${targetText}`}</span>
               </span>
               {habit.isNumerical && (
                 <span class="habit-progress-mini" style={{ color: habitColor }}>
-                  {`🎯 ${todayVal} / ${habit.targetValue || 100} ${habit.targetUnit || 'kali'}`}
+                  {`${todayVal} / ${habit.targetValue || 100} ${habit.targetUnit || 'kali'}`}
                 </span>
               )}
             </button>
@@ -107,7 +117,10 @@ export function HabitCard({ habit, recentDates, todayStr }: HabitCardProps): VNo
                   launchLinkedDzikir(habit.linkedDzikirId);
                 }}
               >
-                {`📿 ${t('btn_launch_dzikir') || 'Mulai Dzikir'}`}
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <use href="#icon-1" />
+                </svg>
+                <span>{t('btn_launch_dzikir') || 'Mulai Dzikir'}</span>
               </button>
             )}
           </div>
@@ -124,14 +137,15 @@ export function HabitCard({ habit, recentDates, todayStr }: HabitCardProps): VNo
           else if (partial) cls += ' partial';
           else if (skipped || !scheduled) cls += ' skipped';
           if (day.isToday) cls += ' today';
-          const symbol = completed || partial ? '✓' : skipped || !scheduled ? '-' : '✓';
-          const bubbleStyle: Record<string, string | number> = {
-            '--habit-color': habitColor,
-            background: 'transparent',
-            border: 'none',
-            padding: 0,
-            font: 'inherit'
-          };
+          const symbol = completed || partial ? '✓' : skipped || !scheduled ? '-' : '';
+          const statusTxt = completed
+            ? t('status_completed')
+            : partial
+              ? t('status_partial')
+              : skipped || !scheduled
+                ? t('status_skipped')
+                : t('status_not_completed');
+          const bubbleStyle: Record<string, string | number> = { '--habit-color': habitColor };
 
           return (
             <button
@@ -139,6 +153,8 @@ export function HabitCard({ habit, recentDates, todayStr }: HabitCardProps): VNo
               type="button"
               class={cls}
               style={bubbleStyle}
+              aria-label={`${day.label}, ${statusTxt}`}
+              aria-pressed={completed || partial ? 'true' : 'false'}
               onClick={(e) => {
                 e.stopPropagation();
                 if (!(scheduled || completed || partial)) {

@@ -42,10 +42,10 @@
   .ai-lang-select {
     width: auto;
     flex-shrink: 0;
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     min-height: 44px;
     margin-bottom: 0;
-    padding: 4px 8px !important;
+    padding: 8px 12px;
   }
 
   .ai-modal-body input,
@@ -62,9 +62,9 @@
     border-bottom-color: transparent;
   }
 
-  .ai-prompt-preview {
-    font-family: var(--font-family-mono) !important;
-    font-size: 0.78rem !important;
+  .ai-modal-body textarea.ai-prompt-preview {
+    font-family: var(--font-family-mono);
+    font-size: 0.8125rem;
     line-height: 1.4;
     min-height: 104px;
     resize: vertical;
@@ -98,12 +98,12 @@
   }
 
   .ai-feedback-banner.is-error {
-    background: color-mix(in srgb, var(--md-sys-color-error) 14%, transparent);
+    background: var(--md-sys-color-error-tint);
     color: var(--md-sys-color-error);
   }
 
   .ai-feedback-banner.is-success {
-    background: color-mix(in srgb, var(--md-sys-color-primary) 14%, transparent);
+    background: var(--md-sys-color-primary-tint-subtle);
     color: var(--md-sys-color-primary);
   }
 
@@ -122,7 +122,5 @@
     min-width: 112px;
     min-height: 44px;
     padding: 0 24px;
-    background: var(--md-sys-color-primary-container);
-    color: var(--md-sys-color-on-primary-container);
   }
 }

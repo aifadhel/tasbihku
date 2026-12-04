@@ -26,9 +26,9 @@
       text-overflow: ellipsis;
   }
   #player-reading-info {
-      font-size: 0.75rem;
-      letter-spacing: 0.5px;
-      opacity: 0.85;
+      font-size: 0.78rem;
+      letter-spacing: 0.4px;
+      color: var(--md-sys-color-on-surface-variant);
   }
   .player-header-actions {
       display: flex;
@@ -51,8 +51,8 @@
   #player-arabic { font-family: 'Amiri Quran', 'Amiri', serif; }
   #player-latin { margin-top: 12px; font-size: 1rem; font-weight: 500; }
   #player-translation { margin-top: 12px; font-size: 0.9rem; font-style: italic; padding: 0 8px; text-align: center; }
-  #player-reference { font-size: 0.75rem; opacity: 0.6; margin-top: 16px; margin-bottom: 24px; }
-  .player-progress-track { margin: 0; border-radius: 0; height: 6px; border: none; background: rgba(255, 255, 255, 0.06); }
+  #player-reference { font-size: 0.8125rem; color: var(--md-sys-color-on-surface-variant); margin-top: 16px; margin-bottom: 24px; }
+  .player-progress-track { margin: 0; border-radius: 0; height: 6px; border: none; background: var(--md-sys-color-surface-container-highest); }
   #player-progress { border-radius: 0 4px 4px 0; }
   .player-deck-emoji { width: 32px; height: 32px; }
 }

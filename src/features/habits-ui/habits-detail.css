@@ -6,8 +6,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.7);
-    backdrop-filter: blur(8px);
+    background: var(--md-sys-color-scrim);
     display: flex;
     justify-content: center;
     align-items: flex-end;
@@ -42,7 +41,16 @@
     overflow: hidden;
     transform: translateY(100%);
     transition: transform var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-spring-standard);
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    box-shadow: var(--md-sys-elevation-level-4);
+  }
+
+  .habit-stat-label { color: var(--md-sys-color-on-surface-variant); }
+  .habit-streak-value { color: var(--md-sys-color-streak-fire); }
+  #stats-summary > .flex-col,
+  .habit-detail-grid .flex-col {
+    background: var(--md-sys-color-surface-container-highest);
+    border: none;
+    border-radius: var(--shape-corner-md);
   }
 
   .habit-detail-overlay.active .habit-detail-container {

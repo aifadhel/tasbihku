@@ -5,6 +5,13 @@
       margin-bottom: var(--spacing-xl);
   }
 
+  .about-licenses-subtitle {
+      margin: 0 auto;
+      max-width: 480px;
+      color: var(--md-sys-color-on-surface-variant);
+      text-align: center;
+  }
+
   .about-licenses-container {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -19,11 +26,6 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      transition: background-color 0.2s ease;
-  }
-
-  .about-license-item:hover {
-      background: var(--md-sys-color-surface-container-high);
   }
 
   .about-license-header {
@@ -45,67 +47,49 @@
       padding: 2px 8px;
       border-radius: var(--shape-corner-full);
       font-family: var(--font-family-mono);
-      font-size: 0.7rem;
-      font-weight: 600;
+      font-size: 0.72rem;
+      font-weight: 700;
       letter-spacing: 0.02em;
       white-space: nowrap;
   }
 
-  .badge-apache {
-      background: rgba(227, 116, 0, 0.15);
-      color: var(--badge-apache-fg);
-  }
-
-  .badge-ofl {
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--badge-ofl-fg);
-  }
-
-  .badge-mit {
-      background: rgba(52, 211, 153, 0.15);
-      color: var(--badge-mit-fg);
-  }
-
-  .badge-isc {
-      background: rgba(167, 139, 250, 0.15);
-      color: var(--badge-isc-fg);
-  }
-
-  .badge-cc {
-      background: rgba(251, 191, 36, 0.15);
-      color: var(--badge-cc-fg);
-  }
-
-  .badge-heritage {
-      background: rgba(16, 185, 129, 0.15);
-      color: var(--badge-heritage-fg);
-  }
+  .badge-apache { background: var(--badge-apache-bg); color: var(--badge-apache-fg); }
+  .badge-ofl { background: var(--badge-ofl-bg); color: var(--badge-ofl-fg); }
+  .badge-mit { background: var(--badge-mit-bg); color: var(--badge-mit-fg); }
+  .badge-isc { background: var(--badge-isc-bg); color: var(--badge-isc-fg); }
+  .badge-cc { background: var(--badge-cc-bg); color: var(--badge-cc-fg); }
+  .badge-heritage { background: var(--badge-heritage-bg); color: var(--badge-heritage-fg); }
 
   .about-license-desc {
-      font-size: 0.82rem;
-      color: var(--md-sys-color-outline);
-      line-height: 1.4;
+      font-size: 0.85rem;
+      color: var(--md-sys-color-on-surface-variant);
+      line-height: 1.45;
       margin: 0;
   }
 
   .about-license-link, .about-license-meta {
-      font-size: 0.75rem;
+      font-size: 0.8125rem;
       color: var(--md-sys-color-primary);
       text-decoration: none;
       font-family: var(--font-family-mono);
       word-break: break-all;
       margin-top: auto;
-      opacity: 0.85;
-      transition: opacity 0.2s ease, text-decoration 0.2s ease;
   }
 
-  .about-license-link:hover {
-      opacity: 1;
+  .about-license-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 6px 0;
       text-decoration: underline;
+      text-underline-offset: 3px;
   }
 
   .about-license-meta {
-      color: var(--md-sys-color-outline);
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      color: var(--md-sys-color-on-surface-variant);
       font-family: inherit;
   }
 
@@ -114,6 +98,11 @@
       text-align: center;
       padding: var(--spacing-xl) 0;
       margin-top: auto;
+  }
+
+  .about-footer-copy {
+      margin: 4px 0 0 0;
+      color: var(--md-sys-color-on-surface-variant);
   }
 
   .about-version-badge {
@@ -126,5 +115,4 @@
       color: var(--md-sys-color-primary);
       margin-bottom: var(--spacing-sm);
   }
-
 }

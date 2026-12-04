@@ -32,10 +32,10 @@ export function HabitModalFooter(): VNode {
         }}
       >
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <span class="label-medium" style={{ color: 'var(--md-sys-color-on-background)' }}>
+          <span id="habit-reminder-label" class="label-medium" style={{ color: 'var(--md-sys-color-on-background)' }}>
             {t('habit_pengingat_harian')}
           </span>
-          <span class="body-small" style={{ opacity: 0.6, marginTop: '2px' }}>
+          <span class="body-small" style={{ color: 'var(--md-sys-color-on-surface-variant)', marginTop: '2px' }}>
             {t('habit_kirim_notifikasi')}
           </span>
         </div>
@@ -43,6 +43,7 @@ export function HabitModalFooter(): VNode {
           <input
             type="time"
             id="habit-input-reminder-time"
+            aria-label={t('habit_pengingat_harian')}
             value={f.reminderTime}
             style={{
               display: f.reminderEnabled ? 'block' : 'none',
@@ -61,6 +62,7 @@ export function HabitModalFooter(): VNode {
             <input
               type="checkbox"
               id="habit-input-reminder-enabled"
+              aria-labelledby="habit-reminder-label"
               checked={f.reminderEnabled}
               onChange={(e) => {
                 const checked = (e.currentTarget as HTMLInputElement).checked;
@@ -78,7 +80,7 @@ export function HabitModalFooter(): VNode {
       </span>
       <div
         id="habit-color-picker"
-        style={{ display: 'flex', gap: '12px', marginBottom: '24px', justifyContent: 'center' }}
+        style={{ display: 'flex', gap: '6px', marginBottom: '24px', justifyContent: 'center' }}
       >
         {COLOR_OPTIONS.map((hex) => (
           <button
@@ -87,19 +89,13 @@ export function HabitModalFooter(): VNode {
             class={`color-picker-dot${f.color === hex ? ' active' : ''}`}
             data-color={hex}
             aria-label={hex}
-            style={{
-              backgroundColor: hex,
-              width: '32px',
-              height: '32px',
-              borderRadius: '50%',
-              cursor: 'pointer',
-              border: 'none',
-              padding: 0
-            }}
+            aria-pressed={f.color === hex ? 'true' : 'false'}
             onClick={() => {
               habitForm.value = { ...habitForm.value, color: hex };
             }}
-          />
+          >
+            <span class="color-picker-swatch" style={{ backgroundColor: hex }} />
+          </button>
         ))}
       </div>
 
@@ -107,13 +103,9 @@ export function HabitModalFooter(): VNode {
         <div style={{ display: 'flex', gap: '8px' }}>
           <button
             type="button"
-            class="btn btn-text"
+            class="btn btn-text btn-danger"
             id="habit-btn-delete"
-            style={{
-              color: 'var(--md-sys-color-error)',
-              display: mode === 'edit' ? 'block' : 'none',
-              padding: '8px 0'
-            }}
+            style={{ display: mode === 'edit' ? 'inline-flex' : 'none' }}
             onClick={() => deleteHabitFromModal()}
           >
             {t('btn_delete')}
@@ -124,8 +116,7 @@ export function HabitModalFooter(): VNode {
             id="habit-btn-archive"
             style={{
               color: 'var(--md-sys-color-tertiary)',
-              display: mode === 'edit' && !editingHabit?.archived ? 'block' : 'none',
-              padding: '8px 0'
+              display: mode === 'edit' && !editingHabit?.archived ? 'inline-flex' : 'none'
             }}
             onClick={() => archiveHabitFromModal()}
           >
@@ -136,17 +127,7 @@ export function HabitModalFooter(): VNode {
           <button type="button" class="btn btn-text" onClick={() => closeHabitModal(false)}>
             {t('btn_cancel')}
           </button>
-          <button
-            type="button"
-            class="btn btn-filled"
-            style={{
-              width: 'auto',
-              padding: '0 24px',
-              background: 'var(--md-sys-color-primary-container)',
-              color: 'var(--md-sys-color-on-primary-container)'
-            }}
-            onClick={() => saveHabitFromModal()}
-          >
+          <button type="button" class="btn btn-filled" onClick={() => saveHabitFromModal()}>
             {t('btn_save')}
           </button>
         </div>

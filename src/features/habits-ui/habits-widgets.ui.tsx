@@ -106,9 +106,13 @@ export function StackingToastsView(): VNode {
     <>
       {items.map((item) => (
         <div key={item.id} class={`stacking-toast${item.fading ? ' fade-out' : ''}`}>
-          <div class="stacking-toast-icon">📿</div>
+          <div class="stacking-toast-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+            </svg>
+          </div>
           <div class="stacking-toast-content">
-            <h4 class="stacking-toast-title">Alhamdulillah! Stacking Dzikir</h4>
+            <h4 class="stacking-toast-title">{t('toast_stacking_title')}</h4>
             <p class="stacking-toast-body">{t('notif_habit_auto_done', { name: item.habitName })}</p>
           </div>
         </div>

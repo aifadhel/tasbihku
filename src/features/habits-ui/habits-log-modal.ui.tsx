@@ -1,4 +1,5 @@
 import type { VNode } from 'preact';
+import { useEffect, useRef } from 'preact/hooks';
 import { t } from '../../shared/i18n.js';
 import { state, stateSignals } from '../../shared/store.js';
 import { closeHabitLogModal, saveHabitLogFromModal, skipHabitLogFromModal } from './habits-log-modal.logic.js';
@@ -8,6 +9,20 @@ export function HabitLogModalView(): VNode {
   const lang = stateSignals.language.value === 'en' ? 'en-US' : 'id-ID';
   const log = habitLogState.value;
   const habit = log.habitId ? state.habits.find((h) => h.id === log.habitId) : undefined;
+  const valRef = useRef<HTMLInputElement | null>(null);
+  const noteRef = useRef<HTMLTextAreaElement | null>(null);
+  const prevFocusRef = useRef<{ focus?: () => void } | null>(null);
+
+  useEffect(() => {
+    if (log.open) {
+      prevFocusRef.current =
+        typeof document !== 'undefined' ? (document.activeElement as { focus?: () => void } | null) : null;
+      (habit?.isNumerical ? valRef.current : noteRef.current)?.focus?.();
+      return;
+    }
+    prevFocusRef.current?.focus?.();
+    prevFocusRef.current = null;
+  }, [log.open, habit?.isNumerical]);
 
   let titleText = t('habit_log_title');
   if (log.dateStr) {
@@ -29,6 +44,7 @@ export function HabitLogModalView(): VNode {
       class={`m3-modal-overlay${log.open ? ' active' : ''}`}
       role="dialog"
       aria-modal="true"
+      aria-labelledby="habit-log-modal-title"
       onClick={(e) => {
         if (e.target === e.currentTarget) closeHabitLogModal(false);
       }}
@@ -58,6 +74,7 @@ export function HabitLogModalView(): VNode {
           </label>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <input
+              ref={valRef}
               type="number"
               id="habit-log-value"
               min="0"
@@ -76,7 +93,15 @@ export function HabitLogModalView(): VNode {
                 habitLogState.value = { ...habitLogState.value, value: Number.isNaN(n) ? 0 : n };
               }}
             />
-            <span id="habit-log-unit" style={{ fontWeight: 600, opacity: 0.8, fontSize: '1rem', minWidth: '50px' }}>
+            <span
+              id="habit-log-unit"
+              style={{
+                fontWeight: 600,
+                color: 'var(--md-sys-color-on-surface-variant)',
+                fontSize: '1rem',
+                minWidth: '50px'
+              }}
+            >
               {habit?.targetUnit || t('habit_kali')}
             </span>
           </div>
@@ -86,6 +111,7 @@ export function HabitLogModalView(): VNode {
           {t('habit_log_note')}
         </label>
         <textarea
+          ref={noteRef}
           id="habit-log-note"
           value={log.note}
           placeholder={t('habit_log_note_placeholder')}
@@ -112,25 +138,10 @@ export function HabitLogModalView(): VNode {
             {t('btn_cancel')}
           </button>
           <div style={{ flexGrow: 1 }} />
-          <button
-            type="button"
-            class="btn btn-text"
-            style={{ color: 'var(--md-sys-color-error)' }}
-            onClick={() => skipHabitLogFromModal()}
-          >
+          <button type="button" class="btn btn-text btn-danger" onClick={() => skipHabitLogFromModal()}>
             {t('btn_skip')}
           </button>
-          <button
-            type="button"
-            class="btn btn-filled"
-            style={{
-              width: 'auto',
-              padding: '0 24px',
-              background: 'var(--md-sys-color-primary-container)',
-              color: 'var(--md-sys-color-on-primary-container)'
-            }}
-            onClick={() => saveHabitLogFromModal()}
-          >
+          <button type="button" class="btn btn-filled" onClick={() => saveHabitLogFromModal()}>
             {t('btn_save')}
           </button>
         </div>

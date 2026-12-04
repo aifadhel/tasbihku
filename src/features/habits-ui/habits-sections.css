@@ -14,25 +14,33 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: var(--spacing-md) var(--spacing-lg);
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 16px;
       cursor: pointer;
       user-select: none;
       background: transparent;
+      border: none;
+      text-align: left;
+      font-family: inherit;
+      color: var(--md-sys-color-on-surface);
       border-radius: var(--shape-corner-sm);
-      transition: background-color var(--md-sys-motion-duration-short) ease, transform 0.1s ease;
+      transition: background-color var(--md-sys-motion-duration-short) ease;
       position: relative;
       overflow: hidden;
   }
 
   .routine-section-title {
-      font-size: 1rem;
+      font-size: 1.05rem;
       font-weight: 700;
       letter-spacing: 0.15px;
+      color: var(--md-sys-color-primary);
   }
 
   .routine-section-count {
       font-size: 0.8rem;
-      padding: 2px 8px;
+      font-weight: 500;
+      padding: 2px 10px;
       border-radius: var(--shape-corner-full);
       background: var(--md-sys-color-surface-container-high);
       color: var(--md-sys-color-on-surface-variant);
@@ -58,39 +66,33 @@
       display: none;
   }
 
-  /* Preset buttons styling */
+  /* M3 Suggestion Preset Chips */
   .habit-preset-container {
       display: flex;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: wrap;
       margin-bottom: 16px;
   }
 
   .preset-btn {
-      font-size: 0.8rem;
-      font-weight: 600;
+      position: relative;
+      overflow: hidden;
+      min-height: 44px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
       padding: 8px 14px;
-      border-radius: var(--shape-corner-full);
-      border: none;
-      background: var(--md-sys-color-surface-container-highest);
-      color: var(--md-sys-color-on-surface);
+      border-radius: var(--shape-corner-sm);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      background: var(--md-sys-color-surface-container);
+      color: var(--md-sys-color-on-surface-variant);
       cursor: pointer;
-      transition: background-color 0.2s, color 0.2s, transform 0.2s;
+      transition: background-color var(--md-sys-motion-duration-short) ease, color var(--md-sys-motion-duration-short) ease;
       display: inline-flex;
       align-items: center;
       gap: 6px;
   }
 
-  .preset-btn svg {
-      flex-shrink: 0;
-  }
-
-  .preset-btn:hover {
-      background-color: var(--md-sys-color-primary-container) !important;
-      color: var(--md-sys-color-on-primary-container) !important;
-      transform: translateY(-1px);
-  }
-  .preset-btn:active {
-      transform: translateY(0);
-  }
+  .preset-btn svg { flex-shrink: 0; }
+  .preset-btn:active { transform: scale(0.98); }
 }

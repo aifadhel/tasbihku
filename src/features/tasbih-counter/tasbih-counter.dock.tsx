@@ -88,7 +88,6 @@ export function DashboardActionDock(): JSX.Element {
         type="button"
         class={`btn fab-large m3-fab-large${isRunning ? ' is-paused' : ''}`}
         id="dashboard-main-btn"
-        style={{ background: isRunning ? 'var(--md-sys-color-error)' : 'var(--md-sys-color-primary)' }}
         aria-label={mainLabel}
         onClick={() => handleDashboardMainBtn()}
       >

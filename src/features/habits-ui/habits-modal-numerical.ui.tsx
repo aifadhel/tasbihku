@@ -20,10 +20,10 @@ export function HabitModalNumericalFields(): VNode {
         }}
       >
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <span class="label-medium" style={{ color: 'var(--md-sys-color-on-background)' }}>
+          <span id="habit-numerical-label" class="label-medium" style={{ color: 'var(--md-sys-color-on-background)' }}>
             {t('habit_target_angka')}
           </span>
-          <span class="body-small" style={{ opacity: 0.6, marginTop: '2px' }}>
+          <span class="body-small" style={{ color: 'var(--md-sys-color-on-surface-variant)', marginTop: '2px' }}>
             {t('habit_gunakan_target')}
           </span>
         </div>
@@ -31,6 +31,7 @@ export function HabitModalNumericalFields(): VNode {
           <input
             type="checkbox"
             id="habit-input-numerical"
+            aria-labelledby="habit-numerical-label"
             checked={f.isNumerical}
             onChange={(e) => toggleHabitNumericalFields((e.currentTarget as HTMLInputElement).checked)}
           />

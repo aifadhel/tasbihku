@@ -1,5 +1,5 @@
 import type { VNode } from 'preact';
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { t } from '../../shared/i18n.js';
 import { stateSignals } from '../../shared/store.js';
 import { HabitsCalendarView } from './habits-calendar.ui.js';
@@ -24,6 +24,19 @@ export function HabitDetailModalView(): VNode {
   void stateSignals.habitRepetitions.value;
 
   const [charts, setCharts] = useState<LoadedCharts | null>(null);
+  const overlayRef = useRef<HTMLDivElement | null>(null);
+  const prevFocusRef = useRef<{ focus?: () => void } | null>(null);
+
+  useEffect(() => {
+    if (activeId) {
+      prevFocusRef.current =
+        typeof document !== 'undefined' ? (document.activeElement as { focus?: () => void } | null) : null;
+      overlayRef.current?.querySelector<HTMLButtonElement>('button')?.focus?.();
+      return;
+    }
+    prevFocusRef.current?.focus?.();
+    prevFocusRef.current = null;
+  }, [activeId]);
 
   useEffect(() => {
     if (!activeId || charts) return;
@@ -62,10 +75,12 @@ export function HabitDetailModalView(): VNode {
 
   return (
     <div
+      ref={overlayRef}
       id="habit-detail-modal"
       class={`habit-detail-overlay${habit ? ' active' : ''}`}
       role="dialog"
       aria-modal="true"
+      aria-labelledby="habit-detail-title"
       onClick={(e) => {
         if (e.target === e.currentTarget) closeHabitDetailModal(false);
       }}
