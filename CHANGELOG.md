@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [tasbihku-v1.24.2] - 2026-12-05
+
+- **Highlight:** Align inner and outer button-group corner radii concentrically with Material Design 3 across Dzikir Receive and Share modals.
+
+### Specific UI & Component Changes
+- Updated `.dzikir-recv-tabs` ([src/features/dzikir-custom/dzikir-receive.css](src/features/dzikir-custom/dzikir-receive.css)) and `.dzikir-share-opt-group` / `.dzikir-share-scope` ([src/features/dzikir-custom/dzikir-share.css](src/features/dzikir-custom/dzikir-share.css)) from mismatched `16px` (`--shape-corner-md`) outer corners + `8px` (`--shape-corner-sm`) inner corners to concentric `border-radius: calc(var(--shape-corner-sm) + var(--spacing-xs))` (`12px` at default) with uniform `var(--spacing-xs)` (`4px`) padding and gap around `var(--shape-corner-sm)` (`8px`) inner buttons.
+
+### Test & Verification
+- Added concentric button-group regression assertions in [tests/unit/architecture.test.js](tests/unit/architecture.test.js).
+- Static, i18n, CSS, type, lint & deadcode gates (`node scripts/check.mjs`, `npm run typecheck`, `npx biome check src/ tests/unit/ --error-on-warnings --reporter=summary` across `154` files, `npm run deadcode`): exit `0`.
+- Unit & feature suite (`npx vitest run src/ tests/unit/ --pool=forks --reporter=dot`): `22` test files (`118` tests) passed.
+- Playwright E2E sharing suite (`npx playwright test tests/e2e/dhikr-sharing.spec.ts`): `9` tests passed; headless Chromium live modal probe verified `12px` outer / `4px` padding / `8px` inner (`0` errors).
+- Production build & gzip budgets (`npm run build && npm run size`): exit `0` (`dist/assets/index.js` `11.29 kB` gzip, `dist/assets/index.css` `76.93 kB` gzip, `public/sw.js` synced to `tasbihku-v1.24.2`).
+
 ## [tasbihku-v1.24.1] - 2026-12-05
 
 - **Highlight:** Restore the intentional `❤️` heart emoji in footer copy across Indonesian (`id`) and English (`en`) translations.

@@ -250,4 +250,15 @@ describe('Architecture & Regression Suite', () => {
     const undefinedSysVars = [...new Set(referencedSysVars)].filter((v) => !definedSysVars.has(v));
     expect(undefinedSysVars).toEqual([]);
   });
+
+  it('keeps outer and inner corner radii concentric across dzikir receive and share button groups', () => {
+    const receiveCss = readRel('src/features/dzikir-custom/dzikir-receive.css').replace(/\r\n/g, '\n');
+    const shareCss = readRel('src/features/dzikir-custom/dzikir-share.css').replace(/\r\n/g, '\n');
+    const outerRadius = 'calc(var(--shape-corner-sm) + var(--spacing-xs))';
+    expect(receiveCss).toContain('.dzikir-recv-tabs');
+    expect(receiveCss).toContain(`padding: var(--spacing-xs); border-radius: ${outerRadius};`);
+    expect(receiveCss).toContain('border-radius: var(--shape-corner-sm);');
+    expect(shareCss).toContain(`padding: var(--spacing-xs); border: none; margin: 0; min-inline-size: 0;\n    border-radius: ${outerRadius};`);
+    expect(shareCss).toContain(`padding: var(--spacing-xs); border: none; min-inline-size: 0;\n    border-radius: ${outerRadius};`);
+  });
 });

@@ -7,9 +7,9 @@
   .dzikir-recv-alert { background: var(--md-sys-color-error-container); color: var(--md-sys-color-on-error-container); }
   .dzikir-recv-note { background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-tertiary); }
   .dzikir-recv-tabs {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-xs);
     margin-bottom: var(--spacing-md); background: var(--md-sys-color-surface-container);
-    padding: 4px; border-radius: var(--shape-corner-md);
+    padding: var(--spacing-xs); border-radius: calc(var(--shape-corner-sm) + var(--spacing-xs));
   }
   .dzikir-recv-tab {
     position: relative; overflow: hidden;

@@ -27,8 +27,8 @@
     margin-bottom: var(--spacing-sm);
   }
   .dzikir-share-opt-group {
-    display: inline-flex; gap: 4px; padding: 3px; border: none; margin: 0; min-inline-size: 0;
-    border-radius: var(--shape-corner-md); background: var(--md-sys-color-surface-container);
+    display: inline-flex; gap: var(--spacing-xs); padding: var(--spacing-xs); border: none; margin: 0; min-inline-size: 0;
+    border-radius: calc(var(--shape-corner-sm) + var(--spacing-xs)); background: var(--md-sys-color-surface-container);
   }
   .dzikir-share-pill {
     position: relative; overflow: hidden;
@@ -43,9 +43,9 @@
   .dzikir-share-pager .btn { min-width: 44px; min-height: 44px; }
   .dzikir-share-page-label { font-size: 0.85rem; font-weight: 700; color: var(--md-sys-color-tertiary); }
   .dzikir-share-scope {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
-    margin: 0 0 var(--spacing-sm); padding: 4px; border: none; min-inline-size: 0;
-    border-radius: var(--shape-corner-md); background: var(--md-sys-color-surface-container);
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-xs);
+    margin: 0 0 var(--spacing-sm); padding: var(--spacing-xs); border: none; min-inline-size: 0;
+    border-radius: calc(var(--shape-corner-sm) + var(--spacing-xs)); background: var(--md-sys-color-surface-container);
   }
   .dzikir-share-scope-btn {
     position: relative; overflow: hidden;

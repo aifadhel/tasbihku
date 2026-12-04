@@ -1,8 +1,14 @@
 ## STATE
-- **Active plan**: None (`tasbihku-v1.24.1` footer heart emoji restoration complete)
-- **Active milestone**: Bumped `1.24.0` -> `tasbihku-v1.24.1`; restored intentional `❤️` in `settings-shell.i18n.json` (`"made_with"`) & `settings-about.i18n.json` (`"about_footer_info"`) across `id`/`en` while keeping localized `{t('made_with')}` + AA contrast (`check`, `typecheck`, `biome` `154` files, `deadcode`, `test` `117/117`, `build`, `size` all exit `0`)
+- **Active plan**: None (`tasbihku-v1.24.2` concentric button-group corner radii alignment complete)
+- **Active milestone**: Bumped `1.24.1` -> `tasbihku-v1.24.2`; aligned outer/inner concentric corner radii (`calc(var(--shape-corner-sm) + var(--spacing-xs))` = `12px` outer, `4px` padding/gap, `8px` `--shape-corner-sm` inner) on `.dzikir-recv-tabs`, `.dzikir-share-opt-group`, and `.dzikir-share-scope` (`check`, `typecheck`, `biome` `154` files, `deadcode`, `vitest` `22/22` `118/118`, `build`, `size`, E2E `dhikr-sharing.spec.ts` `9/9`, Chromium live modal probe `0` errors)
 - **Open issues**: Pre-existing CRLF in `tests/e2e/dhikr-sharing.spec.ts` (`Do-not-touch`); 2 pre-existing E2E failures noted from v1.24.0 in untouched `settings-shell/router-nav.ts` + `app/slots.tsx` (`habits-ui.spec.js:274` & `tasbih-modes.spec.js:150`); 9 devDependency advisories (`npm audit --omit=dev` `0`)
 - **Do-not-touch**: `public/{sound.ogg,config.json,404.html}`, `src/data/azkar.json`, `firebase.json`, `playwright.config.js`, `tests/e2e/*.spec.js`, `tests/e2e/dhikr-sharing.spec.ts`, `src/shared/**`
+
+## Session: 2026-12-05 (v1.24.2 Concentric Button-Group Corner Radii Alignment)
+- **Touched Files**: `src/features/dzikir-custom/{dzikir-receive,dzikir-share}.css`, `tests/unit/architecture.test.js`, `package.json`, `src/app/version.ts`, `public/sw.js`, `CHANGELOG.md`, `.agents/agent-progress.md`.
+- **Milestones Completed**:
+  - [✓] Updated `.dzikir-recv-tabs`, `.dzikir-share-opt-group`, and `.dzikir-share-scope` to `padding: var(--spacing-xs); gap: var(--spacing-xs); border-radius: calc(var(--shape-corner-sm) + var(--spacing-xs));` (`12px` outer / `4px` padding / `8px` inner, matching M3 concentric geometry).
+  - [✓] Added regression checks in `tests/unit/architecture.test.js` and verified computed styles (`12px / 4px / 8px`) + screenshots in headless Chromium + `9/9` `dhikr-sharing.spec.ts` + `118/118` unit tests + `build` & `size` (`exit 0`).
 
 ## Session: 2026-12-05 (v1.24.1 Restore Intentional Footer Heart Emoji)
 - **Touched Files**: `src/features/settings-shell/{settings-shell,settings-about}.i18n.json`, `package.json`, `src/app/version.ts`, `public/sw.js`, `CHANGELOG.md`, `.agents/agent-progress.md`.
