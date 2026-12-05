@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [tasbihku-v1.24.5] - 2026-12-05
+
+### Changed
+
+- Gave 4:5 Feed exports larger titles and upright translations. Balanced the 9:16 Story composition inside the existing overlay-safe bounds. Tightened the 1:1 Square header and body spacing to give the Arabic more room.
+- Simplified the manuscript frame in Emerald and Parchment and moved the scan instructions into an inset footer. QR exports use whole-pixel modules and preserve the four-module quiet zone.
+- Centered text using its measured ink bounds and fitted ellipses within the text width on dense cards.
+
+### Verification
+
+- `node scripts/check.mjs --feature dzikir-custom` passed.
+- `npx playwright test tests/e2e/dhikr-sharing.spec.ts tests/e2e/dhikr-card-layout.spec.ts` passed all 15 tests. The new cases verified PNG geometry, Story margins, and imports from 360 px concise and 540 px dense JPEGs at all three ratios.
+- `npm run check`, `npm run typecheck`, `npm run deadcode`, and `npm run build && npm run size` passed. `npm test` passed all 118 tests in 22 suites.
+- `npx biome check src/ tests/unit/ tests/e2e/dhikr-card-layout.spec.ts --error-on-warnings` passed across 156 files. Full lint flags existing CRLF line endings in the original sharing spec.
+
 ## [tasbihku-v1.24.4] - 2026-12-05
 
 - **Highlight:** Refined *dhikr* sharing card geometry across `4:5` Feed (`1080x1350`), `9:16` Story/Status (`1080x1920`), and new `1:1` Square (`1080x1080`), with upgraded Islamic manuscript (*Tazhib*) visual hierarchy tuned for social media feeds and platform UI safe zones.

@@ -1,7 +1,7 @@
 import { encodeQR } from 'qr';
 import { wrapTextLines } from './dzikir-card-layout.js';
 import { drawRoundedBox } from './dzikir-card-ornaments.js';
-import { CARD_FONTS, CARD_FORMATS, CARD_PALETTES, type CardGeometry, type CardPalette } from './dzikir-card-presets.js';
+import { CARD_FONTS, type CardGeometry, type CardPalette } from './dzikir-card-presets.js';
 import type { RenderDzikirCardParams } from './dzikir-share-card.js';
 
 // Bead center coordinates [x0, y0, x1, y1, ...] (r=17.2) extracted from public/icon.svg (512x512 viewBox)
@@ -12,6 +12,9 @@ const TASBIH_BEAD_XY: readonly number[] = [
   413.35, 244.99, 397.88, 302.69
 ];
 const TASBIH_IMAM_BEAD: readonly [number, number, number] = [363.62, 351.62, 18.06];
+const QR_MODULE_SIZE = 6;
+const QR_MAX_SIDE = 440;
+const QR_PLATE_PAD = 10;
 
 function drawTasbihMark(ctx: CanvasRenderingContext2D, x: number, y: number, size: number, palette: CardPalette): void {
   ctx.save();
@@ -46,48 +49,46 @@ function drawTasbihMark(ctx: CanvasRenderingContext2D, x: number, y: number, siz
 export function drawCardFooter(
   ctx: CanvasRenderingContext2D,
   params: RenderDzikirCardParams,
-  geom: CardGeometry = CARD_FORMATS.feed,
-  palette: CardPalette = CARD_PALETTES.emerald
+  geom: CardGeometry,
+  palette: CardPalette
 ): number {
   const left = geom.cardX + geom.padX;
   const right = geom.cardX + geom.cardW - geom.padX;
   const footerBottom = geom.footerBottom;
   let labelRight = right;
-  let qrLayout: { matrix: boolean[][]; cell: number; x: number; y: number; side: number; pad: number } | null = null;
+  let qrLayout: { matrix: boolean[][]; cell: number; x: number; y: number; side: number } | null = null;
 
   if (params.qrUrl) {
     const matrix = encodeQR(params.qrUrl, 'raw', { ecc: params.qrEcc, border: 4 });
-    // Integer module sizes keep exported pixels sharp; the matrix includes its 4-module quiet zone.
-    const cell = Math.min(7, Math.floor(geom.qrMaxSide / matrix.length));
-    const side = matrix.length * cell;
-    const pad = 10;
-    const plateSide = side + pad * 2;
-    const x = right - plateSide;
-    const y = footerBottom - plateSide;
-    qrLayout = { matrix, cell, x, y, side: plateSide, pad };
-    labelRight = x - 34;
+    const cell = Math.min(QR_MODULE_SIZE, Math.floor(QR_MAX_SIDE / matrix.length));
+    const symbolSide = matrix.length * cell;
+    const plateSide = symbolSide + QR_PLATE_PAD * 2;
+    // Align the QR origin for 360px and 540px resampling.
+    const x = Math.floor((right - QR_PLATE_PAD - symbolSide) / QR_MODULE_SIZE) * QR_MODULE_SIZE - QR_PLATE_PAD;
+    const y = Math.floor((footerBottom - QR_PLATE_PAD - symbolSide) / QR_MODULE_SIZE) * QR_MODULE_SIZE - QR_PLATE_PAD;
+    qrLayout = { matrix, cell, x, y, side: plateSide };
+    labelRight = x - 24;
   }
 
-  const bandTop = qrLayout ? qrLayout.y - 24 : footerBottom - 176;
+  const bandTop = Math.min(qrLayout?.y ?? footerBottom, footerBottom - 96) - 16;
+  const bandBottom = footerBottom + 14;
+  const inset = 28;
   ctx.save();
-  ctx.save();
-  drawRoundedBox(ctx, geom.cardX, geom.cardY, geom.cardW, geom.cardH, geom.cardRadius);
-  ctx.clip();
   ctx.fillStyle = palette.footerBg;
-  ctx.fillRect(geom.cardX, bandTop, geom.cardW, geom.cardY + geom.cardH - bandTop);
-  ctx.restore();
+  drawRoundedBox(ctx, geom.cardX + inset, bandTop, geom.cardW - inset * 2, bandBottom - bandTop, 18);
+  ctx.fill();
 
-  ctx.strokeStyle = palette.hairline;
+  ctx.strokeStyle = palette.innerHairline;
   ctx.lineWidth = 1.5;
   ctx.beginPath();
-  ctx.moveTo(geom.cardX, bandTop);
-  ctx.lineTo(geom.cardX + geom.cardW, bandTop);
+  ctx.moveTo(left, bandTop);
+  ctx.lineTo(right, bandTop);
   ctx.stroke();
 
   if (qrLayout) {
-    const { matrix, cell, x, y, side, pad: qrPad } = qrLayout;
+    const { matrix, cell, x, y, side } = qrLayout;
     ctx.fillStyle = palette.qrLight;
-    drawRoundedBox(ctx, x, y, side, side, 18);
+    drawRoundedBox(ctx, x, y, side, side, 14);
     ctx.fill();
     ctx.strokeStyle = palette.hairline;
     ctx.lineWidth = 1.5;
@@ -95,27 +96,32 @@ export function drawCardFooter(
     ctx.fillStyle = palette.qrDark;
     matrix.forEach((row, r) => {
       row.forEach((dark, c) => {
-        if (dark) ctx.fillRect(x + qrPad + c * cell, y + qrPad + r * cell, cell, cell);
+        if (dark) ctx.fillRect(x + QR_PLATE_PAD + c * cell, y + QR_PLATE_PAD + r * cell, cell, cell);
       });
     });
   }
 
-  const font = `600 28px ${CARD_FONTS.sans}`;
+  const font = `500 28px ${CARD_FONTS.sans}`;
+  const labelLeft = left + 68;
   ctx.font = font;
-  const lines = wrapTextLines(params.importLabel, labelRight - left, (_, text) => ctx.measureText(text).width, font);
-  const stackH = 68 + lines.length * 38;
-  const top = Math.round((bandTop + footerBottom - stackH) / 2) + 4;
-  drawTasbihMark(ctx, left, top, 54, palette);
+  const lines = wrapTextLines(
+    params.importLabel,
+    labelRight - labelLeft,
+    (_, text) => ctx.measureText(text).width,
+    font
+  );
+  const stackH = 44 + lines.length * 38;
+  const top = Math.round((bandTop + bandBottom - stackH) / 2);
+  drawTasbihMark(ctx, left, top - 3, 56, palette);
   ctx.textAlign = 'left';
-  ctx.textBaseline = 'middle';
+  ctx.textBaseline = 'top';
   ctx.fillStyle = palette.textPrimary;
-  ctx.font = `700 29px ${CARD_FONTS.sans}`;
-  ctx.fillText(params.brandTitle, left + 68, top + 27);
+  ctx.font = `700 32px ${CARD_FONTS.sans}`;
+  ctx.fillText(params.brandTitle, labelLeft, top);
   ctx.font = font;
   ctx.fillStyle = palette.textSecondary;
-  ctx.textBaseline = 'top';
   lines.forEach((line, i) => {
-    ctx.fillText(line, left, top + 68 + i * 38);
+    ctx.fillText(line, labelLeft, top + 44 + i * 38);
   });
   ctx.restore();
   return bandTop;

@@ -1,5 +1,5 @@
 // NOTE: Update APP_VERSION in src/app/version.ts (or run node scripts/bump-version.js) when changing version
-const CACHE_NAME = 'tasbihku-v1.24.4';
+const CACHE_NAME = 'tasbihku-v1.24.5';
 const SHARE_INBOX_CACHE = 'tasbihku-share-inbox';
 const SHARE_INBOX_PREFIX = '/__share-inbox__/';
 const SHARE_INBOX_TTL_MS = 5 * 60 * 1000;
