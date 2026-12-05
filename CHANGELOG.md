@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [tasbihku-v1.24.4] - 2026-12-05
+
+- **Highlight:** Refined *dhikr* sharing card geometry across `4:5` Feed (`1080x1350`), `9:16` Story/Status (`1080x1920`), and new `1:1` Square (`1080x1080`), with upgraded Islamic manuscript (*Tazhib*) visual hierarchy tuned for social media feeds and platform UI safe zones.
+
+### Card Architecture & Multi-Ratio Safe Zones
+- **Vector Ornaments & Parametric Presets (`src/features/dzikir-custom/{dzikir-card-ornaments.ts,dzikir-card-presets.ts}`):** Extracted reusable vector primitives and introduced an authentic 8-point *Rub el Hizb* rosette medallion (`drawRubElHizb`, `drawOrnamentDivider`) and parameterized `drawRectCorners`; replaced ad-hoc padding with box-modeled `CardGeometry` (`matteInset`, `cardX/Y/W/H/Radius`, `padX`, `contentWidth`, `heroPreset`, `qrMaxSide: 440`):
+  - **`4:5` Feed (`1080x1350`):** Centers title, badge, calligraphy, and QR plate inside `x=120..960` so Instagram `3:4` profile grid horizontal crops (`~34-48 px` outer matte edges) clip zero essential content.
+  - **`9:16` Story (`1080x1920`):** Elevates the floating manuscript card into the Story/WhatsApp Status safe zone (`y=248..1628`, keeping `248 px` top and `292 px` bottom margins free of profile headers and reply bars), accented by outer passe-partout corner brackets.
+  - **`1:1` Square (`1080x1080`):** Balanced compact canvas (`contentWidth: 856`) for square chat thumbnails, X/Threads, and Telegram.
+- **Palettes & Adaptive Hero Typography (`src/features/dzikir-custom/{dzikir-card-layout.ts,dzikir-share-card.ts,dzikir-card-footer.ts}`):** Deepened outer matte vs. elevated manuscript panel figure-ground contrast across Emerald (`#08110c` / `#0f2018`) and Parchment (`#e2d7be` / `#f6f1e4`), verified WCAG AA (`6.32:1`–`14.53:1` across 15 ink/surface pairs); extended `computeCardTypography` with optional `CardLayoutOptions` (`heroPreset` up to `92 px` Story / `84 px` Feed on concise *dhikr* while keeping 2-arg legacy `72 px` behavior intact); replaced header capsule repetition with chamfered `10 px` counter badges, 2-step title fit (`29 px -> 26 px`), and a clean footer dock separator seam (`qrMaxSide: 440`, `pad: 10`).
+
+### Share Studio UI & Verification
+- **Square Format & Truncation Polish (`src/features/dzikir-custom/{dzikir-share.ui.tsx,dzikir-share-advanced.ui.tsx,dzikir-share-controls.ui.tsx,dzikir-share.css,dzikir-share.i18n.json}`):** Added `1:1 Persegi` / `1:1 Square` preset pill (`4:5 Feed | 9:16 Story | 1:1 Square` Row 1 + Theme/Latin Row 2 on `375 px` mobile), intrinsic `<img height>` sizing, and `.dzikir-share-stage[data-format='square']`.
+- **Static, Unit & Browser Gates:** Added multi-ratio safe-zone and hero scale tests in `dzikir-share-upgrade.test.ts`; passed `npm run check`, `npm run typecheck`, `npx biome check --error-on-warnings src/ tests/unit/` (`155` files), `npm run deadcode`, `npm test` (`22` files, `118/118` tests), `npm run build && npm run size`, `npx playwright test tests/e2e/dhikr-sharing.spec.ts` (`9/9`), adversarial verification (`harness-verifier`), and live `vite preview` Chromium inspection (`diffW: 0`, `diffH: 0`, `0 px` overflow across `375x667`/`768x1024`/`1280x800`/OLED, `>= 44 px` controls, `121–211 KB` PNG sizes, `360 px` concise & `540 px` dense JPEG QR round-trips across all 3 aspect ratios, `0` errors).
+
 ## [tasbihku-v1.24.3] - 2026-12-05
 
 - **Highlight:** Tighten the Share Dzikir card preview container to its exact `4:5` Feed and `9:16` Story aspect ratio, eliminating unintended side letterboxing.

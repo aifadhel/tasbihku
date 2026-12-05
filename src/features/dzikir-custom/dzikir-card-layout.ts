@@ -25,6 +25,12 @@ export interface ComputedCardTypography {
   truncated: boolean;
 }
 
+export interface CardLayoutOptions {
+  maxHeight?: number;
+  contentWidth?: number;
+  heroPreset?: readonly [number, number, number];
+}
+
 export type TextMeasureFn = (fontSpec: string, text: string) => number;
 const BODY_CONTENT_WIDTH = 840;
 const BODY_MAX_HEIGHT = 768;
@@ -113,12 +119,13 @@ function buildBlock(
   fontPrefix: string,
   family: string,
   mult: number,
+  maxWidth: number,
   m: TextMeasureFn
 ): ComputedCardBlock | null {
   const clean = (text ?? '').trim();
   if (!clean) return null;
   const fontSpec = `${fontPrefix} ${size}px ${family}`;
-  const lines = wrapBalancedLines(clean, BODY_CONTENT_WIDTH, m, fontSpec);
+  const lines = wrapBalancedLines(clean, maxWidth, m, fontSpec);
   return lines.length > 0 ? { lines, fontSize: size, lineHeight: Math.round(size * mult), fontSpec } : null;
 }
 
@@ -138,17 +145,23 @@ function stackHeight(
 export function computeCardTypography(
   input: CardLayoutInput,
   measure: TextMeasureFn,
-  maxHeight = BODY_MAX_HEIGHT
+  maxHeightOrOpts: number | CardLayoutOptions = BODY_MAX_HEIGHT
 ): ComputedCardTypography {
+  const opts = typeof maxHeightOrOpts === 'number' ? { maxHeight: maxHeightOrOpts } : maxHeightOrOpts;
+  const maxHeight = opts.maxHeight ?? BODY_MAX_HEIGHT;
+  const contentWidth = opts.contentWidth ?? BODY_CONTENT_WIDTH;
+  const presets = opts.heroPreset ? [opts.heroPreset, ...SIZE_PRESETS] : SIZE_PRESETS;
   let ar: ComputedCardBlock | null = null;
   let la: ComputedCardBlock | null = null;
   let tr: ComputedCardBlock | null = null;
   let rf: ComputedCardBlock | null = null;
-  for (const [arSize, trSize, rfSize] of SIZE_PRESETS) {
-    ar = buildBlock(input.arabic, arSize, '400', CARD_FONTS.arabic, 1.92, measure);
-    la = buildBlock(input.latin, Math.max(18, Math.round(trSize * 0.92)), 'italic 500', CARD_FONTS.sans, 1.46, measure);
-    tr = buildBlock(input.translation, trSize, 'italic 500', CARD_FONTS.sans, 1.52, measure);
-    rf = buildBlock(input.reference, rfSize, '500', CARD_FONTS.sans, 1.42, measure);
+  for (const [arSize, trSize, rfSize] of presets) {
+    const mk = (text: string | undefined, size: number, style: string, fam: string, mult: number) =>
+      buildBlock(text, size, style, fam, mult, contentWidth, measure);
+    ar = mk(input.arabic, arSize, '400', CARD_FONTS.arabic, 1.9);
+    la = mk(input.latin, Math.max(18, Math.round(trSize * 0.9)), 'italic 500', CARD_FONTS.sans, 1.46);
+    tr = mk(input.translation, trSize, 'italic 500', CARD_FONTS.sans, 1.52);
+    rf = mk(input.reference, rfSize, '500', CARD_FONTS.sans, 1.42);
     const totalHeight = stackHeight(ar, la, tr, rf);
     if (totalHeight <= maxHeight) {
       return { arabic: ar, latin: la, translation: tr, reference: rf, totalHeight, truncated: false };

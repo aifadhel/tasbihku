@@ -8,7 +8,7 @@ export function DzikirShareOpts({ share, busy }: { share: ShareModalState; busy:
   return (
     <div class="dzikir-share-opts">
       <fieldset class="dzikir-share-opt-group" aria-label={t('share_format_label')}>
-        {(['feed', 'story'] as const).map((fmt) => (
+        {(['feed', 'story', 'square'] as const).map((fmt) => (
           <button
             key={fmt}
             type="button"

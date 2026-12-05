@@ -5,6 +5,7 @@ import { useEffect, useRef } from 'preact/hooks';
 import { registerSlot } from '../../app/slots.js';
 import { t } from '../../shared/i18n.js';
 import { stateSignals } from '../../shared/store.js';
+import { CARD_FORMATS } from './dzikir-card-presets.js';
 import * as recvLogic from './dzikir-receive.logic.js';
 import { DzikirReceiveModalView } from './dzikir-receive.ui.js';
 import * as shareLogic from './dzikir-share.logic.js';
@@ -79,7 +80,7 @@ export function DzikirShareModalsView(): JSX.Element {
               <img
                 src={share.previewUrl}
                 width={1080}
-                height={share.format === 'story' ? 1920 : 1350}
+                height={CARD_FORMATS[share.format].height}
                 alt={t('share_card_alt', { title: share.title, scope })}
                 class="dzikir-share-preview-img"
               />

@@ -96,7 +96,7 @@ export function DzikirShareControls({
       )}
       {!share.rendering && !share.error && share.truncated && (
         <p class="dzikir-share-trunc-note" role="status">
-          {t(share.format === 'feed' ? 'share_truncated_story_hint' : 'share_truncated_note')}
+          {t(share.format === 'story' ? 'share_truncated_note' : 'share_truncated_story_hint')}
         </p>
       )}
 

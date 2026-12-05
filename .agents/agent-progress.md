@@ -1,8 +1,17 @@
 ## STATE
-- **Active plan**: None (`tasbihku-v1.24.3` share card aspect-locked preview complete)
-- **Active milestone**: Bumped `1.24.2` -> `tasbihku-v1.24.3`; tightened `.dzikir-share-stage` width to `min(100%, 310px, calc(40dvh * 4 / 5))` (`min(100%, 240px, calc(42dvh * 9 / 16))` for Story) with `--shape-corner-sm` (`8px`), `1px` `outline-variant` ring + `elevation-level-2`, eliminating side letterboxing (`diffW: 0`, `diffH: 0`, `0.8` & `0.5625` ratios across Feed/Story/Kertas/mobile, `dhikr-sharing.spec.ts` `9/9`, `check`, `typecheck`, `biome` `154` files, `deadcode`, `vitest` `118/118`, `build`, `size` all exit `0`)
-- **Open issues**: Pre-existing CRLF in `tests/e2e/dhikr-sharing.spec.ts` (`Do-not-touch`); 2 pre-existing E2E failures noted from v1.24.0 in untouched `settings-shell/router-nav.ts` + `app/slots.tsx` (`habits-ui.spec.js:274` & `tasbih-modes.spec.js:150`); 9 devDependency advisories (`npm audit --omit=dev` `0`)
+- **Active plan**: None (`tasbihku-v1.24.4` multi-ratio *dhikr* share card layouts & social manuscript design complete)
+- **Active milestone**: Released `tasbihku-v1.24.4`; shipped parametric `4:5` Feed, safe-zone `9:16` Story (`y=248..1628`), and `1:1` Square *dhikr* cards with *Rub el Hizb* medallions, deepened matte/panel contrast, hero calligraphy scaling, and Share Studio controls (`check`, `typecheck`, `biome` `155` files, `deadcode`, `test` `118/118`, `build`, `size`, E2E sharing `9/9`, live `vite preview` probe exit `0`)
+- **Open issues**: Pre-existing CRLF in `tests/e2e/dhikr-sharing.spec.ts` (`Do-not-touch`); 2 pre-existing E2E failures noted from v1.24.0 in untouched `settings-shell/router-nav.ts` + `app/slots.tsx` (`habits-ui.spec.js:274` & `tasbih-modes.spec.js:150`); optional `2x` low-res upscaling in untouched `dzikir-qr-scanner.ts` noted for `< 400 px` `360 px` compressed 69-module QRs (`360 px` concise & `540 px` dense pass); 9 devDependency advisories (`npm audit --omit=dev` `0`)
 - **Do-not-touch**: `public/{sound.ogg,config.json,404.html}`, `src/data/azkar.json`, `firebase.json`, `playwright.config.js`, `tests/e2e/*.spec.js`, `tests/e2e/dhikr-sharing.spec.ts`, `src/shared/**`
+
+## Session: 2026-12-05 (v1.24.4 Multi-Ratio Share Card Layouts & Social Manuscript Upgrade)
+- **Touched Files**: `src/features/dzikir-custom/{dzikir-card-ornaments.ts,dzikir-card-presets.ts,dzikir-card-layout.ts,dzikir-share-card.ts,dzikir-card-footer.ts,dzikir-share.ui.tsx,dzikir-share-advanced.ui.tsx,dzikir-share-controls.ui.tsx,dzikir-share.css,dzikir-share.i18n.json,dzikir-share-upgrade.test.ts}`, `package.json`, `src/app/version.ts`, `public/sw.js`, `CHANGELOG.md`, `.agents/agent-progress.md`.
+- **Milestones Completed**:
+  - [✓] Steps 1–3 (`dzikir-card-ornaments.ts` extraction, `feed`/`story`/`square` `CardGeometry`, `Rub el Hizb` medallions, `9:16` `248 px` top / `292 px` bottom safe-zone frame, matte/panel AA contrast `6.32:1`–`14.53:1`, `heroPreset` `84/92/74`, `1:1 Square` Studio UI/CSS/i18n): all verified clean.
+  - [✓] Step 4 (Expanded `dzikir-share-upgrade.test.ts`, live Chromium PNG visual/ratio/safe-zone/`360px`/`540px` QR audit, `harness-verifier` `9f49c278` `PASS`, `npm run version:bump -- patch` -> `v1.24.4`, `CHANGELOG.md`, `.agents/agent-progress.md`, final exit-0 verification suite).
+- **Double-Check & Lessons**:
+  - `[LESSON]` When refactoring Share CSS/card options, check `tests/unit/architecture.test.js` string assertions (such as exact concentric radii & `object-fit: cover` preview rules added in `v1.24.2`/`v1.24.3`).
+  - `[LESSON]` Visual inspection of rendered PNGs caught an asymmetric center diamond crowding the footer QR corner; clean separator hairlines + `y >= 248` Story card framing align cleanly with social overlays.
 
 ## Session: 2026-12-05 (v1.24.3 Tight Aspect-Locked Share Card Preview)
 - **Touched Files**: `src/features/dzikir-custom/dzikir-share.css`, `tests/unit/architecture.test.js`, `package.json`, `src/app/version.ts`, `public/sw.js`, `CHANGELOG.md`, `.agents/agent-progress.md`.

@@ -17,6 +17,7 @@
     overflow: hidden; display: flex; align-items: center; justify-content: center;
   }
   .dzikir-share-stage[data-format='story'] { width: min(100%, 240px, calc(42dvh * 9 / 16)); aspect-ratio: 9 / 16; }
+  .dzikir-share-stage[data-format='square'] { width: min(100%, 280px, calc(36dvh * 1 / 1)); aspect-ratio: 1 / 1; }
   .dzikir-share-preview-img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .dzikir-share-state {
     display: flex; flex-direction: column; align-items: center; justify-content: center;

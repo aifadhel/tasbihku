@@ -57,17 +57,28 @@ describe('dzikir share studio upgrades (D1-D4, D8)', () => {
     vi.unstubAllGlobals();
   });
 
-  it('supports 9:16 Story geometry, Parchment palette, and opt-in Latin typography', () => {
+  it('supports 9:16 Story safe-zone & 1:1 Square geometry, Parchment palette, and hero + opt-in Latin typography', () => {
+    const story = CARD_FORMATS.story;
     expect(CARD_FORMATS.feed.height).toBe(1350);
-    expect(CARD_FORMATS.story.height).toBe(1920);
+    expect(story.height).toBe(1920);
+    expect(CARD_FORMATS.square.width).toBe(1080);
+    expect(CARD_FORMATS.square.height).toBe(1080);
+    // Story card frame clears top >=220px & bottom >=270px social UI overlays; Feed stays inside 3:4 grid safe zone
+    expect(story.cardY).toBeGreaterThanOrEqual(220);
+    expect(story.headerY).toBeGreaterThanOrEqual(280);
+    expect(story.height - (story.cardY + story.cardH)).toBeGreaterThanOrEqual(270);
+    expect(story.height - story.footerBottom).toBeGreaterThanOrEqual(300);
+    expect(CARD_FORMATS.feed.cardX + CARD_FORMATS.feed.padX).toBeGreaterThanOrEqual(110);
     expect(CARD_PALETTES.parchment.panel).toBe('#f6f1e4');
     expect(CARD_PALETTES.parchment.arabic).toBe('#132a20');
 
-    const withLatin = computeCardTypography(
+    const storyHero = computeCardTypography(
       { arabic: 'سُبْحَانَ اللَّهِ', latin: 'Subhanallah', translation: 'Maha Suci Allah', reference: '' },
-      measure
+      measure,
+      { maxHeight: 900, contentWidth: CARD_FORMATS.story.contentWidth, heroPreset: CARD_FORMATS.story.heroPreset }
     );
-    expect(withLatin.latin?.lines).toEqual(['Subhanallah']);
+    expect(storyHero.arabic?.fontSize).toBe(92);
+    expect(storyHero.latin?.lines).toEqual(['Subhanallah']);
     expect(computeCardTypography({ arabic: 'س', translation: 'Arti', reference: '' }, measure).latin).toBeNull();
   });
 
