@@ -26,6 +26,7 @@ const slotVersion = signal(0);
 let nextSlotEntryId = 1;
 let internalHistoryStack: string[] = [];
 let pendingModalSwap = false;
+let pendingModalBackCount = 0;
 const mountedSlotContainers = new WeakSet<HTMLElement>();
 
 export function registerSlot(name: string, renderer: SlotRenderer, order = 0): () => void {
@@ -95,6 +96,7 @@ export function mountShellSlots(): void {
 export function resetModalStack(): void {
   activeModalStack.length = 0;
   pendingModalSwap = false;
+  pendingModalBackCount = 0;
 }
 
 export function registerCapability<T>(name: string, api: T): void {
@@ -146,14 +148,37 @@ export function swapModal(fromModalId: string): void {
   }
 }
 
+function popModalHistoryEntry(): void {
+  if (typeof history !== 'undefined' && typeof history.back === 'function') {
+    pendingModalBackCount += 1;
+    history.back();
+  }
+}
+
 export function registerModalClose(modalId: string, fromPopstate = false): void {
   const idx = activeModalStack.findIndex((m) => m.id === modalId);
   if (idx !== -1) {
     activeModalStack.splice(idx, 1);
-    if (!fromPopstate && typeof history !== 'undefined' && typeof history.back === 'function') {
-      history.back();
-    }
+    if (!fromPopstate) popModalHistoryEntry();
   }
+}
+
+export function consumePendingModalBack(): boolean {
+  if (pendingModalBackCount <= 0) return false;
+  pendingModalBackCount -= 1;
+  return true;
+}
+
+export function consumePendingModalSwap(): boolean {
+  if (!pendingModalSwap) return false;
+  pendingModalSwap = false;
+  return true;
+}
+
+export function commitPendingModalSwap(): void {
+  if (!pendingModalSwap) return;
+  pendingModalSwap = false;
+  popModalHistoryEntry();
 }
 
 export function hasActiveModals(): boolean {

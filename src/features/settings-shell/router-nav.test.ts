@@ -115,4 +115,58 @@ describe('router-nav & modal stack navigation', () => {
     expect(slots.activeModalStack).toHaveLength(1);
     expect(slots.activeModalStack[0]?.id).toBe('modal-edit');
   });
+
+  it('ignores popstate from programmatic modal close without popping pages or closing next modal', () => {
+    slots.getInternalHistoryStack().push('page-menu', 'page-editor');
+    slots.registerModalOpen('m1', vi.fn());
+    slots.registerModalClose('m1', false);
+    const close2 = vi.fn();
+    slots.registerModalOpen('m2', close2);
+
+    popstateHandler?.({ state: { pageId: 'page-editor' } });
+    expect(close2).not.toHaveBeenCalled();
+    expect(slots.activeModalStack.map((m) => m.id)).toEqual(['m2']);
+    expect(slots.getInternalHistoryStack()).toEqual(['page-menu', 'page-editor']);
+  });
+
+  it('confirmActiveModal swaps in-place when onYes chains another modal', () => {
+    nav.showModal('Reset', 'Confirm?', () => {
+      nav.showModal('Done', 'Restored', null, true);
+    });
+    nav.confirmActiveModal();
+
+    expect(globalThis.history.back).not.toHaveBeenCalled();
+    expect(globalThis.history.replaceState).toHaveBeenCalledWith({ modal: 'modal-overlay' }, '', expect.any(String));
+    expect(slots.activeModalStack.map((m) => m.id)).toEqual(['modal-overlay']);
+    nav.closeModal(true);
+  });
+
+  it('confirmActiveModal with goBack preserves page history and replaces in-place on empty stack', () => {
+    nav.showModal('Saved', 'Ok', () => nav.goBack('page-menu'), true);
+    nav.confirmActiveModal();
+    expect(globalThis.history.back).not.toHaveBeenCalled();
+    expect(globalThis.history.replaceState).toHaveBeenCalledWith({ pageId: 'page-menu' }, '', '#page-menu');
+
+    vi.clearAllMocks();
+    slots.resetModalStack();
+    slots.getInternalHistoryStack().push('page-menu', 'page-editor');
+    nav.showModal('Saved', 'Ok', () => nav.goBack('page-menu'), true);
+    nav.confirmActiveModal();
+    expect(globalThis.history.back).toHaveBeenCalledTimes(2);
+    popstateHandler?.({ state: { pageId: 'page-editor' } });
+    expect(slots.getInternalHistoryStack()).toEqual(['page-menu', 'page-editor']);
+    popstateHandler?.({ state: { pageId: 'page-menu' } });
+    expect(slots.getInternalHistoryStack()).toEqual(['page-menu']);
+  });
+
+  it('closeModal swaps in-place when UI cancel callback opens another modal', () => {
+    nav.showModal('Archive', 'Sure?', null, false, () => {
+      slots.registerModalOpen('habit-modal', vi.fn());
+    });
+    nav.closeModal(false);
+
+    expect(globalThis.history.back).not.toHaveBeenCalled();
+    expect(globalThis.history.replaceState).toHaveBeenCalledWith({ modal: 'habit-modal' }, '', expect.any(String));
+    expect(slots.activeModalStack.map((m) => m.id)).toEqual(['habit-modal']);
+  });
 });

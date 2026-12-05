@@ -1,13 +1,20 @@
 import {
   activeModalStack,
+  commitPendingModalSwap,
+  consumePendingModalBack,
+  consumePendingModalSwap,
   getInternalHistoryStack,
   registerModalClose,
   registerModalOpen,
-  runPageHook
+  runPageHook,
+  swapModal
 } from '../../app/slots.js';
 import { type ModalCallback, modalState } from './settings-shell.store.js';
 
 let popstateBound = false;
+
+const getPageUrl = (pageId: string): string =>
+  pageId === 'page-about' ? '/about' : pageId === 'page-dashboard' ? '/' : `#${pageId}`;
 
 export function showPage(pageId: string, pushToHistory = true): void {
   const internalHistoryStack = getInternalHistoryStack();
@@ -24,9 +31,13 @@ export function showPage(pageId: string, pushToHistory = true): void {
   runPageHook(pageId);
 
   if (pushToHistory) {
-    const targetUrl = pageId === 'page-about' ? '/about' : pageId === 'page-dashboard' ? '/' : `#${pageId}`;
-    if (typeof history !== 'undefined' && typeof history.pushState === 'function') {
-      history.pushState({ pageId }, '', targetUrl);
+    const targetUrl = getPageUrl(pageId);
+    if (typeof history !== 'undefined') {
+      if (consumePendingModalSwap() && typeof history.replaceState === 'function') {
+        history.replaceState({ pageId }, '', targetUrl);
+      } else if (typeof history.pushState === 'function') {
+        history.pushState({ pageId }, '', targetUrl);
+      }
     }
     internalHistoryStack.push(pageId);
   }
@@ -50,8 +61,8 @@ export function goBack(fallbackPage = 'page-dashboard'): void {
       showPage(fallbackPage, false);
     }
   } else {
-    const targetUrl =
-      fallbackPage === 'page-about' ? '/about' : fallbackPage === 'page-dashboard' ? '/' : `#${fallbackPage}`;
+    consumePendingModalSwap();
+    const targetUrl = getPageUrl(fallbackPage);
     if (typeof history !== 'undefined' && typeof history.replaceState === 'function') {
       history.replaceState({ pageId: fallbackPage }, '', targetUrl);
     }
@@ -79,16 +90,33 @@ export function showModal(
 
 export function confirmActiveModal(): void {
   const yesCb = modalState.value.onYes;
-  modalState.value = { ...modalState.value, onYes: null, onNo: null };
-  closeModal(false);
-  if (yesCb) void yesCb();
+  modalState.value = { ...modalState.value, open: false, onYes: null, onNo: null };
+  if (yesCb) {
+    swapModal('modal-overlay');
+    try {
+      void yesCb();
+    } finally {
+      commitPendingModalSwap();
+    }
+  } else {
+    registerModalClose('modal-overlay', false);
+  }
 }
 
 export function closeModal(fromPopstate = false): void {
   const cancelCb = modalState.value.onNo;
   modalState.value = { ...modalState.value, open: false, onYes: null, onNo: null };
-  registerModalClose('modal-overlay', fromPopstate);
-  if (cancelCb) cancelCb();
+  if (!fromPopstate && cancelCb) {
+    swapModal('modal-overlay');
+    try {
+      cancelCb();
+    } finally {
+      commitPendingModalSwap();
+    }
+  } else {
+    registerModalClose('modal-overlay', fromPopstate);
+    if (cancelCb) cancelCb();
+  }
 }
 
 export function initRouterListeners(): void {
@@ -96,6 +124,10 @@ export function initRouterListeners(): void {
   popstateBound = true;
 
   window.addEventListener('popstate', (e: PopStateEvent) => {
+    if (consumePendingModalBack()) {
+      return;
+    }
+
     if (activeModalStack.length > 0) {
       const topModal = activeModalStack.pop();
       if (topModal && typeof topModal.closeFn === 'function') {

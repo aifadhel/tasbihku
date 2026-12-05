@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [tasbihku-v1.24.6] - 2026-12-05
+
+### Fixed
+
+- **Modal & Router History Synchronization ([src/app/slots.tsx](src/app/slots.tsx), [src/features/settings-shell/router-nav.ts](src/features/settings-shell/router-nav.ts)):** Tracked programmatic modal `history.back()` traversals (`pendingModalBackCount`, `consumePendingModalBack()`) so asynchronous `popstate` events from closing a modal via UI actions no longer pop `internalHistoryStack` or dismiss subsequent modals.
+- **Modal Chaining & Post-Modal `goBack()` ([src/app/slots.tsx](src/app/slots.tsx), [src/features/settings-shell/router-nav.ts](src/features/settings-shell/router-nav.ts)):** Swapped `modal-overlay` via `swapModal()` + `commitPendingModalSwap()` inside `confirmActiveModal()` and `closeModal()` when callbacks run, and consumed pending modal swaps (`consumePendingModalSwap()`) in `showPage()` / empty-stack `goBack()`, eliminating the `history.back()` + `pushState()`/`replaceState()` collision in `confirmRestoreGuided()` and `saveEditorSession()`.
+
+### Verification
+
+- Added 4 regression tests in [src/features/settings-shell/router-nav.test.ts](src/features/settings-shell/router-nav.test.ts); `npm test` passed all 122 tests across 22 suites.
+- `npx playwright test --workers=1` passed all 35 E2E tests (including `tests/e2e/habits-ui.spec.js:274` and `tests/e2e/tasbih-modes.spec.js:150`).
+- `npm run check`, `npm run typecheck`, `npx biome check --error-on-warnings --reporter=summary src/ tests/unit/` (`155` files), `npm run deadcode`, `npm run build`, and `npm run size` all exited `0`.
+
 ## [tasbihku-v1.24.5] - 2026-12-05
 
 ### Changed
