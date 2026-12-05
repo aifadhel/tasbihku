@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [tasbihku-v1.24.3] - 2026-12-05
+
+- **Highlight:** Tighten the Share Dzikir card preview container to its exact `4:5` Feed and `9:16` Story aspect ratio, eliminating unintended side letterboxing.
+
+### Specific UI & Component Changes
+- Updated `.dzikir-share-stage` and `.dzikir-share-preview-img` in [src/features/dzikir-custom/dzikir-share.css](src/features/dzikir-custom/dzikir-share.css) to size width via `min(100%, 310px, calc(40dvh * 4 / 5))` (`min(100%, 240px, calc(42dvh * 9 / 16))` for `data-format="story"`) with `aspect-ratio` lock, `var(--shape-corner-sm)` (`8px` default) corner rounding, `box-shadow: 0 0 0 1px var(--md-sys-color-outline-variant), var(--md-sys-elevation-level-2)`, and `object-fit: cover`.
+
+### Test & Verification
+- Added preview stage aspect-locked width assertions in [tests/unit/architecture.test.js](tests/unit/architecture.test.js).
+- Static, i18n, CSS, type, lint & deadcode gates (`node scripts/check.mjs`, `npm run typecheck`, `npx biome check src/ tests/unit/ --error-on-warnings --reporter=summary` across `154` files, `npm run deadcode`): exit `0`.
+- Unit & feature suite (`npx vitest run src/ tests/unit/ --pool=forks --reporter=dot`): `22` test files (`118` tests) passed.
+- Headless Chromium live check (`1280x760` Feed/Story/Kertas & `390x680` mobile): `diffW: 0`, `diffH: 0`, exact `0.8` (`4:5`) and `0.5625` (`9:16`) ratios, `0` errors; `npx playwright test tests/e2e/dhikr-sharing.spec.ts` (`9` passed).
+- Production build & gzip budgets (`npm run build && npm run size`): exit `0` (`dist/assets/index.js` `11.29 kB` gzip, `dist/assets/index.css` `76.93 kB` gzip, `public/sw.js` synced to `tasbihku-v1.24.3`).
+
 ## [tasbihku-v1.24.2] - 2026-12-05
 
 - **Highlight:** Align inner and outer button-group corner radii concentrically with Material Design 3 across Dzikir Receive and Share modals.

@@ -260,5 +260,7 @@ describe('Architecture & Regression Suite', () => {
     expect(receiveCss).toContain('border-radius: var(--shape-corner-sm);');
     expect(shareCss).toContain(`padding: var(--spacing-xs); border: none; margin: 0; min-inline-size: 0;\n    border-radius: ${outerRadius};`);
     expect(shareCss).toContain(`padding: var(--spacing-xs); border: none; min-inline-size: 0;\n    border-radius: ${outerRadius};`);
+    expect(shareCss).toContain('width: min(100%, 310px, calc(40dvh * 4 / 5));');
+    expect(shareCss).toContain('width: min(100%, 240px, calc(42dvh * 9 / 16));');
   });
 });

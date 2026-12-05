@@ -1,8 +1,14 @@
 ## STATE
-- **Active plan**: None (`tasbihku-v1.24.2` concentric button-group corner radii alignment complete)
-- **Active milestone**: Bumped `1.24.1` -> `tasbihku-v1.24.2`; aligned outer/inner concentric corner radii (`calc(var(--shape-corner-sm) + var(--spacing-xs))` = `12px` outer, `4px` padding/gap, `8px` `--shape-corner-sm` inner) on `.dzikir-recv-tabs`, `.dzikir-share-opt-group`, and `.dzikir-share-scope` (`check`, `typecheck`, `biome` `154` files, `deadcode`, `vitest` `22/22` `118/118`, `build`, `size`, E2E `dhikr-sharing.spec.ts` `9/9`, Chromium live modal probe `0` errors)
+- **Active plan**: None (`tasbihku-v1.24.3` share card aspect-locked preview complete)
+- **Active milestone**: Bumped `1.24.2` -> `tasbihku-v1.24.3`; tightened `.dzikir-share-stage` width to `min(100%, 310px, calc(40dvh * 4 / 5))` (`min(100%, 240px, calc(42dvh * 9 / 16))` for Story) with `--shape-corner-sm` (`8px`), `1px` `outline-variant` ring + `elevation-level-2`, eliminating side letterboxing (`diffW: 0`, `diffH: 0`, `0.8` & `0.5625` ratios across Feed/Story/Kertas/mobile, `dhikr-sharing.spec.ts` `9/9`, `check`, `typecheck`, `biome` `154` files, `deadcode`, `vitest` `118/118`, `build`, `size` all exit `0`)
 - **Open issues**: Pre-existing CRLF in `tests/e2e/dhikr-sharing.spec.ts` (`Do-not-touch`); 2 pre-existing E2E failures noted from v1.24.0 in untouched `settings-shell/router-nav.ts` + `app/slots.tsx` (`habits-ui.spec.js:274` & `tasbih-modes.spec.js:150`); 9 devDependency advisories (`npm audit --omit=dev` `0`)
 - **Do-not-touch**: `public/{sound.ogg,config.json,404.html}`, `src/data/azkar.json`, `firebase.json`, `playwright.config.js`, `tests/e2e/*.spec.js`, `tests/e2e/dhikr-sharing.spec.ts`, `src/shared/**`
+
+## Session: 2026-12-05 (v1.24.3 Tight Aspect-Locked Share Card Preview)
+- **Touched Files**: `src/features/dzikir-custom/dzikir-share.css`, `tests/unit/architecture.test.js`, `package.json`, `src/app/version.ts`, `public/sw.js`, `CHANGELOG.md`, `.agents/agent-progress.md`.
+- **Milestones Completed**:
+  - [✓] Replaced fixed `width: 100%` + `max-height` mismatch on `.dzikir-share-stage` with `width: min(100%, 310px, calc(40dvh * 4 / 5))` (`4:5`) and `width: min(100%, 240px, calc(42dvh * 9 / 16))` (`9:16` Story), paired with `--shape-corner-sm` (`8px`), `box-shadow` `1px` `outline-variant` hairline + Level-2 elevation, and `object-fit: cover`.
+  - [✓] Added regression assertions in `tests/unit/architecture.test.js`; verified `0px` letterboxing in headless Chromium across Feed/Story/Kertas/390x680, `9/9` `dhikr-sharing.spec.ts`, `118/118` unit tests, `build`, and `size` (`exit 0`).
 
 ## Session: 2026-12-05 (v1.24.2 Concentric Button-Group Corner Radii Alignment)
 - **Touched Files**: `src/features/dzikir-custom/{dzikir-receive,dzikir-share}.css`, `tests/unit/architecture.test.js`, `package.json`, `src/app/version.ts`, `public/sw.js`, `CHANGELOG.md`, `.agents/agent-progress.md`.
