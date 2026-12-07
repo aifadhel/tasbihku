@@ -18,6 +18,7 @@
     background-color: transparent;
     color: var(--md-sys-color-on-surface);
     user-select: none;
+    touch-action: manipulation;
     transition: transform var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-spring-standard),
                 background-color var(--md-sys-motion-duration-short) ease,
                 color var(--md-sys-motion-duration-short) ease,

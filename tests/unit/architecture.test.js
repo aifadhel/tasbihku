@@ -263,4 +263,30 @@ describe('Architecture & Regression Suite', () => {
     expect(shareCss).toContain('width: min(100%, 310px, calc(40dvh * 4 / 5));');
     expect(shareCss).toContain('width: min(100%, 240px, calc(42dvh * 9 / 16));');
   });
+
+  it('enforces mobile M3 viewport meta, modal sheet primitives, #app inert sync, and responsive flex containment', () => {
+    const html = readRel('index.html');
+    expect(html).toContain('viewport-fit=cover');
+    expect(html).toContain('interactive-widget=resizes-content');
+    expect(html).toContain('<meta name="text-scale" content="scale">');
+    expect(html).toContain('<main id="app">');
+
+    const slotsTs = readRel('src/app/slots.tsx');
+    expect(slotsTs).toContain('syncAppInert');
+    expect(slotsTs).toContain('.inert = activeModalStack.length > 0 || pendingModalSwap');
+
+    const containersCss = readRel('src/styles/primitives-containers.css');
+    expect(containersCss).toContain('.m3-sheet-dialog');
+    expect(containersCss).toContain('max-height: 92dvh;');
+
+    const habitsUiCss = readRel('src/features/habits-ui/habits-ui.css');
+    expect(habitsUiCss).toContain('.habit-info-main');
+    expect(habitsUiCss).toContain('min-width: 0;');
+
+    const detailCss = readRel('src/features/habits-ui/habits-detail.css');
+    expect(detailCss).toContain('@container habit-detail (min-width: 720px)');
+
+    expect(readRel('src/features/habits-ui/habits-charts-heatmap.tsx')).not.toContain('#8cd6b5');
+    expect(readRel('src/features/habits-ui/habits-charts-trends.tsx')).not.toContain('#8cd6b5');
+  });
 });

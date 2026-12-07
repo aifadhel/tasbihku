@@ -50,48 +50,21 @@ export function HabitCard({ habit, recentDates, todayStr }: HabitCardProps): VNo
     >
       <div class="habit-info">
         <div
-          style={{ cursor: 'grab', display: 'flex', alignItems: 'center', padding: '8px 4px', marginRight: '4px' }}
+          class="habit-drag-handle"
+          aria-hidden="true"
           onTouchStart={(e) => {
-            if (cardRef.current) startTouchDrag(e, cardRef.current, habit.id);
+            if (cardRef.current) startTouchDrag(e as unknown as TouchEvent, cardRef.current, habit.id);
           }}
         >
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            aria-hidden="true"
-            style={{
-              verticalAlign: 'middle',
-              color: 'var(--md-sys-color-on-surface-variant)',
-              cursor: 'grab',
-              padding: '2px'
-            }}
-          >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M11 18c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2zm-2-8c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm6 4c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" />
           </svg>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexGrow: 1, overflow: 'hidden' }}>
+        <div class="habit-info-main">
           <div class="habit-color-indicator" style={{ backgroundColor: habitColor }} />
           <div class="habit-details">
-            <button
-              type="button"
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'flex-start',
-                width: '100%',
-                background: 'transparent',
-                border: 'none',
-                padding: 0,
-                font: 'inherit',
-                color: 'inherit',
-                textAlign: 'left',
-                cursor: 'pointer'
-              }}
-              onClick={() => openHabitDetailModal(habit.id)}
-            >
+            <button type="button" class="habit-detail-trigger" onClick={() => openHabitDetailModal(habit.id)}>
               <span class="habit-title">{habit.name}</span>
               <span class="habit-desc">{habit.description || t('no_description')}</span>
               <span class="habit-streak">

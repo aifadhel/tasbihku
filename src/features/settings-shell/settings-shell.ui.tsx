@@ -18,8 +18,8 @@ export function DashboardShellView(): JSX.Element {
 
   return (
     <>
-      <div class="top-bar" data-feature="settings-shell" data-part="header">
-        <div class="flex-col" style={{ flexGrow: 1 }}>
+      <header class="top-bar" data-feature="settings-shell" data-part="header">
+        <div class="flex-col header-greeting-col">
           <span class="text-sub body-small">{t('greeting')}</span>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <input
@@ -37,7 +37,7 @@ export function DashboardShellView(): JSX.Element {
             />
           </div>
         </div>
-        <div class="mode-switcher" id="app-mode-switcher" style={{ marginInlineEnd: '8px' }}>
+        <div class="mode-switcher" id="app-mode-switcher">
           <button
             type="button"
             class={`mode-btn${appMode === 'tasbih' ? ' active' : ''}`}
@@ -81,7 +81,7 @@ export function DashboardShellView(): JSX.Element {
             <use href="#icon-3" />
           </svg>
         </button>
-      </div>
+      </header>
 
       <div id="install-prompt" style={{ display: bannerVisible ? 'block' : 'none' }}>
         <span class="label-large" style={{ display: 'block', marginBottom: '8px' }}>

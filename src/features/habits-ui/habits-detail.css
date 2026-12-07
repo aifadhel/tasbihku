@@ -62,7 +62,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 16px 20px;
+    gap: var(--spacing-sm);
+    padding: max(var(--spacing-md), env(safe-area-inset-top)) max(var(--page-gutter), env(safe-area-inset-right)) var(--spacing-md) max(var(--page-gutter), env(safe-area-inset-left));
     box-shadow: var(--md-sys-elevation-level-1);
     background: var(--md-sys-color-surface-container-high);
     position: sticky;
@@ -73,15 +74,30 @@
   .habit-detail-header-left {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: var(--spacing-md);
+    flex: 1 1 0%;
+    min-width: 0;
     overflow: hidden;
-    width: calc(100% - 60px);
+  }
+
+  .habit-detail-title-group {
+    flex: 1 1 0%;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .habit-detail-header-actions {
+    display: flex;
+    gap: var(--spacing-xs);
+    align-items: center;
+    flex-shrink: 0;
   }
 
   .habit-detail-body {
     flex-grow: 1;
     overflow-y: auto;
-    padding: 20px;
+    padding: var(--page-gutter);
+    padding-bottom: max(var(--spacing-xl), env(safe-area-inset-bottom));
   }
 
   .habit-detail-grid {
@@ -108,7 +124,9 @@
       max-height: 800px;
       border-radius: var(--shape-corner-xl);
     }
+  }
 
+  @container habit-detail (min-width: 720px) {
     .habit-detail-grid {
       grid-template-columns: 1.1fr 0.9fr;
     }

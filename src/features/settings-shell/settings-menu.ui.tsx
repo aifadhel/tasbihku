@@ -22,7 +22,7 @@ export function SettingsMenuView(): JSX.Element {
 
   return (
     <>
-      <div class="top-bar" data-feature="settings-shell" data-part="menu-header">
+      <header class="top-bar" data-feature="settings-shell" data-part="menu-header">
         <button
           type="button"
           class="btn btn-icon"
@@ -35,7 +35,7 @@ export function SettingsMenuView(): JSX.Element {
         </button>
         <h2 id="menu-page-title">{t(isTasbih ? 'menu_title' : 'section_settings')}</h2>
         <div class="top-bar-spacer" aria-hidden="true" />
-      </div>
+      </header>
 
       <MenuTasbihSections />
 

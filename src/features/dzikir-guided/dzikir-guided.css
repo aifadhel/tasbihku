@@ -11,7 +11,9 @@
   }
 
   #page-player .top-bar {
-      padding: max(8px, env(safe-area-inset-top)) 16px 8px 16px;
+      margin-inline: 0;
+      padding: max(var(--spacing-sm), env(safe-area-inset-top)) max(var(--page-gutter), env(safe-area-inset-right)) var(--spacing-sm) max(var(--page-gutter), env(safe-area-inset-left));
+      min-height: 56px;
       flex-shrink: 0;
       z-index: var(--z-header);
       background: var(--md-sys-color-surface);
@@ -25,7 +27,7 @@
       overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior-y: contain;
-      padding: 16px 20px 24px 20px;
+      padding: var(--spacing-lg) max(var(--page-gutter), env(safe-area-inset-right)) var(--spacing-xl) max(var(--page-gutter), env(safe-area-inset-left));
       scroll-behavior: smooth;
       text-align: center;
   }
@@ -152,11 +154,25 @@
   /* Arabic Text */
   .arabic-text {
       font-family: 'Amiri Quran', 'Amiri', serif;
-      font-size: var(--arabic-font-size);
+      font-size: clamp(1.35rem, min(var(--arabic-font-size), 14vw), 4.25rem);
+      overflow-wrap: break-word;
       color: var(--md-sys-color-tertiary);
       direction: rtl;
       line-height: 1.8;
       margin-bottom: 8px;
       transition: font-size var(--md-sys-motion-duration-short) ease;
+  }
+
+  @media (max-height: 480px) and (orientation: landscape) {
+      .player-controls-deck {
+          min-height: 56px;
+          padding: var(--spacing-xs) max(var(--page-gutter), env(safe-area-inset-left));
+      }
+      .player-bottom-bar {
+          padding-bottom: max(var(--spacing-xs), env(safe-area-inset-bottom));
+      }
+      .arabic-text {
+          line-height: 1.55;
+      }
   }
 }

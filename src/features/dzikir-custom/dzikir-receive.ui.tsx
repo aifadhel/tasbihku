@@ -60,7 +60,7 @@ export function DzikirReceiveModalView(): JSX.Element {
       aria-labelledby="receive-dzikir-modal-title"
       {...recvLogic.modalOverlayHandlers(() => recvLogic.closeReceiveDzikirModal(false))}
     >
-      <div class="modal-box dzikir-recv-box">
+      <div class="modal-box m3-sheet-dialog dzikir-recv-box">
         <div class="dzikir-modal-head">
           <h3 id="receive-dzikir-modal-title" class="modal-title dzikir-modal-head-title">
             {t('receive_dzikir_title')}

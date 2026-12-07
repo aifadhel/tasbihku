@@ -24,7 +24,7 @@ export function DzikirEditorView(): JSX.Element {
 
   return (
     <>
-      <div class="top-bar">
+      <header class="top-bar">
         <button
           type="button"
           class="btn btn-icon"
@@ -51,9 +51,9 @@ export function DzikirEditorView(): JSX.Element {
           </svg>
         </button>
         <div class="top-bar-spacer" style={{ display: isCustomOrNew ? 'block' : 'none' }} id="editor-spacer" />
-      </div>
+      </header>
 
-      <div style={{ marginTop: '20px' }}>
+      <div class="editor-shell-body">
         <div id="editor-ai-card" class="editor-ai-card" style={{ display: isCustomOrNew ? 'flex' : 'none' }}>
           <div class="editor-ai-card-main">
             <div class="editor-ai-icon" aria-hidden="true">
@@ -127,7 +127,7 @@ export function DzikirEditorView(): JSX.Element {
           ))}
         </div>
 
-        <div style={{ marginTop: '40px', marginBottom: '40px' }}>
+        <div class="editor-save-wrap">
           <button type="button" class="btn btn-filled btn-block" onClick={() => saveEditorSession()}>
             {t('editor_btn_save')}
           </button>

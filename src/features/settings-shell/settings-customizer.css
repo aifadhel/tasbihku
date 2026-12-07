@@ -169,4 +169,9 @@
   .customizer-import-label {
     cursor: pointer;
   }
+
+  .customizer-import-label:has(input:focus-visible) {
+    outline: 3px solid var(--md-sys-color-primary);
+    outline-offset: 2px;
+  }
 }

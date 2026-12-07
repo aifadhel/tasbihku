@@ -55,12 +55,17 @@ export function drawScoreTrendCanvas(
   const pad = { top: 10, right: 35, bottom: 20, left: 5 };
   const chartW = cssWidth - pad.left - pad.right;
   const chartH = cssHeight - pad.top - pad.bottom;
-  const color = habit.color || '#8cd6b5';
+  const computed = typeof getComputedStyle === 'function' ? getComputedStyle(canvasEl) : null;
+  const primaryColor = computed?.getPropertyValue('--md-sys-color-primary').trim() || '#8cd6b5';
+  const tertiaryColor = computed?.getPropertyValue('--md-sys-color-tertiary').trim() || '#dcc48c';
+  const color = habit.color || primaryColor;
   ctx.clearRect(0, 0, cssWidth, cssHeight);
 
   const thresholdY = pad.top + chartH * 0.2;
+  ctx.save();
   ctx.setLineDash([4, 4]);
-  ctx.strokeStyle = 'rgba(220, 196, 140, 0.4)';
+  ctx.strokeStyle = tertiaryColor;
+  ctx.globalAlpha = 0.45;
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.moveTo(pad.left, thresholdY);
@@ -68,9 +73,11 @@ export function drawScoreTrendCanvas(
   ctx.stroke();
   ctx.setLineDash([]);
   ctx.font = '600 9px sans-serif';
-  ctx.fillStyle = 'rgba(220, 196, 140, 0.6)';
+  ctx.fillStyle = tertiaryColor;
+  ctx.globalAlpha = 0.72;
   ctx.textAlign = 'left';
   ctx.fillText('80%', cssWidth - pad.right + 4, thresholdY + 3);
+  ctx.restore();
 
   const points = scores.map((s, i) => ({
     x: pad.left + (i / Math.max(scores.length - 1, 1)) * chartW,
@@ -80,16 +87,16 @@ export function drawScoreTrendCanvas(
   const last = points[points.length - 1];
   if (!first || !last) return;
 
-  const grad = ctx.createLinearGradient(0, pad.top, 0, pad.top + chartH);
-  grad.addColorStop(0, `${color}40`);
-  grad.addColorStop(1, `${color}05`);
+  ctx.save();
+  ctx.globalAlpha = 0.18;
   ctx.beginPath();
   ctx.moveTo(first.x, pad.top + chartH);
   for (const p of points) ctx.lineTo(p.x, p.y);
   ctx.lineTo(last.x, pad.top + chartH);
   ctx.closePath();
-  ctx.fillStyle = grad;
+  ctx.fillStyle = color;
   ctx.fill();
+  ctx.restore();
 
   ctx.beginPath();
   ctx.moveTo(first.x, first.y);

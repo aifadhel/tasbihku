@@ -19,19 +19,8 @@ export function HabitModalFooter(): VNode {
 
   return (
     <>
-      <div
-        id="habit-reminder-container"
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          marginBottom: '20px',
-          background: 'var(--md-sys-color-surface-container-highest)',
-          padding: '10px 12px',
-          borderRadius: 'var(--shape-corner-md)'
-        }}
-      >
-        <div style={{ display: 'flex', flexDirection: 'column' }}>
+      <div id="habit-reminder-container" class="habit-modal-switch-card">
+        <div class="habit-modal-switch-copy">
           <span id="habit-reminder-label" class="label-medium" style={{ color: 'var(--md-sys-color-on-background)' }}>
             {t('habit_pengingat_harian')}
           </span>
@@ -39,7 +28,7 @@ export function HabitModalFooter(): VNode {
             {t('habit_kirim_notifikasi')}
           </span>
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <div class="habit-reminder-controls">
           <input
             type="time"
             id="habit-input-reminder-time"
@@ -80,7 +69,7 @@ export function HabitModalFooter(): VNode {
       </span>
       <div
         id="habit-color-picker"
-        style={{ display: 'flex', gap: '6px', marginBottom: '24px', justifyContent: 'center' }}
+        style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '24px', justifyContent: 'center' }}
       >
         {COLOR_OPTIONS.map((hex) => (
           <button
@@ -99,7 +88,7 @@ export function HabitModalFooter(): VNode {
         ))}
       </div>
 
-      <div class="modal-actions" style={{ justifyContent: 'space-between', display: 'flex' }}>
+      <div class="modal-actions habit-modal-actions">
         <div style={{ display: 'flex', gap: '8px' }}>
           <button
             type="button"

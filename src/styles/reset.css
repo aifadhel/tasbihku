@@ -99,4 +99,16 @@
       container-name: app-container;
   }
 
+  @media (min-width: 600px) {
+      #app {
+          max-width: 640px;
+      }
+  }
+
+  @media (max-height: 500px) and (orientation: landscape) {
+      #app {
+          max-width: 760px;
+      }
+  }
+
 }

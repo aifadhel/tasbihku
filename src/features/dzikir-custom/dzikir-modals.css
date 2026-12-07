@@ -1,8 +1,8 @@
 @layer features {
-  .dzikir-lib-box { max-width: 400px; width: 90%; max-height: 80vh; display: flex; flex-direction: column; }
+  .dzikir-lib-box { display: flex; flex-direction: column; }
   .dzikir-lib-new-btn { width: 100%; margin-bottom: 16px; }
   .dzikir-lib-search { width: 100%; margin-bottom: 12px; padding: 10px 12px; font-family: inherit; font-size: 0.95rem; box-sizing: border-box; }
-  .dzikir-lib-list { overflow-y: auto; flex-grow: 1; padding-right: 4px; display: flex; flex-direction: column; gap: 8px; }
+  .dzikir-lib-list { overflow-y: auto; flex: 1 1 auto; min-height: 0; padding-right: 4px; display: flex; flex-direction: column; gap: 8px; }
   .dzikir-lib-card { position: relative; overflow: hidden; min-height: 44px; width: 100%; text-align: left; background: var(--md-sys-color-surface-container-high); color: inherit; border: none; padding: 12px; border-radius: var(--shape-corner-sm); cursor: pointer; font-family: inherit; }
   .dzikir-lib-custom-row { position: relative; display: flex; align-items: center; background: var(--md-sys-color-surface-container-high); border-radius: var(--shape-corner-sm); }
   .dzikir-lib-custom-btn { background: transparent; flex: 1; min-width: 0; }
@@ -10,7 +10,7 @@
   .dzikir-lib-arabic { font-size: 0.85rem; color: var(--md-sys-color-on-surface-variant); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .dzikir-lib-divider { height: 1px; background: var(--md-sys-color-outline-variant); margin: 8px 0; }
 
-  .dzikir-recv-box { max-width: 440px; width: 92%; max-height: 85vh; display: flex; flex-direction: column; }
+  .dzikir-recv-box { display: flex; flex-direction: column; }
   .dzikir-recv-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
   .dzikir-recv-input { width: 100%; padding: 12px; font-family: inherit; font-size: 0.9rem; margin-bottom: 16px; border-radius: var(--shape-corner-sm); box-sizing: border-box; resize: vertical; }
   .dzikir-recv-preview { flex-direction: column; overflow: hidden; flex-grow: 1; }
@@ -25,4 +25,9 @@
   .dzikir-recv-trans { color: var(--md-sys-color-on-surface-variant); font-size: 0.82rem; }
   .dzikir-recv-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: auto; }
   .dzikir-recv-save { width: auto; padding: 0 24px; }
+  .dzikir-trans-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--spacing-sm); margin-bottom: var(--spacing-sm); }
+  @media (min-width: 600px) {
+    .dzikir-lib-box, .dzikir-custom-azkar-box { max-width: 420px; }
+    .dzikir-recv-box { max-width: 460px; }
+  }
 }

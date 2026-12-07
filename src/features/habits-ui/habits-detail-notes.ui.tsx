@@ -21,7 +21,7 @@ export function HabitDetailHeader({ habit }: { habit: HabitItem | undefined }): 
             <use href="#icon-31" />
           </svg>
         </button>
-        <div>
+        <div class="habit-detail-title-group">
           <h3
             class="modal-title"
             id="habit-detail-title"
@@ -35,7 +35,6 @@ export function HabitDetailHeader({ habit }: { habit: HabitItem | undefined }): 
             style={{
               margin: '2px 0 0 0',
               color: 'var(--md-sys-color-on-surface-variant)',
-              maxWidth: '280px',
               ...ellipsis
             }}
           >
@@ -43,7 +42,7 @@ export function HabitDetailHeader({ habit }: { habit: HabitItem | undefined }): 
           </p>
         </div>
       </div>
-      <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+      <div class="habit-detail-header-actions">
         <button
           type="button"
           class="btn btn-icon btn-icon--plain"

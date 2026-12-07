@@ -84,7 +84,7 @@ export function DzikirLibraryModalsView(): JSX.Element {
           }
         }}
       >
-        <div class="modal-box dzikir-lib-box">
+        <div class="modal-box m3-sheet-dialog dzikir-lib-box">
           <h3 id="library-modal-title" class="modal-title" style={{ textAlign: 'center', marginBottom: '16px' }}>
             {t('library_title')}
           </h3>

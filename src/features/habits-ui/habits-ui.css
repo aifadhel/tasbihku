@@ -42,14 +42,42 @@
       flex-shrink: 0;
   }
 
-  .habit-details {
+  .habit-info-main {
       display: flex;
-      flex-direction: column;
-      flex-grow: 1;
+      align-items: center;
+      gap: 12px;
+      flex: 1 1 0%;
+      min-width: 0;
       overflow: hidden;
   }
 
+  .habit-details {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 0%;
+      min-width: 0;
+      overflow: hidden;
+  }
+
+  .habit-detail-trigger {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      width: 100%;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      padding: 0;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+  }
+
   .habit-title {
+      display: block;
+      width: 100%;
+      min-width: 0;
       font-weight: 700;
       font-size: 1.08rem;
       color: var(--md-sys-color-on-background);
@@ -59,6 +87,9 @@
   }
 
   .habit-desc {
+      display: block;
+      width: 100%;
+      min-width: 0;
       font-size: 0.82rem;
       color: var(--md-sys-color-on-surface-variant);
       overflow: hidden;
@@ -161,25 +192,5 @@
   .habit-day-bubble.skipped .checkmark-icon {
       color: var(--md-sys-color-on-surface-variant);
       font-size: 0.9rem;
-  }
-
-  /* Empty State Card */
-  .habit-empty-card {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 36px 24px;
-      background: var(--md-sys-color-surface-container-low);
-      border: 1px solid var(--md-sys-color-outline-variant);
-      border-radius: var(--shape-corner-lg);
-      color: var(--md-sys-color-on-surface-variant);
-  }
-
-  .habit-empty-icon {
-      font-size: 2.75rem;
-      margin-bottom: 12px;
-      color: var(--md-sys-color-primary);
   }
 }

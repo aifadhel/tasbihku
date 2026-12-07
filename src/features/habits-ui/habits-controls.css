@@ -142,4 +142,51 @@
       border-color: transparent;
       font-weight: 700;
   }
+
+  .habit-schedule-days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: var(--spacing-xs);
+  }
+
+  .habit-two-col-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-lg);
+  }
+
+  .habit-modal-switch-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-lg);
+      background: var(--md-sys-color-surface-container-highest);
+      padding: var(--spacing-md);
+      border-radius: var(--shape-corner-md);
+  }
+
+  .habit-modal-switch-copy {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 150px;
+      min-width: 0;
+  }
+
+  .habit-reminder-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      margin-inline-start: auto;
+  }
+
+  .habit-modal-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--spacing-sm);
+  }
 }

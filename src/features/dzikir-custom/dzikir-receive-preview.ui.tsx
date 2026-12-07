@@ -29,6 +29,7 @@ export function DzikirReceivePreviewView({ recv, lang }: { recv: ReceiveModalSta
         <select
           id="receive-append-target"
           class="dzikir-recv-select"
+          aria-label={t('receive_append_label')}
           value={String(targetItem?.id ?? '')}
           onChange={(e) => recvLogic.setAppendTargetId(e.currentTarget.value)}
         >

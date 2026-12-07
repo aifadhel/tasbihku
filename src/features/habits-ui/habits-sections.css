@@ -95,4 +95,67 @@
 
   .preset-btn svg { flex-shrink: 0; }
   .preset-btn:active { transform: scale(0.98); }
+
+  .habit-list-stack {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-xl);
+  }
+
+  .habit-filter-bar {
+      display: flex;
+      gap: var(--spacing-sm);
+      margin-bottom: var(--spacing-lg);
+      overflow-x: auto;
+      padding-bottom: var(--spacing-xs);
+      scrollbar-width: none;
+  }
+
+  .habit-empty-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 36px 24px;
+      background: var(--md-sys-color-surface-container-low);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: var(--shape-corner-lg);
+      color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .habit-empty-icon {
+      font-size: 2.75rem;
+      margin-bottom: 12px;
+      color: var(--md-sys-color-primary);
+  }
+
+  .habit-drag-handle {
+      min-width: 44px;
+      min-height: 44px;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      margin-inline-start: -8px;
+      border: none;
+      border-radius: var(--shape-corner-full);
+      background: transparent;
+      color: var(--md-sys-color-on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: grab;
+      touch-action: none;
+  }
+
+  .habit-drag-ghost {
+      position: fixed;
+      z-index: var(--z-drag);
+      opacity: 0.92;
+      box-shadow: var(--md-sys-elevation-level-4);
+      pointer-events: none;
+  }
 }

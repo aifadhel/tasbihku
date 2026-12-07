@@ -45,7 +45,7 @@ export function DzikirShareModalsView(): JSX.Element {
         aria-labelledby="share-dzikir-modal-title"
         {...recvLogic.modalOverlayHandlers(() => shareLogic.closeShareDzikirModal(false))}
       >
-        <div class="modal-box dzikir-share-box">
+        <div class="modal-box m3-sheet-dialog dzikir-share-box">
           <div class="dzikir-modal-head">
             <h3
               class="modal-title dzikir-modal-head-title dzikir-modal-head-title--nowrap"

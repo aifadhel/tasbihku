@@ -50,7 +50,7 @@ export function CustomAzkarModalView(): JSX.Element {
         }
       }}
     >
-      <div class="modal-box" style={{ maxWidth: '400px', width: '90%' }}>
+      <div class="modal-box m3-sheet-dialog dzikir-custom-azkar-box">
         <h3 id="custom-azkar-modal-title" class="modal-title" style={{ textAlign: 'center', marginBottom: '16px' }}>
           {t('custom_azkar_title')}
         </h3>
@@ -92,7 +92,7 @@ export function CustomAzkarModalView(): JSX.Element {
           onInput={(e) => patch({ latin: (e.currentTarget as HTMLTextAreaElement).value })}
         />
 
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+        <div class="dzikir-trans-row">
           <label class="label-large" for="custom-azkar-translation">
             {t('custom_azkar_trans_label')}
           </label>

@@ -1,5 +1,5 @@
 @layer features {
-  .dzikir-recv-box { max-width: 460px; width: 92%; max-height: 88dvh; overscroll-behavior: contain; display: flex; flex-direction: column; }
+  .dzikir-recv-box { overscroll-behavior: contain; display: flex; flex-direction: column; }
   .dzikir-recv-alert, .dzikir-recv-note {
     margin: 0 0 var(--spacing-sm); padding: 10px 12px; border-radius: var(--shape-corner-sm);
     font-size: 0.82rem; line-height: 1.4;
@@ -88,7 +88,11 @@
   .dzikir-recv-actions {
     position: sticky; bottom: 0; z-index: var(--z-sticky);
     background: var(--md-sys-color-surface-container-high);
-    flex-wrap: wrap; gap: 6px; padding: 10px 0 4px;
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+    flex-wrap: wrap; gap: 6px; padding: var(--spacing-sm) 0 var(--spacing-xs);
+  }
+  @media (min-width: 600px) {
+    .dzikir-recv-box { max-width: 460px; }
   }
   .dzikir-recv-actions .btn { min-height: 44px; border-radius: var(--shape-corner-full); padding: 0 12px; width: auto; font-size: 0.85rem; cursor: pointer; }
   .dzikir-recv-preview-btn { width: auto; padding: 0 24px; min-height: 44px; cursor: pointer; }

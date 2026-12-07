@@ -43,7 +43,7 @@ export function FrequencyChart({ habit }: { habit: HabitItem }): VNode | null {
   }
 
   const maxCount = Math.max(...weeks.map((w) => w.count), 1);
-  const habitColor = habit.color || '#8cd6b5';
+  const habitColor = habit.color || 'var(--md-sys-color-primary)';
   const svgWidth = 300;
   const svgHeight = 120;
   const barPadding = 3;
@@ -115,7 +115,12 @@ export function ScoreTrendChart({ habit, tick }: { habit: HabitItem; tick: numbe
     const canvasEl = canvasRef.current;
     const core = getHabitsCore();
     if (!hasData || !canvasEl || !core) return;
-    drawScoreTrendCanvas(canvasEl, habit, repetitions, core);
+    const draw = (): void => drawScoreTrendCanvas(canvasEl, habit, repetitions, core);
+    draw();
+    if (typeof ResizeObserver === 'undefined' || !canvasEl.parentElement) return;
+    const observer = new ResizeObserver(() => draw());
+    observer.observe(canvasEl.parentElement);
+    return () => observer.disconnect();
   }, [habit, hasData, repetitions, tick]);
 
   if (!hasData) {

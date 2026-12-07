@@ -66,7 +66,7 @@ export function DzikirAiModalView(): JSX.Element {
         }
       }}
     >
-      <div class="modal-box ai-modal-box">
+      <div class="modal-box m3-sheet-dialog ai-modal-box">
         <div class="ai-modal-header">
           <h3 class="modal-title" id="ai-dzikir-modal-title">
             {t('ai_modal_title')}

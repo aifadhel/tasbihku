@@ -55,4 +55,9 @@
   .player-progress-track { margin: 0; border-radius: 0; height: 6px; border: none; background: var(--md-sys-color-surface-container-highest); }
   #player-progress { border-radius: 0 4px 4px 0; }
   .player-deck-emoji { width: 32px; height: 32px; }
+
+  @media (max-height: 480px) and (orientation: landscape) {
+      #player-text-container { min-height: 96px; margin: var(--spacing-xs) 0 var(--spacing-sm); }
+      #player-reference { margin-top: var(--spacing-sm); margin-bottom: var(--spacing-md); }
+  }
 }

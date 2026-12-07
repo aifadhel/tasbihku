@@ -39,7 +39,7 @@ export function HeatmapChart({ habit }: { habit: HabitItem }): VNode | null {
     const x = Math.floor(i / 7) * (tileSize + gap);
     const y = d.getDay() * (tileSize + gap);
 
-    let fill = 'rgba(255,255,255,0.05)';
+    let fill = 'var(--md-sys-color-surface-container-highest)';
     let stroke = 'none';
     let opacity = 1;
     if (completed) fill = habitColor;
@@ -51,8 +51,9 @@ export function HeatmapChart({ habit }: { habit: HabitItem }): VNode | null {
       fill = 'transparent';
       opacity = 0.5;
     } else if (!scheduled) {
-      fill = 'rgba(255,255,255,0.02)';
-      stroke = 'rgba(255,255,255,0.05)';
+      fill = 'var(--md-sys-color-surface-container-high)';
+      stroke = 'var(--md-sys-color-outline-variant)';
+      opacity = 0.5;
     }
 
     const status = completed
@@ -126,7 +127,7 @@ export function DayOfWeekChart({ habit }: { habit: HabitItem }): VNode | null {
   }
 
   const maxCount = Math.max(...daysCount, 1);
-  const habitColor = habit.color || '#8cd6b5';
+  const habitColor = habit.color || 'var(--md-sys-color-primary)';
   const svgWidth = 300;
   const svgHeight = 120;
   const barPadding = 8;

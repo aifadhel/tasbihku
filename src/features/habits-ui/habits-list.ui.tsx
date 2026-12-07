@@ -68,12 +68,7 @@ export function HabitsDashboardView(): VNode {
       <HabitTodayProgressCard completedToday={completedToday} totalHabits={totalHabits} />
       <HabitFilterBar tags={tags} />
 
-      <div
-        id="habit-list-container"
-        data-feature="habits-ui"
-        data-part="dashboard"
-        style={{ flexGrow: 1, display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '20px' }}
-      >
+      <div id="habit-list-container" class="habit-list-stack" data-feature="habits-ui" data-part="dashboard">
         {visibleHabits.length === 0 && (
           <div class="habit-empty-card">
             <div class="habit-empty-icon">

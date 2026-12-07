@@ -50,9 +50,9 @@ export function HabitModalScheduleFields(): VNode {
         <span class="label-medium text-sub" style={{ marginBottom: '8px', display: 'block' }}>
           {t('habit_select_days')}
         </span>
-        <div style={{ display: 'flex', justifyContent: 'space-between', gap: '6px' }}>
+        <div class="habit-schedule-days-grid">
           {WEEKDAY_OPTIONS.map((d) => (
-            <label key={d.val} class="day-checkbox-label" style={{ flex: 1, textAlign: 'center' }}>
+            <label key={d.val} class="day-checkbox-label">
               <input
                 type="checkbox"
                 class="habit-day-chk sr-only"
@@ -108,8 +108,8 @@ export function HabitModalScheduleFields(): VNode {
           marginBottom: '16px'
         }}
       >
-        <div style={{ display: 'flex', gap: '12px', marginBottom: '8px' }}>
-          <div style={{ flex: 1 }}>
+        <div class="habit-two-col-row">
+          <div>
             <label
               class="label-medium text-sub"
               style={{ marginBottom: '8px', display: 'block' }}
@@ -130,7 +130,7 @@ export function HabitModalScheduleFields(): VNode {
               }}
             />
           </div>
-          <div style={{ flex: 1 }}>
+          <div>
             <label
               class="label-medium text-sub"
               style={{ marginBottom: '8px', display: 'block' }}

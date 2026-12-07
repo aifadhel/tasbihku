@@ -3,14 +3,14 @@
     position: absolute; clip-path: inset(50%); overflow: hidden;
     width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; white-space: nowrap;
   }
-  .dzikir-share-box { max-width: 460px; width: 92%; overscroll-behavior: contain; }
+  .dzikir-share-box { overscroll-behavior: contain; }
   .dzikir-modal-head { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-sm); margin-bottom: var(--spacing-sm); }
   .dzikir-modal-head-title { margin: 0; font-size: 1.15rem; min-width: 0; overflow-wrap: anywhere; }
   .dzikir-modal-head-title--nowrap { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .dzikir-modal-close { background: transparent; flex-shrink: 0; min-width: 44px; min-height: 44px; cursor: pointer; }
   .dzikir-share-sub { margin: 0 0 var(--spacing-md); font-size: 0.9rem; color: var(--md-sys-color-on-surface-variant); }
   .dzikir-share-stage {
-    position: relative; width: min(100%, 310px, calc(40dvh * 4 / 5)); margin: 0 auto var(--spacing-sm);
+    position: relative; flex-shrink: 0; width: min(100%, 310px, calc(40dvh * 4 / 5)); margin: 0 auto var(--spacing-sm);
     aspect-ratio: 4 / 5; border-radius: var(--shape-corner-sm);
     background: var(--md-sys-color-surface-container-lowest);
     box-shadow: 0 0 0 1px var(--md-sys-color-outline-variant), var(--md-sys-elevation-level-2);
@@ -40,6 +40,16 @@
   }
   .dzikir-share-pill[aria-pressed='true'] {
     background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);
+  }
+  .dzikir-share-opts > .dzikir-share-pill {
+    background: var(--md-sys-color-surface-container);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--shape-corner-full);
+    padding: 0 var(--spacing-md);
+  }
+  .dzikir-share-opts > .dzikir-share-pill[aria-pressed='true'] {
+    background: var(--md-sys-color-primary-container);
+    border-color: transparent;
   }
   .dzikir-share-pager { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-sm); margin-bottom: var(--spacing-sm); }
   .dzikir-share-pager .btn { min-width: 44px; min-height: 44px; }
@@ -86,6 +96,9 @@
   .dzikir-share-text-btn { min-height: 44px; cursor: pointer; }
   .dzikir-share-code-area { width: 100%; font-family: var(--font-family-mono); font-size: 0.78rem; margin-bottom: var(--spacing-sm); resize: none; }
   .dzikir-share-box :focus-visible { outline: 3px solid var(--md-sys-color-primary); outline-offset: 2px; }
+  @media (min-width: 600px) {
+    .dzikir-share-box { max-width: 460px; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .dzikir-share-box * { transition: none; animation: none; }
   }

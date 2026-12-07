@@ -20,7 +20,7 @@ function ReminderRow({ kind, enabled, time, titleKey, descKey, timeAria }: Remin
   const toggleId = `toggle-${kind}-reminder`;
   const labelId = `${kind}-reminder-label`;
   return (
-    <div class="menu-row">
+    <div class="menu-row menu-row--reminder">
       <label class="menu-row-hit" for={toggleId}>
         <span id={labelId} class="menu-row-title">
           {t(titleKey)}

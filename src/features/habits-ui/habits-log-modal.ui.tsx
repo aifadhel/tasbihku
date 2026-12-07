@@ -55,7 +55,7 @@ export function HabitLogModalView(): VNode {
         }
       }}
     >
-      <div class="modal-box" style={{ maxWidth: '360px', width: '90%' }}>
+      <div class="modal-box m3-sheet-dialog">
         <h3 class="modal-title" id="habit-log-modal-title" style={{ textAlign: 'center', marginBottom: '16px' }}>
           {titleText}
         </h3>

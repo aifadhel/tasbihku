@@ -55,7 +55,7 @@ export function DzikirPlayerView(): JSX.Element {
 
   return (
     <>
-      <div class="top-bar">
+      <header class="top-bar">
         <button
           type="button"
           class="btn btn-icon"
@@ -100,7 +100,7 @@ export function DzikirPlayerView(): JSX.Element {
             </svg>
           </button>
         </div>
-      </div>
+      </header>
 
       <div
         id="player-scroll-viewport"

@@ -93,10 +93,16 @@ export function mountShellSlots(): void {
   );
 }
 
+function syncAppInert(): void {
+  const app = typeof document !== 'undefined' ? document.getElementById('app') : null;
+  if (app) (app as HTMLElement & { inert: boolean }).inert = activeModalStack.length > 0 || pendingModalSwap;
+}
+
 export function resetModalStack(): void {
   activeModalStack.length = 0;
   pendingModalSwap = false;
   pendingModalBackCount = 0;
+  syncAppInert();
 }
 
 export function registerCapability<T>(name: string, api: T): void {
@@ -127,6 +133,7 @@ export function runPageHook(pageId: string): void {
 export function registerModalOpen(modalId: string, closeFn: (fromPopstate?: boolean) => void): void {
   if (activeModalStack.some((m) => m.id === modalId)) return;
   activeModalStack.push({ id: modalId, closeFn });
+  syncAppInert();
   if (typeof history !== 'undefined') {
     const currentUrl =
       typeof window !== 'undefined' && window.location ? window.location.href || window.location.pathname || '' : '';
@@ -159,6 +166,7 @@ export function registerModalClose(modalId: string, fromPopstate = false): void 
   const idx = activeModalStack.findIndex((m) => m.id === modalId);
   if (idx !== -1) {
     activeModalStack.splice(idx, 1);
+    syncAppInert();
     if (!fromPopstate) popModalHistoryEntry();
   }
 }
@@ -178,6 +186,7 @@ export function consumePendingModalSwap(): boolean {
 export function commitPendingModalSwap(): void {
   if (!pendingModalSwap) return;
   pendingModalSwap = false;
+  syncAppInert();
   popModalHistoryEntry();
 }
 

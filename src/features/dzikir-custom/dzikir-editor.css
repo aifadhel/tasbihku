@@ -1,4 +1,10 @@
 @layer features {
+  .editor-shell-body {
+    padding-top: var(--spacing-md);
+  }
+  .editor-save-wrap {
+    margin: var(--spacing-xl) 0 var(--spacing-xxl);
+  }
   .editor-ai-card {
     display: flex;
     align-items: center;
@@ -65,6 +71,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
     gap: 8px;
     margin-bottom: 12px;
     padding: 0 4px;
@@ -72,7 +79,32 @@
   .editor-pages-actions {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 8px;
+  }
+  .editor-card-head,
+  .editor-trans-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .editor-card-title {
+    font-weight: 700;
+    color: var(--md-sys-color-primary);
+  }
+  .editor-card-moves {
+    display: flex;
+    gap: 4px;
+  }
+  .editor-trans-group {
+    margin-top: 4px;
+    margin-bottom: 12px;
+  }
+  .editor-field-label--inline {
+    margin-bottom: 0;
   }
   .editor-page-card {
     background: var(--md-sys-color-surface-container);

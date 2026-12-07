@@ -30,45 +30,32 @@ export function HabitTodayProgressCard({
   );
 }
 
-export function HabitFilterBar({ tags }: { tags: string[] }): VNode {
+export function HabitFilterBar({ tags }: { tags: string[] }): VNode | null {
+  if (tags.length === 0) return null;
   const filterTag = activeHabitFilter.value;
   return (
-    <div
-      id="habit-filter-container"
-      style={{
-        display: 'flex',
-        gap: '8px',
-        marginBottom: '16px',
-        overflowX: 'auto',
-        paddingBottom: '4px',
-        scrollbarWidth: 'none'
-      }}
-    >
-      {tags.length > 0 && (
-        <>
-          <button
-            type="button"
-            class={`habit-filter-chip${filterTag === null ? ' active' : ''}`}
-            onClick={() => {
-              activeHabitFilter.value = null;
-            }}
-          >
-            {t('filter_all')}
-          </button>
-          {tags.map((tag) => (
-            <button
-              key={tag}
-              type="button"
-              class={`habit-filter-chip${filterTag === tag ? ' active' : ''}`}
-              onClick={() => {
-                activeHabitFilter.value = tag;
-              }}
-            >
-              {tag}
-            </button>
-          ))}
-        </>
-      )}
+    <div id="habit-filter-container" class="habit-filter-bar">
+      <button
+        type="button"
+        class={`habit-filter-chip${filterTag === null ? ' active' : ''}`}
+        onClick={() => {
+          activeHabitFilter.value = null;
+        }}
+      >
+        {t('filter_all')}
+      </button>
+      {tags.map((tag) => (
+        <button
+          key={tag}
+          type="button"
+          class={`habit-filter-chip${filterTag === tag ? ' active' : ''}`}
+          onClick={() => {
+            activeHabitFilter.value = tag;
+          }}
+        >
+          {tag}
+        </button>
+      ))}
     </div>
   );
 }

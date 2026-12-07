@@ -27,7 +27,7 @@ export function SettingsAboutView(): JSX.Element {
 
   return (
     <>
-      <div class="top-bar" data-feature="settings-shell" data-part="about-header">
+      <header class="top-bar" data-feature="settings-shell" data-part="about-header">
         <button
           type="button"
           class="btn btn-icon"
@@ -40,7 +40,7 @@ export function SettingsAboutView(): JSX.Element {
         </button>
         <span class="title-medium">{t('about_title')}</span>
         <div class="top-bar-spacer" aria-hidden="true" />
-      </div>
+      </header>
 
       <div class="about-hero mt-2">
         <h1 class="about-hero-title">{renderHeroTitle(t('about_hero_title'))}</h1>

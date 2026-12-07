@@ -63,4 +63,13 @@
   .calendar-picker-cell.not-scheduled { background: var(--md-sys-color-surface-container-low); color: var(--md-sys-color-on-surface-variant); }
   .calendar-picker-cell.skipped { background: var(--md-sys-color-surface-container-low); color: var(--md-sys-color-on-surface-variant); font-size: 0.78rem; }
   .calendar-picker-cell.future-day { visibility: hidden; pointer-events: none; }
+
+  @media (max-width: 375px) {
+      .calendar-picker-wrapper {
+          padding: var(--spacing-xs);
+      }
+      .calendar-picker-grid {
+          gap: 1px;
+      }
+  }
 }

@@ -161,7 +161,6 @@ export function TasbihDashboardView(): JSX.Element {
             type="button"
             id="timer-counter"
             class={`display-medium timer-display tasbih-timer-btn${tmRun ? ' timer-running' : ''}`}
-            style={{ fontSize: tmRun ? 'clamp(3.5rem, 12vw, 5.5rem)' : 'clamp(2.5rem, 8vw, 3.5rem)' }}
             aria-label={t('tap_to_change_time')}
             onClick={() => promptCustomTimer()}
           >

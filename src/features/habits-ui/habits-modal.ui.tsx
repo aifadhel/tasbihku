@@ -61,7 +61,7 @@ export function HabitModalView(): VNode {
         }
       }}
     >
-      <div class="modal-box">
+      <div class="modal-box m3-sheet-dialog">
         <h3 class="modal-title" id="habit-modal-title">
           {mode === 'edit' ? t('habit_edit_kebiasaan') : t('habit_tambah_kebiasaan')}
         </h3>

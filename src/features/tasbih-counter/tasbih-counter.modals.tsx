@@ -81,13 +81,11 @@ export function TasbihModalsView(): JSX.Element {
               ref={numInputRef}
               type="number"
               id="number-input-value"
+              aria-labelledby="number-input-title"
               value={numModal.value}
               style={{ width: '100%', textAlign: 'center', fontSize: '1.5rem', padding: '12px 8px', marginBottom: 0 }}
               onInput={(e) => {
-                numberModalState.value = {
-                  ...numberModalState.value,
-                  value: (e.currentTarget as HTMLInputElement).value
-                };
+                numberModalState.value = { ...numModal, value: (e.currentTarget as HTMLInputElement).value };
               }}
               onKeyDown={(e) => {
                 if (e.key === 'Enter') applyNumberInputModal();

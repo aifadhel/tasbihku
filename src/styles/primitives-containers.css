@@ -28,4 +28,64 @@
       font-size: 1.35rem;
     }
   }
+
+  /* M3 Mobile Modal Bottom Sheet Pattern (<600px bottom sheet -> >=600px centered dialog) */
+  @media (max-width: 599px) {
+    .m3-modal-overlay:has(.m3-sheet-dialog) {
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .m3-sheet-dialog {
+      width: 100%;
+      max-width: min(100%, 500px);
+      max-height: 92dvh;
+      border-radius: var(--shape-corner-xl) var(--shape-corner-xl) 0 0;
+      padding: var(--spacing-md) var(--page-gutter) max(var(--spacing-lg), env(safe-area-inset-bottom));
+      transform: translateY(100%);
+      overscroll-behavior: contain;
+    }
+
+    .m3-modal-overlay.active .m3-sheet-dialog {
+      transform: translateY(0);
+    }
+
+    .m3-sheet-dialog::before {
+      content: '';
+      display: block;
+      flex-shrink: 0;
+      width: 32px;
+      height: 4px;
+      margin: 0 auto var(--spacing-md);
+      border-radius: var(--shape-corner-full);
+      background: color-mix(in oklab, var(--md-sys-color-outline) 45%, transparent);
+    }
+
+    .m3-sheet-dialog > :is(.modal-actions, .habits-modal-actions, .share-modal-actions, .receive-modal-actions, .ai-modal-actions) {
+      position: sticky;
+      bottom: calc(-1 * max(var(--spacing-lg), env(safe-area-inset-bottom)));
+      margin-inline: calc(-1 * var(--page-gutter));
+      padding: var(--spacing-md) var(--page-gutter) max(var(--spacing-lg), env(safe-area-inset-bottom));
+      background: var(--md-sys-color-surface-container-high);
+      border-top: 1px solid var(--md-sys-color-outline-variant);
+      z-index: var(--z-raised);
+    }
+  }
+
+  @media (min-width: 600px) {
+    .m3-sheet-dialog {
+      max-width: 480px;
+      width: 92%;
+      max-height: 88dvh;
+      padding: var(--spacing-xl);
+      border-radius: var(--shape-corner-xl);
+    }
+  }
+
+  @media (max-height: 500px) and (orientation: landscape) {
+    .m3-sheet-dialog {
+      max-height: 94dvh;
+    }
+  }
 }

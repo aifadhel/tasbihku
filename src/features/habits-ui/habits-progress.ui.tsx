@@ -52,7 +52,7 @@ export function HabitStatsView(): VNode {
 
   return (
     <>
-      <div class="top-bar">
+      <header class="top-bar">
         <button
           type="button"
           class="btn btn-icon"
@@ -65,10 +65,19 @@ export function HabitStatsView(): VNode {
         </button>
         <h2 class="title-medium">{t('stats_title')}</h2>
         <div class="top-bar-spacer" />
-      </div>
+      </header>
 
       <div class="card mt-2">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: '8px',
+            marginBottom: '16px'
+          }}
+        >
           <span class="label-large">{t('stats_90_days')}</span>
           <span id="total-days-active" class="label-medium" style={{ color: 'var(--md-sys-color-primary)' }}>
             {t('stats_active_days', { count: activeDaysCount })}

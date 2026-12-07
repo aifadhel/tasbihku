@@ -188,7 +188,7 @@ export function SettingsCustomizerBody(): JSX.Element {
           </button>
           <label class="m3-chip-action customizer-import-label">
             <span>{t('customizer_import')}</span>
-            <input type="file" hidden accept=".json" onChange={handleImportFile} />
+            <input type="file" class="sr-only" accept=".json" onChange={handleImportFile} />
           </label>
         </div>
       </div>

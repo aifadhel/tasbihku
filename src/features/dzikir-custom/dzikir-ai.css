@@ -1,6 +1,6 @@
 @layer features {
   #ai-dzikir-modal { z-index: var(--z-modal-high); }
-  .ai-modal-box { max-width: 460px; width: 92%; max-height: 85vh; display: flex; flex-direction: column; }
+  .ai-modal-box { display: flex; flex-direction: column; }
   .ai-modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
   .ai-modal-header .modal-title { margin: 0; }
   .ai-modal-close { background: transparent; }
@@ -109,6 +109,9 @@
 
   .ai-modal-actions {
     margin-top: 14px;
+  }
+  @media (min-width: 600px) {
+    .ai-modal-box { max-width: 460px; }
   }
 
   .ai-modal-actions .btn-text,

@@ -60,7 +60,10 @@ export function startTouchDrag(e: TouchEvent, cardEl: HTMLElement, habitId: stri
 
   const clone = cardEl.cloneNode(true) as HTMLElement;
   const rect = cardEl.getBoundingClientRect();
-  clone.style.cssText = `position:fixed;z-index:9999;width:${cardEl.offsetWidth}px;opacity:0.9;box-shadow:0 10px 20px rgba(0,0,0,0.3);pointer-events:none;left:${rect.left}px;top:${touch.clientY - cardEl.offsetHeight / 2}px;`;
+  clone.classList.add('habit-drag-ghost');
+  clone.style.width = `${cardEl.offsetWidth}px`;
+  clone.style.left = `${rect.left}px`;
+  clone.style.top = `${touch.clientY - cardEl.offsetHeight / 2}px`;
   document.body.appendChild(clone);
   cardEl.style.opacity = '0.25';
   cardEl.classList.add('dragging');

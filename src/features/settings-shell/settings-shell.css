@@ -178,10 +178,15 @@
       font-weight: 700;
   }
 
+  .header-greeting-col { flex: 1 1 0%; min-width: 0; }
   #page-menu > * { flex-shrink: 0; }
   #dashboard-shell-header .top-bar .btn-icon { width: 44px; height: 44px; min-width: 44px; }
   #modal-overlay { z-index: var(--z-modal-top); }
   #vibration-interval-row { height: auto; gap: 12px; }
   #vibration-interval-row > div { flex: 1 1 auto; min-width: 0; }
+
+  @container app-container (max-width: 340px) {
+    #dashboard-shell-header .top-bar { gap: var(--spacing-xs); }
+  }
 
 }

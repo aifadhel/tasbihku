@@ -45,4 +45,14 @@
       font-size: 0.75rem;
     }
   }
+
+  @container modal-viewport (max-width: 360px) {
+    .habit-two-col-row {
+      grid-template-columns: 1fr;
+    }
+    .day-chk-bubble {
+      font-size: 0.72rem;
+      padding: 6px 2px;
+    }
+  }
 }

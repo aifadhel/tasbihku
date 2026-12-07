@@ -8,18 +8,8 @@ export function HabitModalNumericalFields(): VNode {
 
   return (
     <>
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          marginBottom: '16px',
-          background: 'var(--md-sys-color-surface-container-highest)',
-          padding: '10px 12px',
-          borderRadius: 'var(--shape-corner-md)'
-        }}
-      >
-        <div style={{ display: 'flex', flexDirection: 'column' }}>
+      <div class="habit-modal-switch-card">
+        <div class="habit-modal-switch-copy">
           <span id="habit-numerical-label" class="label-medium" style={{ color: 'var(--md-sys-color-on-background)' }}>
             {t('habit_target_angka')}
           </span>
@@ -41,9 +31,10 @@ export function HabitModalNumericalFields(): VNode {
 
       <div
         id="habit-numerical-fields-container"
-        style={{ display: f.isNumerical ? 'flex' : 'none', gap: '12px', marginBottom: '16px' }}
+        class="habit-two-col-row"
+        style={{ display: f.isNumerical ? 'grid' : 'none' }}
       >
-        <div style={{ flex: 1 }}>
+        <div>
           <label
             class="label-medium text-sub"
             style={{ marginBottom: '8px', display: 'block' }}
@@ -63,7 +54,7 @@ export function HabitModalNumericalFields(): VNode {
             }}
           />
         </div>
-        <div style={{ flex: 1 }}>
+        <div>
           <label
             class="label-medium text-sub"
             style={{ marginBottom: '8px', display: 'block' }}

@@ -22,11 +22,9 @@ export function EditorPageCard({ page, index, total, appLang }: EditorPageCardPr
 
   return (
     <div class="editor-page-card">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-        <span style={{ fontWeight: 700, color: 'var(--md-sys-color-primary)' }}>
-          {t('editor_page_number', { num: index + 1 })}
-        </span>
-        <div style={{ display: 'flex', gap: '4px' }}>
+      <div class="editor-card-head">
+        <span class="editor-card-title">{t('editor_page_number', { num: index + 1 })}</span>
+        <div class="editor-card-moves">
           {index > 0 && (
             <button
               type="button"
@@ -101,9 +99,9 @@ export function EditorPageCard({ page, index, total, appLang }: EditorPageCardPr
         onInput={(e) => updateEditorPage(index, { reference: (e.currentTarget as HTMLInputElement).value })}
       />
 
-      <div style={{ marginTop: '4px', marginBottom: '12px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-          <label class="label-medium editor-field-label" style={{ marginBottom: 0 }} for={`editor-trans-${page.id}`}>
+      <div class="editor-trans-group">
+        <div class="editor-trans-head">
+          <label class="label-medium editor-field-label editor-field-label--inline" for={`editor-trans-${page.id}`}>
             {t('custom_azkar_trans_label')}
           </label>
           <select

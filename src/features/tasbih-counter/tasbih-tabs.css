@@ -81,4 +81,23 @@
     text-overflow: ellipsis;
     overflow: hidden;
   }
+
+  @media (max-width: 380px) {
+    .segment-btn {
+      flex-direction: column;
+      gap: 2px;
+      padding: var(--spacing-xs);
+      min-height: 50px;
+    }
+    .segment-label {
+      font-size: 0.75rem;
+      line-height: 1.2;
+    }
+  }
+
+  @media (max-height: 620px) {
+    .segmented-fab-container.m3-segmented-tabs {
+      margin-bottom: var(--spacing-sm);
+    }
+  }
 }

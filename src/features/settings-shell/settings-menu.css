@@ -1,12 +1,6 @@
 @layer features {
-  #page-menu { padding-block: 0 max(24px, env(safe-area-inset-bottom)); padding-inline: 20px; }
-
   #page-menu .top-bar {
-      position: sticky; top: 0; z-index: var(--z-sticky);
-      background-color: var(--md-sys-color-background);
-      margin-block: 0 12px; margin-inline: -20px;
-      padding-block: max(12px, env(safe-area-inset-top)) 12px; padding-inline: 16px;
-      min-height: 64px; gap: 12px;
+      margin-bottom: var(--spacing-md);
   }
   #page-menu .top-bar .btn-icon { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
 
@@ -85,6 +79,9 @@
   .menu-row-title { font-size: 0.98rem; font-weight: 600; line-height: 1.35; color: var(--md-sys-color-on-surface); }
   .menu-row-desc { font-size: 0.82rem; font-weight: 400; line-height: 1.4; color: var(--md-sys-color-on-surface-variant); word-break: break-word; }
   .menu-row-trailing { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .menu-row--reminder { flex-wrap: wrap; row-gap: var(--spacing-sm); }
+  .menu-row--reminder .menu-row-hit { flex: 1 1 150px; min-width: min(100%, 150px); }
+  .menu-row--reminder .menu-row-trailing { margin-inline-start: auto; }
   .menu-row-trailing-icon { color: var(--md-sys-color-on-surface-variant); flex-shrink: 0; }
 
   .menu-row--slider { flex-direction: column; align-items: stretch; gap: 8px; }
@@ -170,5 +167,11 @@
 
   @media (prefers-reduced-motion: reduce) {
       .menu-row, .menu-row::before, .menu-tile-btn::before { transition: none; }
+  }
+
+  @container app-container (max-width: 340px) {
+      .menu-row { padding: var(--spacing-md) var(--spacing-lg); gap: var(--spacing-md); }
+      #vibration-interval-row { flex-wrap: wrap; }
+      #vibration-interval-row .menu-select { max-width: 100%; margin-inline-start: auto; }
   }
 }

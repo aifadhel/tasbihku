@@ -148,4 +148,32 @@
     animation: m3-counter-pop var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-spring-standard);
   }
 
+  @media (max-height: 620px) {
+    .fab-action-dock {
+      margin: var(--spacing-sm) auto;
+      gap: var(--spacing-md);
+    }
+    .fab-large,
+    .m3-fab-large {
+      width: 128px;
+      height: 128px;
+    }
+  }
+
+  @media (max-height: 480px) and (orientation: landscape) {
+    .fab-action-dock {
+      margin: 0;
+      width: auto;
+      gap: var(--spacing-md);
+    }
+    .fab-large,
+    .m3-fab-large {
+      width: 118px;
+      height: 118px;
+    }
+    .fab-dock-balance-anchor {
+      display: none;
+    }
+  }
+
 }
