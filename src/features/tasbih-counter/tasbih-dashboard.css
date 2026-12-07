@@ -105,6 +105,13 @@
     color: var(--md-sys-color-on-secondary-container);
   }
 
+  @container app-container (width < 18rem) {
+    .mode-btn {
+      flex-direction: column;
+      padding-inline: var(--spacing-xs);
+    }
+  }
+
   @media (max-height: 620px) {
     .streak-badge,
     .streak-chip {

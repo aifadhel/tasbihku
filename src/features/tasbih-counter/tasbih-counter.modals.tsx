@@ -7,8 +7,6 @@ import { applyNumberInputModal, closeNumberInputModal } from './tasbih-counter.l
 import { numberModalState, timeModalState } from './tasbih-counter.store.js';
 import { applyTimeInputModal, closeTimeInputModal } from './tasbih-counter.timers.js';
 
-const LABEL_STYLE = { color: 'var(--md-sys-color-on-surface-variant)', marginTop: '8px' };
-
 function useModalFocusRestore(open: boolean, focusRef: { current: HTMLInputElement | null }, selectAll = false): void {
   const prevFocusRef = useRef<HTMLElement | null>(null);
   useEffect(() => {
@@ -123,18 +121,16 @@ export function TasbihModalsView(): JSX.Element {
           <h3 id="time-input-title" class="modal-title" style={{ textAlign: 'center' }}>
             {t('habit_atur_waktu_timer')}
           </h3>
-          <div
-            style={{ display: 'flex', gap: '12px', justifyContent: 'center', marginTop: '16px', marginBottom: '24px' }}
-          >
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+          <div class="tasbih-time-fields">
+            <div class="tasbih-time-field">
               <input
                 ref={timeInputRef}
                 type="number"
+                inputMode="numeric"
                 id="time-input-m"
                 min={0}
                 max={999}
                 value={timeModal.minutes}
-                style={{ width: '80px', textAlign: 'center', fontSize: '1.5rem', padding: '12px 8px', marginBottom: 0 }}
                 onInput={(e) => {
                   timeModalState.value = {
                     ...timeModalState.value,
@@ -143,24 +139,21 @@ export function TasbihModalsView(): JSX.Element {
                 }}
                 onKeyDown={onTimeEnter}
               />
-              <label for="time-input-m" class="label-medium" style={LABEL_STYLE}>
+              <label for="time-input-m" class="label-medium">
                 {t('habit_menit')}
               </label>
             </div>
-            <span
-              aria-hidden="true"
-              style={{ fontSize: '2rem', fontWeight: 'bold', marginTop: '6px', color: 'var(--md-sys-color-outline)' }}
-            >
+            <span class="tasbih-time-separator" aria-hidden="true">
               :
             </span>
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            <div class="tasbih-time-field">
               <input
                 type="number"
+                inputMode="numeric"
                 id="time-input-s"
                 min={0}
                 max={59}
                 value={timeModal.seconds}
-                style={{ width: '80px', textAlign: 'center', fontSize: '1.5rem', padding: '12px 8px', marginBottom: 0 }}
                 onInput={(e) => {
                   timeModalState.value = {
                     ...timeModalState.value,
@@ -169,7 +162,7 @@ export function TasbihModalsView(): JSX.Element {
                 }}
                 onKeyDown={onTimeEnter}
               />
-              <label for="time-input-s" class="label-medium" style={LABEL_STYLE}>
+              <label for="time-input-s" class="label-medium">
                 {t('habit_detik')}
               </label>
             </div>

@@ -168,8 +168,8 @@
     }
     .fab-large,
     .m3-fab-large {
-      width: 118px;
-      height: 118px;
+      width: clamp(88px, 35dvh, 118px);
+      height: clamp(88px, 35dvh, 118px);
     }
     .fab-dock-balance-anchor {
       display: none;

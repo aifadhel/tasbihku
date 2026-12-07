@@ -2,7 +2,7 @@ import './tasbih-counter.css';
 import './tasbih-tabs.css';
 import './tasbih-timers.css';
 
-import { effect } from '@preact/signals';
+import { computed, effect } from '@preact/signals';
 import type { JSX } from 'preact';
 import { useEffect, useRef } from 'preact/hooks';
 import { dispatch } from '../../app/command-bus.js';
@@ -34,6 +34,7 @@ const TIMER_PRESETS = [
   [600, '10m'],
   [1800, '30m']
 ] as const;
+const stopwatchLength = computed(() => stopwatchDisplay.value.length);
 
 function onTabKeyDown(e: KeyboardEvent, mode: (typeof DASHBOARD_MODES)[number]): void {
   const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
@@ -52,6 +53,8 @@ export function TasbihDashboardView(): JSX.Element {
   const mode = stateSignals.dashboardMode.value || 'counting';
   const swRun = stopwatchRunning.value;
   const tmRun = timerRunning.value;
+  const count = String(stateSignals.freeCount.value);
+  const timer = mode === 'timer' ? timerDisplay.value : '';
 
   useEffect(() => {
     const trigger = (cls: string): void => {
@@ -122,11 +125,12 @@ export function TasbihDashboardView(): JSX.Element {
               type="button"
               id="free-counter"
               ref={counterRef}
-              class="display-large tasbih-count-btn"
-              aria-label={t('edit_count')}
+              class="display-large tasbih-count-btn tasbih-readout"
+              style={{ '--readout-length': count.length }}
+              aria-label={`${t('edit_count')}: ${count}`}
               onClick={() => promptManualCount()}
             >
-              {stateSignals.freeCount}
+              {count}
             </button>
           </div>
           <button type="button" class="m3-chip-action tasbih-target-btn" onClick={() => promptTargetLimit()}>
@@ -145,7 +149,8 @@ export function TasbihDashboardView(): JSX.Element {
         >
           <div
             id="stopwatch-counter"
-            class={`display-medium stopwatch-display tasbih-sw-value${swRun ? ' timer-running' : ''}`}
+            class={`display-medium stopwatch-display tasbih-sw-value tasbih-readout${swRun ? ' timer-running' : ''}`}
+            style={{ '--readout-length': mode === 'stopwatch' ? stopwatchLength.value : 1 }}
           >
             {stopwatchDisplay}
           </div>
@@ -160,11 +165,12 @@ export function TasbihDashboardView(): JSX.Element {
           <button
             type="button"
             id="timer-counter"
-            class={`display-medium timer-display tasbih-timer-btn${tmRun ? ' timer-running' : ''}`}
-            aria-label={t('tap_to_change_time')}
+            class={`display-medium timer-display tasbih-timer-btn tasbih-readout${tmRun ? ' timer-running' : ''}`}
+            style={{ '--readout-length': timer.length }}
+            aria-label={`${t('tap_to_change_time')}: ${timer}`}
             onClick={() => promptCustomTimer()}
           >
-            {timerDisplay}
+            {timer}
           </button>
           <div id="timer-setup-area" class="tasbih-timer-setup" style={{ display: tmRun ? 'none' : 'block' }}>
             <div class="preset-buttons">

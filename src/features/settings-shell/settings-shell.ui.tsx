@@ -38,7 +38,7 @@ export function DashboardShellView(): JSX.Element {
         <button
           type="button"
           class="btn btn-icon"
-          aria-label={t('open_menu')}
+          aria-label={t(appMode === 'tasbih' ? 'open_menu' : 'section_settings')}
           onPointerEnter={() => {
             preloadFeature('dzikir-guided');
             preloadFeature('dzikir-custom');

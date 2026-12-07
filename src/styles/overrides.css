@@ -68,7 +68,6 @@
     .btn-outlined,
     .m3-segment-pill,
     .segment-btn,
-    .slider,
     .calendar-picker-cell,
     .day-circle,
     input,
@@ -76,5 +75,21 @@
     textarea {
       border: 1px solid CanvasText;
     }
+
+    .switch .slider {
+      forced-color-adjust: none;
+      background-color: Canvas;
+      border-color: CanvasText;
+    }
+
+    .switch .slider::before { background-color: CanvasText; }
+
+    .switch input:checked + .slider {
+      background-color: Highlight;
+      border-color: Highlight;
+    }
+
+    .switch input:checked + .slider::before { background-color: HighlightText; }
+    .switch input:focus-visible + .slider { outline-color: CanvasText; }
   }
 }

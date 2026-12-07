@@ -54,6 +54,33 @@ test('dense imported text wraps in Receive and in the reader', async ({ page }) 
   await expect(page.locator('#player-arabic')).toHaveAttribute('dir', 'rtl');
 });
 
+test('Receive keeps Save visible while the enlarged preview scrolls independently', async ({ page }) => {
+  await openImport(page);
+  await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+  const save = page.locator('.dzikir-recv-save');
+  await expect(save).toBeInViewport({ ratio: 0.99 });
+  const preview = page.locator('.dzikir-recv-preview-body');
+  await preview.locator('.dzikir-recv-rename-btn').press('End');
+  await expect.poll(() => preview.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
+  await expect(save).toBeInViewport({ ratio: 0.99 });
+  await save.tap();
+  await expect(page.getByRole('button', { name: /Bagikan Uji Dzikir/ })).toBeVisible();
+});
+
+test('the guided reader leaves room to read and tap at 320×275 with enlarged text', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 275 });
+  await openMenu(page);
+  await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+  await page.getByRole('button', { name: /Wirid Ba.da Shalat Tasbih/ }).tap();
+  const reading = page.locator('.player-scroll-viewport');
+  await expect(reading).toBeVisible();
+  expect((await reading.boundingBox())?.height).toBeGreaterThanOrEqual(96);
+  const tap = page.locator('#player-main-btn');
+  await expect(tap).toBeInViewport({ ratio: 0.99 });
+  await tap.tap();
+  await expect(page.locator('#player-counter')).toHaveText('1');
+});
+
 test('guided editing keeps Save in reach and reveals added pages', async ({ page }) => {
   await openMenu(page);
   await page.getByRole('button', { name: 'Edit Wirid Shalat' }).click();
@@ -91,18 +118,28 @@ test('Library rows and AI fields remain reachable at reduced viewport height', a
 
 for (const viewport of [
   { width: 320, height: 568 },
+  { width: 568, height: 320 },
   { width: 667, height: 375 }
 ]) {
-  test(`multi-page Share keeps its primary actions in reach at ${viewport.width}×${viewport.height}`, async ({
+  test(`multi-page Share delivers a tap immediately after import at ${viewport.width}×${viewport.height}`, async ({
     page
   }) => {
+    await page.addInitScript(() => Object.defineProperty(navigator, 'share', { value: undefined }));
     await page.setViewportSize(viewport);
     await openImport(page);
-    await page.locator('.dzikir-recv-save').click();
-    await page.getByRole('button', { name: /Bagikan Uji Dzikir/ }).click();
+    if (viewport.width === 320) await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    await page.locator('.dzikir-recv-save').tap();
+    await page.getByRole('button', { name: /Bagikan Uji Dzikir/ }).tap();
+    const cards = page.locator('.custom-dzikir-card .btn-tonal-mini');
+    for (const button of await cards.all()) expect((await button.boundingBox())?.height).toBeGreaterThanOrEqual(48);
     const actions = page.locator('.dzikir-share-primary button');
     await expect(actions.first()).toBeEnabled();
     await expect(actions.first()).toBeInViewport({ ratio: 0.95 });
     await expect(actions.last()).toBeInViewport({ ratio: 0.95 });
+    await expect(page.locator('.m3-toast.active')).toContainText('berhasil ditambahkan');
+    const [download] = await Promise.all([page.waitForEvent('download'), actions.first().tap({ timeout: 1500 })]);
+    expect(download.suggestedFilename()).toMatch(/\.png$/);
+    const option = page.locator('.dzikir-share-pill').first();
+    expect((await option.boundingBox())?.height).toBeGreaterThanOrEqual(48);
   });
 }

@@ -46,7 +46,7 @@
 
   .customizer-preview-strip {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 6em), 1fr));
     gap: var(--spacing-sm);
     margin-top: var(--spacing-sm);
   }
@@ -61,6 +61,7 @@
     font-size: 0.78rem;
     font-weight: 700;
     text-align: center;
+    overflow-wrap: anywhere;
   }
 
   .customizer-swatch-tile--primary {

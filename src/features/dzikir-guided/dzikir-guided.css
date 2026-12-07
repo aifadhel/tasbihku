@@ -55,8 +55,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 10px 16px;
+      padding: var(--spacing-sm) max(var(--page-gutter), env(safe-area-inset-right)) var(--spacing-sm) max(var(--page-gutter), env(safe-area-inset-left));
       min-height: 72px;
+      width: 100%;
+      max-inline-size: 48rem;
+      margin-inline: auto;
   }
 
   /* Undo Button in Bottom Deck */
@@ -120,9 +123,11 @@
   }
 
   /* Extended FAB Tap Button in Deck (inherits .btn-fab-extended from primitives-controls) */
-  .player-deck-fab-container {
+  .fab-container.player-deck-fab-container {
       flex: 1;
       max-width: 220px;
+      min-inline-size: var(--touch-target);
+      margin: 0;
       display: flex;
       justify-content: flex-end;
   }
@@ -130,7 +135,8 @@
   .player-deck-tap-btn {
       width: 100%;
       justify-content: center;
-      gap: 10px;
+      gap: var(--spacing-xs);
+      padding-inline: var(--spacing-sm);
   }
 
   .player-deck-tap-btn:active {
@@ -149,6 +155,8 @@
       font-weight: 700;
       letter-spacing: 0.5px;
       font-size: 1rem;
+      min-inline-size: 0;
+      overflow-wrap: anywhere;
   }
 
   /* Arabic Text */
@@ -163,13 +171,19 @@
       transition: font-size var(--md-sys-motion-duration-short) ease;
   }
 
-  @media (max-height: 480px) and (orientation: landscape) {
+  @media (height < 480px) {
       .player-controls-deck {
-          min-height: 56px;
-          padding: var(--spacing-xs) max(var(--page-gutter), env(safe-area-inset-left));
+          min-height: 64px;
+          padding-block: var(--spacing-xs);
       }
       .player-bottom-bar {
           padding-bottom: max(var(--spacing-xs), env(safe-area-inset-bottom));
+      }
+      .player-counter-digits {
+          font-size: clamp(1.5rem, 10dvh, 1.85rem);
+      }
+      .player-target-chip {
+          line-height: 1.25;
       }
       .arabic-text {
           line-height: 1.55;

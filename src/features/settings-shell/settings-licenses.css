@@ -25,14 +25,17 @@
       padding: var(--spacing-md);
       display: flex;
       flex-direction: column;
+      min-inline-size: 0;
       gap: 6px;
   }
 
   .about-license-header {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 8px;
+      overflow-wrap: anywhere;
   }
 
   .about-license-name {
@@ -50,7 +53,7 @@
       font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.02em;
-      white-space: nowrap;
+      max-inline-size: 100%;
   }
 
   .badge-apache { background: var(--badge-apache-bg); color: var(--badge-apache-fg); }
@@ -72,14 +75,14 @@
       color: var(--md-sys-color-primary);
       text-decoration: none;
       font-family: var(--font-family-mono);
-      word-break: break-all;
+      overflow-wrap: anywhere;
       margin-top: auto;
   }
 
   .about-license-link {
       display: inline-flex;
       align-items: center;
-      min-height: 44px;
+      min-height: var(--touch-target);
       padding: 6px 0;
       text-decoration: underline;
       text-underline-offset: 3px;

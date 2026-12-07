@@ -8,10 +8,11 @@ async function openHabits(page: Page): Promise<void> {
   await page.locator('#mode-habit-btn').click();
 }
 
-async function addHabit(page: Page, name: string, description = ''): Promise<void> {
+async function addHabit(page: Page, name: string, description = '', tags = ''): Promise<void> {
   await page.getByRole('button', { name: /Tambah Kebiasaan/ }).click();
   await page.locator('#habit-input-name').fill(name);
   if (description) await page.locator('#habit-input-desc').fill(description);
+  if (tags) await page.locator('#habit-input-tags').fill(tags);
   await page.locator('#habit-modal').getByRole('button', { name: 'Simpan' }).click();
   await expect(page.locator('#habit-modal')).toBeHidden();
 }
@@ -72,4 +73,49 @@ test('a habit can move within its routine by keyboard or tap', async ({ page }) 
   await page.getByRole('button', { name: 'Pindah ke atas' }).tap();
   await page.locator('#habit-detail-modal').getByRole('button', { name: 'Kembali' }).click();
   await expect(titles).toHaveText(['Baca halaman kedua', 'Baca halaman pertama']);
+});
+
+test('the scrollable filter strip keeps every label and touch target intact', async ({ page }) => {
+  await openHabits(page);
+  const tags = ['Kesehatan', 'Subuh', 'Olahraga', 'Keluarga', 'Belajar', 'Mandi', 'Rutin', 'Doa', 'Baca'];
+  tags.push('Pembelajaran'.repeat(6));
+  await addHabit(page, 'Jalan kaki', '', tags.join(', '));
+  await addHabit(page, 'Tulis jurnal');
+
+  const chips = page.locator('.habit-filter-chip');
+  await expect(chips).toHaveCount(tags.length + 1);
+  for (const chip of await chips.all()) {
+    const size = await chip.boundingBox();
+    expect(size?.width).toBeGreaterThanOrEqual(48);
+    expect(size?.height).toBeGreaterThanOrEqual(48);
+    expect(await chip.evaluate((element) => element.scrollWidth - element.clientWidth)).toBeLessThan(2);
+  }
+  await chips.filter({ hasText: 'Subuh' }).tap();
+  await expect(page.locator('.habit-card:not(.archived) .habit-title')).toHaveText(['Jalan kaki']);
+});
+
+test('the archive shows full habit text and supports restoring an item at 200%', async ({ page }) => {
+  await openHabits(page);
+  const name = 'Membaca dan mencatat pelajaran dari satu halaman Al-Qur’an setelah salat Magrib';
+  const description = 'Catat ayat yang ingin dibaca kembali dan gunakan catatan untuk pelajaran besok.';
+  await addHabit(page, name, description);
+  await page.locator('.habit-detail-trigger').click();
+  await page.locator('#habit-detail-edit-btn').click();
+  await page.locator('#habit-btn-archive').click();
+  await page.locator('#modal-btn-yes').click();
+  await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+  const header = page.locator('.archived-section-header');
+  await header.tap();
+  const archived = page.locator('.habit-card.archived');
+  await expect(archived).toBeVisible();
+  await expect(archived.locator('.habit-title')).toHaveText(name);
+  await expect(archived.locator('.habit-desc')).toHaveText(description);
+  for (const text of await archived.locator('.habit-title, .habit-desc').all()) {
+    expect(await text.evaluate((element) => element.scrollWidth - element.clientWidth)).toBeLessThan(2);
+  }
+  for (const button of await archived.locator('button').all()) {
+    expect((await button.boundingBox())?.height).toBeGreaterThanOrEqual(48);
+  }
+  await archived.locator('.btn-restore').tap();
+  await expect(page.locator('.habit-card:not(.archived) .habit-title')).toHaveText(name);
 });

@@ -141,11 +141,10 @@ export function registerModalOpen(modalId: string, closeFn: (fromPopstate?: bool
   if (typeof history !== 'undefined') {
     const currentUrl =
       typeof window !== 'undefined' && window.location ? window.location.href || window.location.pathname || '' : '';
-    if (replacing && typeof history.replaceState === 'function') {
-      history.replaceState({ modal: modalId }, '', currentUrl);
-    } else if (typeof history.pushState === 'function') {
-      history.pushState({ modal: modalId }, '', currentUrl);
-    }
+    const pageId = typeof document !== 'undefined' ? document.querySelector('.page.active')?.id : undefined;
+    const entry = pageId ? { modal: modalId, pageId } : { modal: modalId };
+    const writeEntry = (replacing && history.replaceState) || history.pushState;
+    writeEntry?.call(history, entry, '', currentUrl);
   }
 }
 

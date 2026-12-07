@@ -131,17 +131,25 @@ export function initRouterListeners(): void {
       return;
     }
 
+    const navState = e.state as { pageId?: string; modal?: string } | null | undefined;
     const topModal = activeModalStack.at(-1);
     if (topModal) {
+      if (navState?.modal === topModal.id) return;
       registerModalClose(topModal.id, true);
       topModal.closeFn(true);
       return;
     }
 
+    // Forward can revisit a dismissed dialog. Its callback and input were local to the old dialog.
+    if (navState?.modal) {
+      if (navState.pageId) showPage(navState.pageId, false);
+      return;
+    }
+
+    if (navState?.pageId && document.querySelector('.page.active')?.id === navState.pageId) return;
     const internalHistoryStack = getInternalHistoryStack();
     if (internalHistoryStack.length > 0) internalHistoryStack.pop();
 
-    const navState = e.state as { pageId?: string } | null | undefined;
     if (navState?.pageId) {
       showPage(navState.pageId, false);
     } else if (window.location?.pathname && window.location.pathname.replace(/\/$/, '') === '/about') {

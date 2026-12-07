@@ -34,7 +34,7 @@
   }
   .dzikir-share-pill {
     position: relative; overflow: hidden;
-    min-width: 44px; min-height: 44px; border: none; border-radius: var(--shape-corner-sm);
+    min-width: var(--touch-target); min-height: var(--touch-target); border: none; border-radius: var(--shape-corner-sm);
     background: transparent; color: var(--md-sys-color-on-surface-variant); cursor: pointer;
     font-family: inherit; font-size: 0.78rem; font-weight: 700; padding: 0 10px;
   }
@@ -80,7 +80,7 @@
   }
   .dzikir-share-utils { margin-bottom: var(--spacing-md); }
   .dzikir-share-actions .btn {
-    flex: 1 1 128px; width: auto; cursor: pointer;
+    flex: 1 1 9em; width: auto; cursor: pointer;
     border-radius: var(--shape-corner-full); padding: var(--spacing-xs) var(--spacing-md); font-size: 0.875rem;
     line-height: 1.25; overflow-wrap: anywhere;
   }
@@ -104,7 +104,7 @@
   @media (min-width: 600px) {
     .dzikir-share-box { max-width: 460px; }
   }
-  @media (height < 350px) {
+  @media (height < 300px) {
     .dzikir-share-box { display: block; overflow-y: auto; }
     .dzikir-share-body { overflow: visible; }
   }

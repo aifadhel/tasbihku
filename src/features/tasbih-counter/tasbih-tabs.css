@@ -14,13 +14,15 @@
     border-radius: var(--shape-corner-full);
     box-sizing: border-box;
     user-select: none;
-    overflow: hidden;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--md-sys-color-outline-variant) transparent;
   }
 
   .segment-btn {
     position: relative;
-    flex: 1;
-    min-width: 0;
+    flex: 1 0 0%;
+    min-inline-size: max-content;
     min-height: var(--touch-target);
     padding: var(--spacing-xs);
     border: none;
@@ -37,7 +39,6 @@
     font-size: 0.875rem;
     font-weight: 500;
     letter-spacing: 0.1px;
-    overflow: hidden;
     transition: background-color var(--md-sys-motion-duration-short) ease,
                 color var(--md-sys-motion-duration-short) ease;
   }
@@ -75,12 +76,10 @@
   }
 
   .segment-label {
-    min-width: 0;
-    max-width: 100%;
     font-size: 0.75rem;
     line-height: 1.2;
     letter-spacing: 0.1px;
-    overflow-wrap: anywhere;
+    white-space: nowrap;
   }
 
   @container app-container (width >= 26rem) {

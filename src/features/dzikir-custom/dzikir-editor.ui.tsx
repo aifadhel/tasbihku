@@ -29,7 +29,7 @@ export function DzikirEditorView(): JSX.Element {
       if (!title) return;
       title.tabIndex = -1;
       title.focus({ preventScroll: true });
-      title.scrollIntoView({ block: 'center' });
+      title.scrollIntoView({ block: 'nearest' });
     });
   }
 

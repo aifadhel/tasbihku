@@ -113,10 +113,10 @@
   .btn-tonal-mini {
       position: relative;
       overflow: hidden;
-      width: 44px;
-      height: 44px;
-      min-width: 44px;
-      min-height: 44px;
+      width: var(--touch-target);
+      height: var(--touch-target);
+      min-width: var(--touch-target);
+      min-height: var(--touch-target);
       border-radius: var(--shape-corner-full);
       background: var(--md-sys-color-surface-container);
       color: var(--md-sys-color-on-background);

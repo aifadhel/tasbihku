@@ -32,14 +32,21 @@
 
   /* Declarative Dashboard Layout & Controls */
   .tasbih-dash-shell { margin-top: 0; flex-grow: 1; display: flex; flex-direction: column; }
-  .tasbih-dash-stage { flex-grow: 1; display: flex; flex-direction: column; justify-content: center; }
+  .tasbih-dash-stage {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    container-type: inline-size;
+  }
   .tasbih-count-row { display: flex; justify-content: center; align-items: center; gap: 8px; }
   .tasbih-count-btn {
+    --readout-size: clamp(3.5rem, 12vw, 5.5rem);
     cursor: pointer;
     background: transparent;
     border: none;
     color: inherit;
-    padding: 4px 16px;
+    padding: var(--spacing-xs) var(--spacing-lg);
     min-height: 56px;
     border-radius: var(--shape-corner-lg);
     font-family: inherit;
@@ -49,24 +56,60 @@
     margin: 8px auto 0 auto;
     min-height: var(--touch-target);
     padding: 8px 16px;
+    max-width: 100%;
+    flex-wrap: wrap;
   }
-  .tasbih-sw-value { margin: 32px 0; font-size: min(clamp(2.5rem, 8vw, 3.5rem), 17cqi); }
+  #free-target-display { min-inline-size: 0; overflow-wrap: anywhere; }
+  .tasbih-sw-value { --readout-size: clamp(2.5rem, 8vw, 3.5rem); margin: 32px 0; }
   .tasbih-timer-btn {
+    --readout-size: clamp(2.4rem, 8vw, 3.5rem);
     margin: 16px auto;
     cursor: pointer;
     background: transparent;
     border: none;
-    padding: 4px 16px;
+    padding: var(--spacing-xs) var(--spacing-lg);
     min-height: 56px;
-    font-size: clamp(2.4rem, 8vw, 3.5rem);
     border-radius: var(--shape-corner-lg);
-    font-family: inherit;
     display: inline-flex;
     align-items: center;
     justify-content: center;
   }
   .tasbih-timer-btn.timer-running {
-    font-size: clamp(3.2rem, 12vw, 5.25rem);
+    --readout-size: clamp(3.2rem, 12vw, 5.25rem);
+  }
+  .tasbih-readout {
+    /* Budget up to 0.72em for each character, including when a saved count grows. */
+    font-size: min(var(--readout-size), calc((100cqi - 2 * var(--spacing-lg)) / (0.72 * max(1, var(--readout-length)))));
+    white-space: nowrap;
+    max-inline-size: 100%;
+  }
+
+  .tasbih-time-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: start;
+    gap: var(--spacing-sm);
+    max-inline-size: 18rem;
+    margin: var(--spacing-lg) auto var(--spacing-xl);
+    text-align: center;
+  }
+  .tasbih-time-field label {
+    display: block;
+    margin-block-start: var(--spacing-sm);
+    color: var(--md-sys-color-on-surface-variant);
+    overflow-wrap: anywhere;
+  }
+  .tasbih-time-field input {
+    margin: 0;
+    padding: var(--spacing-md) var(--spacing-xs);
+    text-align: center;
+    font-size: 1.5rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .tasbih-time-separator {
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 2rem;
+    font-weight: 700;
   }
   .tasbih-timer-setup { margin-bottom: 24px; }
   .tasbih-timer-hint { color: var(--md-sys-color-on-surface-variant); margin-top: 12px; text-align: center; }
@@ -80,7 +123,7 @@
     .tasbih-timer-hint { margin-top: var(--spacing-xs); }
   }
 
-  @media (height < 480px) and (width >= 600px) {
+  @media (height < 480px) and (width >= 480px) {
     .tasbih-dash-shell {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
@@ -93,15 +136,18 @@
     .tasbih-dash-shell > #dashboard-mode-switcher {
       grid-column: 1 / -1;
       grid-row: 1;
+      margin-block-end: 0;
     }
     .tasbih-dash-shell > .tasbih-dash-stage {
       grid-column: 1;
       grid-row: 2;
       justify-content: center;
     }
-    .tasbih-count-btn { font-size: clamp(3rem, 10dvh, 4.5rem); }
-    .tasbih-sw-value { font-size: clamp(2.25rem, 8dvh, 3.25rem); margin: var(--spacing-sm) 0; }
-    .tasbih-timer-btn { font-size: clamp(2rem, 8dvh, 2.75rem); margin: var(--spacing-xs) auto; }
-    .tasbih-timer-btn.timer-running { font-size: clamp(2.5rem, 10dvh, 3.5rem); }
+    #dashboard-mode-title { display: none; }
+    .tasbih-count-btn { --readout-size: clamp(3rem, 10dvh, 4.5rem); margin: var(--spacing-xs) 0; }
+    .tasbih-sw-value { --readout-size: clamp(2.25rem, 8dvh, 3.25rem); margin: var(--spacing-xs) 0; }
+    .tasbih-timer-btn { --readout-size: clamp(2rem, 8dvh, 2.75rem); margin: 0 auto; }
+    .tasbih-timer-btn.timer-running { --readout-size: clamp(2.5rem, 10dvh, 3.5rem); }
+    .tasbih-timer-setup { margin-block-end: 0; }
   }
 }

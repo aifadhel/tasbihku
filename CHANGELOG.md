@@ -6,6 +6,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [tasbihku-v1.24.9] - 2026-12-07
+
+### Changed
+
+- Kept the Tasbih action in reach in short landscape and sized numeric readouts to show complete values. The timer fields now have room for enlarged digits.
+- Kept Receive and Share actions visible while their previews scroll on supported window heights. Compact share controls and archive actions use the 48 px touch target.
+- Let habit filters scroll at their full label width. Archived names and descriptions wrap so users can recognize an item before restoring or deleting it.
+- Reflowed language controls, theme swatches, About features, and license labels for enlarged text.
+
+### Fixed
+
+- Player swipes respect modal boundaries. Browser Forward to a dismissed dialog keeps the owning page, and the Habit dashboard names its Settings control.
+- Reverse Tab navigation and the editor's Add Page action reveal focused controls below sticky headers. Checked and unchecked switches are visible in forced colors.
+- Passive notifications pass touch input through to the active sheet. The guided player reserves more height for the reading pane in short windows.
+
+### Verification
+
+- `npm run check`, `npm run typecheck`, and `npm run deadcode` passed in the working tree. `npm run lint` passed all 165 files in a verification copy with LF line endings for six existing Windows files.
+- `npm test` passed all 123 tests across 22 suites.
+- `npm run build` and `npm run size` passed. The build reported 11.29 kB of gzipped shell JavaScript and 77.82 kB of gzipped shell CSS.
+- `node node_modules/playwright/cli.js test --workers=2` passed all 66 Chromium tests, including 19 new mobile regressions and the existing QR and sharing tests. The mobile checks covered 320 px portrait, short landscape, tablet widths, 200% text, forced colors, and touch delivery.
+
 ## [tasbihku-v1.24.8] - 2026-12-07
 
 ### Added

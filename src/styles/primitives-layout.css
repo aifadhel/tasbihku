@@ -50,6 +50,11 @@
           visibility 0s linear 0s;
   }
 
+  .page:has(.top-bar) {
+      /* Reserve the app bar and room for a wrapped heading at increased text sizes. */
+      scroll-padding-block-start: calc(max(var(--spacing-sm), env(safe-area-inset-top)) + max(var(--touch-target), 3.4rem) + var(--spacing-md));
+  }
+
   #dashboard-shell-header {
       display: contents;
   }

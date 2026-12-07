@@ -111,26 +111,21 @@
 
   /* M3 Expressive Snackbar / Toast Component */
   .m3-toast-container {
-      --toast-bottom-offset: max(var(--spacing-xl), env(safe-area-inset-bottom));
       position: fixed;
-      bottom: var(--toast-bottom-offset);
+      inset-block-end: max(var(--spacing-xl), env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%);
-      z-index: 9999;
+      z-index: var(--z-toast);
       width: min(92%, 440px);
       pointer-events: none;
   }
-  body:has(#page-player.active),
-  body:has(#page-dashboard.active #tasbih-dashboard-view:not([style*="none"]) #dashboard-main-btn) {
-      --toast-bottom-offset: calc(92px + env(safe-area-inset-bottom));
-  }
-  body:has(.m3-modal-overlay.active) .m3-toast-container {
-      --toast-bottom-offset: max(var(--spacing-xl), env(safe-area-inset-bottom));
-  }
   @media (max-height: 480px) and (orientation: landscape) {
       .m3-toast-container {
-          --toast-bottom-offset: max(var(--spacing-md), env(safe-area-inset-bottom));
+          inset-block-end: max(var(--spacing-md), env(safe-area-inset-bottom));
       }
+  }
+  body:has(.m3-modal-overlay.active) .m3-toast-container {
+      inset-block: max(var(--spacing-md), env(safe-area-inset-top)) auto;
   }
 
   .m3-toast {
@@ -147,7 +142,6 @@
       transform: translateY(20px) scale(0.95);
       transition: opacity 0.3s var(--md-sys-motion-easing-spring-standard),
                   transform 0.3s var(--md-sys-motion-easing-spring-enter);
-      pointer-events: auto;
   }
 
   .m3-toast.active {
@@ -160,6 +154,8 @@
       font-weight: 500;
       line-height: 1.4;
       color: var(--md-sys-color-on-background);
+      min-inline-size: 0;
+      overflow-wrap: anywhere;
   }
 
   .m3-toast-action {
@@ -168,7 +164,7 @@
       color: var(--md-sys-color-primary);
       font-weight: 700;
       font-size: 0.875rem;
-      min-height: 44px;
+      min-height: var(--touch-target);
       padding: 8px 14px;
       display: inline-flex;
       align-items: center;
@@ -176,6 +172,8 @@
       cursor: pointer;
       transition: background-color 0.2s ease;
   }
+
+  .m3-toast.active .m3-toast-action { pointer-events: auto; }
 
   .m3-toast-action:hover {
       background: var(--md-sys-color-primary-tint-subtle);

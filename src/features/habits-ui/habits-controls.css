@@ -118,7 +118,10 @@
   .habit-filter-chip {
       position: relative;
       overflow: hidden;
+      flex: 0 0 auto;
+      min-width: var(--touch-target);
       min-height: var(--touch-target);
+      max-inline-size: min(100%, 18em);
       padding: 8px 16px;
       border-radius: var(--shape-corner-sm);
       background: var(--md-sys-color-surface-container);
@@ -127,11 +130,14 @@
       font-family: inherit;
       font-size: 0.85rem;
       font-weight: 500;
-      white-space: nowrap;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
       cursor: pointer;
       user-select: none;
       transition: background-color var(--md-sys-motion-duration-short) ease, color var(--md-sys-motion-duration-short) ease;
   }
+
+  .habit-filter-chip:focus-visible { outline-offset: -3px; }
 
   .habit-filter-chip.active {
       background: var(--md-sys-color-secondary-container);
@@ -189,7 +195,5 @@
 
   .habit-modal-actions > div { flex-wrap: wrap; max-width: 100%; }
   .habit-modal-actions .btn { width: auto; max-width: 100%; padding-inline: var(--spacing-md); overflow-wrap: anywhere; }
-  .habit-editor-sheet .preset-btn { min-height: var(--touch-target); }
   .habit-days-strip .habit-day-bubble { min-width: var(--touch-target); }
-  .habit-info .habit-drag-handle { min-width: var(--touch-target); min-height: var(--touch-target); }
 }

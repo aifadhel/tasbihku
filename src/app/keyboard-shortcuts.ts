@@ -2,10 +2,7 @@ import { vibrate } from '../shared/media.js';
 import { dispatch } from './command-bus.js';
 import { activeModalStack } from './slots.js';
 
-let touchStartX = 0;
-let touchStartY = 0;
-let touchEndX = 0;
-let touchEndY = 0;
+let playerSwipeStart: Touch | undefined;
 let lastTapTime = 0;
 let longPressTimer: ReturnType<typeof setTimeout> | null = null;
 let shortcutAbort: AbortController | null = null;
@@ -66,25 +63,63 @@ function isOtherInteractiveTarget(target: EventTarget | null): boolean {
   return id !== 'dashboard-main-btn' && id !== 'player-main-btn';
 }
 
-function handleSwipeGesture(): void {
-  if (touchStartX < 35) return;
-  const diffX = touchEndX - touchStartX;
-  const diffY = Math.abs(touchEndY - touchStartY);
-  if (Math.abs(diffX) > SWIPE_THRESHOLD && diffY < SWIPE_THRESHOLD) {
-    const playerPage = document.getElementById('page-player');
-    if (playerPage?.classList.contains('active')) {
-      dispatch('dzikir:player-undo').catch(console.error);
-    }
+function clearLongPress(): void {
+  if (longPressTimer !== null) clearTimeout(longPressTimer);
+  longPressTimer = null;
+}
+
+function cancelTouch(): void {
+  clearLongPress();
+  playerSwipeStart = undefined;
+}
+
+function onTouchStart(event: TouchEvent): void {
+  cancelTouch();
+  const target = event.target;
+  const touch = event.changedTouches[0];
+  if (!(target instanceof Element) || !touch || event.touches.length !== 1 || activeModalStack.length) return;
+
+  if (target.closest('#page-player.active') && !isOtherInteractiveTarget(target)) {
+    playerSwipeStart = touch;
+  }
+
+  const action = target.closest('#dashboard-main-btn, #player-main-btn');
+  if (!action) return;
+  const now = Date.now();
+  const tapLength = now - lastTapTime;
+  if (tapLength < 300 && tapLength > 0) {
+    if (event.cancelable) event.preventDefault();
+    if (action.id === 'dashboard-main-btn') dispatch('tasbih:double-tap').catch(console.error);
+    else dispatch('dzikir:player-increment').catch(console.error);
+  }
+  lastTapTime = now;
+  longPressTimer = setTimeout(() => {
+    if (activeModalStack.length > 0) return;
+    vibrate([50, 50, 50]);
+    dispatch('settings:show-page', { arg: 'page-menu' }).catch(console.error);
+  }, 800);
+}
+
+function onTouchEnd(event: TouchEvent): void {
+  const start = playerSwipeStart;
+  cancelTouch();
+  const end = event.changedTouches[0];
+  if (!start || !end || end.identifier !== start.identifier || activeModalStack.length || start.clientX < 35) {
+    return;
+  }
+  if (!document.elementFromPoint(end.clientX, end.clientY)?.closest('#page-player.active')) return;
+  const horizontalDistance = Math.abs(end.clientX - start.clientX);
+  const verticalDistance = Math.abs(end.clientY - start.clientY);
+  if (horizontalDistance > SWIPE_THRESHOLD && verticalDistance < SWIPE_THRESHOLD) {
+    dispatch('dzikir:player-undo').catch(console.error);
   }
 }
 
 export function disposeKeyboardShortcuts(): void {
   shortcutAbort?.abort();
   shortcutAbort = null;
-  if (longPressTimer !== null) {
-    clearTimeout(longPressTimer);
-    longPressTimer = null;
-  }
+  cancelTouch();
+  lastTapTime = 0;
 }
 
 export function initKeyboardShortcuts(): void {
@@ -139,60 +174,8 @@ export function initKeyboardShortcuts(): void {
     sig
   );
 
-  document.addEventListener(
-    'touchstart',
-    (e) => {
-      const firstTouch = e.changedTouches[0];
-      if (!firstTouch) return;
-      touchStartX = firstTouch.screenX;
-      touchStartY = firstTouch.screenY;
-      const targetEl = e.target as Element | null;
-      const target =
-        targetEl && typeof targetEl.closest === 'function'
-          ? targetEl.closest('#dashboard-main-btn, #player-main-btn')
-          : null;
-      if (target) {
-        const now = Date.now();
-        const tapLength = now - lastTapTime;
-        if (tapLength < 300 && tapLength > 0) {
-          if (e.cancelable) e.preventDefault();
-          if (target.id === 'dashboard-main-btn') dispatch('tasbih:double-tap').catch(console.error);
-          else if (target.id === 'player-main-btn') dispatch('dzikir:player-increment').catch(console.error);
-        }
-        lastTapTime = now;
-        longPressTimer = setTimeout(() => {
-          vibrate([50, 50, 50]);
-          dispatch('settings:show-page', { arg: 'page-menu' }).catch(console.error);
-        }, 800);
-      }
-    },
-    { passive: false, ...sig }
-  );
-
-  document.addEventListener(
-    'touchmove',
-    () => {
-      if (longPressTimer !== null) {
-        clearTimeout(longPressTimer);
-        longPressTimer = null;
-      }
-    },
-    { passive: true, ...sig }
-  );
-
-  document.addEventListener(
-    'touchend',
-    (e) => {
-      if (longPressTimer !== null) {
-        clearTimeout(longPressTimer);
-        longPressTimer = null;
-      }
-      const firstTouch = e.changedTouches[0];
-      if (!firstTouch) return;
-      touchEndX = firstTouch.screenX;
-      touchEndY = firstTouch.screenY;
-      handleSwipeGesture();
-    },
-    { passive: true, ...sig }
-  );
+  document.addEventListener('touchstart', onTouchStart, { passive: false, ...sig });
+  document.addEventListener('touchmove', clearLongPress, { passive: true, ...sig });
+  document.addEventListener('touchend', onTouchEnd, { passive: true, ...sig });
+  document.addEventListener('touchcancel', cancelTouch, { passive: true, ...sig });
 }

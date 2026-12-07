@@ -16,6 +16,8 @@ test('browser Back closes the target dialog and makes the dashboard interactive'
   await expect(trigger).toBeFocused();
   await page.locator('#mode-habit-btn').tap();
   await expect(page.locator('#habit-dashboard-view')).toBeVisible();
+  await page.getByRole('button', { name: 'Pengaturan' }).tap();
+  await expect(page.getByRole('heading', { name: 'Pengaturan' })).toBeVisible();
 });
 
 test('Tab wraps in the active dialog and Escape returns to its trigger', async ({ page }) => {
@@ -54,4 +56,51 @@ test('Back from Create Azkar reactivates Library and restores the initiating but
   await expect(library).toHaveJSProperty('inert', false);
   await expect(create).toBeFocused();
   await expect(page.locator('#app')).toHaveJSProperty('inert', true);
+});
+
+test('browser Forward to a dismissed Receive sheet keeps its owning page', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Buka menu dzikir' }).click();
+  const openReceive = page.getByRole('button', { name: 'Terima Dzikir' });
+  await openReceive.click();
+  const sheet = page.locator('#receive-dzikir-modal');
+  await expect(sheet).toBeVisible();
+
+  await page.goBack();
+  await expect(sheet).toBeHidden();
+  await page.goForward();
+  await expect(page).toHaveURL(/#page-menu$/);
+  await expect(page.locator('#page-menu')).toHaveClass(/active/);
+  await expect(sheet).toBeHidden();
+  await openReceive.tap();
+  await expect(sheet).toBeVisible();
+});
+
+test('a swipe undoes a player tap only outside the confirmation dialog', async ({ page, context }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Buka menu dzikir' }).click();
+  await page.getByRole('button', { name: /Wirid Ba.da Shalat Tasbih/ }).tap();
+  await page.locator('#player-main-btn').tap();
+  const count = page.locator('#player-counter');
+  await expect(count).toHaveText('1');
+
+  const input = await context.newCDPSession(page);
+  async function swipe(): Promise<void> {
+    await input.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 105, y: 432 }] });
+    await input.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 145, y: 432 }] });
+    await input.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 221, y: 432 }] });
+    await input.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  }
+
+  await page.locator('.player-reset-btn').tap();
+  const dialog = page.locator('#modal-overlay');
+  await expect(dialog).toBeVisible();
+  await swipe();
+  await expect(dialog).toBeVisible();
+  await expect(count).toHaveText('1');
+
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await swipe();
+  await expect(count).toHaveText('0');
 });

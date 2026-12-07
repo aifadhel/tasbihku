@@ -61,7 +61,8 @@
   }
   .dzikir-recv-summary { padding: 10px 14px; margin-bottom: var(--spacing-sm); }
   .dzikir-recv-title-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-  .dzikir-recv-rename-btn { min-width: 44px; min-height: 44px; flex-shrink: 0; background: transparent; cursor: pointer; }
+  .dzikir-recv-name { min-inline-size: 0; overflow-wrap: anywhere; }
+  .dzikir-recv-rename-btn { flex-shrink: 0; background: transparent; cursor: pointer; }
   .dzikir-recv-rename-panel { margin-top: 8px; }
   .dzikir-recv-rename-panel input { width: 100%; font-size: 0.9rem; }
   .dzikir-recv-ref { margin-top: 4px; font-size: 0.78rem; font-weight: 600; color: var(--md-sys-color-tertiary); }
@@ -87,14 +88,29 @@
   .dzikir-recv-actions {
     background: var(--md-sys-color-surface-container-high);
     border-top: 1px solid var(--md-sys-color-outline-variant);
-    flex-wrap: wrap; gap: 6px; padding: var(--spacing-sm) 0 var(--spacing-xs);
+    flex-flow: row wrap; flex-shrink: 0; gap: var(--spacing-xs); padding-block-start: var(--spacing-sm);
+  }
+  .dzikir-recv-actions .btn {
+    border-radius: var(--shape-corner-full); padding: var(--spacing-xs) var(--spacing-md);
+    width: auto; max-inline-size: 100%; font-size: 0.85rem; line-height: 1.25; overflow-wrap: anywhere;
+  }
+  @media (height >= 360px) {
+    .dzikir-recv-box:has(.dzikir-recv-preview:not([hidden])) {
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .dzikir-recv-box > .dzikir-modal-head { flex-shrink: 0; }
+    .dzikir-recv-preview:not([hidden]) { display: flex; flex-direction: column; min-block-size: 0; }
+    .dzikir-recv-preview-body {
+      min-block-size: 0; overflow-y: auto; overscroll-behavior: contain;
+      padding: var(--spacing-xs); scroll-padding-block: var(--spacing-sm);
+    }
   }
   @media (min-width: 600px) {
     .dzikir-recv-box { max-width: 460px; }
   }
-  .dzikir-recv-actions .btn { border-radius: var(--shape-corner-full); padding: var(--spacing-xs) var(--spacing-md); width: auto; font-size: 0.85rem; cursor: pointer; }
   .dzikir-recv-preview-btn { width: auto; padding: var(--spacing-xs) var(--spacing-xl); cursor: pointer; }
   .dzikir-recv-box :focus-visible { outline: 3px solid var(--md-sys-color-primary); outline-offset: 2px; }
+  .dzikir-recv-box .dzikir-recv-preview-body:focus-visible { outline-offset: -3px; }
   @media (prefers-reduced-motion: reduce) {
     .dzikir-recv-box * { transition: none; animation: none; }
   }

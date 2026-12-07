@@ -5,7 +5,7 @@
       align-items: center;
       gap: 8px;
       width: 100%;
-      min-height: 44px;
+      min-height: var(--touch-target);
       padding: 8px 4px;
       border: none;
       background: transparent;
@@ -50,16 +50,18 @@
 
   .habit-card.archived {
       background-color: var(--md-sys-color-surface-container-low);
-      opacity: 0.65;
   }
 
-  .habit-card.archived .habit-title {
-      text-decoration: line-through;
-      text-decoration-color: var(--md-sys-color-outline);
+  .habit-card.archived .habit-info { cursor: default; }
+
+  .habit-card.archived :is(.habit-title, .habit-desc) {
+      white-space: normal;
+      overflow-wrap: anywhere;
   }
 
   .archived-actions {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
       justify-content: flex-end;
       margin-top: 8px;
@@ -67,10 +69,12 @@
 
   .archived-actions .btn {
       font-size: 0.85rem;
-      padding: 0 18px;
+      padding: var(--spacing-xs) var(--spacing-md);
       border-radius: var(--shape-corner-full);
       font-weight: 700;
-      min-height: 44px;
+      min-height: var(--touch-target);
+      max-inline-size: 100%;
+      overflow-wrap: anywhere;
   }
 
   .btn-restore {
