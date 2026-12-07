@@ -1,5 +1,5 @@
 @layer features {
-  .dzikir-recv-box { overscroll-behavior: contain; display: flex; flex-direction: column; }
+  .dzikir-recv-box { overscroll-behavior: contain; }
   .dzikir-recv-alert, .dzikir-recv-note {
     margin: 0 0 var(--spacing-sm); padding: 10px 12px; border-radius: var(--shape-corner-sm);
     font-size: 0.82rem; line-height: 1.4;
@@ -7,15 +7,16 @@
   .dzikir-recv-alert { background: var(--md-sys-color-error-container); color: var(--md-sys-color-on-error-container); }
   .dzikir-recv-note { background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-tertiary); }
   .dzikir-recv-tabs {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-xs);
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 6em), 1fr)); gap: var(--spacing-xs);
+    font-size: 0.875rem;
     margin-bottom: var(--spacing-md); background: var(--md-sys-color-surface-container);
     padding: var(--spacing-xs); border-radius: calc(var(--shape-corner-sm) + var(--spacing-xs));
   }
   .dzikir-recv-tab {
     position: relative; overflow: hidden;
-    min-height: 44px; border: none; border-radius: var(--shape-corner-sm); background: transparent;
-    color: var(--md-sys-color-on-surface-variant); font-family: inherit; font-size: 0.82rem; font-weight: 700;
-    cursor: pointer; padding: 6px 8px;
+    min-height: var(--touch-target); border: none; border-radius: var(--shape-corner-sm); background: transparent;
+    color: var(--md-sys-color-on-surface-variant); font: inherit; font-weight: 500;
+    cursor: pointer; padding: 6px 8px; overflow-wrap: anywhere;
   }
   .dzikir-recv-tab[aria-selected='true'] { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); }
   .dzikir-dropzone {
@@ -24,7 +25,7 @@
     margin-bottom: var(--spacing-md); display: flex; flex-direction: column; align-items: center; gap: var(--spacing-sm);
   }
   .dzikir-dropzone.dragging { border-color: var(--md-sys-color-primary); background: var(--md-sys-color-surface-container-highest); }
-  .dzikir-dropzone-btn { width: auto; min-height: 46px; cursor: pointer; }
+  .dzikir-dropzone-btn { width: auto; min-height: var(--touch-target); cursor: pointer; }
   .dzikir-recv-batch-bar {
     display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-sm);
     width: 100%; padding: 8px 10px; border-radius: var(--shape-corner-sm);
@@ -58,35 +59,32 @@
     background: color-mix(in oklab, var(--md-sys-color-surface-container-lowest) 88%, transparent);
     color: var(--md-sys-color-on-surface);
   }
-  .dzikir-recv-preview { flex: 1 1 auto; min-height: 0; overflow-y: auto; flex-direction: column; }
   .dzikir-recv-summary { padding: 10px 14px; margin-bottom: var(--spacing-sm); }
   .dzikir-recv-title-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
   .dzikir-recv-rename-btn { min-width: 44px; min-height: 44px; flex-shrink: 0; background: transparent; cursor: pointer; }
   .dzikir-recv-rename-panel { margin-top: 8px; }
   .dzikir-recv-rename-panel input { width: 100%; font-size: 0.9rem; }
   .dzikir-recv-ref { margin-top: 4px; font-size: 0.78rem; font-weight: 600; color: var(--md-sys-color-tertiary); }
-  .dzikir-recv-list { max-height: 185px; min-height: 112px; flex-shrink: 0; margin-bottom: var(--spacing-sm); }
   .dzikir-recv-append {
     background: var(--md-sys-color-surface-container); border: 1px solid var(--md-sys-color-outline-variant);
     border-radius: var(--shape-corner-md); padding: 10px 12px; margin-bottom: var(--spacing-sm);
   }
   .dzikir-recv-append summary {
-    cursor: pointer; min-height: 44px; display: flex; align-items: center;
+    cursor: pointer; min-height: var(--touch-target); display: flex; align-items: center;
     font-size: 0.84rem; font-weight: 700; color: var(--md-sys-color-primary);
   }
   .dzikir-recv-append-row { display: flex; flex-direction: column; gap: var(--spacing-sm); padding-top: 6px; }
   .dzikir-recv-select {
-    width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px; cursor: pointer;
+    width: 100%; min-width: 0; min-height: var(--touch-target); padding: 8px 10px; cursor: pointer;
     border-radius: var(--shape-corner-sm); border: 1px solid var(--md-sys-color-outline-variant);
     background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface);
     font-family: inherit; font-size: 0.85rem;
   }
-  .dzikir-recv-append-btn { width: 100%; min-height: 44px; border-radius: var(--shape-corner-full); padding: 0 16px; cursor: pointer; }
+  .dzikir-recv-append-btn { width: 100%; border-radius: var(--shape-corner-full); padding: 0 16px; cursor: pointer; }
   .dzikir-recv-append-btn:disabled { opacity: 0.38; cursor: not-allowed; }
   .dzikir-recv-append-hint { margin: 8px 0 0; font-size: 0.78rem; color: var(--md-sys-color-on-surface-variant); }
   .dzikir-recv-footer { display: flex; justify-content: flex-end; gap: 8px; }
   .dzikir-recv-actions {
-    position: sticky; bottom: 0; z-index: var(--z-sticky);
     background: var(--md-sys-color-surface-container-high);
     border-top: 1px solid var(--md-sys-color-outline-variant);
     flex-wrap: wrap; gap: 6px; padding: var(--spacing-sm) 0 var(--spacing-xs);
@@ -94,8 +92,8 @@
   @media (min-width: 600px) {
     .dzikir-recv-box { max-width: 460px; }
   }
-  .dzikir-recv-actions .btn { min-height: 44px; border-radius: var(--shape-corner-full); padding: 0 12px; width: auto; font-size: 0.85rem; cursor: pointer; }
-  .dzikir-recv-preview-btn { width: auto; padding: 0 24px; min-height: 44px; cursor: pointer; }
+  .dzikir-recv-actions .btn { border-radius: var(--shape-corner-full); padding: var(--spacing-xs) var(--spacing-md); width: auto; font-size: 0.85rem; cursor: pointer; }
+  .dzikir-recv-preview-btn { width: auto; padding: var(--spacing-xs) var(--spacing-xl); cursor: pointer; }
   .dzikir-recv-box :focus-visible { outline: 3px solid var(--md-sys-color-primary); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) {
     .dzikir-recv-box * { transition: none; animation: none; }

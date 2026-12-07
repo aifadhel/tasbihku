@@ -4,6 +4,7 @@ import { t } from '../../shared/i18n.js';
 import { saveState, state } from '../../shared/store.js';
 import { fireConfetti } from './habits-confetti.js';
 import {
+  activeHabitFilter,
   archivedExpanded,
   bumpHabitsRender,
   celebrateHeartbeat,
@@ -114,32 +115,40 @@ export function toggleRoutineSection(section: string, onAfter?: () => void): voi
   if (typeof onAfter === 'function') onAfter();
 }
 
+export function getHabitMoveTargets(habitId: string): { up?: string; down?: string; position: number; total: number } {
+  const habits = state.habits as HabitItem[];
+  const habit = habits.find((entry) => entry.id === habitId);
+  const filter = activeHabitFilter.value;
+  const section = habit?.routineSection || 'anytime';
+  const peers = habits.filter(
+    (entry) =>
+      !entry.archived && (entry.routineSection || 'anytime') === section && (!filter || entry.tags?.includes(filter))
+  );
+  const index = peers.findIndex((entry) => entry.id === habitId);
+  return {
+    up: peers[index - 1]?.id,
+    down: index >= 0 ? peers[index + 1]?.id : undefined,
+    position: index + 1,
+    total: peers.length
+  };
+}
+
 export function moveHabit(habitId: string, direction: 'up' | 'down'): boolean {
-  const index = state.habits.findIndex((h) => h.id === habitId);
-  if (index === -1) return false;
-  if (direction === 'up' && index > 0) {
-    const prev = state.habits[index - 1];
-    const curr = state.habits[index];
-    if (prev && curr) {
-      state.habits[index] = prev;
-      state.habits[index - 1] = curr;
-      saveState();
-      bumpHabitsRender();
-      return true;
-    }
-  }
-  if (direction === 'down' && index < state.habits.length - 1) {
-    const next = state.habits[index + 1];
-    const curr = state.habits[index];
-    if (next && curr) {
-      state.habits[index] = next;
-      state.habits[index + 1] = curr;
-      saveState();
-      bumpHabitsRender();
-      return true;
-    }
-  }
-  return false;
+  const targetId = getHabitMoveTargets(habitId)[direction];
+  if (!targetId) return false;
+  const habits = [...state.habits];
+  const index = habits.findIndex((entry) => entry.id === habitId);
+  const targetIndex = habits.findIndex((entry) => entry.id === targetId);
+  const habit = habits[index];
+  const target = habits[targetIndex];
+  if (!habit || !target) return false;
+
+  habits[index] = target;
+  habits[targetIndex] = habit;
+  state.habits = habits;
+  saveState();
+  bumpHabitsRender();
+  return true;
 }
 
 export function launchLinkedDzikir(linkedId: string | null | undefined): void {

@@ -125,16 +125,20 @@ describe('dzikir-ai Preact modal & editor Accept workflow', () => {
     registerCommand('ui:show-modal', vi.fn());
   });
 
-  it('resets scrollTop, focuses request with preventScroll, and copies prompt when provided', async () => {
+  it('resets sheet scroll without focusing the request and copies a supplied prompt', async () => {
     const host = createMiniDomNode(1, 'div');
     render(h(DzikirAiModalView, null), host as unknown as Element);
-    const reqNode = findMiniNodeById(host, 'ai-dhikr-request');
+    const sheet = findMiniNodeById(host, 'ai-dzikir-modal')?.childNodes[0];
+    const request = findMiniNodeById(host, 'ai-dhikr-request');
+    if (!sheet || !request) throw new Error('AI sheet or request field did not render');
+    sheet.scrollTop = 120;
     const focusSpy = vi.fn();
-    if (reqNode) reqNode.focus = focusSpy;
+    request.focus = focusSpy;
 
     openAiDzikirModal();
     await new Promise((r) => setTimeout(r, 0));
-    expect(focusSpy).toHaveBeenCalledWith({ preventScroll: true });
+    expect(sheet.scrollTop).toBe(0);
+    expect(focusSpy).not.toHaveBeenCalled();
 
     await copyAiPrompt();
     expect(clipboardWrite).not.toHaveBeenCalled();

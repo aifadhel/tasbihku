@@ -21,47 +21,19 @@ export function DashboardShellView(): JSX.Element {
       <header class="top-bar" data-feature="settings-shell" data-part="header">
         <div class="flex-col header-greeting-col">
           <span class="text-sub body-small">{t('greeting')}</span>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <input
-              type="text"
-              id="username-input"
-              value={userName}
-              placeholder={t('username_placeholder')}
-              aria-label={t('username_placeholder')}
-              autoComplete="off"
-              spellcheck={false}
-              onInput={(e) => {
-                state.userName = (e.currentTarget as HTMLInputElement).value;
-                saveState();
-              }}
-            />
-          </div>
-        </div>
-        <div class="mode-switcher" id="app-mode-switcher">
-          <button
-            type="button"
-            class={`mode-btn${appMode === 'tasbih' ? ' active' : ''}`}
-            id="mode-tasbih-btn"
-            aria-label={t('mode_tasbih')}
-            aria-pressed={appMode === 'tasbih' ? 'true' : 'false'}
-            onClick={() => switchAppMode('tasbih', true)}
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <use href="#icon-1" />
-            </svg>
-          </button>
-          <button
-            type="button"
-            class={`mode-btn${appMode !== 'tasbih' ? ' active' : ''}`}
-            id="mode-habit-btn"
-            aria-label={t('mode_habit')}
-            aria-pressed={appMode !== 'tasbih' ? 'true' : 'false'}
-            onClick={() => switchAppMode('habit', true)}
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <use href="#icon-2" />
-            </svg>
-          </button>
+          <input
+            type="text"
+            id="username-input"
+            value={userName}
+            placeholder={t('username_placeholder')}
+            aria-label={t('username_placeholder')}
+            autoComplete="off"
+            spellcheck={false}
+            onInput={(e) => {
+              state.userName = e.currentTarget.value;
+              saveState();
+            }}
+          />
         </div>
         <button
           type="button"
@@ -82,6 +54,33 @@ export function DashboardShellView(): JSX.Element {
           </svg>
         </button>
       </header>
+
+      <div class="mode-switcher" id="app-mode-switcher">
+        <button
+          type="button"
+          class={`mode-btn${appMode === 'tasbih' ? ' active' : ''}`}
+          id="mode-tasbih-btn"
+          aria-pressed={appMode === 'tasbih' ? 'true' : 'false'}
+          onClick={() => switchAppMode('tasbih', true)}
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <use href="#icon-1" />
+          </svg>
+          <span>{t('mode_tasbih')}</span>
+        </button>
+        <button
+          type="button"
+          class={`mode-btn${appMode !== 'tasbih' ? ' active' : ''}`}
+          id="mode-habit-btn"
+          aria-pressed={appMode !== 'tasbih' ? 'true' : 'false'}
+          onClick={() => switchAppMode('habit', true)}
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <use href="#icon-2" />
+          </svg>
+          <span>{t('mode_habit')}</span>
+        </button>
+      </div>
 
       <div id="install-prompt" style={{ display: bannerVisible ? 'block' : 'none' }}>
         <span class="label-large" style={{ display: 'block', marginBottom: '8px' }}>

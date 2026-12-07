@@ -65,7 +65,7 @@
       align-items: center;
       margin-inline: calc(-1 * max(var(--page-gutter), env(safe-area-inset-left))) calc(-1 * max(var(--page-gutter), env(safe-area-inset-right)));
       padding: max(var(--spacing-sm), env(safe-area-inset-top)) max(var(--page-gutter), env(safe-area-inset-right)) var(--spacing-sm) max(var(--page-gutter), env(safe-area-inset-left));
-      min-height: 56px;
+      min-height: 64px;
       gap: var(--spacing-sm);
       flex-shrink: 0;
   }
@@ -75,10 +75,8 @@
   }
 
   .top-bar .btn-icon {
-      width: 44px;
-      height: 44px;
-      min-width: 44px;
-      min-height: 44px;
+      width: var(--touch-target);
+      height: var(--touch-target);
   }
 
   /* Cards (Non-interactive tonal containers — zero idle hover bounce) */
@@ -105,7 +103,8 @@
       width: 100%;
       background: var(--md-sys-color-surface-container-high);
       border: none;
-      border-bottom: 2px solid transparent;
+      border-bottom: 2px solid var(--md-sys-color-outline);
+      min-height: var(--touch-target);
       color: var(--md-sys-color-on-background);
       padding: 16px 20px;
       font-size: 1rem;
@@ -127,7 +126,7 @@
       width: 100%;
       background: var(--md-sys-color-surface-container-high);
       border: none;
-      border-bottom: 2px solid transparent;
+      border-bottom: 2px solid var(--md-sys-color-outline);
       color: var(--md-sys-color-on-background);
       padding: 16px 20px;
       font-size: 1rem;

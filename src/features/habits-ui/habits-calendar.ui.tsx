@@ -60,6 +60,33 @@ export function HabitsCalendarView({ habit }: { habit: HabitItem }): VNode | nul
   }
 
   const dayHeaders = ['day_sun', 'day_mon', 'day_tue', 'day_wed', 'day_thu', 'day_fri', 'day_sat'];
+  const cellStyle: Record<string, string | number> = { '--habit-color': habitColor };
+  const rows = cells.map((cell) => {
+    const { dayNum, dStr, isToday, isOtherMonth } = cell;
+    const scheduled = core.isHabitScheduledOnDate(habit, dStr);
+    const { completed, partial, skipped } = core.getHabitCompletionStatus(habit, reps[dStr]);
+    const completion = completed ? 'completed' : partial ? 'partial' : skipped ? 'skipped' : 'not_completed';
+    const stateClass = completion !== 'not_completed' ? ` ${completion}` : scheduled ? '' : ' not-scheduled';
+    const status = t(`status_${completion}`);
+    const [year = yr, month = mo + 1] = dStr.split('-').map(Number);
+    const date = new Date(year, month - 1, dayNum).toLocaleDateString(locale, {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    });
+    return {
+      ...cell,
+      isFuture: dStr > todayStr,
+      label: `${date}, ${status}${isToday ? ` (${t('status_today')})` : ''}${!scheduled ? ` (${t('status_not_scheduled')})` : ''}`,
+      className: `calendar-picker-cell${isOtherMonth ? ' other-month' : ''}${stateClass}${isToday ? ' today' : ''}`,
+      text: skipped ? '-' : dayNum
+    };
+  });
+
+  function openLog(dateStr: string): void {
+    dispatch('habits:open-log', { habitId: habit.id, dateStr }).catch(() => {});
+  }
 
   return (
     <div class="calendar-picker-wrapper">
@@ -92,10 +119,31 @@ export function HabitsCalendarView({ habit }: { habit: HabitItem }): VNode | nul
         </button>
       </div>
 
+      <select
+        class="calendar-compact-picker"
+        aria-label={t('habit_calendar_choose_date')}
+        value=""
+        onChange={(event) => {
+          const dateStr = event.currentTarget.value;
+          event.currentTarget.value = '';
+          if (dateStr) openLog(dateStr);
+        }}
+      >
+        <option value="" disabled>
+          {t('habit_calendar_choose_date')}
+        </option>
+        {rows
+          .filter((row) => !row.isFuture)
+          .map((row) => (
+            <option key={row.dStr} value={row.dStr}>
+              {row.label}
+            </option>
+          ))}
+      </select>
+
       <div
         class="calendar-picker-days-header"
         style={{
-          display: 'grid',
           gridTemplateColumns: 'repeat(7, 1fr)',
           textAlign: 'center',
           fontSize: '0.78rem',
@@ -110,53 +158,22 @@ export function HabitsCalendarView({ habit }: { habit: HabitItem }): VNode | nul
       </div>
 
       <div id="calendar-picker-grid" class="calendar-picker-grid">
-        {cells.map((c) => {
-          const isFuture = c.dStr > todayStr;
-          if (isFuture) {
-            return (
-              <div
-                key={c.dStr}
-                class={`calendar-picker-cell${c.isOtherMonth ? ' other-month' : ''} future-day`}
-                aria-hidden="true"
-              />
-            );
-          }
-
-          const { completed, partial, skipped } = core.getHabitCompletionStatus(habit, reps[c.dStr]);
-          const scheduled = core.isHabitScheduledOnDate(habit, c.dStr);
-          let cls = `calendar-picker-cell${c.isOtherMonth ? ' other-month' : ''}`;
-          if (completed) cls += ' completed';
-          else if (partial) cls += ' partial';
-          else if (skipped) cls += ' skipped';
-          else if (!scheduled) cls += ' not-scheduled';
-          if (c.isToday) cls += ' today';
-
-          const [cYr, cMo] = c.dStr.split('-').map(Number);
-          const monthName = new Date(cYr ?? yr, (cMo ?? 1) - 1).toLocaleDateString(locale, { month: 'long' });
-          const statusLbl = completed
-            ? t('status_completed')
-            : partial
-              ? t('status_partial')
-              : t('status_not_completed');
-          const ariaLabel = `${c.dayNum} ${monthName} ${cYr}, ${statusLbl}${c.isToday ? ` (${t('status_today')})` : ''}${!scheduled ? ` (${t('status_not_scheduled')})` : ''}`;
-          const cellStyle: Record<string, string | number> = { '--habit-color': habitColor };
-          const openLog = (): void => {
-            dispatch('habits:open-log', { habitId: habit.id, dateStr: c.dStr }).catch(() => {});
-          };
-
-          return (
+        {rows.map((row) =>
+          row.isFuture ? (
+            <div key={row.dStr} class="calendar-picker-cell future-day" aria-hidden="true" />
+          ) : (
             <button
-              key={c.dStr}
+              key={row.dStr}
               type="button"
-              class={cls}
-              style={{ ...cellStyle, border: 'none', font: 'inherit' }}
-              aria-label={ariaLabel}
-              onClick={openLog}
+              class={row.className}
+              style={cellStyle}
+              aria-label={row.label}
+              onClick={() => openLog(row.dStr)}
             >
-              {skipped ? '-' : c.dayNum}
+              {row.text}
             </button>
-          );
-        })}
+          )
+        )}
       </div>
     </div>
   );

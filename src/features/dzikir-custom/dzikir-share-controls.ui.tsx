@@ -11,6 +11,35 @@ const arrowSvg = (id: string): JSX.Element => (
   </svg>
 );
 
+export function DzikirSharePrimaryActions({
+  share,
+  canShareFiles
+}: {
+  share: ShareModalState;
+  canShareFiles: boolean;
+}): JSX.Element {
+  return (
+    <div class="dzikir-share-actions dzikir-share-primary">
+      <button
+        type="button"
+        class="btn btn-filled"
+        disabled={!share.cardBlob || share.rendering || share.sharingAll}
+        onClick={() => void shareLogic.shareCardImage()}
+      >
+        {t(canShareFiles ? 'btn_share_image' : 'btn_download_png')}
+      </button>
+      <button
+        type="button"
+        class="btn btn-tonal"
+        disabled={!share.url || share.sharingAll}
+        onClick={() => void sendFullDhikr()}
+      >
+        {t('btn_send_full_dhikr')}
+      </button>
+    </div>
+  );
+}
+
 export function DzikirShareControls({
   share,
   canShareFiles
@@ -99,25 +128,6 @@ export function DzikirShareControls({
           {t(share.format === 'story' ? 'share_truncated_note' : 'share_truncated_story_hint')}
         </p>
       )}
-
-      <div class="dzikir-share-actions">
-        <button
-          type="button"
-          class="btn btn-filled"
-          disabled={!share.cardBlob || busy}
-          onClick={() => void shareLogic.shareCardImage()}
-        >
-          {t(canShareFiles ? 'btn_share_image' : 'btn_download_png')}
-        </button>
-        <button
-          type="button"
-          class="btn btn-tonal"
-          disabled={!share.url || share.sharingAll}
-          onClick={() => void sendFullDhikr()}
-        >
-          {t('btn_send_full_dhikr')}
-        </button>
-      </div>
 
       <div class="dzikir-share-actions dzikir-share-utils">
         <button

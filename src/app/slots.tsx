@@ -1,15 +1,13 @@
 import { signal } from '@preact/signals';
 import { type ComponentChildren, render, type VNode } from 'preact';
 import { FeatureErrorBoundary } from './error-boundary.js';
+import { getFocusTrigger, syncModalFocus } from './modal-focus.js';
 
-/**
- * Centralized page hook registry, declarative Slot registry, history stack, and active modal stack.
- */
 export interface ModalStackEntry {
   id: string;
   closeFn: (fromPopstate?: boolean) => void;
+  trigger?: HTMLElement | null;
 }
-
 export type SlotRenderer = () => VNode | ComponentChildren;
 
 interface SlotEntry {
@@ -26,6 +24,7 @@ const slotVersion = signal(0);
 let nextSlotEntryId = 1;
 let internalHistoryStack: string[] = [];
 let pendingModalSwap = false;
+let pendingModalTrigger: HTMLElement | null = null;
 let pendingModalBackCount = 0;
 const mountedSlotContainers = new WeakSet<HTMLElement>();
 
@@ -93,14 +92,16 @@ export function mountShellSlots(): void {
   );
 }
 
-function syncAppInert(): void {
+function syncAppInert(returnFocus?: HTMLElement | null): void {
   const app = typeof document !== 'undefined' ? document.getElementById('app') : null;
   if (app) (app as HTMLElement & { inert: boolean }).inert = activeModalStack.length > 0 || pendingModalSwap;
+  syncModalFocus(pendingModalSwap ? undefined : activeModalStack.at(-1)?.id, returnFocus);
 }
 
 export function resetModalStack(): void {
   activeModalStack.length = 0;
   pendingModalSwap = false;
+  pendingModalTrigger = null;
   pendingModalBackCount = 0;
   syncAppInert();
 }
@@ -132,16 +133,17 @@ export function runPageHook(pageId: string): void {
 
 export function registerModalOpen(modalId: string, closeFn: (fromPopstate?: boolean) => void): void {
   if (activeModalStack.some((m) => m.id === modalId)) return;
-  activeModalStack.push({ id: modalId, closeFn });
+  const replacing = pendingModalSwap;
+  activeModalStack.push({ id: modalId, closeFn, trigger: replacing ? pendingModalTrigger : getFocusTrigger() });
+  pendingModalSwap = false;
+  pendingModalTrigger = null;
   syncAppInert();
   if (typeof history !== 'undefined') {
     const currentUrl =
       typeof window !== 'undefined' && window.location ? window.location.href || window.location.pathname || '' : '';
-    if (pendingModalSwap && typeof history.replaceState === 'function') {
-      pendingModalSwap = false;
+    if (replacing && typeof history.replaceState === 'function') {
       history.replaceState({ modal: modalId }, '', currentUrl);
     } else if (typeof history.pushState === 'function') {
-      pendingModalSwap = false;
       history.pushState({ modal: modalId }, '', currentUrl);
     }
   }
@@ -150,8 +152,10 @@ export function registerModalOpen(modalId: string, closeFn: (fromPopstate?: bool
 export function swapModal(fromModalId: string): void {
   const idx = activeModalStack.findIndex((m) => m.id === fromModalId);
   if (idx !== -1) {
-    activeModalStack.splice(idx, 1);
+    const [entry] = activeModalStack.splice(idx, 1);
     pendingModalSwap = true;
+    pendingModalTrigger = entry?.trigger ?? null;
+    syncAppInert();
   }
 }
 
@@ -164,11 +168,11 @@ function popModalHistoryEntry(): void {
 
 export function registerModalClose(modalId: string, fromPopstate = false): void {
   const idx = activeModalStack.findIndex((m) => m.id === modalId);
-  if (idx !== -1) {
-    activeModalStack.splice(idx, 1);
-    syncAppInert();
-    if (!fromPopstate) popModalHistoryEntry();
-  }
+  if (idx === -1) return;
+  const wasTop = idx === activeModalStack.length - 1;
+  const [entry] = activeModalStack.splice(idx, 1);
+  syncAppInert(wasTop ? entry?.trigger : null);
+  if (!fromPopstate) popModalHistoryEntry();
 }
 
 export function consumePendingModalBack(): boolean {
@@ -180,14 +184,14 @@ export function consumePendingModalBack(): boolean {
 export function consumePendingModalSwap(): boolean {
   if (!pendingModalSwap) return false;
   pendingModalSwap = false;
+  const returnFocus = pendingModalTrigger;
+  pendingModalTrigger = null;
+  syncAppInert(returnFocus);
   return true;
 }
 
 export function commitPendingModalSwap(): void {
-  if (!pendingModalSwap) return;
-  pendingModalSwap = false;
-  syncAppInert();
-  popModalHistoryEntry();
+  if (consumePendingModalSwap()) popModalHistoryEntry();
 }
 
 export function hasActiveModals(): boolean {

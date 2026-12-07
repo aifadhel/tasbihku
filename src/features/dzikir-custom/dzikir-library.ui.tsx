@@ -1,7 +1,6 @@
 import './dzikir-modals.css';
 
 import type { JSX } from 'preact';
-import { useEffect, useRef } from 'preact/hooks';
 import { registerSlot } from '../../app/slots.js';
 import azkarData from '../../data/azkar.json';
 import { getLocalizedText, t } from '../../shared/i18n.js';
@@ -34,19 +33,6 @@ function matchesQuery(zkr: AzkarLibraryEntry, title: string, lower: string): boo
 export function DzikirLibraryModalsView(): JSX.Element {
   const lang = stateSignals.language.value === 'en' ? 'en' : 'id';
   const lib = libraryModalState.value;
-  const searchRef = useRef<HTMLInputElement | null>(null);
-  const prevFocusRef = useRef<{ focus?: () => void } | null>(null);
-
-  useEffect(() => {
-    if (lib.open) {
-      prevFocusRef.current =
-        typeof document !== 'undefined' ? (document.activeElement as { focus?: () => void } | null) : null;
-      searchRef.current?.focus?.();
-      return;
-    }
-    prevFocusRef.current?.focus?.();
-    prevFocusRef.current = null;
-  }, [lib.open]);
 
   const customAzkar = (stateSignals.customAzkar.value || []) as unknown as AzkarLibraryEntry[];
   const lower = lib.query.toLowerCase().trim();
@@ -85,9 +71,14 @@ export function DzikirLibraryModalsView(): JSX.Element {
         }}
       >
         <div class="modal-box m3-sheet-dialog dzikir-lib-box">
-          <h3 id="library-modal-title" class="modal-title" style={{ textAlign: 'center', marginBottom: '16px' }}>
-            {t('library_title')}
-          </h3>
+          <header class="dzikir-lib-header">
+            <h3 id="library-modal-title" class="modal-title">
+              {t('library_title')}
+            </h3>
+            <button type="button" class="btn btn-text" onClick={() => closeLibraryModal(false)}>
+              {t('btn_close')}
+            </button>
+          </header>
           <button
             type="button"
             class="btn btn-tonal btn-block dzikir-lib-new-btn"
@@ -96,7 +87,6 @@ export function DzikirLibraryModalsView(): JSX.Element {
             {t('library_btn_new')}
           </button>
           <input
-            ref={searchRef}
             type="text"
             id="library-search-input"
             class="dzikir-lib-search"
@@ -109,7 +99,7 @@ export function DzikirLibraryModalsView(): JSX.Element {
             {builtIn.map(({ zkr, idx, title }) => (
               <button key={`b-${idx}`} type="button" class="dzikir-lib-card" onClick={() => pick(zkr)}>
                 <div class="dzikir-lib-title">{title}</div>
-                <div class="dzikir-lib-arabic" dir="rtl">
+                <div class="dzikir-lib-arabic" lang="ar" dir="rtl">
                   {zkr.arabic || ''}
                 </div>
               </button>
@@ -123,7 +113,7 @@ export function DzikirLibraryModalsView(): JSX.Element {
                   <div key={`c-${idx}`} class="dzikir-lib-custom-row">
                     <button type="button" class="dzikir-lib-card dzikir-lib-custom-btn" onClick={() => pick(zkr)}>
                       <div class="dzikir-lib-title">{title}</div>
-                      <div class="dzikir-lib-arabic" dir="rtl">
+                      <div class="dzikir-lib-arabic" lang="ar" dir="rtl">
                         {zkr.arabic || '-'}
                       </div>
                     </button>
@@ -142,11 +132,6 @@ export function DzikirLibraryModalsView(): JSX.Element {
                 ))}
               </>
             )}
-          </div>
-          <div class="modal-actions" style={{ marginTop: '16px' }}>
-            <button type="button" class="btn btn-text btn-block" onClick={() => closeLibraryModal(false)}>
-              {t('btn_close')}
-            </button>
           </div>
         </div>
       </div>

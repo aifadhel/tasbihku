@@ -3,10 +3,8 @@
   .calendar-nav-btn {
       position: relative;
       overflow: hidden;
-      width: 44px;
-      min-width: 44px;
-      height: 44px;
-      min-height: 44px;
+      width: var(--touch-target);
+      flex-shrink: 0;
       border-radius: var(--shape-corner-full);
       background: var(--md-sys-color-surface-container-high);
       color: var(--md-sys-color-on-surface-variant);
@@ -27,6 +25,7 @@
   .calendar-nav-btn:active { transform: scale(0.92); }
 
   .calendar-picker-wrapper {
+      container: habit-calendar / inline-size;
       margin-bottom: 20px;
       background: var(--md-sys-color-surface-container);
       padding: 8px;
@@ -39,15 +38,18 @@
       gap: 2px;
       text-align: center;
   }
+  .calendar-picker-days-header { display: grid; }
 
   .calendar-picker-cell {
-      min-height: 44px;
+      min-height: var(--touch-target);
       padding: 4px 0;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 0.85rem;
       font-weight: 500;
+      font-family: inherit;
+      border: 0;
       border-radius: var(--shape-corner-xs);
       background: var(--md-sys-color-surface-container-high);
       cursor: pointer;
@@ -64,12 +66,11 @@
   .calendar-picker-cell.skipped { background: var(--md-sys-color-surface-container-low); color: var(--md-sys-color-on-surface-variant); font-size: 0.78rem; }
   .calendar-picker-cell.future-day { visibility: hidden; pointer-events: none; }
 
-  @media (max-width: 375px) {
-      .calendar-picker-wrapper {
-          padding: var(--spacing-xs);
-      }
-      .calendar-picker-grid {
-          gap: 1px;
-      }
+  .calendar-compact-picker { display: none; }
+
+  @container habit-calendar (width < 348px) {
+      .calendar-picker-wrapper .calendar-picker-days-header,
+      .calendar-picker-grid { display: none; }
+      .calendar-compact-picker { display: block; width: 100%; margin: 0; }
   }
 }

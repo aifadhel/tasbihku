@@ -19,27 +19,10 @@ export { acceptAiResponse, closeAiDzikirModal, copyAiPrompt, updateAiPromptPrevi
 export function DzikirAiModalView(): JSX.Element {
   void stateSignals.language.value;
   const ai = aiModalState.value;
-  const bodyRef = useRef<HTMLDivElement | null>(null);
-  const reqRef = useRef<HTMLInputElement | null>(null);
-  const prevFocusRef = useRef<{ focus?: () => void } | null>(null);
+  const sheetRef = useRef<HTMLDivElement | null>(null);
 
   useLayoutEffect(() => {
-    if (!ai.open) {
-      prevFocusRef.current?.focus?.();
-      prevFocusRef.current = null;
-      return;
-    }
-    prevFocusRef.current =
-      typeof document !== 'undefined' ? (document.activeElement as { focus?: () => void } | null) : null;
-    if (bodyRef.current) bodyRef.current.scrollTop = 0;
-    const reqEl = reqRef.current;
-    if (reqEl && typeof reqEl.focus === 'function') {
-      try {
-        reqEl.focus({ preventScroll: true });
-      } catch (_) {
-        reqEl.focus();
-      }
-    }
+    if (ai.open && sheetRef.current) sheetRef.current.scrollTop = 0;
   }, [ai.open, ai.openSeq]);
 
   const feedbackCls = ai.feedback
@@ -66,7 +49,7 @@ export function DzikirAiModalView(): JSX.Element {
         }
       }}
     >
-      <div class="modal-box m3-sheet-dialog ai-modal-box">
+      <div ref={sheetRef} class="modal-box m3-sheet-dialog ai-modal-box">
         <div class="ai-modal-header">
           <h3 class="modal-title" id="ai-dzikir-modal-title">
             {t('ai_modal_title')}
@@ -83,7 +66,7 @@ export function DzikirAiModalView(): JSX.Element {
           </button>
         </div>
         <p class="ai-modal-desc">{t('ai_modal_desc')}</p>
-        <div ref={bodyRef} class="ai-modal-body">
+        <div class="ai-modal-body">
           <div class="ai-row-between">
             <label for="ai-dhikr-request" class="label-large">
               {t('ai_request_label')}
@@ -102,7 +85,6 @@ export function DzikirAiModalView(): JSX.Element {
             </select>
           </div>
           <input
-            ref={reqRef}
             type="text"
             id="ai-dhikr-request"
             value={ai.request}

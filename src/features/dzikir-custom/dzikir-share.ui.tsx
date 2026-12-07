@@ -10,7 +10,7 @@ import * as recvLogic from './dzikir-receive.logic.js';
 import { DzikirReceiveModalView } from './dzikir-receive.ui.js';
 import * as shareLogic from './dzikir-share.logic.js';
 import { shareModalState } from './dzikir-share.store.js';
-import { DzikirShareControls } from './dzikir-share-controls.ui.js';
+import { DzikirShareControls, DzikirSharePrimaryActions } from './dzikir-share-controls.ui.js';
 
 const CLOSE_PATH =
   'M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z';
@@ -46,48 +46,47 @@ export function DzikirShareModalsView(): JSX.Element {
         {...recvLogic.modalOverlayHandlers(() => shareLogic.closeShareDzikirModal(false))}
       >
         <div class="modal-box m3-sheet-dialog dzikir-share-box">
-          <div class="dzikir-modal-head">
-            <h3
-              class="modal-title dzikir-modal-head-title dzikir-modal-head-title--nowrap"
-              id="share-dzikir-modal-title"
-            >
-              {share.title || t('share_dzikir_title')}
-            </h3>
-            <button
-              ref={closeBtnRef}
-              type="button"
-              class="btn btn-icon dzikir-modal-close"
-              aria-label={t('btn_close')}
-              onClick={() => shareLogic.closeShareDzikirModal(false)}
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d={CLOSE_PATH} />
-              </svg>
-            </button>
-          </div>
+          <div class="dzikir-share-body">
+            <div class="dzikir-modal-head">
+              <h3 class="modal-title dzikir-modal-head-title" id="share-dzikir-modal-title">
+                {share.title || t('share_dzikir_title')}
+              </h3>
+              <button
+                ref={closeBtnRef}
+                type="button"
+                class="btn btn-icon dzikir-modal-close"
+                aria-label={t('btn_close')}
+                onClick={() => shareLogic.closeShareDzikirModal(false)}
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d={CLOSE_PATH} />
+                </svg>
+              </button>
+            </div>
+            <div class="dzikir-share-stage" data-format={share.format} aria-live="polite">
+              {share.rendering && <div class="dzikir-share-state">{t('share_card_loading')}</div>}
+              {!share.rendering && share.error && (
+                <div class="dzikir-share-state" role="alert">
+                  <span>{share.error}</span>
+                  <button type="button" class="btn btn-tonal" onClick={() => shareLogic.retryShareCardRender()}>
+                    {t('share_card_retry')}
+                  </button>
+                </div>
+              )}
+              {!share.rendering && !share.error && share.previewUrl && (
+                <img
+                  src={share.previewUrl}
+                  width={1080}
+                  height={CARD_FORMATS[share.format].height}
+                  alt={t('share_card_alt', { title: share.title, scope })}
+                  class="dzikir-share-preview-img"
+                />
+              )}
+            </div>
 
-          <div class="dzikir-share-stage" data-format={share.format} aria-live="polite">
-            {share.rendering && <div class="dzikir-share-state">{t('share_card_loading')}</div>}
-            {!share.rendering && share.error && (
-              <div class="dzikir-share-state" role="alert">
-                <span>{share.error}</span>
-                <button type="button" class="btn btn-tonal" onClick={() => shareLogic.retryShareCardRender()}>
-                  {t('share_card_retry')}
-                </button>
-              </div>
-            )}
-            {!share.rendering && !share.error && share.previewUrl && (
-              <img
-                src={share.previewUrl}
-                width={1080}
-                height={CARD_FORMATS[share.format].height}
-                alt={t('share_card_alt', { title: share.title, scope })}
-                class="dzikir-share-preview-img"
-              />
-            )}
+            <DzikirShareControls share={share} canShareFiles={canShareFiles} />
           </div>
-
-          <DzikirShareControls share={share} canShareFiles={canShareFiles} />
+          <DzikirSharePrimaryActions share={share} canShareFiles={canShareFiles} />
         </div>
       </div>
 

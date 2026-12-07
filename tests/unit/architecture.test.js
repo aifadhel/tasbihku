@@ -258,8 +258,11 @@ describe('Architecture & Regression Suite', () => {
     expect(receiveCss).toContain('.dzikir-recv-tabs');
     expect(receiveCss).toContain(`padding: var(--spacing-xs); border-radius: ${outerRadius};`);
     expect(receiveCss).toContain('border-radius: var(--shape-corner-sm);');
-    expect(shareCss).toContain(`padding: var(--spacing-xs); border: none; margin: 0; min-inline-size: 0;\n    border-radius: ${outerRadius};`);
-    expect(shareCss).toContain(`padding: var(--spacing-xs); border: none; min-inline-size: 0;\n    border-radius: ${outerRadius};`);
+    for (const selector of ['.dzikir-share-opt-group', '.dzikir-share-scope']) {
+      const rule = shareCss.split(`${selector} {`)[1]?.split('}')[0];
+      expect(rule).toContain('padding: var(--spacing-xs);');
+      expect(rule).toContain(`border-radius: ${outerRadius};`);
+    }
     expect(shareCss).toContain('width: min(100%, 310px, calc(40dvh * 4 / 5));');
     expect(shareCss).toContain('width: min(100%, 240px, calc(42dvh * 9 / 16));');
   });
@@ -277,14 +280,14 @@ describe('Architecture & Regression Suite', () => {
 
     const containersCss = readRel('src/styles/primitives-containers.css');
     expect(containersCss).toContain('.m3-sheet-dialog');
-    expect(containersCss).toContain('max-height: 92dvh;');
+    expect(containersCss).toContain('max-height: min(92dvh, calc(100dvh - env(safe-area-inset-top) - var(--spacing-sm)));');
 
     const habitsUiCss = readRel('src/features/habits-ui/habits-ui.css');
     expect(habitsUiCss).toContain('.habit-info-main');
     expect(habitsUiCss).toContain('min-width: 0;');
 
     const detailCss = readRel('src/features/habits-ui/habits-detail.css');
-    expect(detailCss).toContain('@container habit-detail (min-width: 720px)');
+    expect(detailCss).toContain('@container habit-detail (min-width: 840px)');
 
     expect(readRel('src/features/habits-ui/habits-charts-heatmap.tsx')).not.toContain('#8cd6b5');
     expect(readRel('src/features/habits-ui/habits-charts-trends.tsx')).not.toContain('#8cd6b5');

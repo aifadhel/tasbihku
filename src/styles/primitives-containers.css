@@ -29,8 +29,11 @@
     }
   }
 
-  /* M3 Mobile Modal Bottom Sheet Pattern (<600px bottom sheet -> >=600px centered dialog) */
-  @media (max-width: 599px) {
+  .m3-sheet-dialog {
+    scroll-padding-block: var(--spacing-md);
+  }
+
+  @media (width < 600px) {
     .m3-modal-overlay:has(.m3-sheet-dialog) {
       align-items: flex-end;
       justify-content: center;
@@ -40,9 +43,10 @@
     .m3-sheet-dialog {
       width: 100%;
       max-width: min(100%, 500px);
-      max-height: 92dvh;
+      max-height: min(92dvh, calc(100dvh - env(safe-area-inset-top) - var(--spacing-sm)));
       border-radius: var(--shape-corner-xl) var(--shape-corner-xl) 0 0;
-      padding: var(--spacing-md) var(--page-gutter) max(var(--spacing-lg), env(safe-area-inset-bottom));
+      padding-block: var(--spacing-lg) max(var(--spacing-lg), env(safe-area-inset-bottom));
+      padding-inline: max(var(--page-gutter), env(safe-area-inset-left)) max(var(--page-gutter), env(safe-area-inset-right));
       transform: translateY(100%);
       overscroll-behavior: contain;
     }
@@ -51,22 +55,15 @@
       transform: translateY(0);
     }
 
-    .m3-sheet-dialog::before {
-      content: '';
-      display: block;
-      flex-shrink: 0;
-      width: 32px;
-      height: 4px;
-      margin: 0 auto var(--spacing-md);
-      border-radius: var(--shape-corner-full);
-      background: color-mix(in oklab, var(--md-sys-color-outline) 45%, transparent);
-    }
+  }
 
-    .m3-sheet-dialog > :is(.modal-actions, .habits-modal-actions, .share-modal-actions, .receive-modal-actions, .ai-modal-actions) {
+  @media (width < 600px) and (height >= 480px) {
+    .m3-sheet-dialog > .modal-actions {
       position: sticky;
       bottom: calc(-1 * max(var(--spacing-lg), env(safe-area-inset-bottom)));
-      margin-inline: calc(-1 * var(--page-gutter));
-      padding: var(--spacing-md) var(--page-gutter) max(var(--spacing-lg), env(safe-area-inset-bottom));
+      margin-inline: calc(-1 * max(var(--page-gutter), env(safe-area-inset-left))) calc(-1 * max(var(--page-gutter), env(safe-area-inset-right)));
+      padding-block: var(--spacing-md) max(var(--spacing-lg), env(safe-area-inset-bottom));
+      padding-inline: max(var(--page-gutter), env(safe-area-inset-left)) max(var(--page-gutter), env(safe-area-inset-right));
       background: var(--md-sys-color-surface-container-high);
       border-top: 1px solid var(--md-sys-color-outline-variant);
       z-index: var(--z-raised);
@@ -83,9 +80,9 @@
     }
   }
 
-  @media (max-height: 500px) and (orientation: landscape) {
+  @media (height < 480px) {
     .m3-sheet-dialog {
-      max-height: 94dvh;
+      max-height: min(94dvh, calc(100dvh - env(safe-area-inset-top) - var(--spacing-sm)));
     }
   }
 }

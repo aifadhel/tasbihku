@@ -1,5 +1,5 @@
 import type { VNode } from 'preact';
-import { useEffect, useRef } from 'preact/hooks';
+import { useLayoutEffect, useRef } from 'preact/hooks';
 import azkarData from '../../data/azkar.json';
 import { getLocalizedText, t } from '../../shared/i18n.js';
 import type { LocalizedText } from '../../shared/state.schema.js';
@@ -30,18 +30,10 @@ export function HabitModalView(): VNode {
   const mode = habitModalMode.value;
   const f = habitForm.value;
   const customAzkar = (stateSignals.customAzkar.value || []) as unknown as AzkarOption[];
-  const nameRef = useRef<HTMLInputElement | null>(null);
-  const prevFocusRef = useRef<{ focus?: () => void } | null>(null);
+  const sheetRef = useRef<HTMLDivElement | null>(null);
 
-  useEffect(() => {
-    if (open) {
-      prevFocusRef.current =
-        typeof document !== 'undefined' ? (document.activeElement as { focus?: () => void } | null) : null;
-      nameRef.current?.focus?.();
-      return;
-    }
-    prevFocusRef.current?.focus?.();
-    prevFocusRef.current = null;
+  useLayoutEffect(() => {
+    if (open && sheetRef.current) sheetRef.current.scrollTop = 0;
   }, [open]);
 
   return (
@@ -61,7 +53,7 @@ export function HabitModalView(): VNode {
         }
       }}
     >
-      <div class="modal-box m3-sheet-dialog">
+      <div ref={sheetRef} class="modal-box m3-sheet-dialog habit-editor-sheet">
         <h3 class="modal-title" id="habit-modal-title">
           {mode === 'edit' ? t('habit_edit_kebiasaan') : t('habit_tambah_kebiasaan')}
         </h3>
@@ -95,7 +87,6 @@ export function HabitModalView(): VNode {
           {t('habit_nama_kebiasaan')}
         </label>
         <input
-          ref={nameRef}
           type="text"
           id="habit-input-name"
           value={f.name}

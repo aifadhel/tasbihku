@@ -39,17 +39,19 @@ export function HabitModalScheduleFields(): VNode {
         <option value="interval">{t('habit_siklus_interval')}</option>
       </select>
 
-      <div
+      <fieldset
         id="habit-schedule-days-container"
         style={{
-          display: f.scheduleType === 'specific' ? 'flex' : 'none',
-          flexDirection: 'column',
-          marginBottom: '16px'
+          display: f.scheduleType === 'specific' ? 'block' : 'none',
+          border: 0,
+          margin: '0 0 16px',
+          minInlineSize: 0,
+          padding: 0
         }}
       >
-        <span class="label-medium text-sub" style={{ marginBottom: '8px', display: 'block' }}>
+        <legend class="label-medium text-sub" style={{ marginBottom: '8px', padding: 0 }}>
           {t('habit_select_days')}
-        </span>
+        </legend>
         <div class="habit-schedule-days-grid">
           {WEEKDAY_OPTIONS.map((d) => (
             <label key={d.val} class="day-checkbox-label">
@@ -64,7 +66,7 @@ export function HabitModalScheduleFields(): VNode {
             </label>
           ))}
         </div>
-      </div>
+      </fieldset>
 
       <div
         id="habit-schedule-weekly-container"

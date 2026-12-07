@@ -47,10 +47,10 @@
   }
   .tasbih-target-btn {
     margin: 8px auto 0 auto;
-    min-height: 44px;
+    min-height: var(--touch-target);
     padding: 8px 16px;
   }
-  .tasbih-sw-value { margin: 32px 0; }
+  .tasbih-sw-value { margin: 32px 0; font-size: min(clamp(2.5rem, 8vw, 3.5rem), 17cqi); }
   .tasbih-timer-btn {
     margin: 16px auto;
     cursor: pointer;
@@ -80,7 +80,7 @@
     .tasbih-timer-hint { margin-top: var(--spacing-xs); }
   }
 
-  @media (max-height: 480px) and (orientation: landscape) {
+  @media (height < 480px) and (width >= 600px) {
     .tasbih-dash-shell {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;

@@ -6,6 +6,31 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [tasbihku-v1.24.8] - 2026-12-07
+
+### Added
+
+- Added touch and keyboard controls for reordering habits within a routine, with an announced position.
+- Added a compact date picker when the habit calendar lacks room for 48 px day targets.
+
+### Changed
+
+- Made the app width and gutters fluid, added visible dashboard mode labels, and updated shared Material 3 type roles, touch targets, and field boundaries.
+- Kept Dzikir editor Save and Share actions within reach on compact phones. Revealed newly added pages and simplified scrolling in Library, AI, Receive, and Share.
+- Made habit scheduling controls wrap, moved full habit names and descriptions into the detail body, and set initial focus to the Add Habit heading.
+
+### Fixed
+
+- Browser Back now releases the dashboard after the last dialog closes. Nested dialogs contain keyboard focus and restore it to the invoking control.
+- Long imported Dzikir text wraps in Receive and the reader. Arabic passages identify their language and direction.
+
+### Verification
+
+- `npm run check`, `npm run typecheck`, and `npm run deadcode` passed. `npm run lint` passed in the LF verification copy across 162 files.
+- `npm test` passed all 123 tests across 22 suites. The Settings theme rehydration test failed once at its fixed wait and passed on rerun.
+- `npm run build` and `npm run size` passed. The production shell measured 11.29 kB gzip for JavaScript and 77.75 kB gzip for CSS.
+- `node node_modules/playwright/cli.js test --workers=2` passed all 47 Chromium tests, including 12 mobile regressions and compressed QR imports for Feed, Story, and Square share cards.
+
 ## [tasbihku-v1.24.7] - 2026-12-06
 
 ### Changed

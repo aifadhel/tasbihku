@@ -1,9 +1,18 @@
 @layer features {
+  #page-editor { scroll-padding-block-end: calc(var(--touch-target) + var(--spacing-xl)); }
   .editor-shell-body {
     padding-top: var(--spacing-md);
   }
   .editor-save-wrap {
-    margin: var(--spacing-xl) 0 var(--spacing-xxl);
+    position: sticky;
+    inset-block-end: 0;
+    z-index: var(--z-dock);
+    background: var(--md-sys-color-background);
+    border-block-start: 1px solid var(--md-sys-color-outline-variant);
+    padding-block: var(--spacing-sm);
+  }
+  @media (height < 350px) {
+    .editor-save-wrap { position: static; }
   }
   .editor-ai-card {
     display: flex;
@@ -51,15 +60,15 @@
     color: var(--md-sys-color-on-surface-variant);
   }
   .editor-ai-card .m3-btn-action {
-    min-height: 44px;
+    min-height: var(--touch-target);
     padding: 8px 16px;
-    white-space: nowrap;
+    white-space: normal;
   }
 
   .editor-session-input {
     width: 100%;
     background: var(--md-sys-color-surface-container);
-    border: none;
+    border: 1px solid var(--md-sys-color-outline);
     color: var(--md-sys-color-on-background);
     padding: 12px;
     border-radius: var(--shape-corner-sm);
@@ -119,7 +128,7 @@
     color: var(--md-sys-color-on-surface-variant);
   }
   .editor-select {
-    min-height: 44px;
+    min-height: var(--touch-target);
     background: var(--md-sys-color-surface-container-highest);
     border: 1px solid var(--md-sys-color-outline-variant);
     color: var(--md-sys-color-on-background);
@@ -134,7 +143,7 @@
     width: 100%;
     background: var(--md-sys-color-surface-container-highest);
     border: none;
-    border-bottom: 2px solid transparent;
+    border-bottom: 2px solid var(--md-sys-color-outline);
     color: var(--md-sys-color-on-background);
     padding: 12px;
     border-radius: var(--shape-corner-md);

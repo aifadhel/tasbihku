@@ -5,7 +5,9 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      margin: 8px 0 16px 0;
+      max-inline-size: 44rem;
+      margin: var(--spacing-sm) auto var(--spacing-lg);
+      overflow-wrap: anywhere;
       transition: opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1);
   }
   .player-header-meta {
@@ -19,11 +21,9 @@
       padding: 0 10px;
   }
   #player-title {
-      max-width: 100%;
-      text-align: center;
-      overflow: hidden;
-      white-space: nowrap;
-      text-overflow: ellipsis;
+      max-inline-size: 44rem;
+      margin: 0 auto var(--spacing-sm);
+      overflow-wrap: anywhere;
   }
   #player-reading-info {
       font-size: 0.78rem;
@@ -37,8 +37,8 @@
       flex-shrink: 0;
   }
   .player-header-actions .btn {
-      min-width: 44px;
-      min-height: 44px;
+      min-width: var(--touch-target);
+      min-height: var(--touch-target);
   }
   .player-share-btn {
       background: transparent;
@@ -51,13 +51,13 @@
   #player-arabic { font-family: 'Amiri Quran', 'Amiri', serif; }
   #player-latin { margin-top: 12px; font-size: 1rem; font-weight: 500; }
   #player-translation { margin-top: 12px; font-size: 0.9rem; font-style: italic; padding: 0 8px; text-align: center; }
-  #player-reference { font-size: 0.8125rem; color: var(--md-sys-color-on-surface-variant); margin-top: 16px; margin-bottom: 24px; }
+  #player-reference { font-size: 0.8125rem; color: var(--md-sys-color-on-surface-variant); max-inline-size: 44rem; margin: var(--spacing-lg) auto var(--spacing-xl); overflow-wrap: anywhere; }
   .player-progress-track { margin: 0; border-radius: 0; height: 6px; border: none; background: var(--md-sys-color-surface-container-highest); }
   #player-progress { border-radius: 0 4px 4px 0; }
   .player-deck-emoji { width: 32px; height: 32px; }
 
   @media (max-height: 480px) and (orientation: landscape) {
-      #player-text-container { min-height: 96px; margin: var(--spacing-xs) 0 var(--spacing-sm); }
+      #player-text-container { min-height: 96px; margin-block: var(--spacing-xs) var(--spacing-sm); }
       #player-reference { margin-top: var(--spacing-sm); margin-bottom: var(--spacing-md); }
   }
 }

@@ -1,3 +1,4 @@
+import { focusPage } from '../../app/modal-focus.js';
 import {
   activeModalStack,
   commitPendingModalSwap,
@@ -23,12 +24,14 @@ export function showPage(pageId: string, pushToHistory = true): void {
     if (currentActive && currentActive.id === pageId) return;
 
     for (const p of document.querySelectorAll('.page')) {
-      if (p.id === pageId) p.classList.add('active');
-      else p.classList.remove('active');
+      const active = p.id === pageId;
+      p.classList.toggle('active', active);
+      (p as HTMLElement).inert = !active;
     }
   }
 
   runPageHook(pageId);
+  focusPage(pageId);
 
   if (pushToHistory) {
     const targetUrl = getPageUrl(pageId);
@@ -128,11 +131,10 @@ export function initRouterListeners(): void {
       return;
     }
 
-    if (activeModalStack.length > 0) {
-      const topModal = activeModalStack.pop();
-      if (topModal && typeof topModal.closeFn === 'function') {
-        topModal.closeFn(true);
-      }
+    const topModal = activeModalStack.at(-1);
+    if (topModal) {
+      registerModalClose(topModal.id, true);
+      topModal.closeFn(true);
       return;
     }
 

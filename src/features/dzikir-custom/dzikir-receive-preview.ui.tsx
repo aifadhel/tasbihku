@@ -58,11 +58,7 @@ export function DzikirReceivePreviewView({ recv, lang }: { recv: ReceiveModalSta
   ) : null;
 
   return (
-    <div
-      id="receive-modal-preview-view"
-      class="dzikir-recv-preview"
-      style={{ display: recv.view === 'preview' ? 'flex' : 'none' }}
-    >
+    <div id="receive-modal-preview-view" class="dzikir-recv-preview" hidden={recv.view !== 'preview'}>
       <div class="dzikir-recv-summary">
         <div class="dzikir-recv-title-row">
           <div id="receive-preview-name" class="dzikir-recv-name">
@@ -125,7 +121,7 @@ export function DzikirReceivePreviewView({ recv, lang }: { recv: ReceiveModalSta
                 <span>{`${p.target}x`}</span>
               </div>
               {p.arabic && (
-                <div dir="rtl" class="dzikir-recv-arabic">
+                <div lang="ar" dir="rtl" class="dzikir-recv-arabic">
                   {p.arabic}
                 </div>
               )}

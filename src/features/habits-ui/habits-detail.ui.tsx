@@ -1,10 +1,11 @@
 import type { VNode } from 'preact';
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import { t } from '../../shared/i18n.js';
 import { stateSignals } from '../../shared/store.js';
 import { HabitsCalendarView } from './habits-calendar.ui.js';
 import { closeHabitDetailModal } from './habits-detail.logic.js';
 import { HabitDetailHeader, HabitDetailNotes, HabitDetailStatsGrid } from './habits-detail-notes.ui.js';
+import { getHabitMoveTargets, moveHabit } from './habits-list.logic.js';
 import { habitDetailId, habitDetailRefreshTick } from './habits-ui.store.js';
 import { getHabitReps, getHabitsCore, type HabitItem } from './habits-ui.types.js';
 import './habits-charts.css';
@@ -24,19 +25,6 @@ export function HabitDetailModalView(): VNode {
   void stateSignals.habitRepetitions.value;
 
   const [charts, setCharts] = useState<LoadedCharts | null>(null);
-  const overlayRef = useRef<HTMLDivElement | null>(null);
-  const prevFocusRef = useRef<{ focus?: () => void } | null>(null);
-
-  useEffect(() => {
-    if (activeId) {
-      prevFocusRef.current =
-        typeof document !== 'undefined' ? (document.activeElement as { focus?: () => void } | null) : null;
-      overlayRef.current?.querySelector<HTMLButtonElement>('button')?.focus?.();
-      return;
-    }
-    prevFocusRef.current?.focus?.();
-    prevFocusRef.current = null;
-  }, [activeId]);
 
   useEffect(() => {
     if (!activeId || charts) return;
@@ -72,10 +60,10 @@ export function HabitDetailModalView(): VNode {
       : 0;
   const strengthRate = habit && core ? core.calculateHabitStrength(habit) : 0;
   const locale = lang === 'en' ? 'en-US' : 'id-ID';
+  const reorder = habit ? getHabitMoveTargets(habit.id) : null;
 
   return (
     <div
-      ref={overlayRef}
       id="habit-detail-modal"
       class={`habit-detail-overlay${habit ? ' active' : ''}`}
       role="dialog"
@@ -95,7 +83,39 @@ export function HabitDetailModalView(): VNode {
         <HabitDetailHeader habit={habit} />
 
         {habit && (
-          <div class="habit-detail-body">
+          <div key={habit.id} class="habit-detail-body">
+            <h3 id="habit-detail-title" class="title-large">
+              {habit.name}
+            </h3>
+            <p id="habit-detail-desc" class="body-medium text-sub">
+              {habit.description || t('no_description')}
+            </p>
+            {reorder && (reorder.up || reorder.down) && (
+              <details class="habit-detail-reorder">
+                <summary>{t('habit_drag_aria')}</summary>
+                <p class="body-medium text-sub" role="status">
+                  {t('habit_order_position', { position: reorder.position, total: reorder.total })}
+                </p>
+                <div class="habit-detail-reorder-actions">
+                  <button
+                    type="button"
+                    class="btn btn-tonal"
+                    aria-disabled={!reorder.up}
+                    onClick={() => moveHabit(habit.id, 'up')}
+                  >
+                    {t('habit_move_up')}
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-tonal"
+                    aria-disabled={!reorder.down}
+                    onClick={() => moveHabit(habit.id, 'down')}
+                  >
+                    {t('habit_move_down')}
+                  </button>
+                </div>
+              </details>
+            )}
             <div class="habit-detail-grid">
               <div>
                 <HabitDetailStatsGrid

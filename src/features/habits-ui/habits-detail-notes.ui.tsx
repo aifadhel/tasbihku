@@ -6,42 +6,19 @@ import { closeHabitDetailModal } from './habits-detail.logic.js';
 import type { HabitItem } from './habits-ui.types.js';
 
 export function HabitDetailHeader({ habit }: { habit: HabitItem | undefined }): VNode {
-  const ellipsis = { whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' } as const;
   return (
     <div class="habit-detail-header">
-      <div class="habit-detail-header-left">
-        <button
-          type="button"
-          class="btn btn-icon btn-icon--plain"
-          aria-label={t('btn_back')}
-          style={{ color: 'var(--md-sys-color-on-surface)' }}
-          onClick={() => closeHabitDetailModal(false)}
-        >
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <use href="#icon-31" />
-          </svg>
-        </button>
-        <div class="habit-detail-title-group">
-          <h3
-            class="modal-title"
-            id="habit-detail-title"
-            style={{ margin: 0, fontSize: '1.1rem', lineHeight: 1.2, fontWeight: 700, ...ellipsis }}
-          >
-            {habit ? habit.name : t('habit_detail_title')}
-          </h3>
-          <p
-            id="habit-detail-desc"
-            class="text-sub body-small"
-            style={{
-              margin: '2px 0 0 0',
-              color: 'var(--md-sys-color-on-surface-variant)',
-              ...ellipsis
-            }}
-          >
-            {habit ? habit.description || t('no_description') : t('habit_detail_desc')}
-          </p>
-        </div>
-      </div>
+      <button
+        type="button"
+        class="btn btn-icon btn-icon--plain"
+        aria-label={t('btn_back')}
+        style={{ color: 'var(--md-sys-color-on-surface)' }}
+        onClick={() => closeHabitDetailModal(false)}
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <use href="#icon-31" />
+        </svg>
+      </button>
       <div class="habit-detail-header-actions">
         <button
           type="button"
@@ -100,7 +77,7 @@ export function HabitDetailStatsGrid({
   strengthRate
 }: HabitDetailStatsProps): VNode {
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '20px' }}>
+    <div class="habit-detail-stats">
       <div class="flex-col m3-card-tile" style={{ padding: '12px' }}>
         <span class="body-small habit-stat-label">{t('habit_streak_saat_ini')}</span>
         <span id="habit-detail-streak" class="title-large habit-streak-value">

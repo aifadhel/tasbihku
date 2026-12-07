@@ -22,6 +22,17 @@ export function DzikirEditorView(): JSX.Element {
   const { type, session } = editorState.value;
   const isCustomOrNew = type === 'custom' || type === 'new';
 
+  function addAndRevealPage(): void {
+    addEditorPage();
+    requestAnimationFrame(() => {
+      const title = document.querySelector<HTMLElement>('#editor-pages-container > :last-child .editor-card-title');
+      if (!title) return;
+      title.tabIndex = -1;
+      title.focus({ preventScroll: true });
+      title.scrollIntoView({ block: 'center' });
+    });
+  }
+
   return (
     <>
       <header class="top-bar">
@@ -109,7 +120,7 @@ export function DzikirEditorView(): JSX.Element {
             >
               {t('editor_btn_library')}
             </button>
-            <button type="button" class="m3-chip-action" onClick={() => addEditorPage()}>
+            <button type="button" class="m3-chip-action" onClick={addAndRevealPage}>
               {t('editor_btn_add')}
             </button>
           </div>

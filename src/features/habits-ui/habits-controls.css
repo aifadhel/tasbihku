@@ -1,12 +1,9 @@
 @layer features {
-  /* Color Picker Dot (>=44x44 hit target wrapping clean circular swatch) */
   .color-picker-dot {
       position: relative;
       overflow: hidden;
-      min-width: 44px;
-      min-height: 44px;
-      width: 44px;
-      height: 44px;
+      width: var(--touch-target);
+      height: var(--touch-target);
       padding: 0;
       border: none;
       border-radius: var(--shape-corner-full);
@@ -40,7 +37,7 @@
   }
 
   .day-chk-bubble {
-      min-height: 44px;
+      min-height: var(--touch-target);
       padding: 8px 4px;
       font-size: 0.8rem;
       font-weight: 500;
@@ -85,7 +82,7 @@
       font-size: 0.8125rem;
       font-weight: 700;
       margin-top: 8px;
-      min-height: 44px;
+      min-height: var(--touch-target);
       border-radius: var(--shape-corner-full);
       display: inline-flex;
       align-items: center;
@@ -121,7 +118,7 @@
   .habit-filter-chip {
       position: relative;
       overflow: hidden;
-      min-height: 44px;
+      min-height: var(--touch-target);
       padding: 8px 16px;
       border-radius: var(--shape-corner-sm);
       background: var(--md-sys-color-surface-container);
@@ -145,7 +142,7 @@
 
   .habit-schedule-days-grid {
       display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(max(var(--touch-target), 3em), 1fr));
       gap: var(--spacing-xs);
   }
 
@@ -189,4 +186,10 @@
       flex-wrap: wrap;
       gap: var(--spacing-sm);
   }
+
+  .habit-modal-actions > div { flex-wrap: wrap; max-width: 100%; }
+  .habit-modal-actions .btn { width: auto; max-width: 100%; padding-inline: var(--spacing-md); overflow-wrap: anywhere; }
+  .habit-editor-sheet .preset-btn { min-height: var(--touch-target); }
+  .habit-days-strip .habit-day-bubble { min-width: var(--touch-target); }
+  .habit-info .habit-drag-handle { min-width: var(--touch-target); min-height: var(--touch-target); }
 }

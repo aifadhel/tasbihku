@@ -3,11 +3,11 @@
     position: absolute; clip-path: inset(50%); overflow: hidden;
     width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; white-space: nowrap;
   }
-  .dzikir-share-box { overscroll-behavior: contain; }
+  .dzikir-share-box { display: flex; flex-direction: column; overflow: hidden; }
+  .dzikir-share-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--spacing-xs); }
   .dzikir-modal-head { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-sm); margin-bottom: var(--spacing-sm); }
   .dzikir-modal-head-title { margin: 0; font-size: 1.15rem; min-width: 0; overflow-wrap: anywhere; }
-  .dzikir-modal-head-title--nowrap { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .dzikir-modal-close { background: transparent; flex-shrink: 0; min-width: 44px; min-height: 44px; cursor: pointer; }
+  .dzikir-modal-close { background: transparent; flex-shrink: 0; cursor: pointer; }
   .dzikir-share-sub { margin: 0 0 var(--spacing-md); font-size: 0.9rem; color: var(--md-sys-color-on-surface-variant); }
   .dzikir-share-stage {
     position: relative; flex-shrink: 0; width: min(100%, 310px, calc(40dvh * 4 / 5)); margin: 0 auto var(--spacing-sm);
@@ -29,7 +29,7 @@
     margin-bottom: var(--spacing-sm);
   }
   .dzikir-share-opt-group {
-    display: inline-flex; gap: var(--spacing-xs); padding: var(--spacing-xs); border: none; margin: 0; min-inline-size: 0;
+    display: inline-flex; flex-wrap: wrap; gap: var(--spacing-xs); padding: var(--spacing-xs); border: none; margin: 0; min-inline-size: 0; max-inline-size: 100%;
     border-radius: calc(var(--shape-corner-sm) + var(--spacing-xs)); background: var(--md-sys-color-surface-container);
   }
   .dzikir-share-pill {
@@ -52,7 +52,6 @@
     border-color: transparent;
   }
   .dzikir-share-pager { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-sm); margin-bottom: var(--spacing-sm); }
-  .dzikir-share-pager .btn { min-width: 44px; min-height: 44px; }
   .dzikir-share-page-label { font-size: 0.85rem; font-weight: 700; color: var(--md-sys-color-tertiary); }
   .dzikir-share-scope {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-xs);
@@ -61,9 +60,9 @@
   }
   .dzikir-share-scope-btn {
     position: relative; overflow: hidden;
-    min-height: 44px; border: none; border-radius: var(--shape-corner-sm); background: transparent;
+    min-height: var(--touch-target); border: none; border-radius: var(--shape-corner-sm); background: transparent;
     color: var(--md-sys-color-on-surface-variant); font-family: inherit; font-size: 0.82rem; font-weight: 700;
-    cursor: pointer; padding: 6px 8px;
+    cursor: pointer; padding: 6px 8px; overflow-wrap: anywhere;
   }
   .dzikir-share-scope-btn[aria-pressed='true'] { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
   .dzikir-share-note, .dzikir-share-trunc-note {
@@ -73,10 +72,17 @@
   }
   .dzikir-share-trunc-note { color: var(--md-sys-color-on-surface-variant); }
   .dzikir-share-actions { display: flex; flex-wrap: wrap; gap: var(--spacing-sm); margin-bottom: var(--spacing-sm); }
+  .dzikir-share-primary {
+    flex-shrink: 0;
+    margin: var(--spacing-xs) 0 0;
+    padding-block-start: var(--spacing-sm);
+    border-block-start: 1px solid var(--md-sys-color-outline-variant);
+  }
   .dzikir-share-utils { margin-bottom: var(--spacing-md); }
   .dzikir-share-actions .btn {
-    flex: 1 1 130px; width: auto; min-height: 46px; cursor: pointer;
-    border-radius: var(--shape-corner-full); padding: 0 var(--spacing-md); font-size: 0.9rem;
+    flex: 1 1 128px; width: auto; cursor: pointer;
+    border-radius: var(--shape-corner-full); padding: var(--spacing-xs) var(--spacing-md); font-size: 0.875rem;
+    line-height: 1.25; overflow-wrap: anywhere;
   }
   .dzikir-share-actions .btn:disabled, .dzikir-share-pager .btn:disabled,
   .dzikir-share-scope-btn:disabled, .dzikir-share-pill:disabled {
@@ -85,19 +91,22 @@
   .dzikir-share-advanced { background: var(--md-sys-color-surface-container); border-radius: var(--shape-corner-md); padding: 6px 12px; }
   .dzikir-share-advanced summary {
     cursor: pointer; font-size: 0.85rem; font-weight: 700; color: var(--md-sys-color-primary);
-    min-height: 44px; display: flex; align-items: center;
+    min-height: var(--touch-target); display: flex; align-items: center;
   }
   .dzikir-share-adv-body { padding: var(--spacing-xs) 0 var(--spacing-sm); }
-  .dzikir-share-adv-dl { width: 100%; min-height: 44px; margin-bottom: var(--spacing-sm); border-radius: var(--shape-corner-full); }
+  .dzikir-share-adv-dl { width: 100%; margin-bottom: var(--spacing-sm); border-radius: var(--shape-corner-full); }
   .dzikir-share-field-label { display: block; margin-bottom: 6px; font-size: 0.8rem; font-weight: 600; color: var(--md-sys-color-on-surface-variant); }
-  .dzikir-share-link-row { display: flex; gap: var(--spacing-sm); margin-bottom: var(--spacing-md); }
+  .dzikir-share-link-row { display: flex; flex-wrap: wrap; gap: var(--spacing-sm); margin-bottom: var(--spacing-md); }
   .dzikir-share-link-row input { flex: 1 1 auto; min-width: 0; font-size: 0.82rem; }
-  .dzikir-share-copy-btn { width: auto; padding: 0 14px; min-height: 44px; border-radius: var(--shape-corner-full); cursor: pointer; }
-  .dzikir-share-text-btn { min-height: 44px; cursor: pointer; }
+  .dzikir-share-copy-btn { width: auto; padding: 0 14px; border-radius: var(--shape-corner-full); cursor: pointer; }
   .dzikir-share-code-area { width: 100%; font-family: var(--font-family-mono); font-size: 0.78rem; margin-bottom: var(--spacing-sm); resize: none; }
   .dzikir-share-box :focus-visible { outline: 3px solid var(--md-sys-color-primary); outline-offset: 2px; }
   @media (min-width: 600px) {
     .dzikir-share-box { max-width: 460px; }
+  }
+  @media (height < 350px) {
+    .dzikir-share-box { display: block; overflow-y: auto; }
+    .dzikir-share-body { overflow: visible; }
   }
   @media (prefers-reduced-motion: reduce) {
     .dzikir-share-box * { transition: none; animation: none; }

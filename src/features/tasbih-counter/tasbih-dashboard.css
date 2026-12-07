@@ -3,13 +3,13 @@
   #username-input {
     background: transparent;
     border: none;
-    border-bottom: 1px dashed transparent;
+    border-bottom: 1px solid var(--md-sys-color-outline);
     color: var(--md-sys-color-on-background);
-    min-height: 44px;
+    min-height: var(--touch-target);
     padding: 6px 0;
     margin: 0;
     width: 100%;
-    max-width: min(100%, 220px);
+    max-width: min(100%, 24rem);
     font-family: var(--font-family-base);
     font-size: 1.1rem;
     font-weight: 700;
@@ -54,21 +54,18 @@
     font-family: 'Amiri Quran', 'Amiri', serif;
   }
 
-  /* Username input styling adjustment for streak badge */
-  .flex-col > div {
-    align-items: center;
-  }
-
-  /* M3 Top-Bar Mode Switcher (>= 44px tap targets) */
+  /* Dashboard mode selection */
   .mode-switcher {
-    display: inline-flex;
-    align-items: center;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-self: center;
+    width: min(100%, 25rem);
+    margin-block-end: var(--spacing-sm);
     flex-shrink: 0;
     background: var(--md-sys-color-surface-container);
     border: 1px solid var(--md-sys-color-outline-variant);
     border-radius: var(--shape-corner-full);
     padding: 0;
-    min-height: 44px;
     overflow: hidden;
   }
 
@@ -76,25 +73,28 @@
     background: transparent;
     border: none;
     border-radius: var(--shape-corner-full);
-    flex-shrink: 0;
-    min-height: 44px;
-    min-width: 44px;
-    height: 44px;
-    width: 44px;
+    min-height: var(--touch-target);
+    min-width: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     font-family: inherit;
-    font-size: 1.1rem;
+    gap: var(--spacing-xs);
+    font-size: 0.875rem;
+    line-height: 1.25;
+    font-weight: 500;
     cursor: pointer;
     transition: transform var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-spring-standard),
                 background-color var(--md-sys-motion-duration-short) ease,
                 color var(--md-sys-motion-duration-short) ease;
     color: var(--md-sys-color-on-surface-variant);
-    padding: 0;
+    padding: var(--spacing-xs) var(--spacing-sm);
     position: relative;
     overflow: hidden;
   }
+
+  .mode-btn svg { flex-shrink: 0; }
+  .mode-btn span { min-width: 0; overflow-wrap: anywhere; }
 
   .mode-btn:focus-visible {
     outline-offset: -3px;

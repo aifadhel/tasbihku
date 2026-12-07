@@ -1,24 +1,23 @@
 @layer features {
-  .dzikir-lib-box { display: flex; flex-direction: column; }
+  .dzikir-lib-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-xs); margin-bottom: var(--spacing-sm); }
+  .dzikir-lib-header .modal-title { margin: 0; }
   .dzikir-lib-new-btn { width: 100%; margin-bottom: 16px; }
   .dzikir-lib-search { width: 100%; margin-bottom: 12px; padding: 10px 12px; font-family: inherit; font-size: 0.95rem; box-sizing: border-box; }
-  .dzikir-lib-list { overflow-y: auto; flex: 1 1 auto; min-height: 0; padding-right: 4px; display: flex; flex-direction: column; gap: 8px; }
-  .dzikir-lib-card { position: relative; overflow: hidden; min-height: 44px; width: 100%; text-align: left; background: var(--md-sys-color-surface-container-high); color: inherit; border: none; padding: 12px; border-radius: var(--shape-corner-sm); cursor: pointer; font-family: inherit; }
-  .dzikir-lib-custom-row { position: relative; display: flex; align-items: center; background: var(--md-sys-color-surface-container-high); border-radius: var(--shape-corner-sm); }
+  .dzikir-lib-list { display: grid; gap: var(--spacing-sm); }
+  .dzikir-lib-card { position: relative; overflow: hidden; min-height: var(--touch-target); width: 100%; text-align: start; background: var(--md-sys-color-surface-container); color: inherit; border: none; padding: var(--spacing-md); border-radius: var(--shape-corner-sm); cursor: pointer; font: inherit; overflow-wrap: anywhere; }
+  .dzikir-lib-custom-row { position: relative; display: flex; align-items: center; background: var(--md-sys-color-surface-container); border-radius: var(--shape-corner-sm); }
   .dzikir-lib-custom-btn { background: transparent; flex: 1; min-width: 0; }
   .dzikir-lib-title { font-weight: 700; margin-bottom: 4px; }
-  .dzikir-lib-arabic { font-size: 0.85rem; color: var(--md-sys-color-on-surface-variant); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dzikir-lib-arabic { font-size: 0.875rem; color: var(--md-sys-color-on-surface-variant); text-align: start; }
   .dzikir-lib-divider { height: 1px; background: var(--md-sys-color-outline-variant); margin: 8px 0; }
 
-  .dzikir-recv-box { display: flex; flex-direction: column; }
   .dzikir-recv-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
   .dzikir-recv-input { width: 100%; padding: 12px; font-family: inherit; font-size: 0.9rem; margin-bottom: 16px; border-radius: var(--shape-corner-sm); box-sizing: border-box; resize: vertical; }
-  .dzikir-recv-preview { flex-direction: column; overflow: hidden; flex-grow: 1; }
   .dzikir-recv-summary { background: var(--md-sys-color-surface-container-highest); border-radius: calc(var(--radius-base) * 0.75); padding: 16px; margin-bottom: 16px; }
   .dzikir-recv-name { font-size: 1.15rem; font-weight: 700; color: var(--md-sys-color-primary); margin-bottom: 4px; }
   .dzikir-recv-sub { font-size: 0.85rem; color: var(--md-sys-color-on-surface-variant); }
-  .dzikir-recv-list { overflow-y: auto; max-height: 240px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; padding-right: 4px; }
-  .dzikir-recv-card { background: var(--md-sys-color-surface-container-highest); border-radius: calc(var(--radius-base) * 0.75); padding: 10px 12px; font-size: 0.9rem; }
+  .dzikir-recv-list { display: grid; gap: var(--spacing-sm); margin-bottom: var(--spacing-lg); }
+  .dzikir-recv-card { min-width: 0; overflow-wrap: anywhere; background: var(--md-sys-color-surface-container-highest); border-radius: calc(var(--radius-base) * 0.75); padding: 10px 12px; font-size: 0.9rem; }
   .dzikir-recv-card-head { display: flex; justify-content: space-between; margin-bottom: 4px; font-weight: 500; color: var(--md-sys-color-primary); font-size: 0.8rem; }
   .dzikir-recv-arabic { font-size: 1.15rem; font-family: "Amiri", serif; margin-bottom: 4px; line-height: 1.4; }
   .dzikir-recv-latin { font-style: italic; color: var(--md-sys-color-on-surface-variant); font-size: 0.85rem; margin-bottom: 2px; }

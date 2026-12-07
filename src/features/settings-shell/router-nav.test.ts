@@ -70,6 +70,8 @@ describe('router-nav & modal stack navigation', () => {
   it('intercepts popstate to close topmost modal without changing pages', () => {
     const close1 = vi.fn();
     const close2 = vi.fn();
+    const app = { inert: false };
+    vi.mocked(document.getElementById).mockReturnValue(app as HTMLElement);
     slots.registerModalOpen('m1', close1);
     slots.registerModalOpen('m2', close2);
     expect(typeof popstateHandler).toBe('function');
@@ -79,6 +81,12 @@ describe('router-nav & modal stack navigation', () => {
     expect(close1).not.toHaveBeenCalled();
     expect(slots.activeModalStack).toHaveLength(1);
     expect(slots.activeModalStack[0]?.id).toBe('m1');
+    expect(app.inert).toBe(true);
+
+    popstateHandler?.({ state: { pageId: 'page-menu' } });
+    expect(close1).toHaveBeenCalledWith(true);
+    expect(app.inert).toBe(false);
+    vi.mocked(document.getElementById).mockReturnValue(null);
   });
 
   it('goBack dismisses top modal without history.back and uses history.back when stack non-empty', () => {

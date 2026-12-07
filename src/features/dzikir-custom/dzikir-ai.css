@@ -1,7 +1,6 @@
 @layer features {
   #ai-dzikir-modal { z-index: var(--z-modal-high); }
-  .ai-modal-box { display: flex; flex-direction: column; }
-  .ai-modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .ai-modal-header { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-sm); margin-bottom: 8px; }
   .ai-modal-header .modal-title { margin: 0; }
   .ai-modal-close { background: transparent; }
 
@@ -13,17 +12,10 @@
   }
 
   .ai-modal-body {
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow-y: auto;
     display: flex;
     flex-direction: column;
     gap: 10px;
     padding: 6px 10px 6px 6px;
-  }
-
-  .ai-modal-body > * {
-    flex-shrink: 0;
   }
 
   .ai-row-between {
@@ -43,7 +35,7 @@
     width: auto;
     flex-shrink: 0;
     font-size: 0.82rem;
-    min-height: 44px;
+    min-height: var(--touch-target);
     margin-bottom: 0;
     padding: 8px 12px;
   }
@@ -76,7 +68,6 @@
   }
 
   .ai-copy-btn {
-    min-height: 44px;
     padding: 0 18px;
     border-radius: var(--shape-corner-full);
     align-self: flex-end;
@@ -108,22 +99,18 @@
   }
 
   .ai-modal-actions {
+    position: static;
+    margin-inline: 0;
     margin-top: 14px;
+    padding-inline: 0;
   }
   @media (min-width: 600px) {
     .ai-modal-box { max-width: 460px; }
   }
 
-  .ai-modal-actions .btn-text,
-  .ai-modal-close {
-    min-width: 44px;
-    min-height: 44px;
-  }
-
   .ai-accept-btn {
     width: auto;
     min-width: 112px;
-    min-height: 44px;
-    padding: 0 24px;
+    padding: var(--spacing-xs) var(--spacing-xl);
   }
 }

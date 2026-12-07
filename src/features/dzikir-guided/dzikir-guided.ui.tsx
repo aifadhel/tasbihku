@@ -69,9 +69,6 @@ export function DzikirPlayerView(): JSX.Element {
           </svg>
         </button>
         <div class="player-header-meta">
-          <span id="player-title" class="title-medium">
-            {session.name}
-          </span>
           <span id="player-reading-info" class="label-small text-sub">
             {`${pageIndex + 1} / ${totalPages}`}
           </span>
@@ -109,8 +106,17 @@ export function DzikirPlayerView(): JSX.Element {
         data-part="player-viewport"
         ref={scrollRef}
       >
+        <h2 id="player-title" class="title-medium">
+          {session.name}
+        </h2>
         <div id="player-text-container" style={{ opacity: fading ? 0 : 1 }}>
-          <div id="player-arabic" class="arabic-text" style={{ display: arabic ? 'block' : 'none' }}>
+          <div
+            id="player-arabic"
+            class="arabic-text"
+            lang="ar"
+            dir="rtl"
+            style={{ display: arabic ? 'block' : 'none' }}
+          >
             {arabic}
           </div>
           <div id="player-latin" class="text-sub" style={{ display: latin ? 'block' : 'none' }}>

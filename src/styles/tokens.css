@@ -58,7 +58,8 @@
       --spacing-xl: calc(24px * var(--density));
       --spacing-xxl: calc(32px * var(--density));
       --spacing-xxxl: calc(48px * var(--density));
-      --page-gutter: var(--spacing-lg);
+      --page-gutter: clamp(var(--spacing-lg), 4vw, var(--spacing-xl));
+      --touch-target: 48px;
 
       /* Expressive Shapes (radius-base derived) */
       --shape-corner-xs: calc(var(--radius-base) * 0.25);
@@ -185,9 +186,9 @@
     }
   }
 
-  @media (min-width: 600px) {
+  @media (min-width: 840px) {
     :root {
-      --page-gutter: var(--spacing-xl);
+      --page-gutter: clamp(var(--spacing-xl), 3.5vw, var(--spacing-xxl));
     }
   }
 
