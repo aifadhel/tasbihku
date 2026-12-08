@@ -13,7 +13,7 @@
     position: relative; flex-shrink: 0; width: min(100%, 310px, calc(40dvh * 4 / 5)); margin: 0 auto var(--spacing-sm);
     aspect-ratio: 4 / 5; border-radius: var(--shape-corner-sm);
     background: var(--md-sys-color-surface-container-lowest);
-    box-shadow: 0 0 0 1px var(--md-sys-color-outline-variant), var(--md-sys-elevation-level-2);
+    box-shadow: var(--md-sys-elevation-level-2);
     overflow: hidden; display: flex; align-items: center; justify-content: center;
   }
   .dzikir-share-stage[data-format='story'] { width: min(100%, 240px, calc(42dvh * 9 / 16)); aspect-ratio: 9 / 16; }
@@ -30,7 +30,8 @@
   }
   .dzikir-share-opt-group {
     display: inline-flex; flex-wrap: wrap; gap: var(--spacing-xs); padding: var(--spacing-xs); border: none; margin: 0; min-inline-size: 0; max-inline-size: 100%;
-    border-radius: calc(var(--shape-corner-sm) + var(--spacing-xs)); background: var(--md-sys-color-surface-container);
+    border-radius: calc(var(--shape-corner-sm) + var(--spacing-xs)); background: var(--md-sys-color-surface-container-lowest);
+    box-shadow: var(--md-sys-color-well-shadow);
   }
   .dzikir-share-pill {
     position: relative; overflow: hidden;
@@ -42,21 +43,23 @@
     background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);
   }
   .dzikir-share-opts > .dzikir-share-pill {
-    background: var(--md-sys-color-surface-container);
-    border: 1px solid var(--md-sys-color-control-border);
+    background: var(--md-sys-color-surface-container-lowest);
+    border: none;
+    box-shadow: var(--md-sys-color-well-shadow);
     border-radius: var(--shape-corner-full);
     padding: 0 var(--spacing-md);
   }
   .dzikir-share-opts > .dzikir-share-pill[aria-pressed='true'] {
     background: var(--md-sys-color-primary-container);
-    border-color: var(--md-sys-color-primary);
+    box-shadow: none;
   }
   .dzikir-share-pager { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-sm); margin-bottom: var(--spacing-sm); }
   .dzikir-share-page-label { font-size: 0.85rem; font-weight: 700; color: var(--md-sys-color-tertiary); }
   .dzikir-share-scope {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-xs);
     margin: 0 0 var(--spacing-sm); padding: var(--spacing-xs); border: none; min-inline-size: 0;
-    border-radius: calc(var(--shape-corner-sm) + var(--spacing-xs)); background: var(--md-sys-color-surface-container);
+    border-radius: calc(var(--shape-corner-sm) + var(--spacing-xs)); background: var(--md-sys-color-surface-container-lowest);
+    box-shadow: var(--md-sys-color-well-shadow);
   }
   .dzikir-share-scope-btn {
     position: relative; overflow: hidden;
@@ -76,7 +79,6 @@
     flex-shrink: 0;
     margin: var(--spacing-xs) 0 0;
     padding-block-start: var(--spacing-sm);
-    border-block-start: 1px solid var(--md-sys-color-outline-variant);
   }
   .dzikir-share-utils { margin-bottom: var(--spacing-md); }
   .dzikir-share-actions .btn {

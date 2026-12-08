@@ -43,8 +43,8 @@
   .tasbih-count-btn {
     --readout-size: clamp(3.5rem, 12vw, 5.5rem);
     cursor: pointer;
-    background: var(--md-sys-color-surface-tint-subtle);
-    border: 1px solid var(--md-sys-color-control-border-subtle);
+    background: transparent;
+    border: none;
     color: inherit;
     padding: var(--spacing-xs) var(--spacing-xl);
     min-height: 56px;
@@ -53,13 +53,11 @@
     font-variant-numeric: tabular-nums;
     touch-action: manipulation;
     transition: background-color var(--md-sys-motion-duration-short) ease,
-                border-color var(--md-sys-motion-duration-short) ease,
                 transform var(--md-sys-motion-duration-short) ease;
   }
   .tasbih-count-btn:hover,
   .tasbih-count-btn:focus-visible {
-    background: var(--md-sys-color-primary-tint-subtle);
-    border-color: var(--md-sys-color-primary);
+    background: var(--md-sys-color-surface-container-high);
   }
   .tasbih-count-btn:active {
     transform: scale(0.97);

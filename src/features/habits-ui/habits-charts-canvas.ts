@@ -56,7 +56,7 @@ export function drawScoreTrendCanvas(
   const computed = typeof getComputedStyle === 'function' ? getComputedStyle(canvasEl) : null;
   const primaryColor = computed?.getPropertyValue('--md-sys-color-primary').trim() || '#8cd6b5';
   const tertiaryColor = computed?.getPropertyValue('--md-sys-color-tertiary').trim() || '#dcc48c';
-  const surfaceColor = computed?.getPropertyValue('--md-sys-color-surface').trim() || '#0e1b15';
+  const surfaceColor = computed?.getPropertyValue('--md-sys-color-surface').trim() || '#0a140e';
   const color = habit.color ? safeHabitColor(habit.color) : primaryColor;
   ctx.clearRect(0, 0, cssWidth, cssHeight);
 

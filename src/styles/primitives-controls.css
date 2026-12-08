@@ -80,8 +80,9 @@
   }
 
   .btn-outlined {
+    background-color: var(--md-sys-color-surface-container-high);
     color: var(--md-sys-color-primary);
-    border: 1px solid var(--md-sys-color-outline);
+    border: none;
     padding: 10px 20px;
   }
 
@@ -134,7 +135,7 @@
     text-align: left;
   }
 
-  /* M3 Filter/Assist Chip (8dp corner radius vs full pill buttons) */
+  /* Tonal Filter/Assist Chip (8dp corner radius vs full pill buttons) */
   .m3-chip-action {
     gap: 6px;
     padding: 8px 14px;
@@ -145,16 +146,19 @@
     white-space: normal;
     overflow-wrap: anywhere;
     text-align: center;
-    border: 1px solid var(--md-sys-color-control-border);
-    background: var(--md-sys-color-surface-container);
-    color: var(--md-sys-color-on-surface-variant);
+    border: none;
+    background: var(--md-sys-color-surface-container-high);
+    color: var(--md-sys-color-on-surface);
   }
 
   .m3-chip-action.active {
-    background: var(--md-sys-color-secondary-container);
-    color: var(--md-sys-color-on-secondary-container);
-    border-color: var(--md-sys-color-primary);
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
     font-weight: 700;
+  }
+
+  :is(.modal-box, .m3-sheet-dialog) .m3-chip-action:not(.active) {
+    background: var(--md-sys-color-surface-container-highest);
   }
 
   /* Progress Bar Primitive (shared by Habit Dashboard & Dzikir Player) */

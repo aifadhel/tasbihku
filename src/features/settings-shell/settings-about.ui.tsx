@@ -57,7 +57,7 @@ export function SettingsAboutView(): JSX.Element {
             href="https://github.com/aifadhel/tasbihku"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn btn-outlined"
+            class="btn btn-tonal"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <use href="#icon-23" />

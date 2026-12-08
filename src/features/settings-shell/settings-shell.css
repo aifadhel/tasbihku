@@ -9,6 +9,7 @@
   #username-input {
     background: transparent;
     border: none;
+    box-shadow: none;
     color: var(--md-sys-color-on-background);
     min-height: 44px;
     padding: 0;
@@ -34,7 +35,7 @@
     opacity: 0.85;
   }
 
-  /* Dashboard Mode Selection */
+  /* Dashboard Mode Selection (Recessed Track + Floating Capsule) */
   .mode-switcher {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -43,9 +44,11 @@
     margin-block: var(--spacing-sm);
     flex-shrink: 0;
     background: var(--md-sys-color-surface-container);
-    border: 1px solid var(--md-sys-color-control-border);
+    border: none;
+    box-shadow: var(--md-sys-color-well-shadow);
     border-radius: var(--shape-corner-full);
-    padding: 0;
+    padding: var(--spacing-xs);
+    gap: var(--spacing-xs);
     overflow: hidden;
   }
 
@@ -53,7 +56,7 @@
     background: transparent;
     border: none;
     border-radius: var(--shape-corner-full);
-    min-height: var(--touch-target);
+    min-height: 44px;
     min-width: 0;
     display: inline-flex;
     align-items: center;
@@ -66,14 +69,14 @@
     cursor: pointer;
     touch-action: manipulation;
     transition: background-color var(--md-sys-motion-duration-short) ease,
-                color var(--md-sys-motion-duration-short) ease;
+                color var(--md-sys-motion-duration-short) ease,
+                box-shadow var(--md-sys-motion-duration-short) ease;
     color: var(--md-sys-color-on-surface-variant);
     padding: var(--spacing-xs) var(--spacing-sm);
     position: relative;
     overflow: hidden;
   }
 
-  .mode-btn + .mode-btn { border-inline-start: 1px solid var(--md-sys-color-control-border-subtle); }
   .mode-btn svg { flex-shrink: 0; }
   .mode-btn span { min-width: 0; overflow-wrap: anywhere; }
   .mode-btn:focus-visible { outline-offset: -3px; }
@@ -82,7 +85,7 @@
     background: var(--md-sys-color-secondary-container);
     color: var(--md-sys-color-on-secondary-container);
     font-weight: 700;
-    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--md-sys-color-primary) 45%, transparent);
+    box-shadow: var(--md-sys-elevation-level-1);
   }
 
   /* Compact Install Prompt Banner */
@@ -96,7 +99,7 @@
     padding: 10px 14px;
     border-radius: var(--shape-corner-lg);
     background: var(--md-sys-color-surface-container-high);
-    border: var(--md-sys-color-elevated-hairline);
+    border: none;
   }
 
   .install-prompt-copy { display: flex; flex-direction: column; flex: 1 1 180px; min-width: 0; gap: 2px; }
@@ -104,15 +107,17 @@
   .install-prompt-desc { margin: 0; color: var(--md-sys-color-on-surface-variant); }
   .install-prompt-actions { display: flex; align-items: center; gap: var(--spacing-xs); flex-shrink: 0; margin-inline-start: auto; }
 
-  /* M3 Connected Segmented Control (Language ID | EN) */
+  /* Recessed Segmented Control (Language ID | EN) */
   .m3-segmented-control {
     display: inline-flex;
     align-items: stretch;
     flex-shrink: 0;
-    background: var(--md-sys-color-surface-container);
-    border: 1px solid var(--md-sys-color-control-border);
+    background: var(--md-sys-color-surface-container-lowest);
+    border: none;
+    box-shadow: var(--md-sys-color-well-shadow);
     border-radius: var(--shape-corner-full);
-    padding: 0;
+    padding: var(--spacing-xs);
+    gap: var(--spacing-xs);
     margin: 0;
     overflow: hidden;
   }
@@ -125,28 +130,28 @@
     color: var(--md-sys-color-on-surface-variant);
     padding: 0 14px;
     min-width: var(--touch-target);
-    min-height: var(--touch-target);
+    min-height: 44px;
     text-align: center;
-    border-radius: 0;
+    border-radius: var(--shape-corner-full);
     font-size: 0.85rem;
     font-weight: 500;
     cursor: pointer;
     touch-action: manipulation;
     transition: background-color var(--md-sys-motion-duration-short) ease,
-                color var(--md-sys-motion-duration-short) ease;
+                color var(--md-sys-motion-duration-short) ease,
+                box-shadow var(--md-sys-motion-duration-short) ease;
     font-family: inherit;
     user-select: none;
     line-height: 1;
   }
 
-  .m3-segment-pill + .m3-segment-pill { border-inline-start: 1px solid var(--md-sys-color-control-border); }
   .m3-segment-pill:focus-visible { outline: 3px solid var(--md-sys-color-primary); outline-offset: -3px; }
 
   .m3-segment-pill.active {
     background: var(--md-sys-color-secondary-container);
     color: var(--md-sys-color-on-secondary-container);
     font-weight: 700;
-    box-shadow: inset 0 0 0 1px var(--md-sys-color-primary);
+    box-shadow: var(--md-sys-elevation-level-1);
   }
 
   @container app-container (max-width: 340px) {

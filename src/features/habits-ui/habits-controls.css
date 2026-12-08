@@ -65,15 +65,16 @@
 
   /* --- STYLES FOR NUMERICAL HABITS & DIALOGS --- */
   .calendar-picker-cell.partial {
-      background-color: color-mix(in oklab, var(--habit-color, var(--md-sys-color-primary)) 18%, var(--md-sys-color-surface-container-highest));
-      border: 2px solid var(--habit-color, var(--md-sys-color-primary));
+      background-color: color-mix(in oklab, var(--habit-color, var(--md-sys-color-primary)) 26%, var(--md-sys-color-surface-container-highest));
+      border: none;
       color: var(--md-sys-color-on-background);
+      font-weight: 700;
   }
 
   .habit-progress-mini { display: block; font-size: 0.78rem; font-weight: 700; margin-top: 4px; color: var(--md-sys-color-primary); }
   .habit-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-sm); margin-top: var(--spacing-sm); }
   .habit-launch-dzikir-btn, .habit-quick-log-btn { padding: 8px 14px; font-size: 0.8125rem; font-weight: 700; min-height: var(--touch-target); border-radius: var(--shape-corner-full); display: inline-flex; align-items: center; gap: 6px; width: fit-content; border: none; letter-spacing: 0.2px; }
-  .habit-day-bubble.partial .day-circle { background: var(--md-sys-color-surface-container-highest); border: 2px solid var(--habit-color, var(--md-sys-color-primary)); }
+  .habit-day-bubble.partial .day-circle { background: color-mix(in oklab, var(--habit-color, var(--md-sys-color-primary)) 26%, var(--md-sys-color-surface-container-highest)); border: none; }
   .habit-day-bubble.partial .checkmark-icon { color: var(--md-sys-color-on-surface); font-size: 0.9rem; }
 
   /* Notes list inside details modal */
@@ -89,7 +90,7 @@
       z-index: var(--z-drag);
   }
 
-  /* M3 Filter Chips */
+  /* Tonal Filter Chips */
   .habit-filter-chip {
       position: relative;
       overflow: hidden;
@@ -99,9 +100,9 @@
       max-inline-size: min(100%, 18em);
       padding: 8px 16px;
       border-radius: var(--shape-corner-sm);
-      background: var(--md-sys-color-surface-container);
-      border: 1px solid var(--md-sys-color-control-border);
-      color: var(--md-sys-color-on-surface-variant);
+      background: var(--md-sys-color-surface-container-high);
+      border: none;
+      color: var(--md-sys-color-on-surface);
       font-family: inherit;
       font-size: 0.85rem;
       font-weight: 500;
@@ -115,9 +116,8 @@
   .habit-filter-chip:focus-visible { outline-offset: -3px; }
 
   .habit-filter-chip.active {
-      background: var(--md-sys-color-secondary-container);
-      color: var(--md-sys-color-on-secondary-container);
-      border-color: var(--md-sys-color-primary);
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
       font-weight: 700;
   }
 

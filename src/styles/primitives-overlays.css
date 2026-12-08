@@ -38,13 +38,13 @@
   .modal-box {
       background: var(--md-sys-color-surface-container-high);
       color: var(--md-sys-color-on-surface);
-      border: var(--md-sys-color-elevated-hairline);
+      border: none;
       padding: 24px;
       padding-bottom: max(24px, env(safe-area-inset-bottom));
       border-radius: var(--shape-corner-xl);
       width: 90%;
       max-width: 360px; /* M3 Expressive dialog max-width */
-      box-shadow: var(--md-sys-elevation-level-3);
+      box-shadow: var(--md-sys-color-sheet-sheen), var(--md-sys-elevation-level-3);
       transform: scale(0.85);
       transition: transform var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-spring-standard);
       max-height: 88dvh;
@@ -59,15 +59,15 @@
       transition: transform var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-spring-enter);
   }
 
-  /* Standardized M3 Component Shape Corner tokens & Surface Styling for forms and overlays */
+  /* Standardized Recessed Tonal Wells for nested forms and overlays */
   :is(.modal-box, .editor-page-card) :is(input:not(.sr-only, .dzikir-sr-only, [type="checkbox"], [type="radio"], [type="range"]), textarea, select),
   .m3-input,
   .m3-select,
   .m3-textarea {
-      background: var(--md-sys-color-surface-container-highest);
+      background: var(--md-sys-color-surface-container-lowest);
       color: var(--md-sys-color-on-background);
       border: none;
-      border-bottom: 2px solid var(--md-sys-color-outline);
+      box-shadow: var(--md-sys-color-well-shadow);
       border-radius: var(--shape-corner-md);
       padding: 12px;
       min-height: var(--touch-target);
@@ -75,14 +75,22 @@
       font-size: 1rem;
       box-sizing: border-box;
       font-family: inherit;
-      transition: border-bottom-color var(--md-sys-motion-duration-short) ease,
-                  background-color var(--md-sys-motion-duration-short) ease;
+      transition: background-color var(--md-sys-motion-duration-short) ease,
+                  box-shadow var(--md-sys-motion-duration-short) ease;
   }
 
   :is(.m3-input, .m3-select, .m3-textarea):focus,
   .modal-box :is(input:not(.sr-only, .dzikir-sr-only, [type="checkbox"], [type="radio"], [type="range"]), textarea, select):focus {
-      border-bottom-color: var(--md-sys-color-primary);
-      background-color: var(--md-sys-color-surface-container-highest);
+      background-color: var(--md-sys-color-surface-container-lowest);
+      outline: 2px solid var(--md-sys-color-primary);
+      outline-offset: 0;
+      box-shadow: none;
+  }
+
+  :is(.m3-input, .m3-select, .m3-textarea):focus-visible,
+  .modal-box :is(input:not(.sr-only, .dzikir-sr-only, [type="checkbox"], [type="radio"], [type="range"]), textarea, select):focus-visible {
+      outline: 3px solid var(--md-sys-color-primary);
+      outline-offset: 2px;
   }
   .modal-title { font-size: 1.25rem; font-weight: 700; margin: 0 0 12px 0; color: var(--md-sys-color-on-background); }
   .modal-text { color: var(--md-sys-color-on-surface-variant); margin-bottom: 24px; line-height: 1.5; font-size: 0.95rem; }
@@ -125,10 +133,10 @@
       gap: var(--spacing-md);
       background: var(--md-sys-color-surface-container-highest);
       color: var(--md-sys-color-on-background);
-      border: var(--md-sys-color-elevated-hairline);
+      border: none;
       padding: 14px 20px;
       border-radius: var(--shape-corner-lg);
-      box-shadow: var(--md-sys-elevation-level-3);
+      box-shadow: var(--md-sys-color-sheet-sheen), var(--md-sys-elevation-level-3);
       opacity: 0;
       transform: translateY(20px) scale(0.95);
       transition: opacity var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-spring-standard),

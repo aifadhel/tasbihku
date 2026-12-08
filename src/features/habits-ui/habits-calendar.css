@@ -59,8 +59,9 @@
   }
 
   .calendar-picker-cell:active { transform: scale(0.92); }
-  .calendar-picker-cell.other-month { color: var(--md-sys-color-on-surface-variant); background: transparent; border: 1px solid var(--md-sys-color-control-border-subtle); }
-  .calendar-picker-cell.today { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); box-shadow: inset 0 0 0 2px var(--md-sys-color-primary); font-weight: 700; }
+  .calendar-picker-cell.other-month { color: var(--md-sys-color-on-surface-variant); background: var(--md-sys-color-surface-container-lowest); border: none; }
+  .calendar-picker-cell.today { position: relative; background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); font-weight: 700; }
+  .calendar-picker-cell.today::after { content: ''; position: absolute; bottom: 5px; width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
   .calendar-picker-cell.completed { background-color: var(--habit-color, var(--md-sys-color-primary)); color: var(--md-sys-color-on-fill-dark); font-weight: 700; }
   .calendar-picker-cell.not-scheduled { background: var(--md-sys-color-surface-container-low); color: var(--md-sys-color-on-surface-variant); }
   .calendar-picker-cell.skipped { background: var(--md-sys-color-surface-container-low); color: var(--md-sys-color-on-surface-variant); font-size: 0.78rem; }

@@ -138,7 +138,8 @@ describe('Architecture & Regression Suite', () => {
     expect(overlaysCss).not.toContain('border-bottom: 2px solid transparent !important');
 
     const inputsCss = readRel('src/styles/primitives-inputs.css');
-    expect(inputsCss).toContain('border: 2px solid var(--md-sys-color-outline)');
+    expect(inputsCss).toContain('background-color: var(--md-sys-color-surface-bright)');
+    expect(inputsCss).not.toContain('border: 2px solid var(--md-sys-color-outline)');
   });
 
   it('uses generic #app-modals-root, ordered <Slot> contributions, and <FeatureErrorBoundary> isolation', async () => {
@@ -214,7 +215,7 @@ describe('Architecture & Regression Suite', () => {
     const tokensCss = readRel('src/styles/tokens.css');
     expect(tokensCss).toContain('--arabic-font-size: calc(var(--arabic-font-base) * var(--font-scale));');
     expect(tokensCss).toContain('--md-sys-color-primary: oklch(0.84 var(--seed-chroma) var(--seed-hue));');
-    expect(tokensCss).toContain('--md-sys-color-background: oklch(0.208 calc(var(--seed-chroma) * 0.26) var(--seed-hue));');
+    expect(tokensCss).toContain('--md-sys-color-background: oklch(0.180 calc(var(--seed-chroma) * 0.24) var(--seed-hue));');
     expect(tokensCss).toContain('color-mix(in oklab,');
     expect(tokensCss).not.toContain('color-mix(in oklch,');
 
@@ -293,7 +294,7 @@ describe('Architecture & Regression Suite', () => {
     expect(readRel('src/features/habits-ui/habits-charts-trends.tsx')).not.toContain('#8cd6b5');
   });
 
-  it('enforces color-scheme dark, WCAG 1.4.11 control borders, semantic icons, and AA habit palette', () => {
+  it('enforces color-scheme dark, Tonal-First borderless tokens, semantic icons, and AA habit palette', () => {
     expect(indexHtml).toContain('<meta name="color-scheme" content="dark">');
     expect(indexHtml).toContain('id="icon-36"');
     expect(indexHtml).toContain('id="icon-37"');
@@ -301,7 +302,18 @@ describe('Architecture & Regression Suite', () => {
 
     const tokensCss = readRel('src/styles/tokens.css');
     expect(tokensCss).toContain('color-scheme: dark;');
-    expect(tokensCss).toContain('--md-sys-color-control-border');
+    expect(tokensCss).toContain('--md-sys-color-well-shadow');
+    expect(tokensCss).not.toContain('--md-sys-color-control-border');
+    expect(tokensCss).not.toContain('--md-sys-color-elevated-hairline');
+
+    const layoutCss = readRel('src/styles/primitives-layout.css');
+    const overlaysCss = readRel('src/styles/primitives-overlays.css');
+    expect(layoutCss).not.toContain('border-bottom: 2px solid');
+    expect(overlaysCss).not.toContain('border-bottom: 2px solid');
+
+    const overridesCss = readRel('src/styles/overrides.css');
+    expect(overridesCss).toContain('prefers-contrast: more');
+    expect(overridesCss).toContain('forced-colors: active');
 
     expect(readRel('style.css')).toContain('primitives-inputs.css');
     expect(readRel('src/styles/primitives-containers.css')).toContain('.m3-sheet-dialog::before');

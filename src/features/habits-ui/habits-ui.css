@@ -155,7 +155,7 @@
       min-height: min(2.125rem, 42px);
       aspect-ratio: 1;
       border-radius: 50%;
-      border: 1.5px solid var(--md-sys-color-control-border-subtle);
+      border: none;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -175,7 +175,6 @@
 
   .habit-day-bubble.completed .day-circle {
       background-color: var(--habit-color);
-      border-color: transparent;
       transform: scale(1.04);
   }
 
@@ -183,11 +182,11 @@
       color: var(--md-sys-color-on-fill-dark);
   }
 
-  /* Skipped/Unscheduled Day Styling (readable >= 4.5:1 muted contrast) */
+  /* Skipped/Unscheduled Day Styling (recessed tonal well, >= 4.5:1 icon contrast) */
   .habit-day-bubble.skipped { cursor: default; }
   .habit-day-bubble.skipped .day-circle {
-      background-color: var(--md-sys-color-surface-container-low);
-      border: 1px dashed var(--md-sys-color-outline);
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: none;
       transform: none;
   }
 

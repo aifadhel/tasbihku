@@ -1,5 +1,5 @@
 @layer features {
-  #page-editor { scroll-padding-block-end: calc(var(--touch-target) + var(--spacing-xl)); }
+  #page-editor { padding-bottom: 0; scroll-padding-block-end: calc(var(--touch-target) + var(--spacing-xl)); }
   .editor-shell-body {
     padding-top: var(--spacing-md);
   }
@@ -7,9 +7,11 @@
     position: sticky;
     inset-block-end: 0;
     z-index: var(--z-dock);
-    background: var(--md-sys-color-background);
-    border-block-start: 1px solid var(--md-sys-color-outline-variant);
-    padding-block: var(--spacing-sm) max(var(--spacing-sm), env(safe-area-inset-bottom));
+    background: var(--md-sys-color-surface-container-low);
+    box-shadow: 0 -6px 18px color-mix(in oklab, var(--md-sys-color-on-fill-dark) 22%, transparent);
+    margin-inline: calc(-1 * max(var(--page-gutter), env(safe-area-inset-left))) calc(-1 * max(var(--page-gutter), env(safe-area-inset-right)));
+    padding-inline: max(var(--page-gutter), env(safe-area-inset-left)) max(var(--page-gutter), env(safe-area-inset-right));
+    padding-block: var(--spacing-sm) max(var(--spacing-md), env(safe-area-inset-bottom));
   }
   @media (height < 480px) {
     .editor-save-wrap { position: static; }
@@ -71,11 +73,12 @@
   }
   .editor-session-input {
     width: 100%;
-    background: var(--md-sys-color-surface-container);
-    border: 1px solid var(--md-sys-color-outline);
+    background: var(--md-sys-color-surface-container-high);
+    border: none;
+    box-shadow: var(--md-sys-color-well-shadow);
     color: var(--md-sys-color-on-background);
     padding: 12px;
-    border-radius: var(--shape-corner-sm);
+    border-radius: var(--shape-corner-md);
     margin-bottom: 24px;
     font-family: inherit;
     font-size: 1rem;
@@ -133,8 +136,9 @@
   }
   .editor-select {
     min-height: var(--touch-target);
-    background: var(--md-sys-color-surface-container-highest);
-    border: 1px solid var(--md-sys-color-control-border);
+    background: var(--md-sys-color-surface-container-lowest);
+    border: none;
+    box-shadow: var(--md-sys-color-well-shadow);
     color: var(--md-sys-color-on-background);
     border-radius: var(--shape-corner-md);
     padding: 8px 12px;
@@ -145,9 +149,9 @@
   .editor-page-card input,
   .editor-page-card textarea {
     width: 100%;
-    background: var(--md-sys-color-surface-container-highest);
+    background: var(--md-sys-color-surface-container-lowest);
     border: none;
-    border-bottom: 2px solid var(--md-sys-color-outline);
+    box-shadow: var(--md-sys-color-well-shadow);
     color: var(--md-sys-color-on-background);
     padding: 12px;
     border-radius: var(--shape-corner-md);
@@ -155,6 +159,15 @@
     font-family: inherit;
     font-size: 1rem;
     box-sizing: border-box;
+  }
+  .editor-page-card :is(input, textarea, select):focus {
+    outline: 2px solid var(--md-sys-color-primary);
+    outline-offset: 0;
+    box-shadow: none;
+  }
+  .editor-page-card :is(input, textarea, select):focus-visible {
+    outline: 3px solid var(--md-sys-color-primary);
+    outline-offset: 2px;
   }
   .editor-page-card textarea {
     resize: vertical;

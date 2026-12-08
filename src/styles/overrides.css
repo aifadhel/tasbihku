@@ -2,8 +2,6 @@
   @media (prefers-contrast: more) {
     :root {
       --md-sys-color-outline-variant: var(--md-sys-color-outline);
-      --md-sys-color-control-border: var(--md-sys-color-on-background);
-      --md-sys-color-control-border-subtle: var(--md-sys-color-outline);
       --scrollbar-thumb: var(--md-sys-color-on-background);
     }
 
@@ -28,9 +26,19 @@
     .m3-btn-action,
     .btn-outlined,
     .btn-tonal,
+    .mode-switcher,
+    .m3-segmented-tabs,
+    .m3-segmented-control,
     .m3-segment-pill,
     .segment-btn,
+    .tasbih-count-btn,
+    .habit-empty-card,
+    .dzikir-camera-idle,
+    .dzikir-recv-append,
+    .dzikir-recv-select,
+    .dzikir-dropzone,
     .dzikir-share-pill,
+    .dzikir-share-scope-btn,
     .dzikir-recv-tab,
     .habit-filter-chip,
     .preset-btn,
@@ -90,8 +98,20 @@
     .btn-reset-tonal,
     .m3-chip-action,
     .btn-outlined,
+    .mode-switcher,
+    .m3-segmented-tabs,
+    .m3-segmented-control,
     .m3-segment-pill,
     .segment-btn,
+    .tasbih-count-btn,
+    .habit-empty-card,
+    .dzikir-camera-idle,
+    .dzikir-recv-append,
+    .dzikir-recv-select,
+    .dzikir-dropzone,
+    .dzikir-share-pill,
+    .dzikir-share-scope-btn,
+    .dzikir-recv-tab,
     .habit-filter-chip,
     .preset-btn,
     .calendar-picker-cell,

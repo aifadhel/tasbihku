@@ -40,7 +40,7 @@
     height: 12px;
     border-radius: var(--shape-corner-full);
     background: var(--preset-swatch, var(--md-sys-color-primary));
-    border: 1px solid var(--md-sys-color-control-border-subtle);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--md-sys-color-on-surface) 18%, transparent);
     flex-shrink: 0;
   }
 
@@ -121,7 +121,8 @@
     line-height: 1.45;
     min-height: 88px;
     margin-bottom: 0;
-    background-color: var(--md-sys-color-surface-container-highest);
+    background-color: var(--md-sys-color-surface-container-lowest);
+    box-shadow: var(--md-sys-color-well-shadow);
   }
 
   .customizer-error {

@@ -17,7 +17,7 @@ export function syncThemeMetaColor(): void {
   const computed =
     typeof getComputedStyle === 'function' && sourceEl ? getComputedStyle(sourceEl).backgroundColor.trim() : '';
   const valid = computed && computed !== 'rgba(0, 0, 0, 0)' && computed !== 'transparent';
-  metaTheme.setAttribute('content', valid ? computed : '#0e1b15');
+  metaTheme.setAttribute('content', valid ? computed : '#0a140e');
 }
 
 export function applyOledMode(isOled: boolean): void {

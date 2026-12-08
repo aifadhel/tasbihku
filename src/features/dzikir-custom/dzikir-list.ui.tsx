@@ -57,7 +57,7 @@ export function CustomDzikirListView(): JSX.Element {
           </button>
           <button
             type="button"
-            class="btn btn-outlined"
+            class="btn btn-tonal"
             aria-label={t('btn_receive_dzikir')}
             onClick={() => dispatch('dzikir:open-receive').catch(() => {})}
           >

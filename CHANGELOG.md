@@ -6,6 +6,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [tasbihku-v1.25.0] - 2026-12-08
+
+### Changed
+
+- **Tonal-First Design System ([index.html](index.html), [src/styles/tokens.css](src/styles/tokens.css), [src/styles/overrides.css](src/styles/overrides.css)):** Widened the dark-emerald OKLCH lightness ladder (`L=0.145` recessed wells to `L=0.388` secondary containers, ground `L=0.180` / `#0a140e`), raised OLED `surface-bright` (`#48484a`) for switch track separation, introduced `--md-sys-color-well-shadow` and `--md-sys-color-sheet-sheen`, and updated `@media (prefers-contrast: more)` and `@media (forced-colors: active)` selectors to cover all borderless tonal controls.
+- **Borderless Shared Primitives ([src/styles/primitives-inputs.css](src/styles/primitives-inputs.css), [src/styles/primitives-controls.css](src/styles/primitives-controls.css), [src/styles/primitives-layout.css](src/styles/primitives-layout.css), [src/styles/primitives-overlays.css](src/styles/primitives-overlays.css), [src/styles/primitives-containers.css](src/styles/primitives-containers.css)):** Replaced hollow stroked switches with solid tonal capsule tracks and crisp circular thumbs (`8.71:1` off / `10.20:1` on), converted resting text inputs/selects/textareas into pure recessed tonal wells with focus rings on `:focus` / `:focus-visible`, removed `.top-bar` bottom rules and modal/sheet/card hairlines, lifted modal chip surfaces (`surface-container-highest`), and sealed the sticky bottom-sheet footer plane.
+- **Tasbih Counter, Settings & Guided Dzikir ([src/features/tasbih-counter/](src/features/tasbih-counter/), [src/features/settings-shell/](src/features/settings-shell/), [src/features/dzikir-guided/](src/features/dzikir-guided/)):** Upgraded `.mode-switcher`, `.m3-segmented-tabs`, and `.m3-segmented-control` to recessed tracks with floating tonal capsules, unboxed the resting hero counter readout (`.tasbih-count-btn`), converted `.about-hero` and GitHub link ([src/features/settings-shell/settings-about.ui.tsx](src/features/settings-shell/settings-about.ui.tsx)) to borderless tonal surfaces/`.btn-tonal`, aligned `#0a140e` fallback metadata in [src/features/settings-shell/theme-settings.ts](src/features/settings-shell/theme-settings.ts), and replaced `.player-bottom-bar` top border with tonal elevation shadow.
+- **Habits UI & Custom Dzikir ([src/features/habits-ui/](src/features/habits-ui/), [src/features/dzikir-custom/](src/features/dzikir-custom/)):** Converted habit day circles (scheduled, partial, skipped) and calendar picker cells (`other-month`, `today` dot indicator, `partial`) to borderless tonal planes, removed resting borders from filter chips, preset pills, empty cards, share pills, receive dropzone/select/actions, and editor inputs, converted the empty custom-dzikir Receive CTA to `.btn-tonal`, and made `.editor-save-wrap` edge-to-edge flush at `#page-editor` bottom.
+- **Architecture Regression Tests ([tests/unit/architecture.test.js](tests/unit/architecture.test.js)):** Updated token, switch, input, and borderless tonal hierarchy assertions for `v1.25.0`.
+
+### Removed
+
+- Retired resting border variables `--md-sys-color-control-border`, `--md-sys-color-control-border-subtle`, and `--md-sys-color-elevated-hairline` from resting component styles across `src/styles/` and all 5 feature slices (preserving `:focus-visible`, `@media (prefers-contrast: more)`, `@media (forced-colors: active)`, live QR camera reticle corners, and transient drag-over cues).
+
+### Verification
+
+- `npm run check`, `npm run typecheck`, `npm run deadcode`, and Biome checks on all `104` touched/scoped files passed (`exit 0`).
+- `npm test` (`vitest run src/ tests/unit/ --pool=forks`) passed all `127/127` tests across `22/22` suites.
+- `npm run build` and `npm run size` passed (`11.29 kB` gzipped shell JS, `79.36 kB` gzipped shell CSS).
+- `npm run test:e2e` passed all `66/66` Playwright tests; headless Chromium multi-viewport + dual-theme audit (`4` viewports x `2` themes, `64` view checks, `1,360` controls, `1,848` interactive targets, `2,070` text contrast samples) confirmed `0` resting borders, `0` text contrast fails, `0` under-44px targets, `0` overflows, `0` console errors, `3px solid` input focus ring, and `1px` border restoration under `prefers-contrast: more`.
+
 ## [tasbihku-v1.24.10] - 2026-12-08
 
 ### Added
