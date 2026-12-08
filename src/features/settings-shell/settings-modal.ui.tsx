@@ -1,5 +1,4 @@
 import type { JSX } from 'preact';
-import { useEffect, useRef } from 'preact/hooks';
 import { registerSlot } from '../../app/slots.js';
 import { t } from '../../shared/i18n.js';
 import { stateSignals } from '../../shared/store.js';
@@ -9,19 +8,6 @@ import { modalState } from './settings-shell.store.js';
 export function SettingsModalView(): JSX.Element {
   void stateSignals.language.value;
   const modal = modalState.value;
-  const confirmRef = useRef<HTMLButtonElement | null>(null);
-  const prevFocusRef = useRef<{ focus?: () => void } | null>(null);
-
-  useEffect(() => {
-    if (modal.open) {
-      prevFocusRef.current =
-        typeof document !== 'undefined' ? (document.activeElement as { focus?: () => void } | null) : null;
-      confirmRef.current?.focus?.();
-      return;
-    }
-    prevFocusRef.current?.focus?.();
-    prevFocusRef.current = null;
-  }, [modal.open]);
 
   return (
     <div
@@ -57,13 +43,7 @@ export function SettingsModalView(): JSX.Element {
               {t('btn_cancel')}
             </button>
           )}
-          <button
-            ref={confirmRef}
-            type="button"
-            class="btn btn-filled"
-            id="modal-btn-yes"
-            onClick={() => confirmActiveModal()}
-          >
+          <button type="button" class="btn btn-filled" id="modal-btn-yes" onClick={() => confirmActiveModal()}>
             {modal.isAlert ? t('modal_ok') : t('modal_yes')}
           </button>
         </div>

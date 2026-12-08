@@ -26,11 +26,6 @@
     opacity: 0.4;
   }
 
-  .heatmap-tile:hover {
-    transform: scale(1.2);
-    z-index: var(--z-raised);
-  }
-
   /* --- HABIT CHART STYLES --- */
   .habit-chart-container {
     position: relative;

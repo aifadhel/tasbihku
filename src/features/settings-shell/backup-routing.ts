@@ -8,14 +8,25 @@ import { switchAppMode, switchDashboardMode } from './shell-modes.js';
 
 export function exportData(): void {
   try {
-    const dataStr = `data:text/json;charset=utf-8,${encodeURIComponent(JSON.stringify(state))}`;
+    const json = JSON.stringify(state);
+    const filename = `tasbihku_backup_${new Date().toISOString().slice(0, 10)}.json`;
     const anchor = document.createElement('a');
-    anchor.setAttribute('href', dataStr);
-    anchor.setAttribute('download', `tasbihku_backup_${new Date().toISOString().slice(0, 10)}.json`);
+    let objectUrl = '';
+    if (typeof Blob !== 'undefined' && typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+      objectUrl = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+      anchor.setAttribute('href', objectUrl);
+    } else {
+      anchor.setAttribute('href', `data:text/json;charset=utf-8,${encodeURIComponent(json)}`);
+    }
+    anchor.setAttribute('download', filename);
     document.body.appendChild(anchor);
     anchor.click();
     anchor.remove();
+    if (objectUrl && typeof URL.revokeObjectURL === 'function') {
+      setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+    }
     ports.media.vibrate([50, 50]);
+    void ports.notify.toast(t('toast_backup_downloaded'));
   } catch (_) {
     showModal(t('modal_backup_error_title'), t('modal_backup_error_msg'), null, true);
   }
@@ -60,6 +71,9 @@ export function importDataProcess(file: File): void {
       await ports.storage.savePersistedState(getState() as unknown as Record<string, unknown>).catch(() => {});
       window.location.reload();
     });
+  };
+  reader.onerror = () => {
+    showModal(t('modal_backup_error_title'), t('modal_restore_failed_msg'), null, true);
   };
   reader.readAsText(file);
   const importFileEl = document.getElementById('import-file') as HTMLInputElement | null;

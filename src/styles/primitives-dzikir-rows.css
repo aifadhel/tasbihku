@@ -2,7 +2,7 @@
   /* Dzikir Row Layout (Paired M3 Expressive Split Row) */
   .dzikir-row {
       display: flex;
-      gap: 4px;
+      gap: var(--spacing-sm);
       margin-top: 8px;
       align-items: stretch;
   }
@@ -13,6 +13,7 @@
 
   .dzikir-row .btn-list-item {
       flex: 1;
+      min-width: 0;
       margin: 0;
       min-height: 68px;
       padding: 14px 18px;
@@ -29,18 +30,23 @@
       flex-direction: column;
       align-items: flex-start;
       width: 100%;
+      min-width: 0;
   }
 
   .dzikir-row-title {
       font-weight: 700;
       font-size: 1.05rem;
       color: var(--md-sys-color-primary);
+      max-width: 100%;
+      overflow-wrap: anywhere;
   }
 
   .dzikir-row-desc {
       font-size: 0.84rem;
       color: var(--md-sys-color-on-surface-variant);
       margin-top: 3px;
+      max-width: 100%;
+      overflow-wrap: anywhere;
   }
 
   /* Edit Icon Button for Dzikir Rows (>=48dp paired target) */
@@ -60,7 +66,7 @@
       position: relative;
       overflow: hidden;
       align-self: stretch;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      transition: background-color var(--md-sys-motion-duration-short) ease, color var(--md-sys-motion-duration-short) ease;
   }
   .btn-icon-edit:active {
       transform: scale(0.95);
@@ -69,19 +75,20 @@
   /* Dzikir Panel Container Queries */
   @container dzikir-panel (max-width: 340px) {
       .dzikir-row {
-          gap: 6px;
+          gap: var(--spacing-sm);
           margin-top: 8px;
       }
       .dzikir-row-title {
           font-size: 0.95rem;
       }
       .dzikir-row-desc {
-          font-size: 0.75rem;
+          font-size: 0.78rem;
       }
       .btn-icon-edit {
-          width: 44px;
-          min-width: 44px;
-          height: 44px;
+          width: var(--touch-target);
+          min-width: var(--touch-target);
+          min-height: var(--touch-target);
+          height: auto;
       }
   }
 

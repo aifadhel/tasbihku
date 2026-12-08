@@ -36,20 +36,20 @@
     position: relative; overflow: hidden;
     min-width: var(--touch-target); min-height: var(--touch-target); border: none; border-radius: var(--shape-corner-sm);
     background: transparent; color: var(--md-sys-color-on-surface-variant); cursor: pointer;
-    font-family: inherit; font-size: 0.78rem; font-weight: 700; padding: 0 10px;
+    font-family: inherit; font-size: 0.78rem; font-weight: 700; padding: var(--spacing-xs) var(--spacing-md);
   }
   .dzikir-share-pill[aria-pressed='true'] {
     background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);
   }
   .dzikir-share-opts > .dzikir-share-pill {
     background: var(--md-sys-color-surface-container);
-    border: 1px solid var(--md-sys-color-outline-variant);
+    border: 1px solid var(--md-sys-color-control-border);
     border-radius: var(--shape-corner-full);
     padding: 0 var(--spacing-md);
   }
   .dzikir-share-opts > .dzikir-share-pill[aria-pressed='true'] {
     background: var(--md-sys-color-primary-container);
-    border-color: transparent;
+    border-color: var(--md-sys-color-primary);
   }
   .dzikir-share-pager { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-sm); margin-bottom: var(--spacing-sm); }
   .dzikir-share-page-label { font-size: 0.85rem; font-weight: 700; color: var(--md-sys-color-tertiary); }
@@ -97,7 +97,7 @@
   .dzikir-share-adv-dl { width: 100%; margin-bottom: var(--spacing-sm); border-radius: var(--shape-corner-full); }
   .dzikir-share-field-label { display: block; margin-bottom: 6px; font-size: 0.8rem; font-weight: 600; color: var(--md-sys-color-on-surface-variant); }
   .dzikir-share-link-row { display: flex; flex-wrap: wrap; gap: var(--spacing-sm); margin-bottom: var(--spacing-md); }
-  .dzikir-share-link-row input { flex: 1 1 auto; min-width: 0; font-size: 0.82rem; }
+  .dzikir-share-link-row input { flex: 1 1 auto; min-width: 0; font-size: 1rem; }
   .dzikir-share-copy-btn { width: auto; padding: 0 14px; border-radius: var(--shape-corner-full); cursor: pointer; }
   .dzikir-share-code-area { width: 100%; font-family: var(--font-family-mono); font-size: 0.78rem; margin-bottom: var(--spacing-sm); resize: none; }
   .dzikir-share-box :focus-visible { outline: 3px solid var(--md-sys-color-primary); outline-offset: 2px; }

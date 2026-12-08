@@ -68,7 +68,7 @@ export function DzikirReceivePreviewView({ recv, lang }: { recv: ReceiveModalSta
       <section ref={previewRef} class="dzikir-recv-preview-body" aria-labelledby="receive-preview-label">
         <div class="dzikir-recv-summary">
           <div class="dzikir-recv-title-row">
-            <div id="receive-preview-name" class="dzikir-recv-name">
+            <div id="receive-preview-name" class="dzikir-recv-name" tabIndex={-1}>
               {recv.pending?.name ?? '-'}
             </div>
             <button

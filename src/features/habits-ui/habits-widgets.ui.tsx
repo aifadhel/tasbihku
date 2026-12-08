@@ -23,7 +23,15 @@ export function HabitTodayProgressCard({
           {`${completedToday} / ${totalHabits}`}
         </span>
       </div>
-      <div class="progress-track" style={{ margin: '8px 0 0 0', height: '8px' }}>
+      <div
+        class="progress-track"
+        role="progressbar"
+        aria-valuemin={0}
+        aria-valuemax={Math.max(1, totalHabits)}
+        aria-valuenow={completedToday}
+        aria-label={t('habit_today_progress')}
+        style={{ margin: '8px 0 0 0', height: '8px' }}
+      >
         <div id="habit-today-progress-bar" class="progress-fill" style={{ width: `${pct}%` }} />
       </div>
     </div>
@@ -92,7 +100,13 @@ export function StackingToastsView(): VNode {
   return (
     <>
       {items.map((item) => (
-        <div key={item.id} class={`stacking-toast${item.fading ? ' fade-out' : ''}`}>
+        <div
+          key={item.id}
+          class={`stacking-toast${item.fading ? ' fade-out' : ''}`}
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        >
           <div class="stacking-toast-icon" aria-hidden="true">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />

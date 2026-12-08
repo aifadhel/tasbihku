@@ -1,5 +1,5 @@
 import type { JSX } from 'preact';
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import { getLocalizedText, t } from '../../shared/i18n.js';
 import type { EditorPageItem } from './dzikir-custom.store.js';
 import {
@@ -18,37 +18,40 @@ export interface EditorPageCardProps {
 
 export function EditorPageCard({ page, index, total, appLang }: EditorPageCardProps): JSX.Element {
   const [transLang, setTransLang] = useState<'id' | 'en'>(appLang);
+  const [targetText, setTargetText] = useState(String(page.target));
   const refValue = getLocalizedText(page.reference, appLang);
+
+  useEffect(() => {
+    setTargetText(String(page.target));
+  }, [page.target]);
 
   return (
     <div class="editor-page-card">
       <div class="editor-card-head">
         <span class="editor-card-title">{t('editor_page_number', { num: index + 1 })}</span>
         <div class="editor-card-moves">
-          {index > 0 && (
-            <button
-              type="button"
-              class="btn btn-icon btn-icon--plain"
-              aria-label={t('editor_move_up')}
-              onClick={() => moveEditorPage(index, -1)}
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z" />
-              </svg>
-            </button>
-          )}
-          {index < total - 1 && (
-            <button
-              type="button"
-              class="btn btn-icon btn-icon--plain"
-              aria-label={t('editor_move_down')}
-              onClick={() => moveEditorPage(index, 1)}
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" />
-              </svg>
-            </button>
-          )}
+          <button
+            type="button"
+            class="btn btn-icon btn-icon--plain"
+            disabled={index === 0}
+            aria-label={t('editor_move_up')}
+            onClick={() => moveEditorPage(index, -1)}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="btn btn-icon btn-icon--plain"
+            disabled={index >= total - 1}
+            aria-label={t('editor_move_down')}
+            onClick={() => moveEditorPage(index, 1)}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" />
+            </svg>
+          </button>
         </div>
       </div>
 
@@ -58,34 +61,47 @@ export function EditorPageCard({ page, index, total, appLang }: EditorPageCardPr
       <input
         id={`editor-target-${page.id}`}
         type="number"
-        value={page.target}
+        inputMode="numeric"
+        min={1}
+        value={targetText}
         placeholder={t('editor_target_label')}
-        onInput={(e) =>
-          updateEditorPage(index, { target: Number.parseInt((e.currentTarget as HTMLInputElement).value, 10) || 1 })
-        }
+        onInput={(e) => {
+          const raw = (e.currentTarget as HTMLInputElement).value;
+          setTargetText(raw);
+          const parsed = Number.parseInt(raw, 10);
+          if (!Number.isNaN(parsed) && parsed >= 1) updateEditorPage(index, { target: parsed });
+        }}
+        onBlur={() => {
+          const parsed = Number.parseInt(targetText, 10);
+          const valid = !Number.isNaN(parsed) && parsed >= 1 ? parsed : 1;
+          setTargetText(String(valid));
+          if (valid !== page.target) updateEditorPage(index, { target: valid });
+        }}
       />
 
       <label class="label-medium editor-field-label" for={`editor-arabic-${page.id}`}>
         {t('editor_arabic_label')}
       </label>
-      <input
+      <textarea
         id={`editor-arabic-${page.id}`}
-        type="text"
+        class="editor-textarea-arabic"
         dir="rtl"
+        lang="ar"
+        rows={3}
         value={page.arabic}
         placeholder={t('editor_arabic_label')}
-        onInput={(e) => updateEditorPage(index, { arabic: (e.currentTarget as HTMLInputElement).value })}
+        onInput={(e) => updateEditorPage(index, { arabic: (e.currentTarget as HTMLTextAreaElement).value })}
       />
 
       <label class="label-medium editor-field-label" for={`editor-latin-${page.id}`}>
         {t('editor_latin_label')}
       </label>
-      <input
+      <textarea
         id={`editor-latin-${page.id}`}
-        type="text"
+        rows={2}
         value={page.latin}
         placeholder={t('editor_latin_label')}
-        onInput={(e) => updateEditorPage(index, { latin: (e.currentTarget as HTMLInputElement).value })}
+        onInput={(e) => updateEditorPage(index, { latin: (e.currentTarget as HTMLTextAreaElement).value })}
       />
 
       <label class="label-medium editor-field-label" for={`editor-ref-${page.id}`}>
@@ -105,7 +121,7 @@ export function EditorPageCard({ page, index, total, appLang }: EditorPageCardPr
             {t('custom_azkar_trans_label')}
           </label>
           <select
-            class="editor-select"
+            class="editor-select m3-select--inline"
             aria-label={t('custom_azkar_trans_label')}
             value={transLang}
             onChange={(e) => setTransLang((e.currentTarget as HTMLSelectElement).value === 'en' ? 'en' : 'id')}
@@ -116,6 +132,7 @@ export function EditorPageCard({ page, index, total, appLang }: EditorPageCardPr
         </div>
         <textarea
           id={`editor-trans-${page.id}`}
+          rows={2}
           placeholder={t('editor_translation_label')}
           value={page.translation[transLang] || ''}
           onInput={(e) => updateEditorPageTranslation(index, transLang, (e.currentTarget as HTMLTextAreaElement).value)}

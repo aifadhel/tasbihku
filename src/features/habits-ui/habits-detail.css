@@ -145,4 +145,18 @@
       }
     }
   }
+
+  @media (height < 480px) and (orientation: landscape) {
+    .habit-detail-container {
+      width: 100%;
+      max-width: none;
+      height: 100%;
+      max-height: 100dvh;
+      border-radius: 0;
+    }
+    .habit-detail-header {
+      padding-block: var(--spacing-xs);
+      min-height: var(--touch-target);
+    }
+  }
 }

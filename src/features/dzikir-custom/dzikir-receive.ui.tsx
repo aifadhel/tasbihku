@@ -22,19 +22,14 @@ export function DzikirReceiveModalView(): JSX.Element {
   const recv = receiveModalState.value;
   const recvInputRef = useRef<HTMLTextAreaElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
-  const lastFocusRef = useRef<HTMLElement | null>(null);
-  const wasOpenRef = useRef(false);
 
   useEffect(() => {
-    if (recv.open && !wasOpenRef.current) {
-      lastFocusRef.current = typeof document !== 'undefined' ? (document.activeElement as HTMLElement | null) : null;
-      if (recv.view === 'input' && recv.activeTab === 'link') recvInputRef.current?.focus?.();
-      else closeBtnRef.current?.focus?.();
-    } else if (!recv.open && wasOpenRef.current) {
-      lastFocusRef.current?.focus?.({ preventScroll: true });
-      lastFocusRef.current = null;
+    if (!recv.open) return;
+    if (recv.view === 'input' && recv.activeTab === 'link') {
+      recvInputRef.current?.focus?.();
+    } else if (recv.view === 'preview') {
+      document.getElementById('receive-preview-name')?.focus?.();
     }
-    wasOpenRef.current = recv.open;
   }, [recv.open, recv.view, recv.activeTab]);
 
   const handleTabKeyDown = (e: KeyboardEvent, idx: number): void => {

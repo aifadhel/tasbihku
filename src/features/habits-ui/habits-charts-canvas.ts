@@ -1,5 +1,5 @@
 import type { HabitRepetitionEntry } from '../../shared/state.schema.js';
-import type { HabitItem, HabitsCoreApi } from './habits-ui.types.js';
+import { type HabitItem, type HabitsCoreApi, safeHabitColor } from './habits-ui.types.js';
 
 export function drawScoreTrendCanvas(
   canvasEl: HTMLCanvasElement,
@@ -13,8 +13,6 @@ export function drawScoreTrendCanvas(
   const cssHeight = 120;
   canvasEl.width = cssWidth * dpr;
   canvasEl.height = cssHeight * dpr;
-  canvasEl.style.width = `${cssWidth}px`;
-  canvasEl.style.height = `${cssHeight}px`;
 
   const ctx = canvasEl.getContext('2d');
   if (!ctx) return;
@@ -37,8 +35,8 @@ export function drawScoreTrendCanvas(
   const tempDate = new Date(start);
   while (tempDate <= today) {
     const dateStr = core.getLocalDateString(tempDate);
-    if (core.isHabitScheduledOnDate(habit, dateStr)) {
-      const entry = repetitions[dateStr];
+    const entry = repetitions[dateStr];
+    if (core.isHabitScheduledOnDate(habit, dateStr) && !entry?.skipped) {
       const completed = entry
         ? habit.isNumerical
           ? Math.min(1.0, (entry.value || 0) / (habit.targetValue || 1))
@@ -52,29 +50,30 @@ export function drawScoreTrendCanvas(
   }
   if (scores.length === 0) return;
 
-  const pad = { top: 10, right: 35, bottom: 20, left: 5 };
+  const pad = { top: 12, right: 38, bottom: 20, left: 6 };
   const chartW = cssWidth - pad.left - pad.right;
   const chartH = cssHeight - pad.top - pad.bottom;
   const computed = typeof getComputedStyle === 'function' ? getComputedStyle(canvasEl) : null;
   const primaryColor = computed?.getPropertyValue('--md-sys-color-primary').trim() || '#8cd6b5';
   const tertiaryColor = computed?.getPropertyValue('--md-sys-color-tertiary').trim() || '#dcc48c';
-  const color = habit.color || primaryColor;
+  const surfaceColor = computed?.getPropertyValue('--md-sys-color-surface').trim() || '#0e1b15';
+  const color = habit.color ? safeHabitColor(habit.color) : primaryColor;
   ctx.clearRect(0, 0, cssWidth, cssHeight);
 
   const thresholdY = pad.top + chartH * 0.2;
   ctx.save();
   ctx.setLineDash([4, 4]);
   ctx.strokeStyle = tertiaryColor;
-  ctx.globalAlpha = 0.45;
+  ctx.globalAlpha = 0.55;
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.moveTo(pad.left, thresholdY);
   ctx.lineTo(cssWidth - pad.right, thresholdY);
   ctx.stroke();
   ctx.setLineDash([]);
-  ctx.font = '600 9px sans-serif';
+  ctx.font = '600 10px sans-serif';
   ctx.fillStyle = tertiaryColor;
-  ctx.globalAlpha = 0.72;
+  ctx.globalAlpha = 0.85;
   ctx.textAlign = 'left';
   ctx.fillText('80%', cssWidth - pad.right + 4, thresholdY + 3);
   ctx.restore();
@@ -113,11 +112,13 @@ export function drawScoreTrendCanvas(
   ctx.arc(last.x, last.y, 4, 0, Math.PI * 2);
   ctx.fillStyle = color;
   ctx.fill();
-  ctx.strokeStyle = '#0e1b15';
+  ctx.strokeStyle = surfaceColor;
   ctx.lineWidth = 2;
   ctx.stroke();
   ctx.font = '700 11px sans-serif';
   ctx.fillStyle = color;
   ctx.textAlign = 'left';
-  ctx.fillText(`${scores[scores.length - 1]}%`, last.x + 8, last.y + 4);
+  const labelY =
+    Math.abs(last.y - thresholdY) < 14 ? (last.y <= thresholdY ? thresholdY - 12 : thresholdY + 15) : last.y + 4;
+  ctx.fillText(`${scores[scores.length - 1]}%`, last.x + 6, Math.max(10, Math.min(cssHeight - 6, labelY)));
 }

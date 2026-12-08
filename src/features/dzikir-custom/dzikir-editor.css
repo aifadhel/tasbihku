@@ -9,9 +9,9 @@
     z-index: var(--z-dock);
     background: var(--md-sys-color-background);
     border-block-start: 1px solid var(--md-sys-color-outline-variant);
-    padding-block: var(--spacing-sm);
+    padding-block: var(--spacing-sm) max(var(--spacing-sm), env(safe-area-inset-bottom));
   }
-  @media (height < 350px) {
+  @media (height < 480px) {
     .editor-save-wrap { position: static; }
   }
   .editor-ai-card {
@@ -65,6 +65,10 @@
     white-space: normal;
   }
 
+  .editor-session-label {
+    display: block;
+    margin: 0 0 var(--spacing-xs) var(--spacing-xs);
+  }
   .editor-session-input {
     width: 100%;
     background: var(--md-sys-color-surface-container);
@@ -130,12 +134,12 @@
   .editor-select {
     min-height: var(--touch-target);
     background: var(--md-sys-color-surface-container-highest);
-    border: 1px solid var(--md-sys-color-outline-variant);
+    border: 1px solid var(--md-sys-color-control-border);
     color: var(--md-sys-color-on-background);
     border-radius: var(--shape-corner-md);
     padding: 8px 12px;
     font-family: inherit;
-    font-size: 0.85rem;
+    font-size: 1rem;
     cursor: pointer;
   }
   .editor-page-card input,
@@ -149,11 +153,17 @@
     border-radius: var(--shape-corner-md);
     margin-bottom: 12px;
     font-family: inherit;
+    font-size: 1rem;
     box-sizing: border-box;
   }
   .editor-page-card textarea {
     resize: vertical;
     min-height: 60px;
+  }
+  .editor-page-card textarea.editor-textarea-arabic {
+    font-family: 'Amiri Quran', 'Amiri', serif;
+    font-size: 1.25rem;
+    line-height: 1.75;
   }
   .editor-page-card .card-actions {
     display: flex;

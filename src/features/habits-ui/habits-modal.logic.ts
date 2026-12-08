@@ -13,7 +13,13 @@ import {
   habitModalMode,
   habitModalOpen
 } from './habits-ui.store.js';
-import { getHabitsCore, type HabitItem, type HabitScheduleType, type RoutineSectionKey } from './habits-ui.types.js';
+import {
+  getHabitsCore,
+  type HabitItem,
+  type HabitScheduleType,
+  type RoutineSectionKey,
+  safeHabitColor
+} from './habits-ui.types.js';
 
 function showValidationModal(titleKey: string, msgKey: string): void {
   dispatch('ui:show-modal', { title: t(titleKey), message: t(msgKey), isAlert: true }).catch(() => {});
@@ -43,7 +49,7 @@ export function openHabitModal(mode: 'new' | 'edit' = 'new', habitId: string | n
       anchorDate: habit.anchorDate || todayStr,
       reminderEnabled: Boolean(habit.reminderEnabled),
       reminderTime: habit.reminderTime || '08:00',
-      color: habit.color || '#8cd6b5'
+      color: safeHabitColor(habit.color)
     };
   } else {
     habitForm.value = createDefaultHabitForm(todayStr);
@@ -86,7 +92,7 @@ export function saveHabitFromModal(): void {
   const fields = {
     name: nameVal,
     description: f.description.trim(),
-    color: f.color || '#8cd6b5',
+    color: safeHabitColor(f.color),
     scheduleType: f.scheduleType,
     scheduleDays: schedDays,
     weeklyTarget: f.scheduleType === 'weekly' ? f.weeklyTarget : 3,

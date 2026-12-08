@@ -111,6 +111,7 @@ export function MenuArabicSliderRow({ visible, fontSize }: { visible: boolean; f
         max={4.5}
         step={0.1}
         value={fontSize}
+        aria-valuetext={`${fontSize.toFixed(1)}rem`}
         style={{ '--slider-pct': arabicSliderPct.value } as Record<string, string>}
         onInput={(e) => updateArabicFontSize((e.currentTarget as HTMLInputElement).value)}
       />

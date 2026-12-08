@@ -8,6 +8,7 @@
     "wirid_title": "Wirid Ba'da Shalat",
     "wirid_desc": "Tasbih, Tahmid, Takbir (33x) + Tahlil",
     "section_custom": "Custom Dzikir",
+    "section_preferences": "Preferensi",
     "btn_receive_dzikir": "+ Terima Dzikir",
     "btn_header_receive": "Terima",
     "create_new": "+ Buat Baru",
@@ -23,7 +24,9 @@
     "time_petang_aria": "Waktu pengingat dzikir petang",
     "customizer_aria": "Kustomisasi Tema",
     "customizer_entry_title": "Kustomisasi Tema & Preset",
-    "customizer_entry_desc": "Atur warna seed, kepadatan, sudut & CSS kustom"
+    "customizer_entry_desc": "Atur warna seed, kepadatan, sudut & CSS kustom",
+    "customizer_loading": "Memuat panel kustomisasi...",
+    "customizer_load_error": "Gagal memuat panel kustomisasi. Ketuk ulang untuk mencoba lagi."
   },
   "en": {
     "section_daily_wirid": "Daily Wirid",
@@ -34,6 +37,7 @@
     "wirid_title": "Post-Prayer Wirid",
     "wirid_desc": "Tasbih, Tahmid, Takbir (33x) + Tahlil",
     "section_custom": "Custom Dzikir",
+    "section_preferences": "Preferences",
     "btn_receive_dzikir": "+ Receive Dhikr",
     "btn_header_receive": "Receive",
     "create_new": "+ Create New",
@@ -49,6 +53,8 @@
     "time_petang_aria": "Evening dzikir reminder time",
     "customizer_aria": "Theme Customizer",
     "customizer_entry_title": "Theme Customizer & Presets",
-    "customizer_entry_desc": "Adjust seed hue, density, corner radius & CSS overrides"
+    "customizer_entry_desc": "Adjust seed hue, density, corner radius & CSS overrides",
+    "customizer_loading": "Loading customizer controls...",
+    "customizer_load_error": "Could not load customizer panel. Tap to retry."
   }
 }

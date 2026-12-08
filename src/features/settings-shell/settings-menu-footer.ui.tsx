@@ -21,12 +21,12 @@ function ReminderRow({ kind, enabled, time, titleKey, descKey, timeAria }: Remin
   const labelId = `${kind}-reminder-label`;
   return (
     <div class="menu-row menu-row--reminder">
-      <label class="menu-row-hit" for={toggleId}>
+      <div class="menu-row-hit">
         <span id={labelId} class="menu-row-title">
           {t(titleKey)}
         </span>
         <span class="menu-row-desc">{t(descKey)}</span>
-      </label>
+      </div>
       <div class="menu-row-trailing">
         <input
           type="time"
@@ -90,9 +90,9 @@ export function MenuBottomSections(): JSX.Element {
         aria-labelledby="section-reminders-heading"
         style={{ display: isTasbih ? 'block' : 'none' }}
       >
-        <span id="section-reminders-heading" class="menu-section-title">
+        <h2 id="section-reminders-heading" class="menu-section-title">
           {t('section_reminders')}
-        </span>
+        </h2>
         <div class="menu-group">
           <ReminderRow
             kind="pagi"
@@ -114,9 +114,9 @@ export function MenuBottomSections(): JSX.Element {
       </section>
 
       <section class="menu-section" aria-labelledby="section-data-heading">
-        <span id="section-data-heading" class="menu-section-title">
+        <h2 id="section-data-heading" class="menu-section-title">
           {t('section_data')}
-        </span>
+        </h2>
         <div class="menu-action-pair">
           <button type="button" class="menu-tile-btn" onClick={() => exportData()}>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="var(--md-sys-color-primary)" aria-hidden="true">

@@ -28,21 +28,21 @@
       -webkit-overflow-scrolling: touch;
       overscroll-behavior-y: contain;
       padding: var(--spacing-lg) max(var(--page-gutter), env(safe-area-inset-right)) var(--spacing-xl) max(var(--page-gutter), env(safe-area-inset-left));
-      scroll-behavior: smooth;
       text-align: center;
+      scrollbar-width: thin;
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
   }
-
-  .player-scroll-viewport::-webkit-scrollbar { width: 4px; }
-  .player-scroll-viewport::-webkit-scrollbar-thumb {
-      background: var(--md-sys-color-outline-variant);
-      border-radius: var(--shape-corner-full);
+  .player-scroll-viewport:focus-visible { outline-offset: -3px; }
+  @supports not (scrollbar-color: auto) {
+      .player-scroll-viewport::-webkit-scrollbar { width: 4px; }
+      .player-scroll-viewport::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: var(--shape-corner-full); }
   }
 
   /* In-flow Bottom Control Console */
   .player-bottom-bar {
       flex-shrink: 0;
       background: var(--md-sys-color-surface-container);
-      border-top: 1px solid var(--md-sys-color-outline-variant);
+      border-top: 1px solid var(--md-sys-color-control-border-subtle);
       z-index: var(--z-dock);
       display: flex;
       flex-direction: column;
@@ -162,31 +162,30 @@
   /* Arabic Text */
   .arabic-text {
       font-family: 'Amiri Quran', 'Amiri', serif;
-      font-size: clamp(1.35rem, min(var(--arabic-font-size), 14vw), 4.25rem);
+      font-size: clamp(1.35rem, min(var(--arabic-font-size), 22vw), 4.25rem);
       overflow-wrap: break-word;
       color: var(--md-sys-color-tertiary);
       direction: rtl;
-      line-height: 1.8;
+      line-height: 1.85;
       margin-bottom: 8px;
       transition: font-size var(--md-sys-motion-duration-short) ease;
   }
 
+  @media (min-width: 600px) {
+      .player-controls-deck { display: grid; grid-template-columns: 1fr auto 1fr; }
+      .player-deck-btn-undo { justify-self: start; }
+      .player-counter-badge { grid-column: 2; justify-self: center; }
+      .fab-container.player-deck-fab-container { justify-self: end; width: 100%; }
+  }
+
   @media (height < 480px) {
-      .player-controls-deck {
-          min-height: 64px;
-          padding-block: var(--spacing-xs);
-      }
-      .player-bottom-bar {
-          padding-bottom: max(var(--spacing-xs), env(safe-area-inset-bottom));
-      }
-      .player-counter-digits {
-          font-size: clamp(1.5rem, 10dvh, 1.85rem);
-      }
-      .player-target-chip {
-          line-height: 1.25;
-      }
-      .arabic-text {
-          line-height: 1.55;
-      }
+      .player-controls-deck { min-height: 64px; padding-block: var(--spacing-xs); }
+      .player-bottom-bar { padding-bottom: max(var(--spacing-xs), env(safe-area-inset-bottom)); }
+      .player-counter-digits { font-size: clamp(1.5rem, 10dvh, 1.85rem); }
+      .player-target-chip { line-height: 1.25; }
+      .arabic-text { line-height: 1.85; }
+  }
+  @media (height < 480px) and (orientation: landscape) {
+      #page-player .top-bar { min-height: var(--touch-target); padding-block: var(--spacing-xs); }
   }
 }

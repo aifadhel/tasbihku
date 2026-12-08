@@ -33,16 +33,16 @@ export function SettingsMenuView(): JSX.Element {
             <use href="#icon-10" />
           </svg>
         </button>
-        <h2 id="menu-page-title">{t(isTasbih ? 'menu_title' : 'section_settings')}</h2>
+        <h1 id="menu-page-title">{t(isTasbih ? 'menu_title' : 'section_settings')}</h1>
         <div class="top-bar-spacer" aria-hidden="true" />
       </header>
 
       <MenuTasbihSections />
 
       <section class="menu-section" aria-labelledby="section-settings-heading">
-        <span id="section-settings-heading" class="menu-section-title">
-          {t('section_settings')}
-        </span>
+        <h2 id="section-settings-heading" class="menu-section-title">
+          {t('section_preferences')}
+        </h2>
 
         <div class="menu-group">
           <MenuLanguageRow lang={lang} />
@@ -84,7 +84,11 @@ export function SettingsMenuView(): JSX.Element {
             onChange={toggleVibrationMode}
           />
 
-          <div id="vibration-interval-row" class="menu-row">
+          <div
+            id="vibration-interval-row"
+            class="menu-row"
+            style={vibrationSupported.value ? undefined : { display: 'none' }}
+          >
             <label for="select-vibration-interval" class="menu-row-copy">
               <span id="vibration-interval-label" class="menu-row-title">
                 {t('setting_vibration_interval')}

@@ -15,11 +15,13 @@
       gap: 4px;
     }
     .day-circle {
-      width: 30px;
-      height: 30px;
+      width: 1.9rem;
+      height: 1.9rem;
+      min-width: 1.9rem;
+      min-height: 1.9rem;
     }
     .day-label {
-      font-size: 0.65rem;
+      font-size: 0.72rem;
     }
     .checkmark-icon {
       font-size: 0.85rem;
@@ -38,15 +40,17 @@
       gap: 12px;
     }
     .day-circle {
-      width: 42px;
-      height: 42px;
+      width: 2.5rem;
+      height: 2.5rem;
+      min-width: 2.5rem;
+      min-height: 2.5rem;
     }
     .day-label {
       font-size: 0.75rem;
     }
   }
 
-  @container modal-viewport (max-width: 360px) {
+  @container modal-viewport (max-width: 420px) {
     .habit-two-col-row {
       grid-template-columns: 1fr;
     }

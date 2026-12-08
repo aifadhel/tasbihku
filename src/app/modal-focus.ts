@@ -3,11 +3,16 @@ let activeDialogId: string | undefined;
 let focusRevision = 0;
 
 function focusElement(element: HTMLElement): void {
-  if (element.tabIndex < 0 && !element.hasAttribute('tabindex')) element.tabIndex = -1;
-  element.focus({ preventScroll: true });
+  if (element.tabIndex < 0 && !element.hasAttribute?.('tabindex')) element.tabIndex = -1;
+  element.focus?.({ preventScroll: true });
 }
 
 function focusDialog(dialog: HTMLElement): void {
+  const auto = dialog.querySelector?.<HTMLElement>('[data-autofocus], [autofocus]');
+  if (auto) {
+    auto.focus?.({ preventScroll: true });
+    return;
+  }
   const titleId = dialog.getAttribute('aria-labelledby');
   const title = titleId ? document.getElementById(titleId) : null;
   focusElement(title ?? dialog);
@@ -21,9 +26,9 @@ function keepTabInDialog(event: KeyboardEvent): void {
   const stops = Array.from(dialog.querySelectorAll<HTMLElement>(tabStops)).filter(
     (element) =>
       element.tabIndex >= 0 &&
-      !element.matches(':disabled') &&
-      !element.closest('[inert], [aria-hidden="true"]') &&
-      element.getClientRects().length > 0 &&
+      !element.matches?.(':disabled') &&
+      !element.closest?.('[inert], [aria-hidden="true"]') &&
+      (element.getClientRects?.().length ?? 0) > 0 &&
       getComputedStyle(element).visibility === 'visible'
   );
   const index = stops.indexOf(document.activeElement as HTMLElement);
@@ -32,7 +37,7 @@ function keepTabInDialog(event: KeyboardEvent): void {
 
   event.preventDefault();
   const next = event.shiftKey ? stops.at(-1) : stops[0];
-  if (next) next.focus();
+  if (next) next.focus?.();
   else focusDialog(dialog);
 }
 
@@ -70,10 +75,10 @@ export function syncModalFocus(dialogId: string | undefined, returnFocus?: HTMLE
     const dialog = dialogId ? document.getElementById(dialogId) : null;
     if (
       returnFocus?.isConnected &&
-      !returnFocus.closest('[inert], .page:not(.active)') &&
+      !returnFocus.closest?.('[inert], .page:not(.active)') &&
       (!dialog || dialog.contains(returnFocus))
     ) {
-      returnFocus.focus({ preventScroll: true });
+      returnFocus.focus?.({ preventScroll: true });
     }
     if (dialog && !dialog.contains(document.activeElement)) focusDialog(dialog);
   });

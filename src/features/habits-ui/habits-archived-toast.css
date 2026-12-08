@@ -109,12 +109,12 @@
       border-radius: var(--shape-corner-md);
       padding: 12px 16px;
       box-shadow: var(--md-sys-elevation-level-3);
-      animation: toast-slide-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation: toast-slide-in var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-spring-enter) forwards;
       pointer-events: auto;
   }
 
   .stacking-toast.fade-out {
-      animation: toast-slide-out 0.3s cubic-bezier(0.36, 0.07, 0.19, 0.97) forwards;
+      animation: toast-slide-out var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard) forwards;
   }
 
   .stacking-toast-icon {
@@ -123,6 +123,7 @@
       justify-content: center;
       width: 28px;
       height: 28px;
+      flex-shrink: 0;
       border-radius: 50%;
       background: var(--color-toast-success-badge);
       color: var(--md-sys-color-on-accent-bright);

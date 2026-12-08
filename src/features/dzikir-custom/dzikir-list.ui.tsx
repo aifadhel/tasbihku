@@ -9,11 +9,15 @@ import { saveState, state, stateSignals } from '../../shared/store.js';
 registerTranslations({
   id: {
     dzikir_pages_count: '{count} Halaman',
-    dzikir_target_chip: 'Target: {target}'
+    dzikir_target_chip: 'Target: {target}',
+    btn_edit: 'Edit',
+    btn_edit_named: 'Edit {name}'
   },
   en: {
     dzikir_pages_count: '{count} Pages',
-    dzikir_target_chip: 'Target: {target}'
+    dzikir_target_chip: 'Target: {target}',
+    btn_edit: 'Edit',
+    btn_edit_named: 'Edit {name}'
   }
 });
 
@@ -24,7 +28,7 @@ export function CustomDzikirListView(): JSX.Element {
   if (list.length === 0) {
     return (
       <div class="custom-dzikir-empty-card" data-feature="dzikir-custom" data-part="list-empty">
-        <div style={{ color: 'var(--md-sys-color-primary)', opacity: 0.85 }}>
+        <div class="custom-dzikir-empty-icon">
           <svg
             width="32"
             height="32"
@@ -134,8 +138,8 @@ export function CustomDzikirListView(): JSX.Element {
               <button
                 type="button"
                 class="btn-tonal-mini"
-                aria-label={`Edit ${name}`}
-                title="Edit"
+                aria-label={t('btn_edit_named', { name })}
+                title={t('btn_edit')}
                 onClick={(e) => {
                   e.stopPropagation();
                   dispatch('dzikir:open-editor', { type: 'custom', id: item.id }).catch(() => {});

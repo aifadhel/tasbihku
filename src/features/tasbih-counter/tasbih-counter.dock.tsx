@@ -102,3 +102,56 @@ export function DashboardActionDock(): JSX.Element {
     </div>
   );
 }
+
+const DASHBOARD_MODES = ['counting', 'stopwatch', 'timer'] as const;
+const MODE_TABS = [
+  ['counting', '#icon-1', 'mode_counting', 'counting-display-area'],
+  ['stopwatch', '#icon-20', 'mode_stopwatch', 'stopwatch-display-area'],
+  ['timer', '#icon-36', 'mode_timer', 'timer-display-area']
+] as const;
+
+export type DashboardMode = (typeof DASHBOARD_MODES)[number];
+
+function onTabKeyDown(e: KeyboardEvent, mode: DashboardMode): void {
+  const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+  const cur = Math.max(0, DASHBOARD_MODES.indexOf(mode));
+  const nextIdx = step !== 0 ? (cur + step + 3) % 3 : e.key === 'Home' ? 0 : e.key === 'End' ? 2 : -1;
+  const next = DASHBOARD_MODES[nextIdx];
+  if (!next) return;
+  e.preventDefault();
+  e.stopPropagation();
+  dispatch('settings:switch-dashboard-mode', { arg: next }).catch(console.error);
+  (e.currentTarget as HTMLElement).querySelector<HTMLButtonElement>(`#tab-${next}`)?.focus();
+}
+
+export function TasbihModeTabs({ mode }: { mode: DashboardMode }): JSX.Element {
+  return (
+    <div
+      class="segmented-fab-container m3-segmented-tabs"
+      id="dashboard-mode-switcher"
+      role="tablist"
+      aria-label={t('mode_switcher_aria')}
+      onKeyDown={(e) => onTabKeyDown(e, mode)}
+    >
+      {MODE_TABS.map(([m, icon, key, controls]) => (
+        <button
+          key={m}
+          type="button"
+          class={`segment-btn${mode === m ? ' active' : ''}`}
+          id={`tab-${m}`}
+          role="tab"
+          aria-selected={mode === m ? 'true' : 'false'}
+          aria-controls={controls}
+          tabIndex={mode === m ? 0 : -1}
+          data-mode={m}
+          onClick={() => dispatch('settings:switch-dashboard-mode', { arg: m }).catch(console.error)}
+        >
+          <svg class="segment-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <use href={icon} />
+          </svg>
+          <span class="segment-label">{t(key)}</span>
+        </button>
+      ))}
+    </div>
+  );
+}

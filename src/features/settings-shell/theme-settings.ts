@@ -9,22 +9,20 @@ export function syncThemeMetaColor(): void {
   if (typeof document === 'undefined') return;
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (!metaTheme) return;
-  if (document.body?.classList?.contains('oled-mode')) {
+  if (document.documentElement?.classList?.contains('oled-mode') || document.body?.classList?.contains('oled-mode')) {
     metaTheme.setAttribute('content', '#000000');
     return;
   }
+  const sourceEl = document.documentElement ?? document.body;
   const computed =
-    typeof getComputedStyle === 'function' && document.body
-      ? getComputedStyle(document.body).backgroundColor.trim()
-      : '';
-  metaTheme.setAttribute(
-    'content',
-    computed && computed !== 'rgba(0, 0, 0, 0)' && computed !== 'transparent' ? computed : '#0e1b15'
-  );
+    typeof getComputedStyle === 'function' && sourceEl ? getComputedStyle(sourceEl).backgroundColor.trim() : '';
+  const valid = computed && computed !== 'rgba(0, 0, 0, 0)' && computed !== 'transparent';
+  metaTheme.setAttribute('content', valid ? computed : '#0e1b15');
 }
 
 export function applyOledMode(isOled: boolean): void {
   if (typeof document === 'undefined') return;
+  document.documentElement?.classList?.toggle('oled-mode', isOled);
   document.body?.classList?.toggle('oled-mode', isOled);
   syncThemeMetaColor();
 }

@@ -63,7 +63,7 @@ export function HabitStatsView(): VNode {
             <use href="#icon-10" />
           </svg>
         </button>
-        <h2 class="title-medium">{t('stats_title')}</h2>
+        <h1 class="title-medium">{t('stats_title')}</h1>
         <div class="top-bar-spacer" />
       </header>
 
@@ -88,7 +88,7 @@ export function HabitStatsView(): VNode {
             <div
               key={tile.dateStr}
               class={`heatmap-tile${tile.active ? ' active' : ''}`}
-              title={`${tile.dateStr}${tile.active ? ': Aktif' : ''}`}
+              title={`${tile.dateStr}${tile.active ? `: ${t('status_active_day')}` : ''}`}
             />
           ))}
         </div>

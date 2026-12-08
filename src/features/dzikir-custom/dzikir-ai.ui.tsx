@@ -73,7 +73,7 @@ export function DzikirAiModalView(): JSX.Element {
             </label>
             <select
               id="ai-dhikr-lang"
-              class="ai-lang-select"
+              class="ai-lang-select m3-select--inline"
               aria-label={t('ai_request_label')}
               value={ai.lang}
               onChange={(e) =>

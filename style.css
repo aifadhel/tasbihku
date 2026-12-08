@@ -4,6 +4,7 @@
 @import './src/styles/primitives-core.css';
 @import './src/styles/primitives-layout.css';
 @import './src/styles/primitives-controls.css';
+@import './src/styles/primitives-inputs.css';
 @import './src/styles/primitives-dzikir-rows.css';
 @import './src/styles/primitives-overlays.css';
 @import './src/styles/primitives-containers.css';

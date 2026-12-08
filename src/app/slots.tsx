@@ -2,6 +2,7 @@ import { signal } from '@preact/signals';
 import { type ComponentChildren, render, type VNode } from 'preact';
 import { FeatureErrorBoundary } from './error-boundary.js';
 import { getFocusTrigger, syncModalFocus } from './modal-focus.js';
+import { initSheetGestures } from './sheet-gestures.js';
 
 export interface ModalStackEntry {
   id: string;
@@ -39,9 +40,8 @@ export function registerSlot(name: string, renderer: SlotRenderer, order = 0): (
   }
   return () => {
     const current = slotRegistry.get(name);
-    if (!current) return;
-    const idx = current.findIndex((item) => item.render === renderer);
-    if (idx !== -1) {
+    const idx = current?.findIndex((item) => item.render === renderer) ?? -1;
+    if (current && idx !== -1) {
       current.splice(idx, 1);
       slotVersion.value += 1;
     }
@@ -90,6 +90,8 @@ export function mountShellSlots(): void {
       <Slot name="modal-top" />
     </>
   );
+  syncAppInert();
+  initSheetGestures(() => activeModalStack.at(-1));
 }
 
 function syncAppInert(returnFocus?: HTMLElement | null): void {
@@ -138,14 +140,13 @@ export function registerModalOpen(modalId: string, closeFn: (fromPopstate?: bool
   pendingModalSwap = false;
   pendingModalTrigger = null;
   syncAppInert();
-  if (typeof history !== 'undefined') {
-    const currentUrl =
-      typeof window !== 'undefined' && window.location ? window.location.href || window.location.pathname || '' : '';
-    const pageId = typeof document !== 'undefined' ? document.querySelector('.page.active')?.id : undefined;
-    const entry = pageId ? { modal: modalId, pageId } : { modal: modalId };
-    const writeEntry = (replacing && history.replaceState) || history.pushState;
-    writeEntry?.call(history, entry, '', currentUrl);
-  }
+  if (typeof history === 'undefined') return;
+  const url =
+    typeof window !== 'undefined' && window.location ? window.location.href || window.location.pathname || '' : '';
+  const pageId = typeof document !== 'undefined' ? document.querySelector('.page.active')?.id : undefined;
+  const entry = pageId ? { modal: modalId, pageId } : { modal: modalId };
+  const writeEntry = (replacing && history.replaceState) || history.pushState;
+  writeEntry?.call(history, entry, '', url);
 }
 
 export function swapModal(fromModalId: string): void {

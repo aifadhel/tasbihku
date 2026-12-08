@@ -8,13 +8,14 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      z-index: 1000;
+      overflow: hidden;
+      overscroll-behavior: contain;
+      z-index: var(--z-modal);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: 
-          opacity var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-spring-standard),
-          visibility 0s linear var(--md-sys-motion-duration-medium);
+      transition: opacity var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-spring-standard),
+                  visibility 0s linear var(--md-sys-motion-duration-medium);
       container-type: inline-size;
       container-name: modal-viewport;
   }
@@ -23,16 +24,21 @@
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
-      transition: 
-          opacity var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-spring-standard),
-          visibility 0s linear 0s;
+      transition: opacity var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-spring-standard),
+                  visibility 0s linear 0s;
   }
-  /* Specific z-index overlays */
-  #habit-log-modal, #library-modal { z-index: 1100; }
-  #custom-azkar-modal { z-index: 1200; }
+
+  body:has(:is(#custom-azkar-modal, #habit-log-modal, #modal-overlay, #time-input-modal).active) :is(#library-modal, #habit-modal, #habit-detail-modal, #dzikir-share-modal, #dzikir-receive-modal, #dzikir-ai-modal).m3-modal-overlay.active {
+      backdrop-filter: none;
+  }
+
+  #habit-log-modal, #library-modal { z-index: var(--z-modal-high); }
+  #custom-azkar-modal, #modal-overlay, #time-input-modal { z-index: var(--z-modal-top); }
 
   .modal-box {
       background: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface);
+      border: var(--md-sys-color-elevated-hairline);
       padding: 24px;
       padding-bottom: max(24px, env(safe-area-inset-bottom));
       border-radius: var(--shape-corner-xl);
@@ -65,38 +71,22 @@
       border-radius: var(--shape-corner-md);
       padding: 12px;
       min-height: var(--touch-target);
+      max-width: 100%;
+      font-size: 1rem;
       box-sizing: border-box;
       font-family: inherit;
       transition: border-bottom-color var(--md-sys-motion-duration-short) ease,
                   background-color var(--md-sys-motion-duration-short) ease;
   }
 
-  :is(.modal-box, .m3-input, .m3-select, .m3-textarea):focus,
+  :is(.m3-input, .m3-select, .m3-textarea):focus,
   .modal-box :is(input:not(.sr-only, .dzikir-sr-only, [type="checkbox"], [type="radio"], [type="range"]), textarea, select):focus {
       border-bottom-color: var(--md-sys-color-primary);
       background-color: var(--md-sys-color-surface-container-highest);
   }
-
-
-  .modal-title {
-      font-size: 1.25rem; /* M3 headline-small */
-      font-weight: 700;
-      margin: 0 0 12px 0;
-      color: var(--md-sys-color-on-background);
-  }
-
-  .modal-text {
-      color: var(--md-sys-color-on-surface-variant);
-      margin-bottom: 24px;
-      line-height: 1.5;
-      font-size: 0.95rem;
-  }
-
-  .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-  }
+  .modal-title { font-size: 1.25rem; font-weight: 700; margin: 0 0 12px 0; color: var(--md-sys-color-on-background); }
+  .modal-text { color: var(--md-sys-color-on-surface-variant); margin-bottom: 24px; line-height: 1.5; font-size: 0.95rem; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
 
   /* --- MATERIAL 3 CALM MICRO-ANIMATIONS & TOAST SYSTEM --- */
   @keyframes expressivePop {
@@ -104,10 +94,7 @@
       40% { transform: scale(1.05); color: var(--md-sys-color-tertiary); }
       100% { transform: scale(1); }
   }
-
-  .expressive-pop {
-      animation: expressivePop 0.35s var(--md-sys-motion-easing-standard);
-  }
+  .expressive-pop { animation: expressivePop var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard); }
 
   /* M3 Expressive Snackbar / Toast Component */
   .m3-toast-container {
@@ -124,8 +111,11 @@
           inset-block-end: max(var(--spacing-md), env(safe-area-inset-bottom));
       }
   }
-  body:has(.m3-modal-overlay.active) .m3-toast-container {
+  body:has(:is(#modal-overlay, #time-input-modal, .m3-modal-overlay).active) .m3-toast-container {
       inset-block: max(var(--spacing-md), env(safe-area-inset-top)) auto;
+  }
+  body:has(:is(#modal-overlay, #time-input-modal, .m3-modal-overlay).active):has(#stacking-toast-container:not(:empty)) .m3-toast-container {
+      inset-block: calc(max(var(--spacing-md), env(safe-area-inset-top)) + 4.5rem) auto;
   }
 
   .m3-toast {
@@ -133,15 +123,16 @@
       align-items: center;
       justify-content: space-between;
       gap: var(--spacing-md);
-      background: var(--md-sys-color-surface-container-highest, #2b3830);
+      background: var(--md-sys-color-surface-container-highest);
       color: var(--md-sys-color-on-background);
+      border: var(--md-sys-color-elevated-hairline);
       padding: 14px 20px;
       border-radius: var(--shape-corner-lg);
       box-shadow: var(--md-sys-elevation-level-3);
       opacity: 0;
       transform: translateY(20px) scale(0.95);
-      transition: opacity 0.3s var(--md-sys-motion-easing-spring-standard),
-                  transform 0.3s var(--md-sys-motion-easing-spring-enter);
+      transition: opacity var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-spring-standard),
+                  transform var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-spring-enter);
   }
 
   .m3-toast.active {
@@ -159,29 +150,25 @@
   }
 
   .m3-toast-action {
+      position: relative;
+      overflow: hidden;
       background: transparent;
       border: none;
       color: var(--md-sys-color-primary);
       font-weight: 700;
       font-size: 0.875rem;
+      min-width: var(--touch-target);
       min-height: var(--touch-target);
       padding: 8px 14px;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       border-radius: var(--shape-corner-full);
       cursor: pointer;
-      transition: background-color 0.2s ease;
+      transition: background-color var(--md-sys-motion-duration-short) ease;
   }
 
   .m3-toast.active .m3-toast-action { pointer-events: auto; }
-
-  .m3-toast-action:hover {
-      background: var(--md-sys-color-primary-tint-subtle);
-  }
-
-  .m3-toast-action:active {
-      background: color-mix(in oklab, var(--md-sys-color-primary) 22%, transparent);
-  }
 
   /* M3 Expressive Nested Shape Math (outer - padding = inner radius) */
   .modal-box .btn-list-item,

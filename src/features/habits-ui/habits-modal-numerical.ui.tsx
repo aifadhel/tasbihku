@@ -1,10 +1,16 @@
 import type { VNode } from 'preact';
+import { useEffect, useState } from 'preact/hooks';
 import { t } from '../../shared/i18n.js';
 import { toggleHabitNumericalFields } from './habits-modal-presets.js';
 import { habitForm } from './habits-ui.store.js';
 
 export function HabitModalNumericalFields(): VNode {
   const f = habitForm.value;
+  const [targetText, setTargetText] = useState(String(f.targetValue));
+
+  useEffect(() => {
+    setTargetText(String(f.targetValue));
+  }, [f.targetValue]);
 
   return (
     <>
@@ -44,13 +50,22 @@ export function HabitModalNumericalFields(): VNode {
           </label>
           <input
             type="number"
+            inputMode="numeric"
             id="habit-input-target-val"
             min="1"
-            value={f.targetValue}
-            style={{ marginBottom: 0 }}
+            value={targetText}
+            style={{ marginBottom: 0, width: '100%' }}
             onInput={(e) => {
-              const n = Number.parseInt((e.currentTarget as HTMLInputElement).value, 10);
-              habitForm.value = { ...habitForm.value, targetValue: Number.isNaN(n) ? 100 : n };
+              const raw = (e.currentTarget as HTMLInputElement).value;
+              setTargetText(raw);
+              const n = Number.parseInt(raw, 10);
+              if (!Number.isNaN(n) && n >= 1) habitForm.value = { ...habitForm.value, targetValue: n };
+            }}
+            onBlur={() => {
+              const n = Number.parseInt(targetText, 10);
+              const valid = Number.isNaN(n) || n < 1 ? 100 : n;
+              setTargetText(String(valid));
+              if (valid !== habitForm.value.targetValue) habitForm.value = { ...habitForm.value, targetValue: valid };
             }}
           />
         </div>
@@ -67,7 +82,7 @@ export function HabitModalNumericalFields(): VNode {
             id="habit-input-target-unit"
             value={f.targetUnit}
             placeholder={t('habit_satuan_placeholder')}
-            style={{ marginBottom: 0 }}
+            style={{ marginBottom: 0, width: '100%' }}
             onInput={(e) => {
               habitForm.value = { ...habitForm.value, targetUnit: (e.currentTarget as HTMLInputElement).value };
             }}

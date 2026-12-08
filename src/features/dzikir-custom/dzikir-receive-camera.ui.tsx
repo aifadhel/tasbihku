@@ -129,7 +129,7 @@ export function DzikirReceiveCameraPanel({ recv }: { recv: ReceiveModalState }):
         </div>
       </div>
 
-      {!showFeed && (
+      {camStatus === 'idle' && (
         <div class="dzikir-camera-idle">
           <span class="body-small text-sub">{t('receive_camera_idle_title')}</span>
         </div>

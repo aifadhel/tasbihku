@@ -11,6 +11,13 @@ let playerAutoSkipTimeout: ReturnType<typeof setTimeout> | null = null;
 let lastPlayerTapTime = 0;
 let playerSourcePage = 'page-menu';
 
+export function cancelPlayerAutoSkip(): void {
+  if (playerAutoSkipTimeout) {
+    clearTimeout(playerAutoSkipTimeout);
+    playerAutoSkipTimeout = null;
+  }
+}
+
 export function getPlayerSourcePage(): string {
   return playerSourcePage;
 }
@@ -100,6 +107,7 @@ export function incrementPlayer(): boolean {
 }
 
 export function playerUndo(): void {
+  cancelPlayerAutoSkip();
   ports.media.vibrate([30, 50, 30]);
   if (state.playerCount > 0) {
     state.playerCount -= 1;

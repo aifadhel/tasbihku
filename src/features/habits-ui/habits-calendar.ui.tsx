@@ -4,7 +4,7 @@ import { t } from '../../shared/i18n.js';
 import { stateSignals } from '../../shared/store.js';
 import { navigateCalendarMonth } from './habits-detail.logic.js';
 import { calendarMonth, calendarYear } from './habits-ui.store.js';
-import { getHabitReps, getHabitsCore, type HabitItem } from './habits-ui.types.js';
+import { getHabitReps, getHabitsCore, type HabitItem, safeHabitColor } from './habits-ui.types.js';
 import './habits-calendar.css';
 
 interface CalendarCellData {
@@ -31,7 +31,7 @@ export function HabitsCalendarView({ habit }: { habit: HabitItem }): VNode | nul
   const prevNumDays = new Date(yr, mo, 0).getDate();
   const todayStr = core.getLocalDateString(new Date());
   const reps = getHabitReps(habit.id);
-  const habitColor = habit.color || 'var(--md-sys-color-primary)';
+  const habitColor = safeHabitColor(habit.color);
 
   const cells: CalendarCellData[] = [];
   let prevM = mo - 1;
@@ -133,7 +133,7 @@ export function HabitsCalendarView({ habit }: { habit: HabitItem }): VNode | nul
           {t('habit_calendar_choose_date')}
         </option>
         {rows
-          .filter((row) => !row.isFuture)
+          .filter((row) => !row.isFuture && !row.isOtherMonth)
           .map((row) => (
             <option key={row.dStr} value={row.dStr}>
               {row.label}

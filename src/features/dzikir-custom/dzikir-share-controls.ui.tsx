@@ -91,7 +91,8 @@ export function DzikirShareControls({
             </button>
           </div>
           {share.canQrFitAll && (
-            <fieldset class="dzikir-share-scope" aria-label={t('share_qr_scope_label')}>
+            <fieldset class="dzikir-share-scope">
+              <legend class="dzikir-sr-only">{t('share_qr_scope_label')}</legend>
               <button
                 type="button"
                 class="dzikir-share-scope-btn"

@@ -1,5 +1,12 @@
 @layer overrides {
   @media (prefers-contrast: more) {
+    :root {
+      --md-sys-color-outline-variant: var(--md-sys-color-outline);
+      --md-sys-color-control-border: var(--md-sys-color-on-background);
+      --md-sys-color-control-border-subtle: var(--md-sys-color-outline);
+      --scrollbar-thumb: var(--md-sys-color-on-background);
+    }
+
     .card,
     .habit-card,
     .custom-dzikir-card,
@@ -25,7 +32,6 @@
     .segment-btn,
     .dzikir-share-pill,
     .dzikir-recv-tab,
-    .slider,
     .habit-filter-chip,
     .preset-btn,
     .footer-version-btn,
@@ -39,6 +45,10 @@
     select,
     textarea {
       border: 1px solid var(--md-sys-color-outline);
+    }
+
+    .slider {
+      border: 2px solid var(--md-sys-color-on-background);
     }
   }
 
@@ -60,20 +70,52 @@
   @media (forced-colors: active) {
     .card,
     .habit-card,
+    .custom-dzikir-card,
+    .editor-page-card,
+    .editor-ai-card,
+    .about-hero,
+    .about-feature-card,
+    .about-license-item,
     .modal-box,
     .m3-toast,
+    .stacking-toast,
     .menu-row,
+    .menu-tile-btn,
+    .btn-list-item,
+    .btn-icon,
+    .btn-icon-edit,
+    .btn-filled,
+    .btn-tonal,
+    .btn-fab-extended,
     .btn-reset-tonal,
     .m3-chip-action,
     .btn-outlined,
     .m3-segment-pill,
     .segment-btn,
+    .habit-filter-chip,
+    .preset-btn,
     .calendar-picker-cell,
     .day-circle,
+    .habit-detail-container,
+    .m3-slider,
     input,
     select,
     textarea {
       border: 1px solid CanvasText;
+    }
+
+    :is(.mode-btn, .m3-segment-pill, .segment-btn, .m3-chip-action, .habit-filter-chip).active,
+    :is(.dzikir-recv-tab[aria-selected="true"], .dzikir-share-pill[aria-pressed="true"], .dzikir-share-scope-btn[aria-pressed="true"]),
+    .day-chk-bubble:has(input:checked) {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      color: HighlightText;
+      border-color: Highlight;
+    }
+
+    .progress-fill {
+      forced-color-adjust: none;
+      background-color: Highlight;
     }
 
     .switch .slider {

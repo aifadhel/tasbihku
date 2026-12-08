@@ -10,7 +10,7 @@
       text-align: center;
       padding: 28px 20px;
       background: var(--md-sys-color-surface-container);
-      border: 1px solid var(--md-sys-color-outline-variant);
+      border: 1px solid var(--md-sys-color-control-border-subtle);
       border-radius: var(--shape-corner-xl);
       margin-bottom: var(--spacing-xl);
       position: relative;
@@ -135,5 +135,14 @@
       font-size: 0.85rem;
       color: var(--md-sys-color-on-surface-variant);
       line-height: 1.45;
+  }
+
+  @media (height < 480px) and (orientation: landscape) {
+      .about-hero {
+          padding: var(--spacing-lg);
+          margin-bottom: var(--spacing-lg);
+      }
+      .about-hero-title { margin-bottom: var(--spacing-sm); }
+      .about-hero-subtitle { margin-bottom: var(--spacing-md); }
   }
 }

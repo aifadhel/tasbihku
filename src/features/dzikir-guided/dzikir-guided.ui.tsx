@@ -3,12 +3,11 @@ import './dzikir-player.css';
 
 import type { JSX } from 'preact';
 import { useEffect, useRef } from 'preact/hooks';
-import { dispatch } from '../../app/command-bus.js';
 import { registerSlot } from '../../app/slots.js';
 import { t } from '../../shared/i18n.js';
 import { stateSignals } from '../../shared/store.js';
 import { getLocalizedText } from './dzikir-guided.data.js';
-import { confirmResetPlayer, getPlayerSourcePage, incrementPlayer, playerUndo } from './dzikir-guided.logic.js';
+import { incrementPlayer, playerUndo } from './dzikir-guided.logic.js';
 import {
   playerCurrentPage,
   playerFading,
@@ -17,9 +16,10 @@ import {
   playerSession,
   playerUndoDisabled
 } from './dzikir-guided.store.js';
+import { DzikirPlayerHeader, PlayerIcon } from './dzikir-guided-header.ui.js';
 
 export function DzikirPlayerView(): JSX.Element {
-  const scrollRef = useRef<HTMLDivElement | null>(null);
+  const scrollRef = useRef<HTMLElement | null>(null);
   const counterRef = useRef<HTMLDivElement | null>(null);
   const session = playerSession.value;
   const pageIndex = playerSafeIndex.value;
@@ -52,56 +52,24 @@ export function DzikirPlayerView(): JSX.Element {
   const reference = currentPage ? getLocalizedText(currentPage.reference, lang) : '';
   const targetText = t('player_target_format', { target });
   const totalPages = Math.max(session.pages.length, 1);
+  const resetDisabled = count === 0 && pageIndex === 0;
 
   return (
     <>
-      <header class="top-bar">
-        <button
-          type="button"
-          class="btn btn-icon"
-          aria-label={t('btn_back')}
-          onClick={() => {
-            dispatch('settings:go-back', { fallback: getPlayerSourcePage() || 'page-menu' }).catch(console.error);
-          }}
-        >
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <use href="#icon-10" />
-          </svg>
-        </button>
-        <div class="player-header-meta">
-          <span id="player-reading-info" class="label-small text-sub">
-            {`${pageIndex + 1} / ${totalPages}`}
-          </span>
-        </div>
-        <div class="player-header-actions">
-          {playerType === 'custom' && playerId !== null && (
-            <button
-              type="button"
-              class="btn btn-icon player-share-btn"
-              aria-label={t('player_share_aria')}
-              onClick={() => dispatch('dzikir:share', { id: playerId, pageIndex }).catch(() => {})}
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <use href="#icon-34" />
-              </svg>
-            </button>
-          )}
-          <button
-            type="button"
-            class="btn btn-icon player-reset-btn"
-            aria-label={t('restart_dzikir_aria')}
-            onClick={() => confirmResetPlayer()}
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <use href="#icon-18" />
-            </svg>
-          </button>
-        </div>
-      </header>
+      <DzikirPlayerHeader
+        pageIndex={pageIndex}
+        totalPages={totalPages}
+        playerType={playerType}
+        playerId={playerId}
+        resetDisabled={resetDisabled}
+      />
 
-      <div
+      <section
         id="player-scroll-viewport"
         class="player-scroll-viewport"
+        aria-label={session.name || t('player_title_default')}
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable region must be keyboard focusable
+        tabIndex={0}
         data-feature="dzikir-guided"
         data-part="player-viewport"
         ref={scrollRef}
@@ -129,7 +97,7 @@ export function DzikirPlayerView(): JSX.Element {
         <div id="player-reference" class="text-sub" style={{ display: reference ? 'block' : 'none' }}>
           {reference}
         </div>
-      </div>
+      </section>
 
       <div id="player-bottom-bar" class="player-bottom-bar" data-part="player-deck">
         <div
@@ -138,6 +106,7 @@ export function DzikirPlayerView(): JSX.Element {
           aria-valuemin={0}
           aria-valuemax={target}
           aria-valuenow={count}
+          aria-valuetext={`${count} / ${target}`}
           aria-label={targetText}
         >
           <div id="player-progress" class="progress-fill" style={{ width: `${progressPct}%` }} />
@@ -153,9 +122,7 @@ export function DzikirPlayerView(): JSX.Element {
             aria-label={t('undo_aria')}
             onClick={() => playerUndo()}
           >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <use href="#icon-19" />
-            </svg>
+            <PlayerIcon id="#icon-19" size={24} />
           </button>
 
           <div class="player-counter-badge" aria-live="polite">
@@ -176,9 +143,7 @@ export function DzikirPlayerView(): JSX.Element {
               onClick={() => incrementPlayer()}
             >
               <span class="fab-emoji player-deck-emoji">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <use href="#icon-8" />
-                </svg>
+                <PlayerIcon id="#icon-8" size={28} />
               </span>
               <span class="fab-label player-deck-label">{t('btn_tap')}</span>
             </button>

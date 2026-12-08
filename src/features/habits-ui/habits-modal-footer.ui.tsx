@@ -9,8 +9,9 @@ import {
 } from './habits-modal.logic.js';
 import { requestNotificationPermissionAndRegister } from './habits-reminders.js';
 import { habitEditingId, habitForm, habitModalMode } from './habits-ui.store.js';
+import { safeHabitColor } from './habits-ui.types.js';
 
-const COLOR_OPTIONS = ['#8cd6b5', '#00897b', '#dcc48c', '#ff8a65', '#4fc3f7'];
+const COLOR_OPTIONS = ['#8cd6b5', '#4db6ac', '#dcc48c', '#ff8a65', '#4fc3f7'];
 
 export function HabitModalFooter(): VNode {
   const mode = habitModalMode.value;
@@ -32,17 +33,10 @@ export function HabitModalFooter(): VNode {
           <input
             type="time"
             id="habit-input-reminder-time"
+            class="habit-reminder-time-input"
             aria-label={t('habit_pengingat_harian')}
             value={f.reminderTime}
-            style={{
-              display: f.reminderEnabled ? 'block' : 'none',
-              width: '90px',
-              textAlign: 'center',
-              padding: '8px 12px',
-              fontFamily: 'inherit',
-              fontSize: '0.95rem',
-              marginBottom: 0
-            }}
+            style={{ display: f.reminderEnabled ? 'block' : 'none' }}
             onInput={(e) => {
               habitForm.value = { ...habitForm.value, reminderTime: (e.currentTarget as HTMLInputElement).value };
             }}
@@ -71,21 +65,24 @@ export function HabitModalFooter(): VNode {
         id="habit-color-picker"
         style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '24px', justifyContent: 'center' }}
       >
-        {COLOR_OPTIONS.map((hex) => (
-          <button
-            key={hex}
-            type="button"
-            class={`color-picker-dot${f.color === hex ? ' active' : ''}`}
-            data-color={hex}
-            aria-label={hex}
-            aria-pressed={f.color === hex ? 'true' : 'false'}
-            onClick={() => {
-              habitForm.value = { ...habitForm.value, color: hex };
-            }}
-          >
-            <span class="color-picker-swatch" style={{ backgroundColor: hex }} />
-          </button>
-        ))}
+        {COLOR_OPTIONS.map((hex) => {
+          const active = safeHabitColor(f.color) === hex;
+          return (
+            <button
+              key={hex}
+              type="button"
+              class={`color-picker-dot${active ? ' active' : ''}`}
+              data-color={hex}
+              aria-label={hex}
+              aria-pressed={active ? 'true' : 'false'}
+              onClick={() => {
+                habitForm.value = { ...habitForm.value, color: hex };
+              }}
+            >
+              <span class="color-picker-swatch" style={{ backgroundColor: hex }} />
+            </button>
+          );
+        })}
       </div>
 
       <div class="modal-actions habit-modal-actions">

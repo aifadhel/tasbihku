@@ -82,6 +82,11 @@ export function getHabitsCore(): HabitsCoreApi | null {
   return useCapability<HabitsCoreApi>('habitsCore');
 }
 
+export function safeHabitColor(color?: string | null): string {
+  if (!color || color === '#00897b') return color === '#00897b' ? '#4db6ac' : 'var(--md-sys-color-primary)';
+  return color;
+}
+
 export function getHabitReps(habitId: string): Record<string, HabitRepetitionEntry> {
   const entry = state.habitRepetitions[habitId];
   if (entry && !Array.isArray(entry)) {

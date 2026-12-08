@@ -2,7 +2,7 @@ import type { VNode } from 'preact';
 import { useEffect, useRef } from 'preact/hooks';
 import { t } from '../../shared/i18n.js';
 import { drawScoreTrendCanvas } from './habits-charts-canvas.js';
-import { getHabitReps, getHabitsCore, type HabitItem } from './habits-ui.types.js';
+import { getHabitReps, getHabitsCore, type HabitItem, safeHabitColor } from './habits-ui.types.js';
 
 export function FrequencyChart({ habit }: { habit: HabitItem }): VNode | null {
   const core = getHabitsCore();
@@ -43,30 +43,31 @@ export function FrequencyChart({ habit }: { habit: HabitItem }): VNode | null {
   }
 
   const maxCount = Math.max(...weeks.map((w) => w.count), 1);
-  const habitColor = habit.color || 'var(--md-sys-color-primary)';
-  const svgWidth = 300;
+  const habitColor = safeHabitColor(habit.color);
+  const svgWidth = 316;
   const svgHeight = 120;
+  const padX = 12;
   const barPadding = 3;
-  const barWidth = (svgWidth - 10) / weeks.length - barPadding;
+  const barWidth = (svgWidth - padX * 2) / weeks.length - barPadding;
   const chartHeight = svgHeight - 36;
   const valStyle = {
-    fontSize: '9px',
+    fontSize: '10px',
     fill: 'var(--md-sys-color-on-background)',
     fontFamily: 'var(--font-family-base)',
     fontWeight: 700
   };
   const lblStyle = {
     fontSize: '9px',
-    fill: 'var(--md-sys-color-outline)',
+    fill: 'var(--md-sys-color-on-surface-variant)',
     fontFamily: 'var(--font-family-base)',
     fontWeight: 600
   };
 
   return (
     <svg role="img" viewBox={`0 0 ${svgWidth} ${svgHeight}`} preserveAspectRatio="xMidYMid meet">
-      <title>Weekly frequency chart</title>
+      <title>{t('habit_frekuensi_mingguan_chart')}</title>
       {weeks.map((w, i) => {
-        const x = 5 + i * (barWidth + barPadding);
+        const x = padX + i * (barWidth + barPadding);
         const barH = (w.count / maxCount) * chartHeight;
         const y = 16 + chartHeight - barH;
         return (
@@ -126,5 +127,10 @@ export function ScoreTrendChart({ habit, tick }: { habit: HabitItem; tick: numbe
   if (!hasData) {
     return <div class="habit-chart-empty">{t('habit_chart_not_enough_data')}</div>;
   }
-  return <canvas id="habit-detail-score-trend" ref={canvasRef} style={{ display: 'block' }} />;
+  const aria = `${t('habit_tren_konsistensi')}: ${habit.name}, ${habit.strengthScore ?? 0}%`;
+  return (
+    <canvas id="habit-detail-score-trend" ref={canvasRef} role="img" aria-label={aria} style={{ display: 'block' }}>
+      {aria}
+    </canvas>
+  );
 }

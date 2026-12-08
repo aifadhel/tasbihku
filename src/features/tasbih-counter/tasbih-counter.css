@@ -92,11 +92,11 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      transition: transform 0.12s cubic-bezier(0.2, 0, 0, 1),
-                  background-color 0.2s ease,
-                  color 0.2s ease,
-                  opacity 0.2s ease,
-                  box-shadow 0.12s ease;
+      transition: transform var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+                  background-color var(--md-sys-motion-duration-short) ease,
+                  color var(--md-sys-motion-duration-short) ease,
+                  opacity var(--md-sys-motion-duration-short) ease,
+                  box-shadow var(--md-sys-motion-duration-short) ease;
       user-select: none;
       -webkit-user-select: none;
   }
@@ -135,7 +135,7 @@
   }
 
   .progress-complete-glow {
-    animation: progress-complete-glow 0.35s var(--md-sys-motion-easing-standard);
+    animation: progress-complete-glow var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard);
   }
 
   @keyframes m3-counter-pop {
@@ -160,8 +160,12 @@
     }
   }
 
-  @media (max-height: 480px) and (orientation: landscape) {
+  @media (height < 480px) and (orientation: landscape) {
     .fab-action-dock {
+      grid-column: 2;
+      grid-row: 2;
+      justify-self: center;
+      align-self: center;
       margin: 0;
       width: auto;
       gap: var(--spacing-md);

@@ -1,12 +1,11 @@
 @layer reset {
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-  /* --- MATERIAL 3 EXPRESSIVE FOCUS INDICATORS & A11Y --- */
   button,
   input,
   select,
   textarea {
-      font-family: inherit;
+    font-family: inherit;
   }
 
   a[href],
@@ -18,85 +17,103 @@
   input[type="radio"]:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
   [role="tab"] {
-      cursor: pointer;
+    cursor: pointer;
+  }
+
+  :where(button, a[href], summary, select, input[type="checkbox"], input[type="radio"], input[type="range"], [role="button"], [role="tab"]) {
+    touch-action: manipulation;
   }
 
   :is(button, select, input, textarea):is(:disabled, [aria-disabled="true"]) {
-      cursor: not-allowed;
+    cursor: not-allowed;
   }
 
   :focus-visible {
-      outline: 3px solid var(--md-sys-color-primary);
-      outline-offset: 2px;
+    outline: 3px solid var(--md-sys-color-primary);
+    outline-offset: 2px;
+  }
+
+  :is(.btn-filled, .btn-fab-extended):focus-visible {
+    outline-offset: 3px;
+    box-shadow: 0 0 0 2px var(--md-sys-color-background);
   }
 
   :focus:not(:focus-visible) {
-      outline: none;
+    outline: none;
   }
 
-  /* --- PREFERS-REDUCED-MOTION (M3 Accessibility Fallback) --- */
   @media (prefers-reduced-motion: reduce) {
-      .page,
-      .page.active,
-      .modal-box,
-      .card,
-      .btn,
-      .fab-large,
-      .count-pop-animation,
-      .expressive-pop,
-      .progress-complete-glow,
-      .timer-running,
-      .player-deck-tap-btn,
-      .player-deck-btn-undo {
-          animation: none !important;
-          transform: none !important;
-          transition: opacity 0.12s ease !important;
-      }
-      #player-text-container,
-      .progress-fill,
-      .player-scroll-viewport {
-          transition: none !important;
-          scroll-behavior: auto !important;
-      }
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+    }
+    .page,
+    .page.active,
+    .modal-box,
+    .m3-sheet-dialog,
+    .m3-toast,
+    .card,
+    .btn,
+    .fab-large,
+    .count-pop-animation,
+    .expressive-pop,
+    .progress-complete-glow,
+    .timer-running,
+    .player-deck-tap-btn,
+    .player-deck-btn-undo {
+      animation: none;
+      transform: none;
+      transition-property: opacity;
+      transition-duration: 0.12s;
+    }
+    #player-text-container,
+    .progress-fill,
+    .player-scroll-viewport {
+      transition: none;
+    }
   }
 
   html {
-      height: 100%;
-      height: 100dvh;
-      overscroll-behavior: none;
-      -webkit-overflow-scrolling: touch;
+    height: 100%;
+    height: 100dvh;
+    background-color: var(--md-sys-color-background);
+    color: var(--md-sys-color-on-background);
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    scrollbar-width: thin;
+    overscroll-behavior: none;
+    -webkit-overflow-scrolling: touch;
   }
 
   body {
-      font-family: var(--font-family-base);
-      background-color: var(--md-sys-color-background);
-      color: var(--md-sys-color-on-background);
-      margin: 0;
-      padding: 0;
-      height: 100%;
-      height: 100dvh;
-      min-height: -webkit-fill-available;
-      display: flex;
-      justify-content: center;
-      overflow: hidden;
-      overscroll-behavior: none;
-      transition: background-color 0.3s ease, color 0.3s ease; /* Smooth transition saat ganti tema */
+    font-family: var(--font-family-base);
+    background-color: var(--md-sys-color-background);
+    color: var(--md-sys-color-on-background);
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    height: 100dvh;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+    overscroll-behavior: none;
+    overflow-wrap: break-word;
+    transition: background-color var(--md-sys-motion-duration-short) ease, color var(--md-sys-motion-duration-short) ease;
   }
 
   #app {
-      width: 100%;
-      max-width: 960px;
-      height: 100%;
-      height: 100dvh;
-      position: relative;
-      background-color: var(--md-sys-color-background);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      overscroll-behavior: none;
-      transition: background-color 0.3s ease;
-      container-type: inline-size;
-      container-name: app-container;
+    width: 100%;
+    max-width: 960px;
+    height: 100%;
+    height: 100dvh;
+    position: relative;
+    background-color: var(--md-sys-color-background);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    overscroll-behavior: none;
+    transition: background-color var(--md-sys-motion-duration-short) ease;
+    container-type: inline-size;
+    container-name: app-container;
   }
-
 }

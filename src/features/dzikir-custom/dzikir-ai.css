@@ -34,7 +34,7 @@
   .ai-lang-select {
     width: auto;
     flex-shrink: 0;
-    font-size: 0.82rem;
+    font-size: 1rem;
     min-height: var(--touch-target);
     margin-bottom: 0;
     padding: 8px 12px;
@@ -43,7 +43,7 @@
   .ai-modal-body input,
   .ai-modal-body textarea {
     width: 100%;
-    font-size: 0.9rem;
+    font-size: 1rem;
     margin-bottom: 0;
     box-sizing: border-box;
   }
@@ -108,9 +108,11 @@
     .ai-modal-box { max-width: 460px; }
   }
 
-  .ai-accept-btn {
-    width: auto;
-    min-width: 112px;
-    padding: var(--spacing-xs) var(--spacing-xl);
+  @container modal-viewport (min-width: 341px) {
+    .ai-accept-btn {
+      width: auto;
+      min-width: 112px;
+      padding: var(--spacing-xs) var(--spacing-xl);
+    }
   }
 }

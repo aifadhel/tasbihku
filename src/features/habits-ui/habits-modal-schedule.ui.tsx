@@ -1,4 +1,5 @@
 import type { VNode } from 'preact';
+import { useEffect, useState } from 'preact/hooks';
 import { t } from '../../shared/i18n.js';
 import { toggleScheduleDaysView, updateWeeklyTargetLabel } from './habits-modal-presets.js';
 import { habitForm } from './habits-ui.store.js';
@@ -15,6 +16,11 @@ const WEEKDAY_OPTIONS = [
 
 export function HabitModalScheduleFields(): VNode {
   const f = habitForm.value;
+  const [intervalText, setIntervalText] = useState(String(f.intervalDays));
+
+  useEffect(() => {
+    setIntervalText(String(f.intervalDays));
+  }, [f.intervalDays]);
 
   const toggleDay = (dayVal: number): void => {
     const next = f.scheduleDays.includes(dayVal)
@@ -87,10 +93,17 @@ export function HabitModalScheduleFields(): VNode {
           <input
             type="range"
             id="habit-input-weekly-target"
+            class="m3-slider"
             min="1"
             max="6"
             value={f.weeklyTarget}
-            style={{ margin: 0, flexGrow: 1 }}
+            aria-valuetext={`${f.weeklyTarget} ${t('habit_kali')}`}
+            style={
+              { '--slider-pct': `${((f.weeklyTarget - 1) / 5) * 100}%`, margin: 0, flexGrow: 1 } as Record<
+                string,
+                string | number
+              >
+            }
             onInput={(e) => updateWeeklyTargetLabel((e.currentTarget as HTMLInputElement).value)}
           />
           <span
@@ -121,14 +134,24 @@ export function HabitModalScheduleFields(): VNode {
             </label>
             <input
               type="number"
+              inputMode="numeric"
               id="habit-input-interval-days"
               min="2"
               max="365"
-              value={f.intervalDays}
-              style={{ width: '100%', marginBottom: 0, padding: '12px', fontFamily: 'inherit', fontSize: '0.95rem' }}
+              value={intervalText}
+              style={{ width: '100%', marginBottom: 0, padding: '12px', fontFamily: 'inherit', fontSize: '1rem' }}
               onInput={(e) => {
-                const n = Number.parseInt((e.currentTarget as HTMLInputElement).value, 10);
-                habitForm.value = { ...habitForm.value, intervalDays: Number.isNaN(n) ? 2 : n };
+                const raw = (e.currentTarget as HTMLInputElement).value;
+                setIntervalText(raw);
+                const n = Number.parseInt(raw, 10);
+                if (!Number.isNaN(n) && n >= 2 && n <= 365) habitForm.value = { ...habitForm.value, intervalDays: n };
+              }}
+              onBlur={() => {
+                const n = Number.parseInt(intervalText, 10);
+                const valid = Number.isNaN(n) ? 2 : Math.max(2, Math.min(365, n));
+                setIntervalText(String(valid));
+                if (valid !== habitForm.value.intervalDays)
+                  habitForm.value = { ...habitForm.value, intervalDays: valid };
               }}
             />
           </div>
@@ -144,7 +167,7 @@ export function HabitModalScheduleFields(): VNode {
               type="date"
               id="habit-input-anchor-date"
               value={f.anchorDate}
-              style={{ width: '100%', marginBottom: 0, padding: '12px', fontFamily: 'inherit', fontSize: '0.95rem' }}
+              style={{ width: '100%', marginBottom: 0, padding: '12px', fontFamily: 'inherit', fontSize: '1rem' }}
               onInput={(e) => {
                 habitForm.value = { ...habitForm.value, anchorDate: (e.currentTarget as HTMLInputElement).value };
               }}

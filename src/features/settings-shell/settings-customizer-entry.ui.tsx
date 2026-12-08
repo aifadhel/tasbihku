@@ -6,13 +6,20 @@ import { stateSignals } from '../../shared/store.js';
 export function CustomizerLauncher(): JSX.Element {
   void stateSignals.language.value;
   const [open, setOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [Panel, setPanel] = useState<ComponentType | null>(null);
 
   const toggle = (): void => {
     const next = !open;
     setOpen(next);
-    if (next && !Panel) {
-      void import('./settings-customizer.ui.js').then((m) => setPanel(() => m.SettingsCustomizerBody));
+    if (next && !Panel && !loading) {
+      setLoading(true);
+      setLoadFailed(false);
+      import('./settings-customizer.ui.js')
+        .then((m) => setPanel(() => m.SettingsCustomizerBody))
+        .catch(() => setLoadFailed(true))
+        .finally(() => setLoading(false));
     }
   };
 
@@ -42,6 +49,16 @@ export function CustomizerLauncher(): JSX.Element {
           </svg>
         </button>
       </div>
+      {open && loading ? (
+        <p class="customizer-load-status" role="status">
+          {t('customizer_loading')}
+        </p>
+      ) : null}
+      {open && loadFailed && !Panel ? (
+        <p class="customizer-load-status customizer-load-status--error" role="alert">
+          {t('customizer_load_error')}
+        </p>
+      ) : null}
       {open && Panel ? <Panel /> : null}
     </section>
   );

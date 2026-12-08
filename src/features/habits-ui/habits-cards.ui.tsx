@@ -1,11 +1,11 @@
 import type { VNode } from 'preact';
-import { useRef } from 'preact/hooks';
+import { useEffect, useRef } from 'preact/hooks';
 import { t } from '../../shared/i18n.js';
 import { openHabitDetailModal } from './habits-detail.logic.js';
 import { startTouchDrag } from './habits-drag.js';
-import { launchLinkedDzikir, toggleHabitDay } from './habits-list.logic.js';
+import { launchLinkedDzikir, moveHabit, toggleHabitDay } from './habits-list.logic.js';
 import { openHabitLogModal } from './habits-log-modal.logic.js';
-import { getHabitReps, getHabitsCore, type HabitItem, type RecentDateItem } from './habits-ui.types.js';
+import { getHabitReps, getHabitsCore, type HabitItem, type RecentDateItem, safeHabitColor } from './habits-ui.types.js';
 
 interface HabitCardProps {
   habit: HabitItem;
@@ -17,10 +17,17 @@ export function HabitCard({ habit, recentDates, todayStr }: HabitCardProps): VNo
   const core = getHabitsCore();
   const cardRef = useRef<HTMLLIElement>(null);
   const clickTimers = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
+  useEffect(
+    () => () => {
+      for (const timer of Object.values(clickTimers.current)) clearTimeout(timer);
+      clickTimers.current = {};
+    },
+    []
+  );
   if (!core) return null;
 
   const reps = getHabitReps(habit.id);
-  const habitColor = habit.color || 'var(--md-sys-color-primary)';
+  const habitColor = safeHabitColor(habit.color);
 
   let targetText = '';
   let suffix = t('suffix_days');
@@ -36,7 +43,6 @@ export function HabitCard({ habit, recentDates, todayStr }: HabitCardProps): VNo
     <li
       ref={cardRef}
       class="habit-card"
-      style={{ listStyle: 'none' }}
       data-id={habit.id}
       draggable
       onDragStart={(e) => {
@@ -48,10 +54,20 @@ export function HabitCard({ habit, recentDates, todayStr }: HabitCardProps): VNo
       }}
       onDragEnd={() => cardRef.current?.classList.remove('dragging')}
     >
-      <div class="habit-info">
-        <div
+      <div class="habit-card-top">
+        <button
+          type="button"
           class="habit-drag-handle"
-          aria-hidden="true"
+          aria-label={t('habit_drag_aria')}
+          onKeyDown={(e) => {
+            if (e.key === 'ArrowUp') {
+              e.preventDefault();
+              moveHabit(habit.id, 'up');
+            } else if (e.key === 'ArrowDown') {
+              e.preventDefault();
+              moveHabit(habit.id, 'down');
+            }
+          }}
           onTouchStart={(e) => {
             if (cardRef.current) startTouchDrag(e as unknown as TouchEvent, cardRef.current, habit.id);
           }}
@@ -59,43 +75,64 @@ export function HabitCard({ habit, recentDates, todayStr }: HabitCardProps): VNo
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M11 18c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2zm-2-8c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm6 4c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" />
           </svg>
-        </div>
+        </button>
 
-        <div class="habit-info-main">
-          <div class="habit-color-indicator" style={{ backgroundColor: habitColor }} />
-          <div class="habit-details">
-            <button type="button" class="habit-detail-trigger" onClick={() => openHabitDetailModal(habit.id)}>
-              <span class="habit-title">{habit.name}</span>
-              <span class="habit-desc">{habit.description || t('no_description')}</span>
-              <span class="habit-streak">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <use href="#icon-4" />
-                </svg>
-                <span>{`${habit.currentStreak ?? 0}${suffix}`}</span>
-                <span aria-hidden="true">•</span>
-                <span>{`${habit.strengthScore ?? 0}%${targetText}`}</span>
-              </span>
-              {habit.isNumerical && (
-                <span class="habit-progress-mini" style={{ color: habitColor }}>
-                  {`${todayVal} / ${habit.targetValue || 100} ${habit.targetUnit || 'kali'}`}
+        <div class="habit-info">
+          <div class="habit-info-main">
+            <div class="habit-color-indicator" style={{ backgroundColor: habitColor }} />
+            <div class="habit-details">
+              <button type="button" class="habit-detail-trigger" onClick={() => openHabitDetailModal(habit.id)}>
+                <span class="habit-title">{habit.name}</span>
+                <span class="habit-desc">{habit.description || t('no_description')}</span>
+                <span class="habit-streak">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <use href="#icon-4" />
+                  </svg>
+                  <span>{`${habit.currentStreak ?? 0}${suffix}`}</span>
+                  <span aria-hidden="true">•</span>
+                  <span>{`${habit.strengthScore ?? 0}%${targetText}`}</span>
                 </span>
-              )}
-            </button>
-            {habit.linkedDzikirId && (
-              <button
-                type="button"
-                class="btn btn-tonal habit-launch-dzikir-btn"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  launchLinkedDzikir(habit.linkedDzikirId);
-                }}
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <use href="#icon-1" />
-                </svg>
-                <span>{t('btn_launch_dzikir') || 'Mulai Dzikir'}</span>
+                {habit.isNumerical && (
+                  <span class="habit-progress-mini" style={{ color: habitColor }}>
+                    {`${todayVal} / ${habit.targetValue || 100} ${habit.targetUnit || 'kali'}`}
+                  </span>
+                )}
               </button>
-            )}
+              {(habit.linkedDzikirId || habit.isNumerical) && (
+                <div class="habit-card-actions">
+                  {habit.linkedDzikirId && (
+                    <button
+                      type="button"
+                      class="btn btn-tonal habit-launch-dzikir-btn"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        launchLinkedDzikir(habit.linkedDzikirId);
+                      }}
+                    >
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <use href="#icon-1" />
+                      </svg>
+                      <span>{t('btn_launch_dzikir') || 'Mulai Dzikir'}</span>
+                    </button>
+                  )}
+                  {habit.isNumerical && (
+                    <button
+                      type="button"
+                      class="btn btn-tonal habit-quick-log-btn"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        openHabitLogModal(habit.id, todayStr);
+                      }}
+                    >
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+                      </svg>
+                      <span>{t('habit_quick_log')}</span>
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </div>
@@ -110,7 +147,7 @@ export function HabitCard({ habit, recentDates, todayStr }: HabitCardProps): VNo
           else if (partial) cls += ' partial';
           else if (skipped || !scheduled) cls += ' skipped';
           if (day.isToday) cls += ' today';
-          const symbol = completed || partial ? '✓' : skipped || !scheduled ? '-' : '';
+          const symbol = completed ? '✓' : partial ? '◐' : skipped || !scheduled ? '–' : '';
           const statusTxt = completed
             ? t('status_completed')
             : partial

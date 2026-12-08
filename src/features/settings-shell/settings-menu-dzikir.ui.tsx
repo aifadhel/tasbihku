@@ -18,9 +18,9 @@ export function MenuTasbihSections(): JSX.Element {
   return (
     <div id="menu-tasbih-sections" style={{ display: isTasbih ? 'block' : 'none' }}>
       <section class="menu-section menu-section--first" aria-labelledby="section-daily-wirid-heading">
-        <span id="section-daily-wirid-heading" class="menu-section-title">
+        <h2 id="section-daily-wirid-heading" class="menu-section-title">
           {t('section_daily_wirid')}
-        </span>
+        </h2>
         {GUIDED_ROWS.map(([arg, titleKey, descKey, editAriaKey]) => (
           <div key={arg} class="dzikir-row">
             <button
@@ -49,9 +49,9 @@ export function MenuTasbihSections(): JSX.Element {
 
       <section class="menu-section" aria-labelledby="section-custom-heading">
         <div class="menu-section-header">
-          <span id="section-custom-heading" class="menu-section-title">
+          <h2 id="section-custom-heading" class="menu-section-title">
             {t('section_custom')}
-          </span>
+          </h2>
           {hasCustom && (
             <div class="menu-section-actions">
               <button

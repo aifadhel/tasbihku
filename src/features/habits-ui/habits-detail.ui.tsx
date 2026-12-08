@@ -25,10 +25,12 @@ export function HabitDetailModalView(): VNode {
   void stateSignals.habitRepetitions.value;
 
   const [charts, setCharts] = useState<LoadedCharts | null>(null);
+  const [chartsError, setChartsError] = useState(false);
 
   useEffect(() => {
     if (!activeId || charts) return;
     let cancelled = false;
+    setChartsError(false);
     Promise.all([import('./habits-charts-heatmap.js'), import('./habits-charts-trends.js')])
       .then(([hm, tr]) => {
         if (!cancelled) {
@@ -40,7 +42,9 @@ export function HabitDetailModalView(): VNode {
           });
         }
       })
-      .catch(() => {});
+      .catch(() => {
+        if (!cancelled) setChartsError(true);
+      });
     return () => {
       cancelled = true;
     };
@@ -84,9 +88,9 @@ export function HabitDetailModalView(): VNode {
 
         {habit && (
           <div key={habit.id} class="habit-detail-body">
-            <h3 id="habit-detail-title" class="title-large">
+            <h2 id="habit-detail-title" class="title-large">
               {habit.name}
-            </h3>
+            </h2>
             <p id="habit-detail-desc" class="body-medium text-sub">
               {habit.description || t('no_description')}
             </p>
@@ -100,6 +104,7 @@ export function HabitDetailModalView(): VNode {
                   <button
                     type="button"
                     class="btn btn-tonal"
+                    disabled={!reorder.up}
                     aria-disabled={!reorder.up}
                     onClick={() => moveHabit(habit.id, 'up')}
                   >
@@ -108,6 +113,7 @@ export function HabitDetailModalView(): VNode {
                   <button
                     type="button"
                     class="btn btn-tonal"
+                    disabled={!reorder.down}
                     aria-disabled={!reorder.down}
                     onClick={() => moveHabit(habit.id, 'down')}
                   >
@@ -138,7 +144,13 @@ export function HabitDetailModalView(): VNode {
                   {t('habit_riwayat_90_hari')}
                 </span>
                 <div id="habit-detail-heatmap" class="habit-chart-container" style={{ marginBottom: '20px' }}>
-                  {charts && <charts.HeatmapChart habit={habit} />}
+                  {charts ? (
+                    <charts.HeatmapChart habit={habit} />
+                  ) : (
+                    <div class="habit-chart-empty" role={chartsError ? 'alert' : 'status'}>
+                      {chartsError ? t('habit_chart_not_enough_data') : t('habit_chart_loading')}
+                    </div>
+                  )}
                 </div>
                 <span class="label-large" style={{ display: 'block', marginBottom: '8px' }}>
                   {t('habit_frekuensi_mingguan_chart')}

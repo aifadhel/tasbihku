@@ -2,29 +2,38 @@
   .dzikir-lib-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-xs); margin-bottom: var(--spacing-sm); }
   .dzikir-lib-header .modal-title { margin: 0; }
   .dzikir-lib-new-btn { width: 100%; margin-bottom: 16px; }
-  .dzikir-lib-search { width: 100%; margin-bottom: 12px; padding: 10px 12px; font-family: inherit; font-size: 0.95rem; box-sizing: border-box; }
+  .dzikir-lib-search { width: 100%; margin-bottom: 12px; padding: 10px 12px; font-family: inherit; font-size: 1rem; box-sizing: border-box; }
+  .dzikir-lib-empty { padding: var(--spacing-lg); text-align: center; margin: 0; font-size: 0.9rem; }
   .dzikir-lib-list { display: grid; gap: var(--spacing-sm); }
   .dzikir-lib-card { position: relative; overflow: hidden; min-height: var(--touch-target); width: 100%; text-align: start; background: var(--md-sys-color-surface-container); color: inherit; border: none; padding: var(--spacing-md); border-radius: var(--shape-corner-sm); cursor: pointer; font: inherit; overflow-wrap: anywhere; }
-  .dzikir-lib-custom-row { position: relative; display: flex; align-items: center; background: var(--md-sys-color-surface-container); border-radius: var(--shape-corner-sm); }
+  .dzikir-lib-custom-row { position: relative; display: flex; align-items: center; gap: var(--spacing-xs); padding-inline-end: var(--spacing-xs); background: var(--md-sys-color-surface-container); border-radius: var(--shape-corner-sm); }
   .dzikir-lib-custom-btn { background: transparent; flex: 1; min-width: 0; }
   .dzikir-lib-title { font-weight: 700; margin-bottom: 4px; }
   .dzikir-lib-arabic { font-size: 0.875rem; color: var(--md-sys-color-on-surface-variant); text-align: start; }
   .dzikir-lib-divider { height: 1px; background: var(--md-sys-color-outline-variant); margin: 8px 0; }
 
   .dzikir-recv-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-  .dzikir-recv-input { width: 100%; padding: 12px; font-family: inherit; font-size: 0.9rem; margin-bottom: 16px; border-radius: var(--shape-corner-sm); box-sizing: border-box; resize: vertical; }
+  .dzikir-recv-input { width: 100%; padding: 12px; font-family: inherit; font-size: 1rem; margin-bottom: 16px; border-radius: var(--shape-corner-sm); box-sizing: border-box; resize: vertical; }
   .dzikir-recv-summary { background: var(--md-sys-color-surface-container-highest); border-radius: calc(var(--radius-base) * 0.75); padding: 16px; margin-bottom: 16px; }
   .dzikir-recv-name { font-size: 1.15rem; font-weight: 700; color: var(--md-sys-color-primary); margin-bottom: 4px; }
   .dzikir-recv-sub { font-size: 0.85rem; color: var(--md-sys-color-on-surface-variant); }
   .dzikir-recv-list { display: grid; gap: var(--spacing-sm); margin-bottom: var(--spacing-lg); }
   .dzikir-recv-card { min-width: 0; overflow-wrap: anywhere; background: var(--md-sys-color-surface-container-highest); border-radius: calc(var(--radius-base) * 0.75); padding: 10px 12px; font-size: 0.9rem; }
   .dzikir-recv-card-head { display: flex; justify-content: space-between; margin-bottom: 4px; font-weight: 500; color: var(--md-sys-color-primary); font-size: 0.8rem; }
-  .dzikir-recv-arabic { font-size: 1.15rem; font-family: "Amiri", serif; margin-bottom: 4px; line-height: 1.4; }
+  .dzikir-recv-arabic { font-size: 1.15rem; font-family: 'Amiri Quran', 'Amiri', serif; margin-bottom: 4px; line-height: 1.7; }
   .dzikir-recv-latin { font-style: italic; color: var(--md-sys-color-on-surface-variant); font-size: 0.85rem; margin-bottom: 2px; }
   .dzikir-recv-trans { color: var(--md-sys-color-on-surface-variant); font-size: 0.82rem; }
   .dzikir-recv-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: auto; }
-  .dzikir-recv-save { width: auto; padding: 0 24px; }
   .dzikir-trans-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--spacing-sm); margin-bottom: var(--spacing-sm); }
+  .dzikir-azkar-title { text-align: center; margin-bottom: var(--spacing-lg); }
+  .dzikir-azkar-label { display: block; margin-bottom: var(--spacing-sm); }
+  .dzikir-azkar-field { width: 100%; padding: 12px; margin-bottom: var(--spacing-lg); font-family: inherit; font-size: 1rem; }
+  .dzikir-azkar-textarea { resize: vertical; min-height: 60px; }
+  .dzikir-azkar-arabic { font-family: 'Amiri Quran', 'Amiri', serif; font-size: 1.25rem; line-height: 1.75; }
+  .dzikir-azkar-target { margin-bottom: var(--spacing-xl); }
+  @container modal-viewport (min-width: 341px) {
+    .dzikir-recv-save { width: auto; padding: 0 24px; }
+  }
   @media (min-width: 600px) {
     .dzikir-lib-box, .dzikir-custom-azkar-box { max-width: 420px; }
     .dzikir-recv-box { max-width: 460px; }

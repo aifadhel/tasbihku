@@ -20,6 +20,7 @@ interface MockElement {
 
 describe('keyboard-shortcuts (page-scoped shortcuts & Enter/Space fix)', () => {
   const listeners: Record<string, (e: Record<string, unknown>) => void> = {};
+  const listenerOptions: Record<string, AddEventListenerOptions | boolean | undefined> = {};
   const pages: Record<string, MockElement> = {};
   let activeModalStackRef: Array<{ id: string; closeFn: (fromPopstate?: boolean) => void }> = [];
 
@@ -33,8 +34,13 @@ describe('keyboard-shortcuts (page-scoped shortcuts & Enter/Space fix)', () => {
   beforeAll(async () => {
     vi.stubGlobal('document', {
       activeElement: null,
-      addEventListener: (evt: string, fn: (e: Record<string, unknown>) => void) => {
+      addEventListener: (
+        evt: string,
+        fn: (e: Record<string, unknown>) => void,
+        opts?: AddEventListenerOptions | boolean
+      ) => {
         listeners[evt] = fn;
+        listenerOptions[evt] = opts;
       },
       getElementById: (id: string) => pages[id] ?? null,
       querySelector: () => null
@@ -104,6 +110,20 @@ describe('keyboard-shortcuts (page-scoped shortcuts & Enter/Space fix)', () => {
     listeners.keydown?.({ key: 'Escape', target: { tagName: 'BODY' }, preventDefault: vi.fn() });
 
     expect(closeFn).toHaveBeenCalledWith(false);
+    expect(dispatchSpy).not.toHaveBeenCalled();
+  });
+
+  it('ignores already defaultPrevented keydown events and uses passive touchstart', () => {
+    expect(listenerOptions.touchstart).toMatchObject({ passive: true });
+    pages['page-dashboard'] = makePage('page-dashboard', true);
+    const preventDefault = vi.fn();
+    listeners.keydown?.({
+      key: ' ',
+      defaultPrevented: true,
+      target: { tagName: 'BODY', closest: () => null },
+      preventDefault
+    });
+    expect(preventDefault).not.toHaveBeenCalled();
     expect(dispatchSpy).not.toHaveBeenCalled();
   });
 });

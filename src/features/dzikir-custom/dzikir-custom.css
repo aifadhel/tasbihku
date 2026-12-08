@@ -22,6 +22,8 @@
   }
 
   .custom-dzikir-card-top {
+      position: relative;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -33,13 +35,10 @@
       color: inherit;
       font-family: inherit;
       border: none;
+      border-radius: var(--shape-corner-md);
       padding: 0;
       width: 100%;
       text-align: left;
-  }
-
-  .custom-dzikir-card-top:active {
-      opacity: 0.88;
   }
 
   .custom-dzikir-info {
@@ -143,6 +142,11 @@
 
   .btn-danger-mini:hover {
       background: var(--md-sys-color-error-tint-hover);
+  }
+
+  .custom-dzikir-empty-icon {
+      color: var(--md-sys-color-primary);
+      opacity: 0.85;
   }
 
   /* Custom Dzikir Empty State Card */

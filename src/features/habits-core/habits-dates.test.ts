@@ -48,6 +48,13 @@ describe('habits-core date helpers and global streak', () => {
     expect(recent[4]).toEqual({ dateStr: '2026-06-02', label: 'Hi', isToday: true });
     expect(recent[3]).toEqual({ dateStr: '2026-06-01', label: 'Km', isToday: false });
     expect(recent[0]).toEqual({ dateStr: '2026-05-29', label: 'Jum', isToday: false });
+
+    state.language = 'en';
+    const recentEn = getRecentDates();
+    expect(recentEn[4]).toEqual({ dateStr: '2026-06-02', label: 'Today', isToday: true });
+    expect(recentEn[3]).toEqual({ dateStr: '2026-06-01', label: 'Yest', isToday: false });
+    expect(recentEn[0]).toEqual({ dateStr: '2026-05-29', label: 'Fri', isToday: false });
+    state.language = 'id';
   });
 
   it('calculates consecutive streaks, deduplicates, and honors single-day Istiqamah grace', () => {

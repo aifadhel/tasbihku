@@ -1,13 +1,13 @@
 import type { VNode } from 'preact';
 import { t } from '../../shared/i18n.js';
-import { getHabitReps, getHabitsCore, type HabitItem } from './habits-ui.types.js';
+import { getHabitReps, getHabitsCore, type HabitItem, safeHabitColor } from './habits-ui.types.js';
 
 export function HeatmapChart({ habit }: { habit: HabitItem }): VNode | null {
   const core = getHabitsCore();
   if (!core) return null;
 
   const repetitions = getHabitReps(habit.id);
-  const habitColor = habit.color || 'var(--md-sys-color-primary)';
+  const habitColor = safeHabitColor(habit.color);
   const daysToShow = 91;
   const today = new Date();
   today.setHours(12, 0, 0, 0);
@@ -127,7 +127,7 @@ export function DayOfWeekChart({ habit }: { habit: HabitItem }): VNode | null {
   }
 
   const maxCount = Math.max(...daysCount, 1);
-  const habitColor = habit.color || 'var(--md-sys-color-primary)';
+  const habitColor = safeHabitColor(habit.color);
   const svgWidth = 300;
   const svgHeight = 120;
   const barPadding = 8;
@@ -176,7 +176,7 @@ export function DayOfWeekChart({ habit }: { habit: HabitItem }): VNode | null {
               class="chart-bar-label"
               style={{
                 fontSize: '10px',
-                fill: 'var(--md-sys-color-outline)',
+                fill: 'var(--md-sys-color-on-surface-variant)',
                 fontFamily: 'var(--font-family-base)',
                 fontWeight: 600
               }}

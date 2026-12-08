@@ -1,34 +1,4 @@
 @layer features {
-  /* USERNAME INPUT OVERRIDE (DASHBOARD) */
-  #username-input {
-    background: transparent;
-    border: none;
-    border-bottom: 1px solid var(--md-sys-color-outline);
-    color: var(--md-sys-color-on-background);
-    min-height: var(--touch-target);
-    padding: 6px 0;
-    margin: 0;
-    width: 100%;
-    max-width: min(100%, 24rem);
-    font-family: var(--font-family-base);
-    font-size: 1.1rem;
-    font-weight: 700;
-    letter-spacing: 0.15px;
-    border-radius: 0;
-    transition: border-color var(--md-sys-motion-duration-short) ease;
-  }
-
-  #username-input:focus-visible {
-    background: transparent;
-    border-bottom-color: var(--md-sys-color-primary);
-    border-radius: var(--shape-corner-xs);
-  }
-
-  #username-input::placeholder {
-    color: var(--md-sys-color-on-surface-variant);
-    opacity: 0.85;
-  }
-
   /* Non-interactive Status Chip */
   .streak-badge,
   .streak-chip {
@@ -52,64 +22,6 @@
   /* Arabic Text Font Override */
   .arabic-text {
     font-family: 'Amiri Quran', 'Amiri', serif;
-  }
-
-  /* Dashboard mode selection */
-  .mode-switcher {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-self: center;
-    width: min(100%, 25rem);
-    margin-block-end: var(--spacing-sm);
-    flex-shrink: 0;
-    background: var(--md-sys-color-surface-container);
-    border: 1px solid var(--md-sys-color-outline-variant);
-    border-radius: var(--shape-corner-full);
-    padding: 0;
-    overflow: hidden;
-  }
-
-  .mode-btn {
-    background: transparent;
-    border: none;
-    border-radius: var(--shape-corner-full);
-    min-height: var(--touch-target);
-    min-width: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-family: inherit;
-    gap: var(--spacing-xs);
-    font-size: 0.875rem;
-    line-height: 1.25;
-    font-weight: 500;
-    cursor: pointer;
-    transition: transform var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-spring-standard),
-                background-color var(--md-sys-motion-duration-short) ease,
-                color var(--md-sys-motion-duration-short) ease;
-    color: var(--md-sys-color-on-surface-variant);
-    padding: var(--spacing-xs) var(--spacing-sm);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .mode-btn svg { flex-shrink: 0; }
-  .mode-btn span { min-width: 0; overflow-wrap: anywhere; }
-
-  .mode-btn:focus-visible {
-    outline-offset: -3px;
-  }
-
-  .mode-btn.active {
-    background: var(--md-sys-color-secondary-container);
-    color: var(--md-sys-color-on-secondary-container);
-  }
-
-  @container app-container (width < 18rem) {
-    .mode-btn {
-      flex-direction: column;
-      padding-inline: var(--spacing-xs);
-    }
   }
 
   @media (max-height: 620px) {

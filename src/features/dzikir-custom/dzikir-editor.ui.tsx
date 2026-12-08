@@ -92,11 +92,7 @@ export function DzikirEditorView(): JSX.Element {
           </button>
         </div>
 
-        <label
-          class="label-large"
-          for="editor-input-name"
-          style={{ marginLeft: '8px', display: 'block', marginBottom: '8px' }}
-        >
+        <label class="label-large editor-session-label" for="editor-input-name">
           {t('editor_session_name_label')}
         </label>
         <input

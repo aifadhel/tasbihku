@@ -146,17 +146,24 @@ export function initRouterListeners(): void {
       return;
     }
 
+    const targetPage =
+      navState?.pageId ??
+      (window.location?.pathname && window.location.pathname.replace(/\/$/, '') === '/about'
+        ? 'page-about'
+        : 'page-dashboard');
     if (navState?.pageId && document.querySelector('.page.active')?.id === navState.pageId) return;
-    const internalHistoryStack = getInternalHistoryStack();
-    if (internalHistoryStack.length > 0) internalHistoryStack.pop();
 
-    if (navState?.pageId) {
-      showPage(navState.pageId, false);
-    } else if (window.location?.pathname && window.location.pathname.replace(/\/$/, '') === '/about') {
-      showPage('page-about', false);
+    const internalHistoryStack = getInternalHistoryStack();
+    const matchIdx = internalHistoryStack.lastIndexOf(targetPage);
+    if (matchIdx !== -1) {
+      internalHistoryStack.length = matchIdx + 1;
+    } else if (targetPage === 'page-dashboard') {
+      internalHistoryStack.length = 0;
     } else {
-      showPage('page-dashboard', false);
+      internalHistoryStack.push(targetPage);
     }
+
+    showPage(targetPage, false);
   });
 }
 

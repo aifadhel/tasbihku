@@ -44,12 +44,15 @@ export function getPreviousDate(dateStr: string): string {
 
 export function getRecentDates(): RecentDateItem[] {
   const dates: RecentDateItem[] = [];
+  const isEn = state.language === 'en';
   const daysIndo = ['Ahd', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'] as const;
+  const daysEn = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const;
+  const labels = isEn ? daysEn : daysIndo;
   for (let i = 4; i >= 0; i--) {
     const d = new Date();
     d.setDate(d.getDate() - i);
     const dateStr = getLocalDateString(d);
-    const label = i === 0 ? 'Hi' : i === 1 ? 'Km' : (daysIndo[d.getDay()] ?? '');
+    const label = i === 0 ? (isEn ? 'Today' : 'Hi') : i === 1 ? (isEn ? 'Yest' : 'Km') : (labels[d.getDay()] ?? '');
     dates.push({ dateStr, label, isToday: i === 0 });
   }
   return dates;

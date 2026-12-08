@@ -3,7 +3,13 @@ import './dzikir-modals.css';
 import type { JSX } from 'preact';
 import { registerSlot } from '../../app/slots.js';
 import azkarData from '../../data/azkar.json';
-import { getLocalizedText, t } from '../../shared/i18n.js';
+import { getLocalizedText, registerTranslations, t } from '../../shared/i18n.js';
+
+registerTranslations({
+  id: { library_no_results: 'Tidak ada bacaan yang cocok.' },
+  en: { library_no_results: 'No matching dzikir found.' }
+});
+
 import { stateSignals } from '../../shared/store.js';
 import { CustomAzkarModalView } from './dzikir-azkar-modal.ui.js';
 import { libraryModalState } from './dzikir-custom.store.js';
@@ -105,6 +111,9 @@ export function DzikirLibraryModalsView(): JSX.Element {
               </button>
             ))}
 
+            {builtIn.length === 0 && customFiltered.length === 0 && (
+              <p class="dzikir-lib-empty text-sub">{t('library_no_results')}</p>
+            )}
             {customFiltered.length > 0 && (
               <>
                 <div class="dzikir-lib-divider" />

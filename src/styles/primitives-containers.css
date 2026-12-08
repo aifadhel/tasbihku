@@ -10,8 +10,8 @@
       font-size: 1.1rem;
     }
     .modal-actions {
-      flex-direction: column;
-      gap: 6px;
+      flex-direction: column-reverse;
+      gap: 8px;
     }
     .modal-actions .btn {
       width: 100%;
@@ -41,14 +41,26 @@
     }
 
     .m3-sheet-dialog {
+      position: relative;
+      border: var(--md-sys-color-elevated-hairline);
       width: 100%;
       max-width: min(100%, 500px);
       max-height: min(92dvh, calc(100dvh - env(safe-area-inset-top) - var(--spacing-sm)));
       border-radius: var(--shape-corner-xl) var(--shape-corner-xl) 0 0;
-      padding-block: var(--spacing-lg) max(var(--spacing-lg), env(safe-area-inset-bottom));
+      padding-block: var(--spacing-md) max(var(--spacing-lg), env(safe-area-inset-bottom));
       padding-inline: max(var(--page-gutter), env(safe-area-inset-left)) max(var(--page-gutter), env(safe-area-inset-right));
       transform: translateY(100%);
       overscroll-behavior: contain;
+    }
+
+    .m3-sheet-dialog::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 4px;
+      margin: 0 auto var(--spacing-md);
+      border-radius: var(--shape-corner-full);
+      background: var(--md-sys-color-control-border-subtle);
     }
 
     .m3-modal-overlay.active .m3-sheet-dialog {
@@ -58,6 +70,9 @@
   }
 
   @media (width < 600px) and (height >= 480px) {
+    .m3-sheet-dialog {
+      scroll-padding-block-end: calc(var(--touch-target) + var(--spacing-xxl) + env(safe-area-inset-bottom));
+    }
     .m3-sheet-dialog > .modal-actions {
       position: sticky;
       bottom: calc(-1 * max(var(--spacing-lg), env(safe-area-inset-bottom)));
@@ -83,6 +98,12 @@
   @media (height < 480px) {
     .m3-sheet-dialog {
       max-height: min(94dvh, calc(100dvh - env(safe-area-inset-top) - var(--spacing-sm)));
+      padding-block: var(--spacing-md) max(var(--spacing-md), env(safe-area-inset-bottom));
+      border-radius: var(--shape-corner-lg);
+    }
+
+    .m3-sheet-dialog::before {
+      display: none;
     }
   }
 }

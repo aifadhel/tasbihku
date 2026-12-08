@@ -80,8 +80,19 @@ export function HabitsDashboardView(): VNode {
               {t('habit_empty_title')}
             </div>
             <div class="text-sub" style={{ fontSize: '0.85rem' }}>
-              {t('habit_empty_desc')}
+              {filterTag && allActive.length > 0 ? t('habit_filter_empty_desc') : t('habit_empty_desc')}
             </div>
+            {filterTag && allActive.length > 0 && (
+              <button
+                type="button"
+                class="btn btn-tonal habit-empty-actions"
+                onClick={() => {
+                  activeHabitFilter.value = null;
+                }}
+              >
+                {t('habit_filter_reset')}
+              </button>
+            )}
           </div>
         )}
 
@@ -110,10 +121,6 @@ export function HabitsDashboardView(): VNode {
                   viewBox="0 0 24 24"
                   fill="currentColor"
                   aria-hidden="true"
-                  style={{
-                    transition: 'transform 0.2s ease',
-                    transform: isCollapsed ? 'rotate(0deg)' : 'rotate(180deg)'
-                  }}
                 >
                   <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z" />
                 </svg>
@@ -121,14 +128,6 @@ export function HabitsDashboardView(): VNode {
               <ul
                 class={`routine-section-content${isCollapsed ? ' collapsed' : ''}`}
                 data-section={secKey}
-                style={{
-                  display: isCollapsed ? 'none' : 'flex',
-                  flexDirection: 'column',
-                  gap: '12px',
-                  padding: '8px 0',
-                  margin: 0,
-                  listStyle: 'none'
-                }}
                 onDragOver={(e) => e.preventDefault()}
                 onDrop={(e) => {
                   e.preventDefault();
@@ -147,15 +146,8 @@ export function HabitsDashboardView(): VNode {
       </div>
 
       <ArchivedHabitsSection archived={archived} />
-      <div
-        style={{ marginTop: 'auto', marginBottom: '20px', display: 'flex', justifyContent: 'center', width: '100%' }}
-      >
-        <button
-          type="button"
-          class="btn btn-filled"
-          style={{ maxWidth: '250px' }}
-          onClick={() => openHabitModal('new', null)}
-        >
+      <div class="habit-add-wrap">
+        <button type="button" class="btn btn-filled" onClick={() => openHabitModal('new', null)}>
           {t('habit_add_btn')}
         </button>
       </div>

@@ -2,7 +2,7 @@ import type { VNode } from 'preact';
 import { t } from '../../shared/i18n.js';
 import { permanentDeleteHabit, restoreHabit, toggleArchivedSection } from './habits-list.logic.js';
 import { archivedExpanded } from './habits-ui.store.js';
-import type { HabitItem } from './habits-ui.types.js';
+import { type HabitItem, safeHabitColor } from './habits-ui.types.js';
 
 export function ArchivedHabitsSection({ archived }: { archived: HabitItem[] }): VNode | null {
   if (archived.length === 0) return null;
@@ -33,10 +33,7 @@ export function ArchivedHabitsSection({ archived }: { archived: HabitItem[] }): 
         {archived.map((h) => (
           <div key={h.id} class="habit-card archived">
             <div class="habit-info">
-              <div
-                class="habit-color-indicator"
-                style={{ backgroundColor: h.color || 'var(--md-sys-color-primary)' }}
-              />
+              <div class="habit-color-indicator" style={{ backgroundColor: safeHabitColor(h.color) }} />
               <div class="habit-details">
                 <span class="habit-title">{h.name}</span>
                 <span class="habit-desc">{h.description || t('archived_desc')}</span>

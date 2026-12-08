@@ -3,7 +3,7 @@ import { dispatch } from '../../app/command-bus.js';
 import { t } from '../../shared/i18n.js';
 import type { HabitRepetitionEntry } from '../../shared/state.schema.js';
 import { closeHabitDetailModal } from './habits-detail.logic.js';
-import type { HabitItem } from './habits-ui.types.js';
+import { getHabitsCore, type HabitItem, safeHabitColor } from './habits-ui.types.js';
 
 export function HabitDetailHeader({ habit }: { habit: HabitItem | undefined }): VNode {
   return (
@@ -107,12 +107,14 @@ export function HabitDetailStatsGrid({
 }
 
 export function HabitDetailNotes({ habit, reps, locale }: HabitDetailNotesProps): VNode {
+  const core = getHabitsCore();
+  const todayStr = core ? core.getLocalDateString() : new Date().toISOString().slice(0, 10);
   const sortedNoteDates = Object.keys(reps)
     .filter((dStr) => Boolean(reps[dStr]?.note?.trim()))
     .sort((a, b) => new Date(b).getTime() - new Date(a).getTime());
 
   const noteColorStyle: Record<string, string | number> = {
-    '--habit-color': habit.color || 'var(--md-sys-color-primary)'
+    '--habit-color': safeHabitColor(habit.color)
   };
 
   return (
@@ -123,9 +125,24 @@ export function HabitDetailNotes({ habit, reps, locale }: HabitDetailNotesProps)
       {sortedNoteDates.length === 0 ? (
         <div
           class="text-sub"
-          style={{ fontSize: '0.85rem', color: 'var(--md-sys-color-on-surface-variant)', padding: '8px 4px' }}
+          style={{
+            fontSize: '0.85rem',
+            color: 'var(--md-sys-color-on-surface-variant)',
+            padding: '8px 4px',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'flex-start',
+            gap: '10px'
+          }}
         >
-          {t('habit_log_empty')}
+          <span>{t('habit_log_empty')}</span>
+          <button
+            type="button"
+            class="btn btn-tonal"
+            onClick={() => dispatch('habits:open-log', { habitId: habit.id, dateStr: todayStr }).catch(() => {})}
+          >
+            {t('habit_quick_log')}
+          </button>
         </div>
       ) : (
         sortedNoteDates.map((dStr) => {

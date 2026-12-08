@@ -50,7 +50,7 @@ export function DashboardShellView(): JSX.Element {
           onClick={() => showPage('page-menu')}
         >
           <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <use href="#icon-3" />
+            <use href={appMode === 'tasbih' ? '#icon-3' : '#icon-37'} />
           </svg>
         </button>
       </header>
@@ -82,13 +82,11 @@ export function DashboardShellView(): JSX.Element {
         </button>
       </div>
 
-      <div id="install-prompt" style={{ display: bannerVisible ? 'block' : 'none' }}>
-        <span class="label-large" style={{ display: 'block', marginBottom: '8px' }}>
-          {t('install_app')}
-        </span>
-        <p class="body-medium" style={{ marginBottom: '12px' }}>
-          {t('install_desc')}
-        </p>
+      <div id="install-prompt" class="install-prompt" style={{ display: bannerVisible ? 'flex' : 'none' }}>
+        <div class="install-prompt-copy">
+          <span class="label-large install-prompt-title">{t('install_app')}</span>
+          <p class="body-small install-prompt-desc">{t('install_desc')}</p>
+        </div>
         <div class="install-prompt-actions">
           <button
             type="button"

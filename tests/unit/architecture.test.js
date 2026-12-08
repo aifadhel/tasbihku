@@ -137,8 +137,8 @@ describe('Architecture & Regression Suite', () => {
     expect(overlaysCss).not.toContain('border: none !important');
     expect(overlaysCss).not.toContain('border-bottom: 2px solid transparent !important');
 
-    const settingsShellCss = readRel('src/features/settings-shell/settings-shell.css');
-    expect(settingsShellCss).toContain('border: 2px solid var(--md-sys-color-outline)');
+    const inputsCss = readRel('src/styles/primitives-inputs.css');
+    expect(inputsCss).toContain('border: 2px solid var(--md-sys-color-outline)');
   });
 
   it('uses generic #app-modals-root, ordered <Slot> contributions, and <FeatureErrorBoundary> isolation', async () => {
@@ -291,5 +291,22 @@ describe('Architecture & Regression Suite', () => {
 
     expect(readRel('src/features/habits-ui/habits-charts-heatmap.tsx')).not.toContain('#8cd6b5');
     expect(readRel('src/features/habits-ui/habits-charts-trends.tsx')).not.toContain('#8cd6b5');
+  });
+
+  it('enforces color-scheme dark, WCAG 1.4.11 control borders, semantic icons, and AA habit palette', () => {
+    expect(indexHtml).toContain('<meta name="color-scheme" content="dark">');
+    expect(indexHtml).toContain('id="icon-36"');
+    expect(indexHtml).toContain('id="icon-37"');
+    expect(indexHtml).toContain('id="m3-toast-container"');
+
+    const tokensCss = readRel('src/styles/tokens.css');
+    expect(tokensCss).toContain('color-scheme: dark;');
+    expect(tokensCss).toContain('--md-sys-color-control-border');
+
+    expect(readRel('style.css')).toContain('primitives-inputs.css');
+    expect(readRel('src/styles/primitives-containers.css')).toContain('.m3-sheet-dialog::before');
+    expect(readRel('src/features/habits-ui/habits-modal-footer.ui.tsx')).not.toContain('#00897b');
+    expect(readRel('src/features/habits-ui/habits-modal-footer.ui.tsx')).toContain('#4db6ac');
+    expect(readRel('src/features/dzikir-guided/dzikir-guided.logic.ts')).toContain('cancelPlayerAutoSkip');
   });
 });

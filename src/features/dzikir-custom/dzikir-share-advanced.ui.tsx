@@ -7,7 +7,8 @@ import { copyFullTextWithLink } from './dzikir-share-actions.js';
 export function DzikirShareOpts({ share, busy }: { share: ShareModalState; busy: boolean }): JSX.Element {
   return (
     <div class="dzikir-share-opts">
-      <fieldset class="dzikir-share-opt-group" aria-label={t('share_format_label')}>
+      <fieldset class="dzikir-share-opt-group">
+        <legend class="dzikir-sr-only">{t('share_format_label')}</legend>
         {(['feed', 'story', 'square'] as const).map((fmt) => (
           <button
             key={fmt}
@@ -21,7 +22,8 @@ export function DzikirShareOpts({ share, busy }: { share: ShareModalState; busy:
           </button>
         ))}
       </fieldset>
-      <fieldset class="dzikir-share-opt-group" aria-label={t('share_theme_label')}>
+      <fieldset class="dzikir-share-opt-group">
+        <legend class="dzikir-sr-only">{t('share_theme_label')}</legend>
         {(['emerald', 'parchment'] as const).map((th) => (
           <button
             key={th}

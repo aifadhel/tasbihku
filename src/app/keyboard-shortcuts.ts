@@ -8,8 +8,12 @@ let longPressTimer: ReturnType<typeof setTimeout> | null = null;
 let shortcutAbort: AbortController | null = null;
 const SWIPE_THRESHOLD = 50;
 
-export function handleTablistKeyboard(e: { key: string; preventDefault: () => void }): boolean {
-  if (typeof document === 'undefined') return false;
+export function handleTablistKeyboard(e: {
+  key: string;
+  defaultPrevented?: boolean;
+  preventDefault: () => void;
+}): boolean {
+  if (typeof document === 'undefined' || e.defaultPrevented) return false;
   const tablist = document.getElementById('dashboard-mode-switcher');
   if (!tablist) return false;
   const activeEl = document.activeElement as Element | null;
@@ -50,17 +54,19 @@ function isEditableTarget(target: EventTarget | null): boolean {
   return Boolean(el.isContentEditable);
 }
 
+const INTERACTIVE_SELECTOR =
+  'button, a[href], summary, details, [role="button"], [role="tab"], [role="switch"], [role="checkbox"], [role="radio"], [role="link"], [role="slider"], [tabindex]:not([tabindex="-1"])';
+
 function isOtherInteractiveTarget(target: EventTarget | null): boolean {
   const el = target as HTMLElement | null;
   if (!el) return false;
-  const interactive =
-    typeof el.closest === 'function' ? el.closest('button, a[href], [role="button"], [role="tab"]') : null;
+  const interactive = typeof el.closest === 'function' ? el.closest(INTERACTIVE_SELECTOR) : null;
   if (!interactive) {
     const tag = el.tagName?.toUpperCase();
-    return tag === 'BUTTON' || tag === 'A';
+    return tag === 'BUTTON' || tag === 'A' || tag === 'SUMMARY';
   }
   const id = (interactive as HTMLElement).id;
-  return id !== 'dashboard-main-btn' && id !== 'player-main-btn';
+  return id !== 'dashboard-main-btn' && id !== 'player-main-btn' && id !== 'player-scroll-viewport';
 }
 
 function clearLongPress(): void {
@@ -88,7 +94,6 @@ function onTouchStart(event: TouchEvent): void {
   const now = Date.now();
   const tapLength = now - lastTapTime;
   if (tapLength < 300 && tapLength > 0) {
-    if (event.cancelable) event.preventDefault();
     if (action.id === 'dashboard-main-btn') dispatch('tasbih:double-tap').catch(console.error);
     else dispatch('dzikir:player-increment').catch(console.error);
   }
@@ -131,21 +136,17 @@ export function initKeyboardShortcuts(): void {
   document.addEventListener(
     'keydown',
     (e) => {
+      if (e.defaultPrevented) return;
       if (e.key === 'Escape') {
         const top = activeModalStack[activeModalStack.length - 1];
         if (top && typeof top.closeFn === 'function') {
           top.closeFn(false);
           return;
         }
-        const timeModal = document.getElementById('time-input-modal');
-        if (timeModal?.classList.contains('active')) {
-          timeModal.classList.remove('active');
-          return;
-        }
       }
 
       if (isEditableTarget(e.target)) return;
-      if (document.querySelector('.modal.active') || activeModalStack.length > 0) return;
+      if (activeModalStack.length > 0 || document.querySelector('.m3-modal-overlay.active')) return;
       if (handleTablistKeyboard(e)) return;
 
       const dashEl = document.getElementById('page-dashboard');
@@ -174,7 +175,7 @@ export function initKeyboardShortcuts(): void {
     sig
   );
 
-  document.addEventListener('touchstart', onTouchStart, { passive: false, ...sig });
+  document.addEventListener('touchstart', onTouchStart, { passive: true, ...sig });
   document.addEventListener('touchmove', clearLongPress, { passive: true, ...sig });
   document.addEventListener('touchend', onTouchEnd, { passive: true, ...sig });
   document.addEventListener('touchcancel', cancelTouch, { passive: true, ...sig });

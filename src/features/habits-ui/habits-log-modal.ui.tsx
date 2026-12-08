@@ -1,5 +1,5 @@
 import type { VNode } from 'preact';
-import { useEffect, useRef } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { t } from '../../shared/i18n.js';
 import { state, stateSignals } from '../../shared/store.js';
 import { closeHabitLogModal, saveHabitLogFromModal, skipHabitLogFromModal } from './habits-log-modal.logic.js';
@@ -11,17 +11,15 @@ export function HabitLogModalView(): VNode {
   const habit = log.habitId ? state.habits.find((h) => h.id === log.habitId) : undefined;
   const valRef = useRef<HTMLInputElement | null>(null);
   const noteRef = useRef<HTMLTextAreaElement | null>(null);
-  const prevFocusRef = useRef<{ focus?: () => void } | null>(null);
+  const [valText, setValText] = useState(String(log.value));
 
   useEffect(() => {
-    if (log.open) {
-      prevFocusRef.current =
-        typeof document !== 'undefined' ? (document.activeElement as { focus?: () => void } | null) : null;
-      (habit?.isNumerical ? valRef.current : noteRef.current)?.focus?.();
-      return;
-    }
-    prevFocusRef.current?.focus?.();
-    prevFocusRef.current = null;
+    setValText(String(log.value));
+  }, [log.open, log.value]);
+
+  useEffect(() => {
+    if (!log.open) return;
+    (habit?.isNumerical ? valRef.current : noteRef.current)?.focus?.();
   }, [log.open, habit?.isNumerical]);
 
   let titleText = t('habit_log_title');
@@ -37,6 +35,13 @@ export function HabitLogModalView(): VNode {
     });
     titleText = `${t('habit_log_title')}: ${dateFormatted}`;
   }
+
+  const stepValue = (delta: number): void => {
+    const cur = Number.parseInt(valText, 10);
+    const next = Math.max(0, (Number.isNaN(cur) ? habitLogState.value.value : cur) + delta);
+    setValText(String(next));
+    habitLogState.value = { ...habitLogState.value, value: next };
+  };
 
   return (
     <div
@@ -72,15 +77,20 @@ export function HabitLogModalView(): VNode {
           >
             {t('habit_log_value')}
           </label>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div class="habit-numerical-stepper-row">
+            <button type="button" class="btn btn-icon" aria-label="-1" onClick={() => stepValue(-1)}>
+              −
+            </button>
             <input
               ref={valRef}
               type="number"
+              inputMode="numeric"
               id="habit-log-value"
               min="0"
-              value={log.value}
+              value={valText}
               style={{
                 flexGrow: 1,
+                minWidth: 0,
                 marginBottom: 0,
                 textAlign: 'center',
                 fontSize: '1.25rem',
@@ -89,19 +99,22 @@ export function HabitLogModalView(): VNode {
                 boxSizing: 'border-box'
               }}
               onInput={(e) => {
-                const n = Number.parseInt((e.currentTarget as HTMLInputElement).value, 10);
-                habitLogState.value = { ...habitLogState.value, value: Number.isNaN(n) ? 0 : n };
+                const raw = (e.currentTarget as HTMLInputElement).value;
+                setValText(raw);
+                const n = Number.parseInt(raw, 10);
+                if (!Number.isNaN(n) && n >= 0) habitLogState.value = { ...habitLogState.value, value: n };
+              }}
+              onBlur={() => {
+                const n = Number.parseInt(valText, 10);
+                const valid = Number.isNaN(n) || n < 0 ? 0 : n;
+                setValText(String(valid));
+                if (valid !== habitLogState.value.value) habitLogState.value = { ...habitLogState.value, value: valid };
               }}
             />
-            <span
-              id="habit-log-unit"
-              style={{
-                fontWeight: 600,
-                color: 'var(--md-sys-color-on-surface-variant)',
-                fontSize: '1rem',
-                minWidth: '50px'
-              }}
-            >
+            <button type="button" class="btn btn-icon" aria-label="+1" onClick={() => stepValue(1)}>
+              +
+            </button>
+            <span id="habit-log-unit" class="habit-log-unit">
               {habit?.targetUnit || t('habit_kali')}
             </span>
           </div>
@@ -121,7 +134,7 @@ export function HabitLogModalView(): VNode {
             width: '100%',
             padding: '12px',
             fontFamily: 'inherit',
-            fontSize: '0.95rem',
+            fontSize: '1rem',
             boxSizing: 'border-box',
             resize: 'vertical'
           }}

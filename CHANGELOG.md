@@ -6,6 +6,33 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [tasbihku-v1.24.10] - 2026-12-08
+
+### Added
+
+- Shared mobile input and dialog primitives ([src/styles/primitives-inputs.css](src/styles/primitives-inputs.css)) for M3 Expressive switches, coarse-pointer sliders, inline selects, and SchemaForm layout, plus bottom-sheet swipe-dismiss gesture support ([src/app/sheet-gestures.ts](src/app/sheet-gestures.ts)).
+- Modular UI sub-components for Tasbih mode tabs ([src/features/tasbih-counter/tasbih-counter.dock.tsx](src/features/tasbih-counter/tasbih-counter.dock.tsx)), Guided Dzikir player header ([src/features/dzikir-guided/dzikir-guided-header.ui.tsx](src/features/dzikir-guided/dzikir-guided-header.ui.tsx)), and customizer CSS overrides ([src/features/settings-shell/settings-customizer-css.ui.tsx](src/features/settings-shell/settings-customizer-css.ui.tsx)).
+- Localized day-strip labels in `habits-dates.ts` (`id`/`en`) and regression unit specs across [tests/unit/architecture.test.js](tests/unit/architecture.test.js), [tests/unit/keyboard-shortcuts.test.ts](tests/unit/keyboard-shortcuts.test.ts), [src/features/habits-core/habits-dates.test.ts](src/features/habits-core/habits-dates.test.ts), [src/features/dzikir-guided/dzikir-guided.test.ts](src/features/dzikir-guided/dzikir-guided.test.ts), and [src/features/settings-shell/router-nav.test.ts](src/features/settings-shell/router-nav.test.ts).
+
+### Changed
+
+- **Shell & Design Tokens ([index.html](index.html), [style.css](style.css), [src/styles/tokens.css](src/styles/tokens.css), [src/styles/overrides.css](src/styles/overrides.css)):** Declared `color-scheme: dark` for native OS controls, introduced WCAG 1.4.11 `--md-sys-color-control-border` (`>= 3:1`) and OLED surface hairlines/dim tokens, refined M3 focus halos and scrollbar fallbacks, and updated `forced-colors: active` and `prefers-contrast: more` rules.
+- **Settings, Shell Switcher & Customizer ([src/features/settings-shell/](src/features/settings-shell/)):** Consolidated `#username-input` (without bottom underline, balanced `44px` hit target, compact header/mode-switcher vertical rhythm) and `#app-mode-switcher` styles into `settings-shell.css`, swapped the habit settings trigger icon to gear (`#icon-37`), introduced non-duplicate `"Preferensi"` / `"Preferences"` section headings (`<h1>` / `<h2>`), gated customizer mutations behind Safe Mode, hid unsupported `#vibration-interval-row`, and added Blob download toast + `onerror` handling in [src/features/settings-shell/backup-routing.ts](src/features/settings-shell/backup-routing.ts).
+- **Tasbih Counter, Guided Dzikir & Custom Dzikir:** Replaced placeholder tab icons with semantic domain symbols (`#icon-1`, `#icon-20`, `#icon-36`), aligned `.m3-segmented-tabs` outer corner radii and landscape `<480px` timer/preset spacing, raised `.arabic-text` responsive cap with landscape `1.85` line-height, centered tablet `.player-controls-deck`, upgraded Custom Dzikir editor fields to multi-line `<textarea>` + buffered numeric targets + WCAG 1.4.11 `.editor-select` border (`--md-sys-color-control-border`), added library empty-search state, and capped landscape camera height (`44dvh`).
+- **Habits UI & Charts ([src/features/habits-ui/](src/features/habits-ui/)):** Mapped `#00897b` to `#4db6ac` via `safeHabitColor()` for AA contrast, replaced floating/clipping day-strip widths and fixed `@font200` bubble sizing with `min(2.125rem, 42px)` circles and `overflow-x: clip` cards, made `<ScoreTrendChart>` canvas fluid with `role="img"` / `aria-label` and skip-safe scoring, added keyboard reordering + scroll-slop threshold (`8px`) in [src/features/habits-ui/habits-drag.ts](src/features/habits-ui/habits-drag.ts), and buffered numeric schedule/log modal inputs.
+
+### Fixed
+
+- Fixed modal stack inert synchronization and sheet gesture cleanup in [src/app/slots.tsx](src/app/slots.tsx) and [src/app/modal-focus.ts](src/app/modal-focus.ts), switched document `touchstart` listener to `{ passive: true }`, excluded `#player-scroll-viewport` from blocking player swipe-undo while preventing duplicate `Arrow` tab skips in [src/app/keyboard-shortcuts.ts](src/app/keyboard-shortcuts.ts), and restored `internalHistoryStack` on Forward `popstate` in [src/features/settings-shell/router-nav.ts](src/features/settings-shell/router-nav.ts).
+- Cleared pending auto-skip timers in `playerUndo()` and Back navigation ([src/features/dzikir-guided/dzikir-guided.logic.ts](src/features/dzikir-guided/dzikir-guided.logic.ts)), disabled `.player-reset-btn` when count/page are zero, and eliminated `label.menu-row-hit` double-labeling ([src/features/settings-shell/settings-menu-footer.ui.tsx](src/features/settings-shell/settings-menu-footer.ui.tsx)).
+
+### Verification
+
+- `node scripts/check.mjs`, `npm run typecheck`, `npm run deadcode`, and Biome checks on touched files passed (`exit 0`).
+- `npx vitest run src/ tests/unit/ --pool=forks` passed all `127/127` tests across `22/22` suites.
+- `npm run build` and `npm run size` passed (`11.29 kB` gzipped shell JS, `79.32 kB` gzipped shell CSS).
+- `npx playwright test --workers=1` passed all `66/66` E2E tests; post-edit live multi-viewport Chromium telemetry (`8` viewports x `2` themes = `16` profiles, `416` states) verified `0` console errors, `0` text contrast failures, `0` under-44px targets, `0` unintentional collisions, `0` clipping issues, and `0` card/viewport overflows.
+
 ## [tasbihku-v1.24.9] - 2026-12-07
 
 ### Changed

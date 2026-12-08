@@ -23,6 +23,7 @@ import { DEFAULT_STATE, state } from '../../shared/store.js';
 import { dzikirPagi, dzikirPetang, getLocalizedText, wiridReadings } from './dzikir-guided.data.js';
 import guidedI18n from './dzikir-guided.i18n.json';
 import {
+  cancelPlayerAutoSkip,
   getPlayerSourcePage,
   incrementPlayer,
   playerUndo,
@@ -159,5 +160,25 @@ describe('dzikir-guided feature', () => {
     await new Promise((r) => setTimeout(r, 0));
     expect(counterEl?.childNodes[0]?.data).toBe('0');
     render(null, container as unknown as Element);
+  });
+
+  it('cancels pending auto-skip timer on playerUndo and cancelPlayerAutoSkip', () => {
+    vi.useFakeTimers();
+    startPlayer('pagi');
+    state.playerIndex = 0;
+    state.playerCount = 0;
+    expect(incrementPlayer()).toBe(true);
+    expect(state.playerCount).toBe(1);
+    playerUndo();
+    expect(state.playerCount).toBe(0);
+    vi.advanceTimersByTime(1500);
+    expect(state.playerIndex).toBe(0);
+
+    resetPlayerDebounceForTest();
+    expect(incrementPlayer()).toBe(true);
+    cancelPlayerAutoSkip();
+    vi.advanceTimersByTime(1500);
+    expect(state.playerIndex).toBe(0);
+    vi.useRealTimers();
   });
 });

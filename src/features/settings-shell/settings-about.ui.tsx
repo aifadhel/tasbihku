@@ -80,7 +80,7 @@ export function SettingsAboutView(): JSX.Element {
               </svg>
             </div>
             <div class="about-feature-body">
-              <div class="about-feature-title">{t(card.titleKey)}</div>
+              <h3 class="about-feature-title">{t(card.titleKey)}</h3>
               <div class="about-feature-desc">{t(card.descKey)}</div>
             </div>
           </div>

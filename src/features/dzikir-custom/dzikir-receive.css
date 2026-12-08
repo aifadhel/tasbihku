@@ -64,10 +64,10 @@
   .dzikir-recv-name { min-inline-size: 0; overflow-wrap: anywhere; }
   .dzikir-recv-rename-btn { flex-shrink: 0; background: transparent; cursor: pointer; }
   .dzikir-recv-rename-panel { margin-top: 8px; }
-  .dzikir-recv-rename-panel input { width: 100%; font-size: 0.9rem; }
+  .dzikir-recv-rename-panel input { width: 100%; font-size: 1rem; }
   .dzikir-recv-ref { margin-top: 4px; font-size: 0.78rem; font-weight: 600; color: var(--md-sys-color-tertiary); }
   .dzikir-recv-append {
-    background: var(--md-sys-color-surface-container); border: 1px solid var(--md-sys-color-outline-variant);
+    background: var(--md-sys-color-surface-container); border: 1px solid var(--md-sys-color-control-border);
     border-radius: var(--shape-corner-md); padding: 10px 12px; margin-bottom: var(--spacing-sm);
   }
   .dzikir-recv-append summary {
@@ -77,9 +77,9 @@
   .dzikir-recv-append-row { display: flex; flex-direction: column; gap: var(--spacing-sm); padding-top: 6px; }
   .dzikir-recv-select {
     width: 100%; min-width: 0; min-height: var(--touch-target); padding: 8px 10px; cursor: pointer;
-    border-radius: var(--shape-corner-sm); border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--shape-corner-sm); border: 1px solid var(--md-sys-color-control-border);
     background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface);
-    font-family: inherit; font-size: 0.85rem;
+    font-family: inherit; font-size: 1rem;
   }
   .dzikir-recv-append-btn { width: 100%; border-radius: var(--shape-corner-full); padding: 0 16px; cursor: pointer; }
   .dzikir-recv-append-btn:disabled { opacity: 0.38; cursor: not-allowed; }
@@ -92,7 +92,10 @@
   }
   .dzikir-recv-actions .btn {
     border-radius: var(--shape-corner-full); padding: var(--spacing-xs) var(--spacing-md);
-    width: auto; max-inline-size: 100%; font-size: 0.85rem; line-height: 1.25; overflow-wrap: anywhere;
+    max-inline-size: 100%; font-size: 0.85rem; line-height: 1.25; overflow-wrap: anywhere;
+  }
+  @media (height < 480px) and (orientation: landscape) {
+    .dzikir-camera-stage { max-height: 44dvh; aspect-ratio: 16 / 9; }
   }
   @media (height >= 360px) {
     .dzikir-recv-box:has(.dzikir-recv-preview:not([hidden])) {
@@ -105,10 +108,13 @@
       padding: var(--spacing-xs); scroll-padding-block: var(--spacing-sm);
     }
   }
+  @container modal-viewport (min-width: 341px) {
+    .dzikir-recv-preview-btn { width: auto; padding: var(--spacing-xs) var(--spacing-xl); cursor: pointer; }
+    .dzikir-recv-actions .btn { width: auto; }
+  }
   @media (min-width: 600px) {
     .dzikir-recv-box { max-width: 460px; }
   }
-  .dzikir-recv-preview-btn { width: auto; padding: var(--spacing-xs) var(--spacing-xl); cursor: pointer; }
   .dzikir-recv-box :focus-visible { outline: 3px solid var(--md-sys-color-primary); outline-offset: 2px; }
   .dzikir-recv-box .dzikir-recv-preview-body:focus-visible { outline-offset: -3px; }
   @media (prefers-reduced-motion: reduce) {

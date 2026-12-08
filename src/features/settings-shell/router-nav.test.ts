@@ -177,4 +177,12 @@ describe('router-nav & modal stack navigation', () => {
     expect(globalThis.history.replaceState).toHaveBeenCalledWith({ modal: 'habit-modal' }, '', expect.any(String));
     expect(slots.activeModalStack.map((m) => m.id)).toEqual(['habit-modal']);
   });
+
+  it('restores internalHistoryStack when browser Forward navigates to a non-top page', () => {
+    slots.getInternalHistoryStack().push('page-menu');
+    popstateHandler?.({ state: { pageId: 'page-editor' } });
+    expect(slots.getInternalHistoryStack()).toEqual(['page-menu', 'page-editor']);
+    popstateHandler?.({ state: {} });
+    expect(slots.getInternalHistoryStack()).toEqual([]);
+  });
 });
