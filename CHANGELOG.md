@@ -6,6 +6,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [tasbihku-v1.27.0] - 2026-12-09
+
+### Added
+
+- **Distinct Per-Mode Themes (`Tasbih = Emerald`, `Habit = Ocean`) ([src/styles/tokens.css](src/styles/tokens.css), [src/shared/customizer-presets.ts](src/shared/customizer-presets.ts), [src/features/settings-shell/theme-customizer.ts](src/features/settings-shell/theme-customizer.ts), [src/features/settings-shell/shell-modes.ts](src/features/settings-shell/shell-modes.ts)):** Added native `:root[data-app-mode="habit"]` Ocean seed defaults (`--seed-hue: 205`, `--seed-chroma: 0.09`, `--radius-base: 14px`) for instant zero-flash mode switching without eagerly loading Valibot, persisted independent per-mode theme profiles under `state.themeProfile.modes.{tasbih,habit}`, and migrated legacy flat `themeProfile` state cleanly to `modes.tasbih` in [src/shared/store-migrate.ts](src/shared/store-migrate.ts).
+- **Curated Preset Library & Mode Switcher in Theme Customizer ([src/features/settings-shell/settings-customizer.ui.tsx](src/features/settings-shell/settings-customizer.ui.tsx), [src/features/settings-shell/settings-customizer-preview.ui.tsx](src/features/settings-shell/settings-customizer-preview.ui.tsx), [src/features/settings-shell/settings-customizer-css.ui.tsx](src/features/settings-shell/settings-customizer-css.ui.tsx)):** Added a Tasbih/Habit mode target switcher inside the Customizer (with live preview, mode color dots, preview notice, and automatic restore on close), expanded presets to 6 WCAG-AA-verified options (`Emerald`, `Ocean`, `Gold`, `Amethyst`, `Rose`, `Compact`), added a `Copy to <Other Mode>` action alongside mode-scoped `Reset <Mode>`, `Import`, and `Export`, and surfaced the active mode's theme pill on the collapsed `CustomizerLauncher` row.
+
+### Changed
+
+- **Theme Customizer UX, Visual Sliders & Accessibility ([src/features/settings-shell/settings-customizer.css](src/features/settings-shell/settings-customizer.css), [src/shared/schema-form.tsx](src/shared/schema-form.tsx), [src/shared/customizer.ts](src/shared/customizer.ts), [src/styles/primitives-layout.css](src/styles/primitives-layout.css)):** Added perceptual OKLCH hue spectrum and live chroma gradient tracks to color sliders, consolidated 6 sliders into 2 cleaner groups (`Theme Color`, `Layout & Motion`), added `aria-valuetext` and step-matched decimal formatting to `<SchemaForm>` sliders, wrapped Custom CSS (`@layer overrides`) inside a progressive-disclosure `<details>` container, upgraded the live palette preview with a mock interactive surface stage, and added smooth `.page` background transitions.
+- **Tests ([tests/unit/schema-form.test.ts](tests/unit/schema-form.test.ts), [tests/unit/store-schema.test.ts](tests/unit/store-schema.test.ts), [tests/unit/architecture.test.js](tests/unit/architecture.test.js), [src/features/settings-shell/settings-smoke.test.ts](src/features/settings-shell/settings-smoke.test.ts)):** Expanded unit and architecture tests covering per-mode defaults, mode switching, legacy profile migration, 6-preset matching, `aria-valuetext`, copy/reset isolation, and OLED dynamic toast tokens.
+
+### Fixed
+
+- **OLED Mode Dynamic Toast Accents ([src/styles/tokens.css](src/styles/tokens.css)):** Removed hardcoded emerald `#1e6b43` / `#8cd6b5` toast overrides in `:root.oled-mode, body.oled-mode` so OLED success toasts follow the active mode's dynamic seed color (Emerald, Ocean, or custom) while preserving neutral Apple dark gray surfaces.
+- **Customizer Tab Draft Race ([src/features/settings-shell/settings-customizer.ui.tsx](src/features/settings-shell/settings-customizer.ui.tsx)):** Synchronized Custom CSS draft reset directly inside mode-tab selection instead of an asynchronous `useEffect`, preventing rapid edits from being cleared on tab switch.
+
+### Verification
+
+- `npm run check`, `npm run typecheck`, Biome check (`src/ tests/unit/`, `162` files), `npm run deadcode`, `npm test` (`23` files / `134/134`), `npm run build`, `npm run size` (`index.js` `11.15 kB gz`, `settings-customizer.ui.js` `4.40 kB gz`), `npm run test:e2e` (`61/61`), and live Chromium mobile (`390x844`) & desktop (`800x800`) contrast/overflow audit (`10.0:1`–`14.52:1`, `0px` overflow, `0` console errors) verified cleanly on `tasbihku-v1.27.0`.
+
 ## [tasbihku-v1.26.1] - 2026-12-09
 
 ### Fixed

@@ -18,6 +18,7 @@ import shellI18n from './settings-shell.i18n.json';
 import type { ModalCallback } from './settings-shell.store.js';
 import { mountDashboardShell } from './settings-shell.ui.js';
 import { switchAppMode, updateResetButtonState } from './shell-modes.js';
+import { hydrateThemeOverrides } from './theme-customizer.js';
 import * as theme from './theme-settings.js';
 
 let initialized = false;
@@ -54,7 +55,7 @@ function initShellUI(): void {
   if (typeof document === 'undefined') return;
   mountAllShellViews();
   theme.applyOledMode(state.oledMode);
-  theme.hydrateThemeOverrides();
+  hydrateThemeOverrides(state.appMode || 'tasbih');
   theme.syncVibrationSupport();
   ports.media.applyVibrationCapability();
   theme.updateArabicFontSize(state.arabicFontSize, false);
@@ -178,7 +179,7 @@ export function initFeature(): void {
     dispatch('habits:update-streak').catch(() => {});
   });
   subscribe(['habits', 'habitRepetitions'], () => dispatch('habits:render').catch(() => {}));
-  subscribe('themeProfile', () => theme.hydrateThemeOverrides());
+  subscribe(['themeProfile', 'appMode'], () => hydrateThemeOverrides());
 
   if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
     shellAbort?.abort();

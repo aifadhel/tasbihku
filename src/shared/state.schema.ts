@@ -52,6 +52,12 @@ export const HabitSchema = v.looseObject({
   strengthScore: v.optional(v.number(), 0)
 });
 
+export const ModeThemeProfileSchema = v.looseObject({
+  preset: v.optional(v.string()),
+  tokens: v.optional(v.record(v.string(), v.number())),
+  customCss: v.optional(v.string())
+});
+
 export const PersistedStateSchema = v.looseObject({
   freeCount: v.optional(v.number()),
   targetLimit: v.optional(v.number()),
@@ -87,7 +93,13 @@ export const PersistedStateSchema = v.looseObject({
     v.looseObject({
       preset: v.optional(v.string()),
       tokens: v.optional(v.record(v.string(), v.number())),
-      customCss: v.optional(v.string())
+      customCss: v.optional(v.string()),
+      modes: v.optional(
+        v.looseObject({
+          tasbih: v.optional(ModeThemeProfileSchema),
+          habit: v.optional(ModeThemeProfileSchema)
+        })
+      )
     })
   )
 });

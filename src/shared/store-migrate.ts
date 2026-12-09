@@ -107,6 +107,17 @@ export function migrateLoadedState(rawState: Record<string, unknown>): void {
     });
   }
 
+  if (rawState.themeProfile && typeof rawState.themeProfile === 'object') {
+    const tp = rawState.themeProfile as Record<string, unknown>;
+    if (!tp.modes && (tp.preset !== undefined || tp.tokens !== undefined || tp.customCss !== undefined)) {
+      const legacy: Record<string, unknown> = {};
+      if (typeof tp.preset === 'string') legacy.preset = tp.preset;
+      if (tp.tokens && typeof tp.tokens === 'object') legacy.tokens = tp.tokens;
+      if (typeof tp.customCss === 'string') legacy.customCss = tp.customCss;
+      rawState.themeProfile = { modes: { tasbih: legacy } };
+    }
+  }
+
   const todayStr = new Date().toLocaleDateString('en-CA');
   if (typeof rawState.lastOpenedDate === 'string' && rawState.lastOpenedDate !== todayStr) {
     rawState.freeCount = 0;

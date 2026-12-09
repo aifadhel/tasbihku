@@ -148,17 +148,32 @@ describe('settings-shell Preact UI, modes, keyboard, and Valibot backup', () => 
     expect(brokenJson).toEqual({ ok: false, reason: 'parse-error' });
   });
 
-  it('re-hydrates themeProfile changes via store subscription and clears overrides when undefined', async () => {
+  it('re-hydrates per-mode themeProfile across Tasbih and Habit mode switches', async () => {
     const removed: string[] = [];
     const style = document.documentElement.style as unknown as { removeProperty?: (k: string) => void };
-    (document.documentElement as unknown as { dataset?: Record<string, string> }).dataset = {};
+    const ds: Record<string, string> = {};
+    (document.documentElement as unknown as { dataset?: Record<string, string> }).dataset = ds;
     style.removeProperty = (k: string) => {
       delete docStyles[k];
       removed.push(k);
     };
-    state.themeProfile = { preset: 'ocean', tokens: { seedHue: 205 } };
+    state.themeProfile = { modes: { tasbih: { preset: 'gold', tokens: { seedHue: 78 } } } };
     await new Promise((r) => setTimeout(r, 20));
-    expect(docStyles['--seed-hue']).toBe('205');
+    expect(ds.appMode).toBe('tasbih');
+    expect(docStyles['--seed-hue']).toBe('78');
+
+    // Switching to Habit (uncustomized) sets data-app-mode="habit" and clears inline overrides for Ocean CSS defaults
+    modes.switchAppMode('habit', false);
+    await new Promise((r) => setTimeout(r, 20));
+    expect(ds.appMode).toBe('habit');
+    expect(removed).toContain('--seed-hue');
+
+    // Switching back to Tasbih restores its Gold override
+    modes.switchAppMode('tasbih', false);
+    await new Promise((r) => setTimeout(r, 20));
+    expect(ds.appMode).toBe('tasbih');
+    expect(docStyles['--seed-hue']).toBe('78');
+
     state.themeProfile = undefined;
     await new Promise((r) => setTimeout(r, 20));
     expect(removed).toContain('--seed-hue');

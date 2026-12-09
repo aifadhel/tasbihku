@@ -24,9 +24,16 @@
     "time_petang_aria": "Waktu pengingat dzikir petang",
     "customizer_aria": "Kustomisasi Tema",
     "customizer_entry_title": "Kustomisasi Tema & Preset",
-    "customizer_entry_desc": "Atur warna seed, kepadatan, sudut & CSS kustom",
+    "customizer_entry_desc": "Tema terpisah untuk mode Tasbih & Habit",
     "customizer_loading": "Memuat panel kustomisasi...",
-    "customizer_load_error": "Gagal memuat panel kustomisasi. Ketuk ulang untuk mencoba lagi."
+    "customizer_load_error": "Gagal memuat panel kustomisasi. Ketuk ulang untuk mencoba lagi.",
+    "customizer_preset_emerald": "Emerald",
+    "customizer_preset_ocean": "Samudra",
+    "customizer_preset_gold": "Emas",
+    "customizer_preset_amethyst": "Kecubung",
+    "customizer_preset_rose": "Mawar",
+    "customizer_preset_compact": "Ringkas",
+    "customizer_custom_badge": "Kustom"
   },
   "en": {
     "section_daily_wirid": "Daily Wirid",
@@ -53,8 +60,15 @@
     "time_petang_aria": "Evening dzikir reminder time",
     "customizer_aria": "Theme Customizer",
     "customizer_entry_title": "Theme Customizer & Presets",
-    "customizer_entry_desc": "Adjust seed hue, density, corner radius & CSS overrides",
+    "customizer_entry_desc": "Separate themes for Tasbih & Habit modes",
     "customizer_loading": "Loading customizer controls...",
-    "customizer_load_error": "Could not load customizer panel. Tap to retry."
+    "customizer_load_error": "Could not load customizer panel. Tap to retry.",
+    "customizer_preset_emerald": "Emerald",
+    "customizer_preset_ocean": "Ocean",
+    "customizer_preset_gold": "Gold",
+    "customizer_preset_amethyst": "Amethyst",
+    "customizer_preset_rose": "Rose",
+    "customizer_preset_compact": "Compact",
+    "customizer_custom_badge": "Custom"
   }
 }

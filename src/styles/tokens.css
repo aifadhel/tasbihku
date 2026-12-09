@@ -162,6 +162,12 @@
     }
   }
 
+  :root[data-app-mode="habit"] {
+    --seed-hue: 205;
+    --seed-chroma: 0.09;
+    --radius-base: 14px;
+  }
+
   /* --- OLED / PITCH BLACK THEME OVERRIDES --- */
   :root.oled-mode,
   body.oled-mode {
@@ -177,8 +183,6 @@
     --md-sys-color-surface-variant: #2c2c2e;
     --md-sys-color-outline-variant: #38383a;
     --color-toast-success-bg: #1c1c1e;
-    --color-toast-success-badge: #1e6b43;
-    --color-toast-success-title: #8cd6b5;
   }
 
   @media (min-width: 840px) {

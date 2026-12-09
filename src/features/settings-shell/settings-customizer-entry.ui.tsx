@@ -1,10 +1,25 @@
 import type { ComponentType, JSX } from 'preact';
 import { useState } from 'preact/hooks';
+import {
+  type AppThemeMode,
+  findMatchingPreset,
+  getModeThemeProfile,
+  resolveModePreviewTokens
+} from '../../shared/customizer-presets.js';
 import { t } from '../../shared/i18n.js';
 import { stateSignals } from '../../shared/store.js';
 
 export function CustomizerLauncher(): JSX.Element {
   void stateSignals.language.value;
+  const activeMode: AppThemeMode = stateSignals.appMode.value === 'habit' ? 'habit' : 'tasbih';
+  const profile = stateSignals.themeProfile.value;
+  const modeProfile = getModeThemeProfile(profile, activeMode);
+  const tokens = resolveModePreviewTokens(profile, activeMode);
+  const matched = findMatchingPreset(tokens);
+  const hasCustomCss = Boolean(modeProfile?.customCss?.trim());
+  const activeLabel = matched && !hasCustomCss ? t(`customizer_preset_${matched}`) : t('customizer_custom_badge');
+  const dotColor = `oklch(0.84 ${tokens.seedChroma} ${tokens.seedHue})`;
+
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [loadFailed, setLoadFailed] = useState(false);
@@ -37,16 +52,26 @@ export function CustomizerLauncher(): JSX.Element {
             <span class="menu-row-title">{t('customizer_entry_title')}</span>
             <span class="menu-row-desc">{t('customizer_entry_desc')}</span>
           </span>
-          <svg
-            class="menu-row-trailing-icon"
-            width="22"
-            height="22"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            aria-hidden="true"
-          >
-            <use href="#icon-33" />
-          </svg>
+          <span class="menu-row-trailing">
+            <span class="customizer-entry-pill">
+              <span
+                class="customizer-entry-dot"
+                style={{ '--entry-swatch': dotColor } as Record<string, string>}
+                aria-hidden="true"
+              />
+              <span>{activeLabel}</span>
+            </span>
+            <svg
+              class="menu-row-trailing-icon"
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <use href="#icon-33" />
+            </svg>
+          </span>
         </button>
       </div>
       {open && loading ? (

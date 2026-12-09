@@ -2,11 +2,13 @@ import { dispatch } from '../../app/command-bus.js';
 import { ports } from '../../app/ports.js';
 import type { AppState } from '../../shared/state-defaults.js';
 import { saveState, state } from '../../shared/store.js';
+import { hydrateThemeOverrides } from './theme-customizer.js';
 
 export function switchAppMode(mode: AppState['appMode'], save = true): void {
   state.appMode = mode;
   if (save) saveState();
   if (typeof document === 'undefined') return;
+  hydrateThemeOverrides(mode);
 
   const tasbihView = document.getElementById('tasbih-dashboard-view');
   const habitView = document.getElementById('habit-dashboard-view');

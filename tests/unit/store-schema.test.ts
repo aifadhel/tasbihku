@@ -76,6 +76,22 @@ describe('Valibot state schema, quarantine, and signal-backed store', () => {
     expect(state.habitRepetitions.h1?.['2026-06-01']).toEqual({ value: 5, note: '' });
   });
 
+  it('migrates legacy flat themeProfile into modes.tasbih while preserving Habit Ocean default', async () => {
+    storageMocks.loadPersistedState.mockResolvedValue({
+      freeCount: 5,
+      themeProfile: { preset: 'gold', tokens: { seedHue: 78 }, customCss: '.card { opacity: 0.98; }' }
+    });
+
+    await loadState();
+
+    expect(state.themeProfile?.modes?.tasbih).toEqual({
+      preset: 'gold',
+      tokens: { seedHue: 78 },
+      customCss: '.card { opacity: 0.98; }'
+    });
+    expect(state.themeProfile?.modes?.habit).toBeUndefined();
+  });
+
   it('quarantines corrupt persisted payload and falls back safely to defaults', async () => {
     const corrupt = { freeCount: 'BAD_COUNT', habits: 'NOT_AN_ARRAY' };
     storageMocks.loadPersistedState.mockResolvedValue(corrupt);

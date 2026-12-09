@@ -239,6 +239,9 @@ describe('Architecture & Regression Suite', () => {
     expect(tokensCss).toContain('--arabic-font-size: calc(var(--arabic-font-base) * var(--font-scale));');
     expect(tokensCss).toContain('--md-sys-color-primary: oklch(0.84 var(--seed-chroma) var(--seed-hue));');
     expect(tokensCss).toContain('--md-sys-color-background: oklch(0.180 calc(var(--seed-chroma) * 0.24) var(--seed-hue));');
+    expect(tokensCss).toContain(':root[data-app-mode="habit"]');
+    expect(tokensCss).toContain('--seed-hue: 205;');
+    expect(tokensCss).not.toContain('--color-toast-success-badge: #1e6b43;');
     expect(tokensCss).toContain('color-mix(in oklab,');
     expect(tokensCss).not.toContain('color-mix(in oklch,');
 

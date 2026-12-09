@@ -18,12 +18,10 @@ type FieldDesc = { key: string; ui: UiFieldMeta };
 type AnyObj = v.ObjectSchema<v.ObjectEntries, undefined>;
 
 export function extractSchemaFields(schema: AnyObj): FieldDesc[] {
-  const out: FieldDesc[] = [];
-  for (const [key, entry] of Object.entries(schema.entries)) {
+  return Object.entries(schema.entries).flatMap(([key, entry]) => {
     const meta = v.getMetadata(entry as v.BaseSchema<unknown, unknown, v.BaseIssue<unknown>>) as { ui?: UiFieldMeta };
-    if (meta?.ui?.label && meta.ui.control) out.push({ key, ui: meta.ui });
-  }
-  return out;
+    return meta?.ui?.label && meta.ui.control ? [{ key, ui: meta.ui }] : [];
+  });
 }
 
 export type SchemaFormProps<T extends Record<string, unknown>> = {
@@ -62,14 +60,14 @@ function renderControl(
   }
   const isSlider = ui.control === 'slider';
   const isNum = ui.control === 'number' || isSlider;
-  const min = ui.min ?? 0;
-  const max = ui.max ?? 100;
-  const numVal = typeof rawVal === 'number' ? rawVal : min;
-  const pct = max > min ? `${Math.max(0, Math.min(100, ((numVal - min) / (max - min)) * 100)).toFixed(1)}%` : '0%';
-  const valText = ui.unit ? `${numVal}${ui.unit}` : String(numVal);
+  const numVal = typeof rawVal === 'number' ? rawVal : (ui.min ?? 0);
+  const span = (ui.max ?? 100) - (ui.min ?? 0);
+  const pct = span > 0 ? `${Math.max(0, Math.min(100, ((numVal - (ui.min ?? 0)) / span) * 100)).toFixed(1)}%` : '0%';
+  const dec = ui.step && ui.step < 1 ? Math.min(2, String(ui.step).split('.')[1]?.length ?? 0) : 0;
+  const valText = `${dec > 0 ? numVal.toFixed(dec) : Math.round(numVal)}${ui.unit ?? ''}`;
   const onVal = (e: Event) => {
-    const vStr = (e.currentTarget as HTMLInputElement).value;
-    onCommit(isNum ? Number(vStr) : vStr);
+    const s = (e.currentTarget as HTMLInputElement).value;
+    onCommit(isNum ? Number(s) : s);
   };
   return (
     <div class="schema-field">
@@ -92,16 +90,28 @@ function renderControl(
             </option>
           ))}
         </select>
+      ) : isSlider ? (
+        <input
+          id={id}
+          type="range"
+          class="m3-slider"
+          min={ui.min}
+          max={ui.max}
+          step={ui.step}
+          value={numVal}
+          aria-valuetext={valText}
+          style={{ '--slider-pct': pct } as Record<string, string>}
+          onInput={onVal}
+        />
       ) : (
         <input
           id={id}
-          type={isSlider ? 'range' : ui.control === 'number' ? 'number' : 'time'}
-          class={isSlider ? 'm3-slider' : 'schema-input'}
+          type={ui.control === 'number' ? 'number' : 'time'}
+          class="schema-input"
           min={isNum ? ui.min : undefined}
           max={isNum ? ui.max : undefined}
           step={isNum ? ui.step : undefined}
           value={isNum ? numVal : String(rawVal ?? '')}
-          style={isSlider ? ({ '--slider-pct': pct } as Record<string, string>) : undefined}
           onInput={onVal}
         />
       )}
@@ -109,13 +119,8 @@ function renderControl(
   );
 }
 
-export function SchemaForm<T extends Record<string, unknown>>({
-  schema,
-  value,
-  onChange,
-  idPrefix = 'schema-field',
-  translate
-}: SchemaFormProps<T>): VNode {
+export function SchemaForm<T extends Record<string, unknown>>(props: SchemaFormProps<T>): VNode {
+  const { schema, value, onChange, idPrefix = 'schema-field', translate } = props;
   const tr = translate ?? ((k: string) => k);
   const groups = new Map<string, { title: string; fields: FieldDesc[] }>();
   for (const field of extractSchemaFields(schema)) {

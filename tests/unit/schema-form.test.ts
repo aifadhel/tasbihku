@@ -174,9 +174,15 @@ describe('Step 9 Valibot uiMeta schemas, <SchemaForm>, and ?safe=1 recovery', ()
     expect(dispatchModalMock).toHaveBeenCalledWith(expect.objectContaining({ title: 'Safe Mode Recovery' }));
   });
 
-  it('resolves customizer override cascade (default < preset < user < URL), ?safe=1 bypass, and bus intercept/alias/undo', async () => {
+  it('resolves customizer override cascade (modeDefault < preset < user < URL), ?safe=1 bypass, and bus intercept/alias/undo', async () => {
     const { applyCustomizerToDocument, DEFAULT_CUSTOMIZER, parseCustomizerProfileJson, resolveEffectiveTokens } =
       await import('../../src/shared/customizer.js');
+    const tasbihDef = resolveEffectiveTokens({ mode: 'tasbih' });
+    const habitDef = resolveEffectiveTokens({ mode: 'habit' });
+    expect(tasbihDef.seedHue).toBe(158);
+    expect(habitDef.seedHue).toBe(205);
+    expect(habitDef.radiusBase).toBe(14);
+
     const eff = resolveEffectiveTokens({
       preset: 'gold',
       user: { density: 0.9 },
@@ -295,17 +301,38 @@ describe('Step 9 Valibot uiMeta schemas, <SchemaForm>, and ?safe=1 recovery', ()
     expect(validateCustomCss('a'.repeat(16385))).toEqual({ ok: false, reason: 'too-large' });
     expect(parseCustomizerProfileJson(JSON.stringify({ customCss: '@import "x.css";' })).ok).toBe(false);
 
-    const { findMatchingPreset } = await import('../../src/features/settings-shell/theme-settings.js');
+    const { findMatchingPreset, getModeThemeProfile, setModeThemeProfile } = await import(
+      '../../src/shared/customizer-presets.js'
+    );
     expect(
       findMatchingPreset({ ...DEFAULT_CUSTOMIZER, seedHue: 78, seedChroma: 0.09 }, THEME_PRESETS, DEFAULT_CUSTOMIZER)
     ).toBe('gold');
     expect(
+      findMatchingPreset({ ...DEFAULT_CUSTOMIZER, seedHue: 292, seedChroma: 0.09 }, THEME_PRESETS, DEFAULT_CUSTOMIZER)
+    ).toBe('amethyst');
+    expect(
+      findMatchingPreset({ ...DEFAULT_CUSTOMIZER, seedHue: 12, seedChroma: 0.09 }, THEME_PRESETS, DEFAULT_CUSTOMIZER)
+    ).toBe('rose');
+    expect(
       findMatchingPreset({ ...DEFAULT_CUSTOMIZER, seedHue: 220 }, THEME_PRESETS, DEFAULT_CUSTOMIZER)
     ).toBeUndefined();
+
+    const perMode = setModeThemeProfile(
+      setModeThemeProfile(undefined, 'tasbih', { preset: 'gold', tokens: { ...THEME_PRESETS.gold } }),
+      'habit',
+      { preset: 'rose', tokens: { ...THEME_PRESETS.rose } }
+    );
+    expect(getModeThemeProfile(perMode, 'tasbih')?.preset).toBe('gold');
+    expect(getModeThemeProfile(perMode, 'habit')?.preset).toBe('rose');
+    const afterResetHabit = setModeThemeProfile(perMode, 'habit', undefined);
+    expect(getModeThemeProfile(afterResetHabit, 'habit')).toBeUndefined();
+    expect(getModeThemeProfile(afterResetHabit, 'tasbih')?.preset).toBe('gold');
+    expect(setModeThemeProfile(afterResetHabit, 'tasbih', undefined)).toBeUndefined();
 
     const { SettingsCustomizerBody } = await import('../../src/features/settings-shell/settings-customizer.ui.js');
     const { state, stateSignals } = await import('../../src/shared/store.js');
     state.language = 'id';
+    state.appMode = 'tasbih';
     state.themeProfile = undefined;
 
     const host = createMiniDomNode(1, 'DIV');
@@ -317,12 +344,27 @@ describe('Step 9 Valibot uiMeta schemas, <SchemaForm>, and ?safe=1 recovery', ()
 
     const hueSlider = findMiniNodeById(host, 'theme-customizer-seedHue');
     expect(hueSlider?.attrs.class).toBe('m3-slider');
+    expect(hueSlider?.attrs['aria-valuetext']).toBe('158°');
     expect(hueSlider?.style['--slider-pct']).toBe('43.9%');
     hueSlider?.listeners.input?.call(hueSlider, { type: 'input', currentTarget: { value: '220' } });
     await new Promise((r) => setTimeout(r, 0));
     expect(props.get('--seed-hue')).toBe('220');
-    expect(stateSignals.themeProfile.value?.preset).toBeUndefined();
+    expect(stateSignals.themeProfile.value?.modes?.tasbih?.preset).toBeUndefined();
     expect(collectText(host)).toContain('Kustom');
+
+    // Switch Customizer target tab to Habit -> previews Habit Ocean default (205°)
+    const habitTab = findMiniNodeById(host, 'customizer-mode-habit');
+    habitTab?.listeners.click?.call(habitTab, { type: 'click' });
+    await new Promise((r) => setTimeout(r, 0));
+    expect((miniDoc.documentElement as unknown as { dataset: Record<string, string> }).dataset.appMode).toBe('habit');
+    expect(collectText(host)).toContain('205°');
+    expect(collectText(host)).toContain('Sedang mempratinjau tema Habit');
+
+    // Switch back to Tasbih and test invalid CSS validation + Reset Tasbih
+    const tasbihTab = findMiniNodeById(host, 'customizer-mode-tasbih');
+    tasbihTab?.listeners.click?.call(tasbihTab, { type: 'click' });
+    await new Promise((r) => setTimeout(r, 0));
+    expect(props.get('--seed-hue')).toBe('220');
 
     const walkNodes = (n: MiniDomNode): MiniDomNode[] => [n, ...n.childNodes.flatMap(walkNodes)];
     const cssInput = findMiniNodeById(host, 'customizer-user-css');
@@ -334,14 +376,24 @@ describe('Step 9 Valibot uiMeta schemas, <SchemaForm>, and ?safe=1 recovery', ()
     applyBtn?.listeners.click?.call(applyBtn, { type: 'click' });
     await new Promise((r) => setTimeout(r, 0));
     expect(collectText(host)).toContain('@import');
-    expect(stateSignals.themeProfile.value?.customCss).toBeUndefined();
+    expect(stateSignals.themeProfile.value?.modes?.tasbih?.customCss).toBeUndefined();
 
+    // Copy Tasbih theme (hue 220) to Habit mode
+    const copyBtn = host.childNodes
+      .flatMap(walkNodes)
+      .find((n) => n.tagName === 'BUTTON' && collectText(n).includes('Salin ke Habit'));
+    copyBtn?.listeners.click?.call(copyBtn, { type: 'click' });
+    await new Promise((r) => setTimeout(r, 0));
+    expect(stateSignals.themeProfile.value?.modes?.habit?.tokens?.seedHue).toBe(220);
+
+    // Reset Tasbih only -> Habit keeps its copied theme
     const resetBtn = host.childNodes
       .flatMap(walkNodes)
-      .find((n) => n.tagName === 'BUTTON' && collectText(n).includes('Reset Tema'));
+      .find((n) => n.tagName === 'BUTTON' && collectText(n).includes('Reset Tasbih'));
     resetBtn?.listeners.click?.call(resetBtn, { type: 'click' });
     await new Promise((r) => setTimeout(r, 0));
-    expect(stateSignals.themeProfile.value).toBeUndefined();
+    expect(stateSignals.themeProfile.value?.modes?.tasbih).toBeUndefined();
+    expect(stateSignals.themeProfile.value?.modes?.habit?.tokens?.seedHue).toBe(220);
     expect(props.has('--seed-hue')).toBe(false);
 
     const formHost = createMiniDomNode(1, 'DIV');

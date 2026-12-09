@@ -87,6 +87,24 @@
       transition: transform var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
   }
   #btn-toggle-customizer[aria-expanded="true"] .menu-row-trailing-icon { transform: rotate(90deg); }
+  .customizer-entry-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--shape-corner-full);
+      background-color: var(--md-sys-color-surface-container);
+      color: var(--md-sys-color-on-surface-variant);
+      font-size: 0.78rem;
+      font-weight: 600;
+  }
+  .customizer-entry-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--shape-corner-full);
+      background: var(--entry-swatch, var(--md-sys-color-primary));
+      flex-shrink: 0;
+  }
   .customizer-load-status { margin: 8px 4px 0; font-size: 0.82rem; color: var(--md-sys-color-on-surface-variant); }
   .customizer-load-status--error { color: var(--md-sys-color-error); font-weight: 600; }
 

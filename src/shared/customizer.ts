@@ -1,4 +1,13 @@
 import * as v from 'valibot';
+import {
+  type AppThemeMode,
+  type CustomizerTokens,
+  DEFAULT_CUSTOMIZER,
+  getModeDefaultTokens,
+  THEME_PRESETS
+} from './customizer-presets.js';
+
+export { type AppThemeMode, type CustomizerTokens, DEFAULT_CUSTOMIZER, THEME_PRESETS };
 
 const nf = (min: number, max: number, step: number, label: string, group: string, fk: string, unit?: string) =>
   v.pipe(
@@ -24,27 +33,11 @@ const nf = (min: number, max: number, step: number, label: string, group: string
 export const CustomizerTokensSchema = v.object({
   seedHue: nf(0, 360, 1, 'Accent Hue', 'theme', 'hue', '°'),
   seedChroma: nf(0.02, 0.18, 0.01, 'Accent Chroma', 'theme', 'chroma'),
-  radiusBase: nf(6, 24, 1, 'Corner Radius (px)', 'shape', 'radius', 'px'),
+  radiusBase: nf(6, 24, 1, 'Corner Radius (px)', 'layout', 'radius', 'px'),
   density: nf(0.85, 1.2, 0.05, 'Spacing Density', 'layout', 'density', '×'),
-  fontScale: nf(0.85, 1.25, 0.05, 'Arabic Font Scale', 'typography', 'font_scale', '×'),
-  motionScale: nf(0, 1.5, 0.1, 'Motion Scale', 'motion', 'motion_scale', '×')
+  fontScale: nf(0.85, 1.25, 0.05, 'Arabic Font Scale', 'layout', 'font_scale', '×'),
+  motionScale: nf(0, 1.5, 0.1, 'Motion Scale', 'layout', 'motion_scale', '×')
 });
-
-export type CustomizerTokens = v.InferOutput<typeof CustomizerTokensSchema>;
-export const DEFAULT_CUSTOMIZER: CustomizerTokens = {
-  seedHue: 158,
-  seedChroma: 0.08,
-  radiusBase: 16,
-  density: 1,
-  fontScale: 1,
-  motionScale: 1
-};
-export const THEME_PRESETS: Record<string, Partial<CustomizerTokens>> = {
-  emerald: { ...DEFAULT_CUSTOMIZER },
-  gold: { seedHue: 78, seedChroma: 0.09, radiusBase: 16, density: 1, fontScale: 1, motionScale: 1 },
-  ocean: { seedHue: 205, seedChroma: 0.09, radiusBase: 14, density: 1, fontScale: 1, motionScale: 1 },
-  compact: { seedHue: 158, seedChroma: 0.07, radiusBase: 12, density: 0.9, fontScale: 0.95, motionScale: 0.8 }
-};
 
 export const MAX_CUSTOM_CSS_BYTES = 16384;
 const CSS_PROPS = ['--seed-hue', '--seed-chroma', '--radius-base', '--density', '--font-scale', '--motion-scale'];
@@ -84,18 +77,20 @@ function parseUrlTokenOverrides(search?: string): Partial<CustomizerTokens> {
 }
 
 export function resolveEffectiveTokens(opts: {
+  mode?: AppThemeMode;
   preset?: string;
   user?: Partial<CustomizerTokens>;
   urlSearch?: string;
   safeMode?: boolean;
 }): CustomizerTokens {
   if (opts.safeMode) return { ...DEFAULT_CUSTOMIZER };
+  const base = getModeDefaultTokens(opts.mode ?? 'tasbih');
   const presetObj = opts.preset ? (THEME_PRESETS[opts.preset] ?? {}) : {};
   const userParsed = opts.user ? v.safeParse(v.partial(CustomizerTokensSchema), opts.user) : null;
   const userObj = userParsed?.success ? userParsed.output : {};
-  const merged = { ...DEFAULT_CUSTOMIZER, ...presetObj, ...userObj, ...parseUrlTokenOverrides(opts.urlSearch) };
+  const merged = { ...base, ...presetObj, ...userObj, ...parseUrlTokenOverrides(opts.urlSearch) };
   const verified = v.safeParse(CustomizerTokensSchema, merged);
-  return verified.success ? verified.output : { ...DEFAULT_CUSTOMIZER };
+  return verified.success ? verified.output : base;
 }
 
 export function applyOverrideCssSheet(doc: Document | undefined, customCss: string, safeMode = false): void {
@@ -113,6 +108,13 @@ export function applyOverrideCssSheet(doc: Document | undefined, customCss: stri
   }
 }
 
+export function clearCustomizerOverrides(doc?: Document): void {
+  const targetDoc = doc ?? (typeof document !== 'undefined' ? document : undefined);
+  if (!targetDoc?.documentElement) return;
+  for (const p of CSS_PROPS) targetDoc.documentElement.style.removeProperty(p);
+  applyOverrideCssSheet(targetDoc, '', true);
+}
+
 export function applyCustomizerToDocument(
   tokens: CustomizerTokens,
   customCss = '',
@@ -121,12 +123,11 @@ export function applyCustomizerToDocument(
 ): void {
   const targetDoc = doc ?? (typeof document !== 'undefined' ? document : undefined);
   if (!targetDoc?.documentElement) return;
-  const s = targetDoc.documentElement.style;
   if (safeMode) {
-    for (const p of CSS_PROPS) s.removeProperty(p);
-    applyOverrideCssSheet(targetDoc, '', true);
+    clearCustomizerOverrides(targetDoc);
     return;
   }
+  const s = targetDoc.documentElement.style;
   s.setProperty('--seed-hue', String(tokens.seedHue));
   s.setProperty('--seed-chroma', String(tokens.seedChroma));
   s.setProperty('--radius-base', `${tokens.radiusBase}px`);

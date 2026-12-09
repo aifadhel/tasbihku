@@ -27,6 +27,7 @@
     transition:
       opacity var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
       transform var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+      background-color var(--md-sys-motion-duration-short) ease,
       visibility 0s linear var(--md-sys-motion-duration-short);
   }
 
@@ -47,6 +48,7 @@
     transition:
       opacity var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
       transform var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-spring-standard),
+      background-color var(--md-sys-motion-duration-short) ease,
       visibility 0s linear 0s;
   }
 

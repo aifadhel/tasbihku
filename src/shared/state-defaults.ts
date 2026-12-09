@@ -1,3 +1,4 @@
+import type { ThemeProfileState } from './customizer-presets.js';
 import type { CustomDzikir, DzikirPage, Habit, HabitRepetitionEntry } from './state.schema.js';
 
 export interface AppState {
@@ -29,11 +30,7 @@ export interface AppState {
   istiqamahGrace: boolean;
   language: 'id' | 'en';
   lastOpenedDate?: string;
-  themeProfile?: {
-    preset?: string;
-    tokens?: Record<string, number>;
-    customCss?: string;
-  };
+  themeProfile?: ThemeProfileState;
 }
 
 export const DEFAULT_STATE: AppState = {
