@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [tasbihku-v1.25.2] - 2026-12-09
+
+### Changed
+
+- **Custom Dzikir Card Title Clipping Fix ([src/features/dzikir-custom/dzikir-custom.css](src/features/dzikir-custom/dzikir-custom.css)):** Removed `overflow: hidden` and replaced `padding: 0` with `padding: 4px 2px` on `.custom-dzikir-card-top`, and increased `.custom-dzikir-title` `line-height` from `1.3` to `1.38` so tall Latin ascenders (`D`, `K`, `d`, `h`, `H`, `b`) render without top-edge clipping while keeping `.custom-dzikir-card` bounds and button `>= 44px` tap targets intact.
+- **Regression Tests ([tests/unit/architecture.test.js](tests/unit/architecture.test.js)):** Added CSS assertions locking `.custom-dzikir-card-top` (`!overflow: hidden`, `padding: 4px 2px`) and `.custom-dzikir-title` (`line-height: 1.38`).
+
+### Verification
+
+- `npm run check`, `npm run typecheck`, `npx biome check --error-on-warnings --reporter=summary package.json public/sw.js src/app/version.ts src/features/dzikir-custom`, `npm run deadcode`, `npm test`, `npm run build`, `npm run size`, and `npm run test:e2e` verified cleanly on `tasbihku-v1.25.2`.
+
 ## [tasbihku-v1.25.1] - 2026-12-09
 
 ### Changed

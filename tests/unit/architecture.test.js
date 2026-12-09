@@ -218,6 +218,11 @@ describe('Architecture & Regression Suite', () => {
 
     const customCss = readRel('src/features/dzikir-custom/dzikir-custom.css');
     expect(customCss).toContain('.custom-dzikir-empty-card');
+    const cardTopRule = customCss.split('.custom-dzikir-card-top {')[1]?.split('}')[0] ?? '';
+    expect(cardTopRule).not.toContain('overflow: hidden;');
+    expect(cardTopRule).toContain('padding: 4px 2px;');
+    const cardTitleRule = customCss.split('.custom-dzikir-title {')[1]?.split('}')[0] ?? '';
+    expect(cardTitleRule).toContain('line-height: 1.38;');
 
     const containersCss = readRel('src/styles/primitives-containers.css');
     expect(containersCss).toContain('@container modal-viewport');

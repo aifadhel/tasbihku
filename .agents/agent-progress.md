@@ -1,8 +1,17 @@
 ## STATE
-- **Active plan**: None (`tasbihku-v1.25.1` `dzikir-player` sharing-card typography alignment complete)
-- **Active milestone**: Released `tasbihku-v1.25.1`; aligned `#player-arabic`, `#player-latin`, `#player-translation`, and `#player-reference` styles/weights/colors/alignment in `dzikir-player.css` to match *dhikr* sharing cards, added regression assertions in `tests/unit/architecture.test.js`, and verified all static/unit/build/size/E2E gates.
+- **Active plan**: None (`tasbihku-v1.25.2` custom *dhikr* title top ascender clipping fix complete)
+- **Active milestone**: Released `tasbihku-v1.25.2`; removed `overflow: hidden` clipping on `.custom-dzikir-card-top`, added `padding: 4px 2px`, raised `.custom-dzikir-title` `line-height` to `1.38`, added CSS regression assertions in `tests/unit/architecture.test.js`, visually verified unclipped Chromium card render, and verified static/unit/build/size/E2E gates.
 - **Open issues**: Pre-existing CRLF formatting differences in untouched `src/features/tasbih-counter/tasbih-counter.store.ts` and `tests/e2e/dhikr-sharing.spec.ts` (`Do-not-touch`); 9 devDependency advisories (`npm audit --omit=dev` `0`)
 - **Do-not-touch**: `public/{sound.ogg,config.json,404.html}`, `src/data/azkar.json`, `firebase.json`, `playwright.config.js`, `tests/e2e/*.spec.js`, `tests/e2e/*.spec.ts` (`dhikr-sharing.spec.ts`), `src/shared/**`
+
+## Session: 2026-12-09 (v1.25.2 Custom Dzikir Title Clipping Fix)
+- **Touched Files**: `src/features/dzikir-custom/dzikir-custom.css`, `tests/unit/architecture.test.js`, `package.json`, `src/app/version.ts`, `public/sw.js`, `CHANGELOG.md`, `.agents/agent-progress.md`.
+- **Milestones Completed**:
+  - [x] Diagnosed top ascender slicing in `#custom-list-container` `.custom-dzikir-card-top`: `.custom-dzikir-card-top` clipped tight `17.28px / 1.3` title ink box via `overflow: hidden` and `padding: 0`.
+  - [x] Removed `overflow: hidden`, set `padding: 4px 2px` on `.custom-dzikir-card-top`, and raised `.custom-dzikir-title` `line-height` to `1.38` in `dzikir-custom.css`.
+  - [x] Added regression checks in `tests/unit/architecture.test.js`, visually verified `Doa Kemudahan Hisab` in Chromium, bumped `1.25.1` -> `1.25.2` (`tasbihku-v1.25.2`), and verified `check`, `typecheck`, `deadcode`, `test`, `build`, `size`, and `test:e2e`.
+- **Double-Check & Lessons**:
+  - `[LESSON]` When a button card header shares `.interactive-surface` (`::before { inset: 0; border-radius: inherit; }`), `overflow: hidden` on the inner header button is redundant and risks slicing display-font ascenders when `padding: 0` sits right on the glyph ink box.
 
 ## Session: 2026-12-09 (v1.25.1 Dzikir Player Typography Alignment)
 - **Touched Files**: `src/features/dzikir-guided/dzikir-player.css`, `tests/unit/architecture.test.js`, `package.json`, `src/app/version.ts`, `public/sw.js`, `CHANGELOG.md`, `.agents/agent-progress.md`.

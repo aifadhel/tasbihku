@@ -23,7 +23,6 @@
 
   .custom-dzikir-card-top {
       position: relative;
-      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -36,7 +35,7 @@
       font-family: inherit;
       border: none;
       border-radius: var(--shape-corner-md);
-      padding: 0;
+      padding: 4px 2px;
       width: 100%;
       text-align: left;
   }
@@ -53,7 +52,7 @@
       font-weight: 700;
       font-size: 1.08rem;
       color: var(--md-sys-color-primary);
-      line-height: 1.3;
+      line-height: 1.38;
       word-break: break-word;
   }
 
