@@ -2,8 +2,9 @@ import './dzikir-guided.css';
 import './dzikir-player.css';
 
 import type { JSX } from 'preact';
-import { useEffect, useRef } from 'preact/hooks';
+import { useEffect, useMemo, useRef } from 'preact/hooks';
 import { registerSlot } from '../../app/slots.js';
+import { createPrecisionTapHandler, triggerTapPop } from '../../app/tap-precision.js';
 import { t } from '../../shared/i18n.js';
 import { stateSignals } from '../../shared/store.js';
 import { getLocalizedText } from './dzikir-guided.data.js';
@@ -32,6 +33,13 @@ export function DzikirPlayerView(): JSX.Element {
   const fading = playerFading.value;
   const playerType = stateSignals.playerType.value;
   const playerId = stateSignals.playerId.value;
+  const tapHandlers = useMemo(
+    () =>
+      createPrecisionTapHandler(() => {
+        incrementPlayer();
+      }),
+    []
+  );
 
   useEffect(() => {
     const scrollViewport = scrollRef.current;
@@ -39,12 +47,9 @@ export function DzikirPlayerView(): JSX.Element {
   }, [pageIndex, playerType, playerId]);
 
   useEffect(() => {
-    const el = counterRef.current;
-    if (!el || count === 0) return;
-    el.classList.remove('count-pop-animation');
-    void el.offsetWidth;
-    el.classList.add('count-pop-animation');
-  }, [count]);
+    if (count === 0) return;
+    triggerTapPop(counterRef.current, count >= target);
+  }, [count, target]);
 
   const arabic = currentPage?.arabic || '';
   const latin = currentPage?.latin || '';
@@ -140,7 +145,7 @@ export function DzikirPlayerView(): JSX.Element {
               id="player-main-btn"
               class="btn btn-fab-extended player-deck-tap-btn"
               aria-label={t('player_tap_aria')}
-              onClick={() => incrementPlayer()}
+              {...tapHandlers}
             >
               <span class="fab-emoji player-deck-emoji">
                 <PlayerIcon id="#icon-8" size={28} />

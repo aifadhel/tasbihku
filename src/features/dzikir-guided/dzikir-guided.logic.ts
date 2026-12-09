@@ -8,7 +8,6 @@ import { getSessionData } from './dzikir-guided.data.js';
 import { bumpPlayerRevision, playerFading } from './dzikir-guided.store.js';
 
 let playerAutoSkipTimeout: ReturnType<typeof setTimeout> | null = null;
-let lastPlayerTapTime = 0;
 let playerSourcePage = 'page-menu';
 
 export function cancelPlayerAutoSkip(): void {
@@ -20,10 +19,6 @@ export function cancelPlayerAutoSkip(): void {
 
 export function getPlayerSourcePage(): string {
   return playerSourcePage;
-}
-
-export function resetPlayerDebounceForTest(): void {
-  lastPlayerTapTime = 0;
 }
 
 export function updatePlayerUI(): void {
@@ -68,10 +63,6 @@ export function startPlayer(type: string, id: string | number | null = null): vo
 }
 
 export function incrementPlayer(): boolean {
-  const now = Date.now();
-  if (now - lastPlayerTapTime < 60) return false;
-  lastPlayerTapTime = now;
-
   const session = getSessionData(state.playerType, state.playerId);
   if (!session.pages || session.pages.length === 0) return false;
 

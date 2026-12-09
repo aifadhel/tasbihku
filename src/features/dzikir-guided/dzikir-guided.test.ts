@@ -27,7 +27,6 @@ import {
   getPlayerSourcePage,
   incrementPlayer,
   playerUndo,
-  resetPlayerDebounceForTest,
   startPlayer
 } from './dzikir-guided.logic.js';
 import { playerCurrentPage, playerProgressPct, playerUndoDisabled } from './dzikir-guided.store.js';
@@ -61,7 +60,6 @@ describe('dzikir-guided feature', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
-    resetPlayerDebounceForTest();
     state.guidedData = {};
     state.language = 'id';
     state.playerType = null;
@@ -110,7 +108,7 @@ describe('dzikir-guided feature', () => {
     expect(getLocalizedText(null)).toBe('');
   });
 
-  it('records source page, updates reactive signals, enforces 60ms debounce, and supports undo', async () => {
+  it('records source page, updates reactive signals, counts rapid taps 1:1 up to target, and supports undo', async () => {
     const showPageSpy = vi.fn();
     registerCommand('settings:show-page', showPageSpy);
     globalThis.document = {
@@ -126,21 +124,25 @@ describe('dzikir-guided feature', () => {
     await Promise.resolve();
     expect(showPageSpy).toHaveBeenCalledWith({ arg: 'page-player' });
 
-    // Move to a 3x target page (Al-Ikhlas) to test increment, debounce, progress, and undo
+    // Move to a 3x target page (Al-Ikhlas) to test rapid 1:1 increments, cap at target, and undo
     state.playerIndex = 1;
     state.playerCount = 0;
     expect(incrementPlayer()).toBe(true);
     expect(state.playerCount).toBe(1);
     expect(playerUndoDisabled.value).toBe(false);
     expect(playerProgressPct.value).toBeGreaterThan(30);
-    // Immediate second tap within 60ms is debounced
-    expect(incrementPlayer()).toBe(false);
+    expect(incrementPlayer()).toBe(true);
+    expect(state.playerCount).toBe(2);
+    expect(incrementPlayer()).toBe(true);
+    expect(state.playerCount).toBe(3);
+    expect(incrementPlayer()).toBe(true);
+    expect(state.playerCount).toBe(3);
 
     playerUndo();
-    expect(state.playerCount).toBe(0);
+    expect(state.playerCount).toBe(2);
   });
 
-  it('renders DzikirPlayerView with Preact signals and keeps #player-counter live across increment and reset', async () => {
+  it('renders DzikirPlayerView with precision pointerdown + click deduplication and live counter', async () => {
     registerTranslations(guidedI18n);
     globalThis.document = createMiniDocument();
     const container = createMiniDomNode(1, 'div');
@@ -150,9 +152,17 @@ describe('dzikir-guided feature', () => {
 
     render(h(DzikirPlayerView, null), container as unknown as Element);
     const counterEl = findMiniNodeById(container, 'player-counter');
+    const mainBtn = findMiniNodeById(container, 'player-main-btn');
     expect(counterEl?.childNodes[0]?.data).toBe('0');
 
-    expect(incrementPlayer()).toBe(true);
+    mainBtn?.listeners.pointerdown?.call(mainBtn, {
+      pointerType: 'touch',
+      pointerId: 1,
+      button: 0,
+      currentTarget: mainBtn
+    });
+    mainBtn?.listeners.pointerup?.call(mainBtn, { pointerType: 'touch', pointerId: 1, currentTarget: mainBtn });
+    mainBtn?.listeners.click?.call(mainBtn, { detail: 1, currentTarget: mainBtn });
     await new Promise((r) => setTimeout(r, 0));
     expect(counterEl?.childNodes[0]?.data).toBe('1');
 
@@ -174,7 +184,6 @@ describe('dzikir-guided feature', () => {
     vi.advanceTimersByTime(1500);
     expect(state.playerIndex).toBe(0);
 
-    resetPlayerDebounceForTest();
     expect(incrementPlayer()).toBe(true);
     cancelPlayerAutoSkip();
     vi.advanceTimersByTime(1500);

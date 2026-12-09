@@ -36,7 +36,7 @@ describe('Architecture & Regression Suite', () => {
     expect(t('fullscreen_aria')).toBe('fullscreen_aria');
   });
 
-  it('preserves docked viewport player markup, CSS, auto scrollTop, and 60ms debounce', () => {
+  it('preserves docked viewport player markup, CSS, auto scrollTop, and precision tap wiring', () => {
     expect(indexHtml).toContain('id="page-player"');
     const playerUi = readRel('src/features/dzikir-guided/dzikir-guided.ui.tsx');
     const viewport = playerUi.split('id="player-scroll-viewport"')[1].split('id="player-bottom-bar"')[0];
@@ -68,9 +68,11 @@ describe('Architecture & Regression Suite', () => {
     expect(rule('#player-reference')).toContain('text-align: center;');
 
     expect(playerUi).toContain('scrollViewport.scrollTop = 0');
+    expect(playerUi).toContain('createPrecisionTapHandler');
     const playerLogic = readRel('src/features/dzikir-guided/dzikir-guided.logic.ts');
-    expect(playerLogic).toContain('lastPlayerTapTime');
-    expect(playerLogic).toContain('now - lastPlayerTapTime < 60');
+    const tasbihLogic = readRel('src/features/tasbih-counter/tasbih-counter.logic.ts');
+    expect(playerLogic).not.toContain('lastPlayerTapTime');
+    expect(tasbihLogic).not.toContain('TAP_DEBOUNCE_MS');
   });
 
   it('preserves dashboard reset dock, tasbih-counter contract cmds, and KeyR shortcut', async () => {
@@ -80,6 +82,7 @@ describe('Architecture & Regression Suite', () => {
     expect(tasbihDock).toContain('class="fab-container fab-action-dock"');
     expect(tasbihDock).toContain('class="fab-dock-balance-anchor"');
     expect(tasbihDock).toContain('handleDashboardReset');
+    expect(tasbihDock).toContain('createPrecisionTapHandler');
     expect(tasbihDock).toContain('#icon-18');
 
     const tasbihCss = readRel('src/features/tasbih-counter/tasbih-counter.css');
@@ -91,6 +94,8 @@ describe('Architecture & Regression Suite', () => {
     const shortcutsTs = readRel('src/app/keyboard-shortcuts.ts');
     expect(shortcutsTs).toContain("e.code === 'KeyR'");
     expect(shortcutsTs).toContain("dispatch('tasbih:dashboard-reset')");
+    expect(shortcutsTs).toContain('if (e.repeat) return;');
+    expect(shortcutsTs).not.toContain('tasbih:double-tap');
   });
 
   it('keeps quote-card excised, prunes legacy quoteCollapsed, and removes stale DOM on boot', () => {

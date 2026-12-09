@@ -6,8 +6,6 @@ import { t } from '../../shared/i18n.js';
 import { saveState, state } from '../../shared/store.js';
 import { freeMilestoneSeq, freePopSeq, numberModalState } from './tasbih-counter.store.js';
 
-let lastIncrementTime = 0;
-const TAP_DEBOUNCE_MS = 60;
 let numberInputCallback: ((val: string) => void) | null = null;
 
 export function notifyShowModal(
@@ -20,10 +18,6 @@ export function notifyShowModal(
 }
 
 export function incrementFree(): boolean {
-  const now = Date.now();
-  if (now - lastIncrementTime < TAP_DEBOUNCE_MS) return false;
-  lastIncrementTime = now;
-
   state.freeCount += 1;
   freePopSeq.value += 1;
 
@@ -108,8 +102,4 @@ export function promptTargetLimit(): void {
       }
     }
   });
-}
-
-export function resetTapDebounceForTest(): void {
-  lastIncrementTime = 0;
 }

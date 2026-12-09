@@ -143,3 +143,17 @@ for (const viewport of [
     expect((await option.boundingBox())?.height).toBeGreaterThanOrEqual(48);
   });
 }
+
+test('rapid consecutive taps on #player-main-btn register 1:1 with zero drops', async ({ page }) => {
+  await openImport(page);
+  await page.locator('.dzikir-recv-save').tap();
+  await page.locator('.custom-dzikir-card button').first().tap();
+  const tap = page.locator('#player-main-btn');
+  const counter = page.locator('#player-counter');
+  await expect(counter).toHaveText('0');
+
+  for (let i = 0; i < 15; i++) {
+    await tap.tap();
+  }
+  await expect(counter).toHaveText('15');
+});

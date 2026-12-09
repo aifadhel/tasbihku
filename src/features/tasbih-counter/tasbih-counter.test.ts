@@ -22,7 +22,7 @@ import { registerTranslations } from '../../shared/i18n.js';
 import { state } from '../../shared/store.js';
 import { handleDashboardMainBtn, initFeature } from './tasbih-counter.feature.js';
 import tasbihI18n from './tasbih-counter.i18n.json';
-import { incrementFree, resetFree, resetTapDebounceForTest } from './tasbih-counter.logic.js';
+import { incrementFree, resetFree } from './tasbih-counter.logic.js';
 import { freeTargetProgress } from './tasbih-counter.store.js';
 import { TasbihDashboardView } from './tasbih-counter.ui.js';
 
@@ -33,18 +33,17 @@ describe('tasbih-counter feature', () => {
     vi.clearAllMocks();
     state.freeCount = 0;
     state.targetLimit = 0;
-    resetTapDebounceForTest();
   });
 
   afterEach(() => {
     globalThis.document = originalDocument;
   });
 
-  it('increments freeCount and enforces 60ms tap debounce', () => {
-    expect(incrementFree()).toBe(true);
-    expect(state.freeCount).toBe(1);
-    expect(incrementFree()).toBe(false);
-    expect(state.freeCount).toBe(1);
+  it('registers every rapid consecutive incrementFree tap 1:1 without dropping presses', () => {
+    for (let i = 1; i <= 33; i++) {
+      expect(incrementFree()).toBe(true);
+      expect(state.freeCount).toBe(i);
+    }
   });
 
   it('computes conditional target progress only when targetLimit > 0', () => {
@@ -80,25 +79,33 @@ describe('tasbih-counter feature', () => {
     expect(state.freeCount).toBe(1);
     expect(trackSpy).toHaveBeenCalled();
 
-    resetTapDebounceForTest();
-    await dispatch('tasbih:double-tap');
+    await dispatch('tasbih:increment');
     expect(state.freeCount).toBe(2);
   });
 
-  it('renders focused Free Counter dashboard without mode tabs, stopwatch, or timer', async () => {
+  it('renders focused Free Counter dashboard and deduplicates pointerdown + trailing click cleanly', async () => {
     registerTranslations(tasbihI18n);
     globalThis.document = createMiniDocument();
     const container = createMiniDomNode(1, 'div');
 
     render(h(TasbihDashboardView, null), container as unknown as Element);
     const freeEl = findMiniNodeById(container, 'free-counter');
+    const mainBtn = findMiniNodeById(container, 'dashboard-main-btn');
     expect(freeEl?.childNodes[0]?.data).toBe('0');
     expect(findMiniNodeById(container, 'dashboard-mode-switcher')).toBeNull();
     expect(findMiniNodeById(container, 'stopwatch-display-area')).toBeNull();
     expect(findMiniNodeById(container, 'timer-display-area')).toBeNull();
     expect(findMiniNodeById(container, 'free-target-progress')).toBeNull();
 
-    expect(incrementFree()).toBe(true);
+    // Pointer press + release + trailing browser click counts exactly once
+    mainBtn?.listeners.pointerdown?.call(mainBtn, {
+      pointerType: 'touch',
+      pointerId: 1,
+      button: 0,
+      currentTarget: mainBtn
+    });
+    mainBtn?.listeners.pointerup?.call(mainBtn, { pointerType: 'touch', pointerId: 1, currentTarget: mainBtn });
+    mainBtn?.listeners.click?.call(mainBtn, { detail: 1, currentTarget: mainBtn });
     state.targetLimit = 33;
     await new Promise((r) => setTimeout(r, 0));
     expect(freeEl?.childNodes[0]?.data).toBe('1');

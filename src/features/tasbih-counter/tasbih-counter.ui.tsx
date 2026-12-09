@@ -5,6 +5,7 @@ import { effect } from '@preact/signals';
 import type { JSX } from 'preact';
 import { useEffect, useRef } from 'preact/hooks';
 import { registerSlot } from '../../app/slots.js';
+import { triggerTapPop } from '../../app/tap-precision.js';
 import { t } from '../../shared/i18n.js';
 import { stateSignals } from '../../shared/store.js';
 import { DashboardActionDock } from './tasbih-counter.dock.js';
@@ -19,18 +20,11 @@ export function TasbihDashboardView(): JSX.Element {
   const progress = freeTargetProgress.value;
 
   useEffect(() => {
-    const trigger = (cls: string): void => {
-      const el = counterRef.current;
-      if (!el) return;
-      el.classList.remove(cls);
-      void el.offsetWidth;
-      el.classList.add(cls);
-    };
     const d1 = effect(() => {
-      if (freePopSeq.value > 0) trigger('count-pop-animation');
+      if (freePopSeq.value > 0) triggerTapPop(counterRef.current, false);
     });
     const d2 = effect(() => {
-      if (freeMilestoneSeq.value > 0) trigger('expressive-pop');
+      if (freeMilestoneSeq.value > 0) triggerTapPop(counterRef.current, true);
     });
     return () => {
       d1();

@@ -126,4 +126,18 @@ describe('keyboard-shortcuts (page-scoped shortcuts & Enter/Space fix)', () => {
     expect(preventDefault).not.toHaveBeenCalled();
     expect(dispatchSpy).not.toHaveBeenCalled();
   });
+
+  it('ignores Space/Enter keydown auto-repeat while allowing rapid discrete presses', () => {
+    pages['page-dashboard'] = makePage('page-dashboard', true);
+    const bodyTarget = { tagName: 'BODY', closest: () => null };
+    const preventDefault = vi.fn();
+
+    listeners.keydown?.({ key: ' ', repeat: false, target: bodyTarget, preventDefault });
+    listeners.keydown?.({ key: ' ', repeat: true, target: bodyTarget, preventDefault });
+    listeners.keydown?.({ key: ' ', repeat: false, target: bodyTarget, preventDefault });
+
+    expect(preventDefault).toHaveBeenCalledTimes(3);
+    expect(dispatchSpy).toHaveBeenCalledTimes(2);
+    expect(dispatchSpy).toHaveBeenLastCalledWith('tasbih:dashboard-main');
+  });
 });

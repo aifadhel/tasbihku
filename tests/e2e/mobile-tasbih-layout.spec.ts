@@ -53,3 +53,32 @@ for (const [width, height] of [
     await expect(page.locator('#dashboard-main-btn')).toBeInViewport({ ratio: 0.99 });
   });
 }
+
+test('rapid consecutive taps and overlapping two-thumb touches on #dashboard-main-btn register 1:1', async ({
+  page
+}) => {
+  await page.goto('/');
+  const btn = page.locator('#dashboard-main-btn');
+  const count = page.locator('#free-counter');
+  await expect(count).toHaveText('0');
+
+  for (let i = 0; i < 15; i++) {
+    await btn.tap();
+  }
+  await expect(count).toHaveText('15');
+
+  // Simulate 10 rapid overlapping two-thumb pointer presses + trailing clicks
+  await btn.evaluate((el) => {
+    for (let i = 1; i <= 10; i++) {
+      el.dispatchEvent(
+        new PointerEvent('pointerdown', { bubbles: true, pointerType: 'touch', pointerId: i, button: 0 })
+      );
+      if (i > 1) {
+        el.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, pointerType: 'touch', pointerId: i - 1 }));
+      }
+    }
+    el.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, pointerType: 'touch', pointerId: 10 }));
+    el.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }));
+  });
+  await expect(count).toHaveText('25');
+});

@@ -1,7 +1,9 @@
 import './tasbih-dashboard.css';
 
 import type { JSX } from 'preact';
+import { useMemo } from 'preact/hooks';
 import { dispatch } from '../../app/command-bus.js';
+import { createPrecisionTapHandler } from '../../app/tap-precision.js';
 import { t } from '../../shared/i18n.js';
 import { stateSignals } from '../../shared/store.js';
 import { incrementFree, resetFree } from './tasbih-counter.logic.js';
@@ -42,6 +44,7 @@ function DashboardResetButton(): JSX.Element {
 export function DashboardActionDock(): JSX.Element {
   void stateSignals.language.value;
   const mainLabel = t('btn_tap');
+  const tapHandlers = useMemo(() => createPrecisionTapHandler(handleDashboardMainBtn), []);
 
   return (
     <div class="fab-container fab-action-dock">
@@ -51,7 +54,7 @@ export function DashboardActionDock(): JSX.Element {
         class="btn fab-large m3-fab-large"
         id="dashboard-main-btn"
         aria-label={mainLabel}
-        onClick={() => handleDashboardMainBtn()}
+        {...tapHandlers}
       >
         <span id="dashboard-main-emoji" class="tasbih-main-emoji" aria-hidden="true">
           <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

@@ -3,7 +3,6 @@ import { dispatch } from './command-bus.js';
 import { activeModalStack } from './slots.js';
 
 let playerSwipeStart: Touch | undefined;
-let lastTapTime = 0;
 let longPressTimer: ReturnType<typeof setTimeout> | null = null;
 let shortcutAbort: AbortController | null = null;
 const SWIPE_THRESHOLD = 50;
@@ -53,13 +52,6 @@ function onTouchStart(event: TouchEvent): void {
 
   const action = target.closest('#dashboard-main-btn, #player-main-btn');
   if (!action) return;
-  const now = Date.now();
-  const tapLength = now - lastTapTime;
-  if (tapLength < 300 && tapLength > 0) {
-    if (action.id === 'dashboard-main-btn') dispatch('tasbih:double-tap').catch(console.error);
-    else dispatch('dzikir:player-increment').catch(console.error);
-  }
-  lastTapTime = now;
   longPressTimer = setTimeout(() => {
     if (activeModalStack.length > 0) return;
     vibrate([50, 50, 50]);
@@ -86,7 +78,6 @@ export function disposeKeyboardShortcuts(): void {
   shortcutAbort?.abort();
   shortcutAbort = null;
   cancelTouch();
-  lastTapTime = 0;
 }
 
 export function initKeyboardShortcuts(): void {
@@ -121,6 +112,7 @@ export function initKeyboardShortcuts(): void {
         if (!tasbihViewActive && !playerActive) return;
         if (isOtherInteractiveTarget(e.target)) return;
         e.preventDefault();
+        if (e.repeat) return;
         if (tasbihViewActive) dispatch('tasbih:dashboard-main').catch(console.error);
         else if (playerActive) dispatch('dzikir:player-increment').catch(console.error);
       } else if ((e.key === 'r' || e.key === 'R' || e.code === 'KeyR') && !e.ctrlKey && !e.metaKey && !e.altKey) {

@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [tasbihku-v1.26.1] - 2026-12-09
+
+### Fixed
+
+- **1:1 Precision Dhikr Tapping ([src/app/tap-precision.ts](src/app/tap-precision.ts), [src/features/tasbih-counter/tasbih-counter.dock.tsx](src/features/tasbih-counter/tasbih-counter.dock.tsx), [src/features/dzikir-guided/dzikir-guided.ui.tsx](src/features/dzikir-guided/dzikir-guided.ui.tsx)):** Replaced release-gated `onClick` counting on both `#dashboard-main-btn` and `#player-main-btn` with `createPrecisionTapHandler()`, counting immediately on `pointerdown` (supporting rapid bursts, overlapping two-thumb touch taps, micro-drift, and non-primary mouse filtering) while deterministically deduplicating trailing browser `click` events and preserving keyboard/screen-reader/programmatic `detail === 0` activation.
+- **Removed Artificial 60 ms Drop-Prone Debounce & Touch Race ([src/features/tasbih-counter/tasbih-counter.logic.ts](src/features/tasbih-counter/tasbih-counter.logic.ts), [src/features/dzikir-guided/dzikir-guided.logic.ts](src/features/dzikir-guided/dzikir-guided.logic.ts), [src/app/keyboard-shortcuts.ts](src/app/keyboard-shortcuts.ts)):** Removed `TAP_DEBOUNCE_MS = 60`, `lastPlayerTapTime < 60`, the colliding `< 300ms` `onTouchStart` double-tap dispatch, and dead `tasbih:double-tap` command; added `if (e.repeat) return;` on `Space`/`Enter` keyboard shortcuts so held keys do not flood counts.
+
+### Changed
+
+- **Button Ergonomics & Zero-Reflow Pop Animation ([src/features/tasbih-counter/tasbih-counter.css](src/features/tasbih-counter/tasbih-counter.css), [src/features/dzikir-guided/dzikir-guided.css](src/features/dzikir-guided/dzikir-guided.css), [src/features/tasbih-counter/tasbih-counter.ui.tsx](src/features/tasbih-counter/tasbih-counter.ui.tsx)):** Added `touch-action: manipulation`, `-webkit-touch-callout: none`, `pointer-events: none` on button children, and `[data-pressed="1"]` active styling on both counting buttons; replaced synchronous `offsetWidth` reflow pop triggers with compositor-friendly Web Animations (`triggerTapPop`) respecting `prefers-reduced-motion`.
+- **Tests ([tests/unit/tap-precision.test.ts](tests/unit/tap-precision.test.ts), [tests/unit/keyboard-shortcuts.test.ts](tests/unit/keyboard-shortcuts.test.ts), [tests/unit/architecture.test.js](tests/unit/architecture.test.js), [tests/e2e/mobile-tasbih-layout.spec.ts](tests/e2e/mobile-tasbih-layout.spec.ts), [tests/e2e/mobile-dzikir-layout.spec.ts](tests/e2e/mobile-dzikir-layout.spec.ts)):** Added unit and Chromium E2E regression tests covering rapid consecutive taps, overlapping two-thumb pointer presses, long-hold release deduplication, and `e.repeat` guards.
+
+### Verification
+
+- `npm run check`, `npm run typecheck`, Biome check on all touched/source/unit/E2E files, `npm run deadcode`, `npm test` (`23` files / `133/133`), `npm run build`, `npm run size`, and `npm run test:e2e` (`61/61`) verified cleanly on `tasbihku-v1.26.1`.
+
 ## [tasbihku-v1.26.0] - 2026-12-09
 
 ### Removed

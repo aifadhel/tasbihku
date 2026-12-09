@@ -23,7 +23,6 @@ export function initFeature(): void {
 
   registerCommand('tasbih:dashboard-main', handleDashboardMainBtn);
   registerCommand('tasbih:dashboard-reset', handleDashboardReset);
-  registerCommand('tasbih:double-tap', incrementFree);
   registerCommand('tasbih:increment', incrementFree);
   registerCommand('tasbih:reset', resetFree);
   registerCommand('tasbih:prompt-count', promptManualCount);
