@@ -1,0 +1,143 @@
+@layer features {
+  /* Dedicated Free Dhikr Counter Stage */
+  .tasbih-dash-shell {
+    margin-top: 0;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tasbih-dash-stage {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--spacing-sm);
+    container-type: inline-size;
+  }
+
+  #counting-display-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  .tasbih-count-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .tasbih-count-btn {
+    --readout-size: clamp(4rem, 14vw, 6.25rem);
+    line-height: 1.05;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    color: inherit;
+    padding: var(--spacing-xs) var(--spacing-xl);
+    min-height: 64px;
+    border-radius: var(--shape-corner-lg);
+    font-family: inherit;
+    font-variant-numeric: tabular-nums;
+    touch-action: manipulation;
+    transition: background-color var(--md-sys-motion-duration-short) ease,
+                transform var(--md-sys-motion-duration-short) ease;
+  }
+
+  .tasbih-count-btn:hover,
+  .tasbih-count-btn:focus-visible {
+    background: var(--md-sys-color-surface-container-high);
+  }
+
+  .tasbih-count-btn:active {
+    transform: scale(0.97);
+  }
+
+  .tasbih-readout {
+    /* Budget up to 0.72em for each character, including when a saved count grows. */
+    font-size: min(var(--readout-size), calc((100cqi - 2 * var(--spacing-lg)) / (0.72 * max(1, var(--readout-length)))));
+    white-space: nowrap;
+    max-inline-size: 100%;
+  }
+
+  .tasbih-target-btn {
+    margin: var(--spacing-xs) auto 0 auto;
+    min-height: var(--touch-target);
+    padding: 8px 16px;
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  #free-target-display {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* Conditional Target Progress Track (rendered only when targetLimit > 0) */
+  .tasbih-target-progress {
+    width: min(100%, 12rem);
+    margin: var(--spacing-sm) auto 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xs);
+  }
+
+  .tasbih-target-track {
+    width: 100%;
+    height: 4px;
+    border-radius: var(--shape-corner-full);
+    background-color: var(--md-sys-color-surface-container-highest);
+    overflow: hidden;
+  }
+
+  .tasbih-target-fill {
+    height: 100%;
+    border-radius: var(--shape-corner-full);
+    background-color: var(--md-sys-color-primary);
+    transition: width var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+  }
+
+  .tasbih-target-meta {
+    color: var(--md-sys-color-on-surface-variant);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+  }
+
+  /* Number Input Modal */
+  .tasbih-num-modal-box { max-width: 340px; }
+  .tasbih-modal-title { text-align: center; font-size: 1.15rem; margin-bottom: var(--spacing-sm); }
+  .tasbih-modal-desc { text-align: center; color: var(--md-sys-color-on-surface-variant); margin-bottom: var(--spacing-lg); }
+  .tasbih-num-input-wrap { display: flex; justify-content: center; margin-bottom: var(--spacing-xl); }
+  .tasbih-num-input { width: 100%; text-align: center; font-size: 1.5rem; padding: var(--spacing-md) var(--spacing-sm); margin-bottom: 0; }
+  .tasbih-main-emoji { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; }
+  .tasbih-main-label { font-weight: 700; letter-spacing: 0.5px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tasbih-target-fill {
+      transition: none;
+    }
+  }
+
+  @media (height < 480px) and (orientation: landscape) {
+    .tasbih-dash-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-rows: 1fr;
+      column-gap: var(--spacing-xl);
+      align-items: center;
+      align-content: center;
+    }
+    .tasbih-dash-shell > .tasbih-dash-stage {
+      grid-column: 1;
+      grid-row: 1;
+      justify-content: center;
+    }
+    #dashboard-mode-title { display: none; }
+    .tasbih-count-btn { --readout-size: clamp(3rem, 12dvh, 4.75rem); margin: 0; }
+    .tasbih-target-progress { margin-top: var(--spacing-xs); }
+  }
+}

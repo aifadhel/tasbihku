@@ -21,7 +21,7 @@ Reference entry point for AI agents and developers. Consult `CODEMAP.md`, `PLATF
            │
            ▼  import.meta.glob auto-discovery + boot/order + intent/idle preload
    src/features/<name>/   (depth-1 flat, <=200L/file, <=60L *.contract.ts, lazy CSS)
-    ├── tasbih-counter/   Free counter, target limiter, stopwatch, timer (leaf signals)
+    ├── tasbih-counter/   Free dhikr counter and target limit (leaf signals)
     ├── dzikir-guided/    Wirid/Pagi/Petang JSON datasets + docked Preact player
     ├── dzikir-custom/    Custom dzikir list, editor, azkar library, Valibot share/AI
     ├── habits-core/      Pure dates, streaks, EMA strength, CSV export
@@ -58,7 +58,7 @@ Read `CODEMAP.md` first, scaffold new slices with `npm run new:feature -- <name>
 | Domain | Feature / Shell Entry | Shared Contracts / Bus | What NOT to Load |
 |---|---|---|---|
 | **App Bootstrap & Routing** | `src/main.ts`, `src/app/` | `command-bus.ts`, `feature-registry.ts`, `ports.ts`, `slots.tsx`, `error-boundary.tsx` | Feature internals |
-| **Tasbih Counter & Timers** | `src/features/tasbih-counter/` | `habits:track-activity`, `ui:show-modal`, `tasbih-counter.schema.ts` | Dzikir, Habits |
+| **Tasbih Counter** | `src/features/tasbih-counter/` | `habits:track-activity`, `ui:show-modal`, `tasbih-counter.schema.ts` | Dzikir, Habits |
 | **Guided Dzikir & Player** | `src/features/dzikir-guided/` | `habits:track-activity`, `habits:check-linked`, `dzikir:player-back` | Habits UI, Charts |
 | **Custom Dzikir & Sharing** | `src/features/dzikir-custom/` | `dzikir:start-player`, `dzikir:get-session`, `ui:show-modal` | Guided JSON datasets |
 | **Habits Logic & CSV** | `src/features/habits-core/` | Capability `habitsCore`, event `habits:completed-linked` | Habits DOM, CSS |

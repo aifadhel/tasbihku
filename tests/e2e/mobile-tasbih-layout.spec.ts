@@ -18,7 +18,7 @@ async function expectFullReadout(locator: Locator): Promise<void> {
     .toBe(true);
 }
 
-test('large counts and long timer durations fit at 200% text size', async ({ page }) => {
+test('large counts and target progress fit cleanly at 200% text size', async ({ page }) => {
   await page.goto('/');
   await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
   const count = page.locator('#free-counter');
@@ -29,22 +29,11 @@ test('large counts and long timer durations fit at 200% text size', async ({ pag
   await expect(count).toHaveAccessibleName(/999999999/);
   await expectFullReadout(count);
 
-  const tab = page.getByRole('tab', { name: 'Timer' });
-  await tab.click();
-  const timer = page.locator('#timer-counter');
-  await timer.click();
-  const minutes = page.locator('#time-input-m');
-  await minutes.fill('999');
-  await page.locator('#time-input-s').fill('59');
-  expect(await minutes.evaluate((input) => input.scrollWidth)).toBeLessThanOrEqual(
-    await minutes.evaluate((input) => input.clientWidth)
-  );
-  await page.locator('#time-input-modal').getByRole('button', { name: 'Simpan' }).click();
-  await expect(timer).toHaveText('16:39:59');
-  await expectFullReadout(timer);
-  await page.locator('#dashboard-main-btn').tap();
-  await expect(timer).toHaveClass(/timer-running/);
-  await expectFullReadout(timer);
+  await page.locator('.tasbih-target-btn').click();
+  await page.locator('#number-input-value').fill('33');
+  await page.locator('#number-input-modal').getByRole('button', { name: 'Simpan' }).click();
+  await expect(page.locator('#free-target-progress')).toBeVisible();
+  await expect(page.locator('#dashboard-main-btn')).toBeVisible();
 });
 
 for (const [width, height] of [
@@ -53,17 +42,14 @@ for (const [width, height] of [
   [600, 375],
   [667, 375]
 ] as const) {
-  test(`all dashboard modes keep the main action in reach at ${width}×${height}`, async ({ page }) => {
+  test(`focused Free Counter keeps main action in reach at ${width}×${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto('/');
-    for (const name of ['Counting', 'Stopwatch', 'Timer']) {
-      const tab = page.getByRole('tab', { name });
-      await tab.click();
-      await expect(tab).toHaveAttribute('aria-selected', 'true');
-      await page.locator('#page-dashboard').evaluate((dashboard) => {
-        dashboard.scrollTop = 0;
-      });
-      await expect(page.locator('#dashboard-main-btn')).toBeInViewport({ ratio: 0.99 });
-    }
+    await expect(page.locator('#dashboard-mode-switcher')).toHaveCount(0);
+    await page.locator('#page-dashboard').evaluate((dashboard) => {
+      dashboard.scrollTop = 0;
+    });
+    await expect(page.locator('#free-counter')).toBeVisible();
+    await expect(page.locator('#dashboard-main-btn')).toBeInViewport({ ratio: 0.99 });
   });
 }

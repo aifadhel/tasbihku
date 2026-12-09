@@ -32,7 +32,6 @@ describe('settings-shell Preact UI, modes, keyboard, and Valibot backup', () => 
   let dispatch: typeof import('../../app/command-bus.js').dispatch;
   let state: typeof import('../../shared/store.js').state;
   let storageMock: typeof import('../../shared/storage.js');
-  let handleTablistKeyboard: (e: { key: string; preventDefault: () => void }) => boolean;
   const winListeners: Record<string, Array<(e: unknown) => void>> = {};
   const docStyles: Record<string, string> = {};
 
@@ -70,53 +69,21 @@ describe('settings-shell Preact UI, modes, keyboard, and Valibot backup', () => 
     modes = await import('./shell-modes.js');
     backup = await import('./backup-routing.js');
     nav = await import('./router-nav.js');
-    ({ handleTablistKeyboard } = await import('../../app/keyboard-shortcuts.js'));
   });
 
   beforeEach(() => {
     vi.clearAllMocks();
     state.language = 'id';
     state.appMode = 'tasbih';
-    state.dashboardMode = 'counting';
     state.arabicFontSize = 2.5;
     document.documentElement.lang = 'id';
   });
 
-  it('switches dashboard modes and navigates tablist via ArrowRight, ArrowLeft, End, Home', () => {
-    modes.switchDashboardMode('stopwatch');
-    expect(state.dashboardMode).toBe('stopwatch');
-    modes.switchDashboardMode('timer');
-    expect(state.dashboardMode).toBe('timer');
-
-    const makeTab = (id: string, mode: string) => {
-      const tab = {
-        id,
-        focus: vi.fn(),
-        getAttribute: (k: string) => (k === 'data-mode' ? mode : null),
-        closest: (sel: string) =>
-          sel.includes('[role="tab"]') ? tab : sel.includes('#dashboard-mode-switcher') ? switcher : null
-      };
-      return tab;
-    };
-    const t0 = makeTab('tab-counting', 'counting');
-    const t1 = makeTab('tab-stopwatch', 'stopwatch');
-    const t2 = makeTab('tab-timer', 'timer');
-    const switcher = { querySelectorAll: () => [t0, t1, t2] };
-    const origGetById = document.getElementById;
-    (document as unknown as { getElementById: (id: string) => unknown }).getElementById = (id: string) =>
-      id === 'dashboard-mode-switcher' ? switcher : origGetById(id);
-
-    (document as unknown as { activeElement: unknown }).activeElement = t0;
-    expect(handleTablistKeyboard({ key: 'ArrowRight', preventDefault: vi.fn() })).toBe(true);
-    expect(t1.focus).toHaveBeenCalled();
-    expect(handleTablistKeyboard({ key: 'ArrowLeft', preventDefault: vi.fn() })).toBe(true);
-    expect(t2.focus).toHaveBeenCalled();
-    (document as unknown as { activeElement: unknown }).activeElement = t1;
-    expect(handleTablistKeyboard({ key: 'End', preventDefault: vi.fn() })).toBe(true);
-    expect(t2.focus).toHaveBeenCalledTimes(2);
-    expect(handleTablistKeyboard({ key: 'Home', preventDefault: vi.fn() })).toBe(true);
-    expect(t0.focus).toHaveBeenCalled();
-    (document as unknown as { getElementById: typeof origGetById }).getElementById = origGetById;
+  it('switches app modes cleanly between tasbih and habit', () => {
+    modes.switchAppMode('habit', false);
+    expect(state.appMode).toBe('habit');
+    modes.switchAppMode('tasbih', false);
+    expect(state.appMode).toBe('tasbih');
   });
 
   it('renders SettingsMenuView reactively across language, appMode, and Arabic slider size', async () => {

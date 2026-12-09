@@ -23,9 +23,7 @@ import { state } from '../../shared/store.js';
 import { handleDashboardMainBtn, initFeature } from './tasbih-counter.feature.js';
 import tasbihI18n from './tasbih-counter.i18n.json';
 import { incrementFree, resetFree, resetTapDebounceForTest } from './tasbih-counter.logic.js';
-import { formatTime } from './tasbih-counter.stopwatch.js';
-import { stopwatchElapsedMs, syncTasbihSignalsFromState } from './tasbih-counter.store.js';
-import { formatDuration, setTimerPreset } from './tasbih-counter.timers.js';
+import { freeTargetProgress } from './tasbih-counter.store.js';
 import { TasbihDashboardView } from './tasbih-counter.ui.js';
 
 describe('tasbih-counter feature', () => {
@@ -35,10 +33,6 @@ describe('tasbih-counter feature', () => {
     vi.clearAllMocks();
     state.freeCount = 0;
     state.targetLimit = 0;
-    state.dashboardMode = 'counting';
-    state.stopwatch = { running: false, startTime: null, elapsedTime: 0 };
-    state.timer = { running: false, targetDuration: null, remainingTime: null };
-    syncTasbihSignalsFromState();
     resetTapDebounceForTest();
   });
 
@@ -53,10 +47,16 @@ describe('tasbih-counter feature', () => {
     expect(state.freeCount).toBe(1);
   });
 
-  it('formats stopwatch and timer durations cleanly', () => {
-    expect(formatTime(61230)).toBe('01:01.23');
-    expect(formatDuration(90)).toBe('01:30');
-    expect(formatDuration(3665)).toBe('01:01:05');
+  it('computes conditional target progress only when targetLimit > 0', () => {
+    expect(freeTargetProgress.value).toBeNull();
+    state.targetLimit = 33;
+    expect(freeTargetProgress.value).toEqual({ inCycle: 0, target: 33, cycles: 0, pct: 0 });
+    state.freeCount = 12;
+    expect(freeTargetProgress.value).toEqual({ inCycle: 12, target: 33, cycles: 0, pct: 36 });
+    state.freeCount = 33;
+    expect(freeTargetProgress.value).toEqual({ inCycle: 33, target: 33, cycles: 1, pct: 100 });
+    state.freeCount = 34;
+    expect(freeTargetProgress.value).toEqual({ inCycle: 1, target: 33, cycles: 1, pct: 3 });
   });
 
   it('dispatches confirmation modal on resetFree when count > 0', () => {
@@ -71,41 +71,45 @@ describe('tasbih-counter feature', () => {
     expect(state.freeCount).toBe(0);
   });
 
-  it('sets timer presets and routes commands via command-bus', async () => {
+  it('routes free counter commands via command-bus and tracks habit activity', async () => {
     initFeature();
-    await dispatch('tasbih:timer-preset', { arg: '300' });
-    expect(state.timer.targetDuration).toBe(300);
-    expect(state.timer.remainingTime).toBe(300);
-    setTimerPreset(60);
-    expect(state.timer.remainingTime).toBe(60);
-
     const trackSpy = vi.fn();
     registerCommand('habits:track-activity', trackSpy);
+
     handleDashboardMainBtn();
     expect(state.freeCount).toBe(1);
     expect(trackSpy).toHaveBeenCalled();
+
+    resetTapDebounceForTest();
+    await dispatch('tasbih:double-tap');
+    expect(state.freeCount).toBe(2);
   });
 
-  it('renders TasbihDashboardView and keeps leaf signals live for counter, stopwatch, and reset', async () => {
+  it('renders focused Free Counter dashboard without mode tabs, stopwatch, or timer', async () => {
     registerTranslations(tasbihI18n);
     globalThis.document = createMiniDocument();
     const container = createMiniDomNode(1, 'div');
 
     render(h(TasbihDashboardView, null), container as unknown as Element);
     const freeEl = findMiniNodeById(container, 'free-counter');
-    const swEl = findMiniNodeById(container, 'stopwatch-counter');
     expect(freeEl?.childNodes[0]?.data).toBe('0');
-    expect(swEl?.childNodes[0]?.data).toBe('00:00.00');
+    expect(findMiniNodeById(container, 'dashboard-mode-switcher')).toBeNull();
+    expect(findMiniNodeById(container, 'stopwatch-display-area')).toBeNull();
+    expect(findMiniNodeById(container, 'timer-display-area')).toBeNull();
+    expect(findMiniNodeById(container, 'free-target-progress')).toBeNull();
 
     expect(incrementFree()).toBe(true);
-    stopwatchElapsedMs.value = 61230;
+    state.targetLimit = 33;
     await new Promise((r) => setTimeout(r, 0));
     expect(freeEl?.childNodes[0]?.data).toBe('1');
-    expect(swEl?.childNodes[0]?.data).toBe('01:01.23');
+    const metaEl = findMiniNodeById(container, 'free-target-progress-meta');
+    expect(metaEl?.childNodes[0]?.data).toBe('1 / 33');
 
     state.freeCount = 0;
+    state.targetLimit = 0;
     await new Promise((r) => setTimeout(r, 0));
     expect(freeEl?.childNodes[0]?.data).toBe('0');
+    expect(findMiniNodeById(container, 'free-target-progress')).toBeNull();
     render(null, container as unknown as Element);
   });
 });

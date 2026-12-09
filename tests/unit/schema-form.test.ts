@@ -57,7 +57,7 @@ describe('Step 9 Valibot uiMeta schemas, <SchemaForm>, and ?safe=1 recovery', ()
     });
 
     const tasbihFields = extractSchemaFields(TasbihCounterSchema);
-    expect(tasbihFields.map((f) => f.key)).toEqual(['targetLimit', 'dashboardMode', 'timerDefaultMinutes']);
+    expect(tasbihFields.map((f) => f.key)).toEqual(['targetLimit']);
 
     const habitsFields = extractSchemaFields(HabitsUiSchema);
     expect(habitsFields.map((f) => f.key)).toEqual([
@@ -70,7 +70,7 @@ describe('Step 9 Valibot uiMeta schemas, <SchemaForm>, and ?safe=1 recovery', ()
   });
 
   it('validates bounds including DEFAULT_STATE.vibrationInterval=0 via Valibot safeParse', () => {
-    const validTasbih: TasbihCounterPrefs = { targetLimit: 33, dashboardMode: 'counting', timerDefaultMinutes: 15 };
+    const validTasbih: TasbihCounterPrefs = { targetLimit: 33 };
     const validSettings: SettingsShellPrefs = {
       oledMode: true,
       language: 'en',
@@ -88,9 +88,7 @@ describe('Step 9 Valibot uiMeta schemas, <SchemaForm>, and ?safe=1 recovery', ()
       petangReminderTime: '17:00'
     };
     expect(v.safeParse(TasbihCounterSchema, validTasbih).success).toBe(true);
-    expect(
-      v.safeParse(TasbihCounterSchema, { targetLimit: -5, dashboardMode: 'counting', timerDefaultMinutes: 15 }).success
-    ).toBe(false);
+    expect(v.safeParse(TasbihCounterSchema, { targetLimit: -5 }).success).toBe(false);
     expect(v.safeParse(SettingsShellSchema, validSettings).success).toBe(true);
     expect(v.safeParse(HabitsUiSchema, validHabits).success).toBe(true);
   });

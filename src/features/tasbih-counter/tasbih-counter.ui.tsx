@@ -1,45 +1,22 @@
 import './tasbih-counter.css';
-import './tasbih-tabs.css';
-import './tasbih-timers.css';
+import './tasbih-stage.css';
 
-import { computed, effect } from '@preact/signals';
+import { effect } from '@preact/signals';
 import type { JSX } from 'preact';
 import { useEffect, useRef } from 'preact/hooks';
 import { registerSlot } from '../../app/slots.js';
 import { t } from '../../shared/i18n.js';
 import { stateSignals } from '../../shared/store.js';
-import { DashboardActionDock, type DashboardMode, TasbihModeTabs } from './tasbih-counter.dock.js';
+import { DashboardActionDock } from './tasbih-counter.dock.js';
 import { promptManualCount, promptTargetLimit } from './tasbih-counter.logic.js';
-import {
-  freeMilestoneSeq,
-  freePopSeq,
-  freeTargetDisplay,
-  stopwatchDisplay,
-  stopwatchRunning,
-  timerDisplay,
-  timerRunning,
-  timerTargetSec
-} from './tasbih-counter.store.js';
-import { promptCustomTimer, setTimerPreset } from './tasbih-counter.timers.js';
-
-const TIMER_PRESETS = [
-  [60, '1m'],
-  [300, '5m'],
-  [600, '10m'],
-  [1800, '30m']
-] as const;
-const stopwatchLength = computed(() => stopwatchDisplay.value.length);
+import { freeMilestoneSeq, freePopSeq, freeTargetDisplay, freeTargetProgress } from './tasbih-counter.store.js';
 
 export function TasbihDashboardView(): JSX.Element {
   const counterRef = useRef<HTMLButtonElement | null>(null);
   void stateSignals.language.value;
-  const mode = (stateSignals.dashboardMode.value || 'counting') as DashboardMode;
-  const swRun = stopwatchRunning.value;
-  const tmRun = timerRunning.value;
   const targetActive = stateSignals.targetLimit.value > 0;
-  const activeTimerSec = timerTargetSec.value;
   const count = String(stateSignals.freeCount.value);
-  const timer = mode === 'timer' ? timerDisplay.value : '';
+  const progress = freeTargetProgress.value;
 
   useEffect(() => {
     const trigger = (cls: string): void => {
@@ -61,24 +38,14 @@ export function TasbihDashboardView(): JSX.Element {
     };
   }, []);
 
-  const modeTitle =
-    mode === 'stopwatch' ? t('mode_stopwatch') : mode === 'timer' ? t('mode_timer') : t('title_free_count');
-
   return (
     <div class="text-center tasbih-dash-shell" data-feature="tasbih-counter" data-part="dashboard">
-      <TasbihModeTabs mode={mode} />
-
       <div class="tasbih-dash-stage" data-part="stage">
         <span class="text-sub" id="dashboard-mode-title">
-          {modeTitle}
+          {t('title_free_count')}
         </span>
 
-        <div
-          id="counting-display-area"
-          role="tabpanel"
-          aria-labelledby="tab-counting"
-          style={{ display: mode === 'counting' ? 'block' : 'none' }}
-        >
+        <div id="counting-display-area">
           <div class="tasbih-count-row">
             <button
               type="button"
@@ -102,57 +69,25 @@ export function TasbihDashboardView(): JSX.Element {
               {freeTargetDisplay}
             </span>
           </button>
-        </div>
-
-        <div
-          id="stopwatch-display-area"
-          role="tabpanel"
-          aria-labelledby="tab-stopwatch"
-          style={{ display: mode === 'stopwatch' ? 'block' : 'none' }}
-        >
-          <div
-            id="stopwatch-counter"
-            class={`display-medium stopwatch-display tasbih-sw-value tasbih-readout${swRun ? ' timer-running' : ''}`}
-            style={{ '--readout-length': mode === 'stopwatch' ? stopwatchLength.value : 1 }}
-          >
-            {stopwatchDisplay}
-          </div>
-        </div>
-
-        <div
-          id="timer-display-area"
-          role="tabpanel"
-          aria-labelledby="tab-timer"
-          style={{ display: mode === 'timer' ? 'block' : 'none' }}
-        >
-          <button
-            type="button"
-            id="timer-counter"
-            class={`display-medium timer-display tasbih-timer-btn tasbih-readout${tmRun ? ' timer-running' : ''}`}
-            style={{ '--readout-length': timer.length }}
-            disabled={tmRun}
-            aria-disabled={tmRun ? 'true' : 'false'}
-            aria-label={`${t('tap_to_change_time')}: ${timer}`}
-            onClick={() => promptCustomTimer()}
-          >
-            {timer}
-          </button>
-          <div id="timer-setup-area" class="tasbih-timer-setup" style={{ display: tmRun ? 'none' : 'block' }}>
-            <div class="preset-buttons">
-              {TIMER_PRESETS.map(([sec, label]) => (
-                <button
-                  key={sec}
-                  type="button"
-                  class={`m3-chip-action tasbih-preset-chip${activeTimerSec === sec ? ' active' : ''}`}
-                  aria-pressed={activeTimerSec === sec ? 'true' : 'false'}
-                  onClick={() => setTimerPreset(sec)}
-                >
-                  {label}
-                </button>
-              ))}
+          {progress && (
+            <div id="free-target-progress" class="tasbih-target-progress">
+              <div
+                class="tasbih-target-track"
+                role="progressbar"
+                aria-valuemin={0}
+                aria-valuemax={progress.target}
+                aria-valuenow={progress.inCycle}
+                aria-label={t('modal_target_limit_title')}
+              >
+                <div class="tasbih-target-fill" style={{ width: `${progress.pct}%` }} />
+              </div>
+              <span id="free-target-progress-meta" class="label-small tasbih-target-meta">
+                {progress.cycles > 0
+                  ? `${progress.inCycle} / ${progress.target} · ×${progress.cycles}`
+                  : `${progress.inCycle} / ${progress.target}`}
+              </span>
             </div>
-            <div class="body-small tasbih-timer-hint">{t('timer_hint')}</div>
-          </div>
+          )}
         </div>
       </div>
 

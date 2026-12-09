@@ -13,7 +13,6 @@ export const BOOT_PREF_KEYS = [
   'language',
   'oledMode',
   'appMode',
-  'dashboardMode',
   'arabicFontSize',
   'soundEnabled',
   'vibrationEnabled',

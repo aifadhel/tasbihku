@@ -8,44 +8,6 @@ let longPressTimer: ReturnType<typeof setTimeout> | null = null;
 let shortcutAbort: AbortController | null = null;
 const SWIPE_THRESHOLD = 50;
 
-export function handleTablistKeyboard(e: {
-  key: string;
-  defaultPrevented?: boolean;
-  preventDefault: () => void;
-}): boolean {
-  if (typeof document === 'undefined' || e.defaultPrevented) return false;
-  const tablist = document.getElementById('dashboard-mode-switcher');
-  if (!tablist) return false;
-  const activeEl = document.activeElement as Element | null;
-  const focusedTab =
-    activeEl && typeof activeEl.closest === 'function'
-      ? activeEl.closest('#dashboard-mode-switcher [role="tab"]')
-      : null;
-  if (!focusedTab) return false;
-
-  const tabs = Array.from(tablist.querySelectorAll('[role="tab"]')) as HTMLElement[];
-  const currentIndex = tabs.indexOf(focusedTab as HTMLElement);
-  if (currentIndex === -1) return false;
-
-  let targetIndex = -1;
-  if (e.key === 'ArrowRight') targetIndex = (currentIndex + 1) % tabs.length;
-  else if (e.key === 'ArrowLeft') targetIndex = (currentIndex - 1 + tabs.length) % tabs.length;
-  else if (e.key === 'Home') targetIndex = 0;
-  else if (e.key === 'End') targetIndex = tabs.length - 1;
-
-  if (targetIndex !== -1) {
-    e.preventDefault();
-    const targetTab = tabs[targetIndex];
-    const mode = targetTab?.getAttribute('data-mode');
-    if (mode && targetTab) {
-      dispatch('settings:switch-dashboard-mode', { arg: mode }).catch(console.error);
-      targetTab.focus();
-    }
-    return true;
-  }
-  return false;
-}
-
 function isEditableTarget(target: EventTarget | null): boolean {
   const el = target as HTMLElement | null;
   if (!el) return false;
@@ -147,7 +109,6 @@ export function initKeyboardShortcuts(): void {
 
       if (isEditableTarget(e.target)) return;
       if (activeModalStack.length > 0 || document.querySelector('.m3-modal-overlay.active')) return;
-      if (handleTablistKeyboard(e)) return;
 
       const dashEl = document.getElementById('page-dashboard');
       const playerEl = document.getElementById('page-player');

@@ -1,5 +1,5 @@
 // NOTE: Update APP_VERSION in src/app/version.ts (or run node scripts/bump-version.js) when changing version
-const CACHE_NAME = 'tasbihku-v1.25.2';
+const CACHE_NAME = 'tasbihku-v1.26.0';
 const SHARE_INBOX_CACHE = 'tasbihku-share-inbox';
 const SHARE_INBOX_PREFIX = '/__share-inbox__/';
 const SHARE_INBOX_TTL_MS = 5 * 60 * 1000;
@@ -193,8 +193,6 @@ self.addEventListener('notificationclick', event => {
     targetUrl = '/#page-player-pagi';
   } else if (data.type === 'dzikir-petang') {
     targetUrl = '/#page-player-petang';
-  } else if (data.type === 'timer-finished') {
-    targetUrl = '/#page-dashboard-timer';
   } else if (data.habitId) {
     targetUrl = '/#page-dashboard-habit';
   }

@@ -1,4 +1,4 @@
-// @feature habits-ui | domain: habits | slots: dashboard-habit,streak-badge,stacking-toasts,stats-view,modal | cmds: habits:render,habits:render-stats,habits:update-streak,habits:open-modal,habits:close-modal,habits:save-modal,habits:delete-modal,habits:archive-modal,habits:toggle-schedule-days,habits:toggle-numerical,habits:update-weekly-label,habits:open-detail,habits:close-detail,habits:refresh-detail,habits:calendar-prev,habits:calendar-next,habits:open-log,habits:close-log,habits:save-log,habits:skip-log,habits:notify-timer,habits:request-notif,habits:init-reminders | summary: Habit list, routine sections, modals, calendar, reminders, and lazy charts
+// @feature habits-ui | domain: habits | slots: dashboard-habit,streak-badge,stacking-toasts,stats-view,modal | cmds: habits:render,habits:render-stats,habits:update-streak,habits:open-modal,habits:close-modal,habits:save-modal,habits:delete-modal,habits:archive-modal,habits:toggle-schedule-days,habits:toggle-numerical,habits:update-weekly-label,habits:open-detail,habits:close-detail,habits:refresh-detail,habits:calendar-prev,habits:calendar-next,habits:open-log,habits:close-log,habits:save-log,habits:skip-log,habits:request-notif,habits:init-reminders | summary: Habit list, routine sections, modals, calendar, reminders, and lazy charts
 import { defineFeature } from '@/app/define-feature';
 
 declare module '@/app/command-bus' {
@@ -23,14 +23,13 @@ declare module '@/app/command-bus' {
     'habits:close-log': undefined;
     'habits:save-log': undefined;
     'habits:skip-log': undefined;
-    'habits:notify-timer': undefined;
     'habits:request-notif': { onGranted?: (() => void) | null; onDenied?: (() => void) | null };
     'habits:init-reminders': undefined;
   }
 }
 
 const CMDS =
-  'habits:render habits:render-stats habits:update-streak habits:open-modal habits:close-modal habits:save-modal habits:delete-modal habits:archive-modal habits:toggle-schedule-days habits:toggle-numerical habits:update-weekly-label habits:open-detail habits:close-detail habits:refresh-detail habits:calendar-prev habits:calendar-next habits:open-log habits:close-log habits:save-log habits:skip-log habits:notify-timer habits:request-notif habits:init-reminders'.split(
+  'habits:render habits:render-stats habits:update-streak habits:open-modal habits:close-modal habits:save-modal habits:delete-modal habits:archive-modal habits:toggle-schedule-days habits:toggle-numerical habits:update-weekly-label habits:open-detail habits:close-detail habits:refresh-detail habits:calendar-prev habits:calendar-next habits:open-log habits:close-log habits:save-log habits:skip-log habits:request-notif habits:init-reminders'.split(
     ' '
   );
 

@@ -87,19 +87,6 @@ export function triggerDzikirNotification(type: 'pagi' | 'petang'): void {
   });
 }
 
-export function triggerTimerNotification(): void {
-  if (typeof window === 'undefined' || !('Notification' in window) || Notification.permission !== 'granted') return;
-  showAppNotification(t('notif_time_up'), {
-    body: 'Waktu timer telah habis. Alhamdulillah!',
-    icon: NOTIFICATION_ICON,
-    badge: NOTIFICATION_BADGE,
-    vibrate: [500, 200, 500],
-    tag: 'timer-finished',
-    renotify: true,
-    data: { type: 'timer-finished' }
-  });
-}
-
 export function initRemindersTimer(): void {
   if (reminderTimerId !== null) return;
   reminderTimerId = setInterval(() => {

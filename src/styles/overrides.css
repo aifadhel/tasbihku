@@ -27,10 +27,8 @@
     .btn-outlined,
     .btn-tonal,
     .mode-switcher,
-    .m3-segmented-tabs,
     .m3-segmented-control,
     .m3-segment-pill,
-    .segment-btn,
     .tasbih-count-btn,
     .habit-empty-card,
     .dzikir-camera-idle,
@@ -99,10 +97,8 @@
     .m3-chip-action,
     .btn-outlined,
     .mode-switcher,
-    .m3-segmented-tabs,
     .m3-segmented-control,
     .m3-segment-pill,
-    .segment-btn,
     .tasbih-count-btn,
     .habit-empty-card,
     .dzikir-camera-idle,
@@ -124,7 +120,7 @@
       border: 1px solid CanvasText;
     }
 
-    :is(.mode-btn, .m3-segment-pill, .segment-btn, .m3-chip-action, .habit-filter-chip).active,
+    :is(.mode-btn, .m3-segment-pill, .m3-chip-action, .habit-filter-chip).active,
     :is(.dzikir-recv-tab[aria-selected="true"], .dzikir-share-pill[aria-pressed="true"], .dzikir-share-scope-btn[aria-pressed="true"]),
     .day-chk-bubble:has(input:checked) {
       forced-color-adjust: none;
@@ -133,7 +129,8 @@
       border-color: Highlight;
     }
 
-    .progress-fill {
+    .progress-fill,
+    .tasbih-target-fill {
       forced-color-adjust: none;
       background-color: Highlight;
     }

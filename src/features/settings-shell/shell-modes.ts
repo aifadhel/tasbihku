@@ -32,19 +32,3 @@ export function switchAppMode(mode: AppState['appMode'], save = true): void {
 export function updateResetButtonState(): void {
   // Handled reactively by Preact computed signal `dashboardResetEnabled` in tasbih-counter.
 }
-
-export function switchDashboardMode(mode: AppState['dashboardMode']): void {
-  ports.media.vibrate(12);
-  state.dashboardMode = mode;
-  saveState();
-  dispatch('tasbih:stopwatch-stop').catch(() => {});
-  dispatch('tasbih:timer-stop').catch(() => {});
-  if (mode === 'stopwatch') dispatch('tasbih:stopwatch-ui').catch(() => {});
-  else if (mode === 'timer') dispatch('tasbih:timer-ui').catch(() => {});
-}
-
-export function syncLocalizedModeLabels(): void {
-  const mode = state.dashboardMode || 'counting';
-  if (mode === 'stopwatch') dispatch('tasbih:stopwatch-ui').catch(() => {});
-  else if (mode === 'timer') dispatch('tasbih:timer-ui').catch(() => {});
-}

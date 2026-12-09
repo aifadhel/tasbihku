@@ -28,7 +28,7 @@ import {
 import { toggleHabitNumericalFields, toggleScheduleDaysView, updateWeeklyTargetLabel } from './habits-modal-presets.js';
 import { HabitsModalsRoot } from './habits-modals.ui.js';
 import { HabitStatsView, renderStats, updateStreakBadge } from './habits-progress.ui.js';
-import { initRemindersTimer, requestNotificationPermission, triggerTimerNotification } from './habits-reminders.js';
+import { initRemindersTimer, requestNotificationPermission } from './habits-reminders.js';
 import habitsUiI18n from './habits-ui.i18n.json';
 import { StackingToastsView, StreakBadgeView } from './habits-widgets.ui.js';
 
@@ -110,7 +110,6 @@ export function initFeature(): void {
   registerCommand('habits:close-log', () => closeHabitLogModal(false));
   registerCommand('habits:save-log', saveHabitLogFromModal);
   registerCommand('habits:skip-log', skipHabitLogFromModal);
-  registerCommand('habits:notify-timer', triggerTimerNotification);
   registerCommand('habits:request-notif', (raw) => {
     const p = raw as { onGranted?: (() => void) | null; onDenied?: (() => void) | null } | undefined;
     requestNotificationPermission(p?.onGranted ?? null, p?.onDenied ?? null);

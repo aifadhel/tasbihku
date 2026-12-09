@@ -6,6 +6,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [tasbihku-v1.26.0] - 2026-12-09
+
+### Removed
+
+- **Stopwatch & Countdown Timer Feature:** Completely removed Stopwatch and Timer from Tasbih Mode, including `src/features/tasbih-counter/{tasbih-counter.stopwatch.ts,tasbih-counter.timers.ts,tasbih-tabs.css,tasbih-timers.css}`, the `#dashboard-mode-switcher` segmented tab bar, `#time-input-modal`, `settings:switch-dashboard-mode`, `habits:notify-timer` (`triggerTimerNotification`), `handleTablistKeyboard()`, `#page-dashboard-timer` hash routing, `.timer-running` reduced-motion hook, unused `#icon-36` SVG symbol, and all stopwatch/timer i18n keys.
+- **Legacy State Keys ([src/shared/state-defaults.ts](src/shared/state-defaults.ts), [src/shared/state.schema.ts](src/shared/state.schema.ts), [src/shared/storage.ts](src/shared/storage.ts), [src/shared/store-migrate.ts](src/shared/store-migrate.ts)):** Removed `dashboardMode`, `stopwatch`, and `timer` from `AppState`, `DEFAULT_STATE`, `PersistedStateSchema`, and `BOOT_PREF_KEYS`, while stripping legacy keys inside `migrateLoadedState()` so existing IndexedDB state and exported JSON backups migrate cleanly without quarantine.
+
+### Added
+
+- **Conditional Target Progress Track ([src/features/tasbih-counter/tasbih-counter.ui.tsx](src/features/tasbih-counter/tasbih-counter.ui.tsx), [src/features/tasbih-counter/tasbih-counter.store.ts](src/features/tasbih-counter/tasbih-counter.store.ts), [src/features/tasbih-counter/tasbih-stage.css](src/features/tasbih-counter/tasbih-stage.css)):** Added `freeTargetProgress` computed signal and a quiet `4px` tonal progress track with cycle indicator (`inCycle / target` and `· ×N` after completed cycles) shown only when `targetLimit > 0` and hidden completely when counting freely (`∞`).
+
+### Changed
+
+- **Focused Free Dhikr Counter Sanctuary ([src/features/tasbih-counter/tasbih-stage.css](src/features/tasbih-counter/tasbih-stage.css), [src/features/tasbih-counter/tasbih-counter.css](src/features/tasbih-counter/tasbih-counter.css), [src/features/tasbih-counter/tasbih-counter.dock.tsx](src/features/tasbih-counter/tasbih-counter.dock.tsx)):** Elevated `#free-counter` scale (`clamp(4rem, 14vw, 6.25rem)`) while preserving `100cqi` container-query clamping at `200%` text scaling, simplified `.tasbih-dash-shell` landscape (`height < 480px`) to a single-row 2-column grid, and regenerated [CODEMAP.md](CODEMAP.md) + updated [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+- **Tests ([src/features/tasbih-counter/tasbih-counter.test.ts](src/features/tasbih-counter/tasbih-counter.test.ts), [tests/unit/architecture.test.js](tests/unit/architecture.test.js), [tests/unit/store-schema.test.ts](tests/unit/store-schema.test.ts), [tests/e2e/tasbih-modes.spec.js](tests/e2e/tasbih-modes.spec.js), [tests/e2e/mobile-tasbih-layout.spec.ts](tests/e2e/mobile-tasbih-layout.spec.ts)):** Updated unit and Playwright E2E coverage to assert Stopwatch/Timer excision, legacy migration parity, conditional target progress, `200%` scaling, and landscape ergonomics.
+
+### Verification
+
+- `npm run check`, `npm run typecheck`, `npx biome check --error-on-warnings --reporter=summary src/ tests/unit/ tests/e2e/tasbih-modes.spec.js tests/e2e/mobile-tasbih-layout.spec.ts`, `npm run deadcode`, `npm test` (`22` files / `128/128`), `npm run build`, `npm run size`, `npm run test:e2e` (`59/59`), and Chromium visual verification (Emerald/OLED/Landscape) verified cleanly on `tasbihku-v1.26.0`.
+
 ## [tasbihku-v1.25.2] - 2026-12-09
 
 ### Changed

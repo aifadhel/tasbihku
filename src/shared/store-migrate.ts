@@ -12,6 +12,9 @@ export function migrateLoadedState(rawState: Record<string, unknown>): void {
   if (typeof rawState.arabicFontSize === 'undefined') rawState.arabicFontSize = 2.5;
   if (typeof rawState.userName === 'undefined' || rawState.userName === '') rawState.userName = 'SaudaraKu';
   if (typeof rawState.quoteCollapsed !== 'undefined') delete rawState.quoteCollapsed;
+  if (typeof rawState.dashboardMode !== 'undefined') delete rawState.dashboardMode;
+  if (typeof rawState.stopwatch !== 'undefined') delete rawState.stopwatch;
+  if (typeof rawState.timer !== 'undefined') delete rawState.timer;
   if (typeof rawState.targetLimit === 'undefined') rawState.targetLimit = 0;
   if (!Array.isArray(rawState.customAzkar)) rawState.customAzkar = [];
   if (!Array.isArray(rawState.activityLog)) rawState.activityLog = [];

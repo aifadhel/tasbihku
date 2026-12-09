@@ -22,7 +22,7 @@ import { openHabitModal } from './habits-modal.logic.js';
 import { HabitModalView } from './habits-modal.ui.js';
 import { toggleScheduleDaysView } from './habits-modal-presets.js';
 import { HabitStatsView, updateStreakBadge } from './habits-progress.ui.js';
-import { triggerDzikirNotification, triggerNotification, triggerTimerNotification } from './habits-reminders.js';
+import { triggerDzikirNotification, triggerNotification } from './habits-reminders.js';
 import { initFeature } from './habits-ui.feature.js';
 import { habitForm, stackingToasts } from './habits-ui.store.js';
 import { StackingToastsView, StreakBadgeView } from './habits-widgets.ui.js';
@@ -175,11 +175,10 @@ describe('habits-ui feature', () => {
     vi.stubGlobal('navigator', { serviceWorker: { ready: Promise.resolve({ showNotification }) } });
     triggerNotification(makeHabit('h_notif', 'Dzikir Pagi'));
     triggerDzikirNotification('pagi');
-    triggerTimerNotification();
     await new Promise((r) => setTimeout(r, 0));
     vi.stubGlobal('navigator', {});
     triggerNotification(makeHabit('h_notif_2', 'Tilawah'));
-    expect(calls).toHaveLength(4);
+    expect(calls).toHaveLength(3);
     for (const [, opts] of calls)
       expect([opts.icon, opts.badge]).toEqual(['./notification-icon.png', './notification-badge.png']);
   });

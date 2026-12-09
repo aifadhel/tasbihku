@@ -52,18 +52,6 @@ export const HabitSchema = v.looseObject({
   strengthScore: v.optional(v.number(), 0)
 });
 
-export const StopwatchStateSchema = v.looseObject({
-  running: v.optional(v.boolean(), false),
-  startTime: v.optional(v.nullable(v.number()), null),
-  elapsedTime: v.optional(v.number(), 0)
-});
-
-export const TimerStateSchema = v.looseObject({
-  running: v.optional(v.boolean(), false),
-  targetDuration: v.optional(v.nullable(v.number()), null),
-  remainingTime: v.optional(v.nullable(v.number()), null)
-});
-
 export const PersistedStateSchema = v.looseObject({
   freeCount: v.optional(v.number()),
   targetLimit: v.optional(v.number()),
@@ -79,10 +67,7 @@ export const PersistedStateSchema = v.looseObject({
   playerId: v.optional(v.nullable(v.union([v.string(), v.number()]))),
   playerIndex: v.optional(v.number()),
   playerCount: v.optional(v.number()),
-  dashboardMode: v.optional(v.picklist(['counting', 'stopwatch', 'timer'])),
   arabicFontSize: v.optional(v.number()),
-  stopwatch: v.optional(StopwatchStateSchema),
-  timer: v.optional(TimerStateSchema),
   appMode: v.optional(v.picklist(['tasbih', 'habit'])),
   habits: v.optional(v.array(HabitSchema)),
   habitRepetitions: v.optional(
@@ -112,8 +97,6 @@ export type DzikirPage = v.InferOutput<typeof DzikirPageSchema>;
 export type CustomDzikir = v.InferOutput<typeof CustomDzikirSchema>;
 export type HabitRepetitionEntry = v.InferOutput<typeof HabitRepetitionEntrySchema>;
 export type Habit = v.InferOutput<typeof HabitSchema>;
-export type StopwatchState = v.InferOutput<typeof StopwatchStateSchema>;
-export type TimerState = v.InferOutput<typeof TimerStateSchema>;
 
 export type ValidationResult<T> = { ok: true; data: T } | { ok: false; issues: unknown[] };
 

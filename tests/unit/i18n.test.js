@@ -35,7 +35,7 @@ describe('i18n Translation System Unit Tests', () => {
     it('should return Indonesian translations by default', () => {
         expect(getLanguage()).toBe('id');
         expect(t('section_settings')).toBe('Pengaturan');
-        expect(t('mode_counting')).toBe('Counting');
+        expect(t('title_free_count')).toBe('Hitungan Bebas');
         expect(t('btn_reset')).toBe('Reset');
     });
 

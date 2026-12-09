@@ -44,11 +44,14 @@ describe('Valibot state schema, quarantine, and signal-backed store', () => {
     expect(validateBackupPayload({ language: 'fr' }).ok).toBe(false);
   });
 
-  it('migrates legacy state shapes, trims activityLog > 400, and strips quoteCollapsed on loadState', async () => {
+  it('migrates legacy state shapes, trims activityLog > 400, and strips legacy quote/timer/stopwatch keys on loadState', async () => {
     const bigLog = Array.from({ length: 420 }, (_, i) => `2025-01-${String((i % 28) + 1).padStart(2, '0')}`);
     storageMocks.loadPersistedState.mockResolvedValue({
       freeCount: 12,
       quoteCollapsed: true,
+      dashboardMode: 'timer',
+      stopwatch: { running: true, startTime: 1000, elapsedTime: 5000 },
+      timer: { running: false, targetDuration: 300, remainingTime: 120 },
       guidedDataVersion: 2,
       guidedData: { pagi: [{ arabic: 'x' }] },
       activityLog: bigLog,
@@ -61,7 +64,11 @@ describe('Valibot state schema, quarantine, and signal-backed store', () => {
     expect(storageMocks.quarantineCorruptState).not.toHaveBeenCalled();
     expect(state.freeCount).toBe(12);
     expect(stateSignals.freeCount.value).toBe(12);
-    expect((state as unknown as Record<string, unknown>).quoteCollapsed).toBeUndefined();
+    const raw = state as unknown as Record<string, unknown>;
+    expect(raw.quoteCollapsed).toBeUndefined();
+    expect(raw.dashboardMode).toBeUndefined();
+    expect(raw.stopwatch).toBeUndefined();
+    expect(raw.timer).toBeUndefined();
     expect(state.guidedDataVersion).toBe(3);
     expect(state.guidedData.pagi).toBeUndefined();
     expect(state.activityLog).toHaveLength(400);
@@ -96,22 +103,22 @@ describe('Valibot state schema, quarantine, and signal-backed store', () => {
 
   it('notifies @preact/signals effect subscribers when collection mutations flush via saveState()', () => {
     const observedLogs: number[] = [];
-    const observedRunning: boolean[] = [];
+    const observedReps: number[] = [];
     const disposeLog = effect(() => {
       observedLogs.push(stateSignals.activityLog.value.length);
     });
-    const disposeSw = effect(() => {
-      observedRunning.push(stateSignals.stopwatch.value.running);
+    const disposeReps = effect(() => {
+      observedReps.push(Object.keys(stateSignals.habitRepetitions.value).length);
     });
 
     state.activityLog.push('2026-06-02');
-    state.stopwatch.running = true;
+    state.habitRepetitions.h1 = { '2026-06-02': { value: 1, note: '' } };
     saveState();
 
     disposeLog();
-    disposeSw();
+    disposeReps();
 
     expect(observedLogs).toEqual([0, 1]);
-    expect(observedRunning).toEqual([false, true]);
+    expect(observedReps).toEqual([0, 1]);
   });
 });

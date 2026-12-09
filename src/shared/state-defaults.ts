@@ -1,11 +1,4 @@
-import type {
-  CustomDzikir,
-  DzikirPage,
-  Habit,
-  HabitRepetitionEntry,
-  StopwatchState,
-  TimerState
-} from './state.schema.js';
+import type { CustomDzikir, DzikirPage, Habit, HabitRepetitionEntry } from './state.schema.js';
 
 export interface AppState {
   freeCount: number;
@@ -22,10 +15,7 @@ export interface AppState {
   playerId: string | number | null;
   playerIndex: number;
   playerCount: number;
-  dashboardMode: 'counting' | 'stopwatch' | 'timer';
   arabicFontSize: number;
-  stopwatch: StopwatchState;
-  timer: TimerState;
   appMode: 'tasbih' | 'habit';
   habits: Habit[];
   habitRepetitions: Record<string, Record<string, HabitRepetitionEntry>>;
@@ -61,10 +51,7 @@ export const DEFAULT_STATE: AppState = {
   playerId: null,
   playerIndex: 0,
   playerCount: 0,
-  dashboardMode: 'counting',
   arabicFontSize: 2.5,
-  stopwatch: { running: false, startTime: null, elapsedTime: 0 },
-  timer: { running: false, targetDuration: null, remainingTime: null },
   appMode: 'tasbih',
   habits: [],
   habitRepetitions: {},

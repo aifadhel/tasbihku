@@ -17,7 +17,7 @@ import { mountSettingsModal } from './settings-modal.ui.js';
 import shellI18n from './settings-shell.i18n.json';
 import type { ModalCallback } from './settings-shell.store.js';
 import { mountDashboardShell } from './settings-shell.ui.js';
-import { switchAppMode, switchDashboardMode, syncLocalizedModeLabels, updateResetButtonState } from './shell-modes.js';
+import { switchAppMode, updateResetButtonState } from './shell-modes.js';
 import * as theme from './theme-settings.js';
 
 let initialized = false;
@@ -58,7 +58,6 @@ function initShellUI(): void {
   theme.syncVibrationSupport();
   ports.media.applyVibrationCapability();
   theme.updateArabicFontSize(state.arabicFontSize, false);
-  switchDashboardMode(state.dashboardMode || 'counting');
   switchAppMode(state.appMode || 'tasbih', false);
   handleHashRouting();
   syncVersionUI();
@@ -88,10 +87,6 @@ function registerShellCommands(): void {
     const p = asPayload(raw);
     const mode = (p.mode ?? p.arg ?? (typeof raw === 'string' ? raw : 'tasbih')) as AppState['appMode'];
     switchAppMode(mode, p.save ?? true);
-  });
-  registerCommand('settings:switch-dashboard-mode', (raw) => {
-    const p = asPayload(raw);
-    switchDashboardMode((p.mode ?? p.arg ?? (typeof raw === 'string' ? raw : 'counting')) as AppState['dashboardMode']);
   });
   registerCommand('settings:set-language', (raw) => {
     const p = asPayload(raw);
@@ -152,7 +147,6 @@ function syncDashboardPage(): void {
 
 function onLanguageChanged(): void {
   applyTranslations();
-  syncLocalizedModeLabels();
   syncVersionUI();
   for (const cmd of ['dzikir:render-custom-list', 'habits:render', 'habits:render-stats', 'habits:update-streak']) {
     dispatch(cmd).catch(() => {});

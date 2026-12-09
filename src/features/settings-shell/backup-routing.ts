@@ -4,7 +4,7 @@ import { t } from '../../shared/i18n.js';
 import type { AppState } from '../../shared/state-defaults.js';
 import { getState, state, updateState } from '../../shared/store.js';
 import { showModal, showPage } from './router-nav.js';
-import { switchAppMode, switchDashboardMode } from './shell-modes.js';
+import { switchAppMode } from './shell-modes.js';
 
 export function exportData(): void {
   try {
@@ -124,10 +124,6 @@ export function handleHashRouting(): void {
   } else if (hash === '#page-menu') {
     startPage = 'page-menu';
     switchAppMode('tasbih', false);
-  } else if (hash === '#page-dashboard-timer') {
-    startPage = 'page-dashboard';
-    switchAppMode('tasbih', false);
-    switchDashboardMode('timer');
   } else if (hash === '#page-dashboard-habit') {
     startPage = 'page-dashboard';
     switchAppMode('habit', false);

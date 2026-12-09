@@ -314,7 +314,7 @@ describe('Architecture & Regression Suite', () => {
 
   it('enforces color-scheme dark, Tonal-First borderless tokens, semantic icons, and AA habit palette', () => {
     expect(indexHtml).toContain('<meta name="color-scheme" content="dark">');
-    expect(indexHtml).toContain('id="icon-36"');
+    expect(indexHtml).not.toContain('id="icon-36"');
     expect(indexHtml).toContain('id="icon-37"');
     expect(indexHtml).toContain('id="m3-toast-container"');
 
@@ -338,5 +338,29 @@ describe('Architecture & Regression Suite', () => {
     expect(readRel('src/features/habits-ui/habits-modal-footer.ui.tsx')).not.toContain('#00897b');
     expect(readRel('src/features/habits-ui/habits-modal-footer.ui.tsx')).toContain('#4db6ac');
     expect(readRel('src/features/dzikir-guided/dzikir-guided.logic.ts')).toContain('cancelPlayerAutoSkip');
+  });
+
+  it('keeps stopwatch and timer completely excised and prunes legacy mode/timer state on load', () => {
+    for (const removed of [
+      'src/features/tasbih-counter/tasbih-counter.stopwatch.ts',
+      'src/features/tasbih-counter/tasbih-counter.timers.ts',
+      'src/features/tasbih-counter/tasbih-tabs.css',
+      'src/features/tasbih-counter/tasbih-timers.css'
+    ]) {
+      expect(fs.existsSync(path.join(ROOT, removed))).toBe(false);
+    }
+    const tasbihUi = readRel('src/features/tasbih-counter/tasbih-counter.ui.tsx');
+    const tasbihModals = readRel('src/features/tasbih-counter/tasbih-counter.modals.tsx');
+    expect(tasbihUi).not.toContain('dashboard-mode-switcher');
+    expect(tasbihUi).not.toContain('stopwatch-display-area');
+    expect(tasbihUi).not.toContain('timer-display-area');
+    expect(tasbihModals).not.toContain('time-input-modal');
+    expect(DEFAULT_STATE.dashboardMode).toBeUndefined();
+    expect(DEFAULT_STATE.stopwatch).toBeUndefined();
+    expect(DEFAULT_STATE.timer).toBeUndefined();
+    const migrateTs = readRel('src/shared/store-migrate.ts');
+    expect(migrateTs).toContain('delete rawState.dashboardMode');
+    expect(migrateTs).toContain('delete rawState.stopwatch');
+    expect(migrateTs).toContain('delete rawState.timer');
   });
 });

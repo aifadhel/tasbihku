@@ -1,4 +1,4 @@
-// @feature settings-shell | domain: settings | slots: page-shell,app-nav,settings-panel,about-view,modal-top | cmds: ui:show-modal,ui:close-modal,ui:update-reset-btn,settings:show-page,settings:go-back,settings:switch-app-mode,settings:switch-dashboard-mode,settings:set-language,settings:toggle-wakelock,settings:toggle-oled,settings:toggle-sound,settings:toggle-vibration,settings:set-vibration-interval,settings:set-arabic-size,settings:toggle-pagi-reminder,settings:set-pagi-time,settings:toggle-petang-reminder,settings:set-petang-time,settings:export-data,settings:trigger-import,settings:import-data,settings:update-username,settings:init-ui,settings:handle-routing,settings:check-update,settings:install-app,settings:dismiss-install | summary: SPA router, modal stack dialogs, theme/sound/vibration/font settings, app/dashboard modes, and JSON backup
+// @feature settings-shell | domain: settings | slots: page-shell,app-nav,settings-panel,about-view,modal-top | cmds: ui:show-modal,ui:close-modal,ui:update-reset-btn,settings:show-page,settings:go-back,settings:switch-app-mode,settings:set-language,settings:toggle-wakelock,settings:toggle-oled,settings:toggle-sound,settings:toggle-vibration,settings:set-vibration-interval,settings:set-arabic-size,settings:toggle-pagi-reminder,settings:set-pagi-time,settings:toggle-petang-reminder,settings:set-petang-time,settings:export-data,settings:trigger-import,settings:import-data,settings:update-username,settings:init-ui,settings:handle-routing,settings:check-update,settings:install-app,settings:dismiss-install | summary: SPA router, modal stack dialogs, theme/sound/vibration/font settings, app modes, and JSON backup
 
 import { defineFeature } from '@/app/define-feature.js';
 
@@ -16,7 +16,6 @@ declare module '@/app/command-bus' {
     'settings:show-page': { pageId?: string; arg?: string; pushToHistory?: boolean } | string;
     'settings:go-back': { fallback?: string; arg?: string } | string;
     'settings:switch-app-mode': { mode?: string; arg?: string; save?: boolean } | string;
-    'settings:switch-dashboard-mode': { mode?: string; arg?: string } | string;
     'settings:set-language': { arg?: string; value?: string; language?: string } | string;
     'settings:toggle-wakelock': { checked?: boolean } | boolean;
     'settings:toggle-oled': { checked?: boolean } | boolean;
@@ -41,7 +40,7 @@ declare module '@/app/command-bus' {
 }
 
 const CMDS =
-  'ui:show-modal ui:close-modal ui:update-reset-btn settings:show-page settings:go-back settings:switch-app-mode settings:switch-dashboard-mode settings:set-language settings:toggle-wakelock settings:toggle-oled settings:toggle-sound settings:toggle-vibration settings:set-vibration-interval settings:set-arabic-size settings:toggle-pagi-reminder settings:set-pagi-time settings:toggle-petang-reminder settings:set-petang-time settings:export-data settings:trigger-import settings:import-data settings:update-username settings:init-ui settings:handle-routing settings:check-update settings:install-app settings:dismiss-install'.split(
+  'ui:show-modal ui:close-modal ui:update-reset-btn settings:show-page settings:go-back settings:switch-app-mode settings:set-language settings:toggle-wakelock settings:toggle-oled settings:toggle-sound settings:toggle-vibration settings:set-vibration-interval settings:set-arabic-size settings:toggle-pagi-reminder settings:set-pagi-time settings:toggle-petang-reminder settings:set-petang-time settings:export-data settings:trigger-import settings:import-data settings:update-username settings:init-ui settings:handle-routing settings:check-update settings:install-app settings:dismiss-install'.split(
     ' '
   );
 
