@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [tasbihku-v1.25.1] - 2026-12-09
+
+### Changed
+
+- **Dzikir Player Typography Alignment ([src/features/dzikir-guided/dzikir-player.css](src/features/dzikir-guided/dzikir-player.css)):** Aligned reader text styles with the *dhikr* sharing cards: explicit `#player-arabic` weight `400` / normal / `--md-sys-color-tertiary` / centered, `#player-latin` `italic` / weight `500` / `color-mix(in oklab, var(--md-sys-color-primary) 48%, var(--md-sys-color-on-surface-variant))` / centered, `#player-translation` upright (`normal`) / weight `500` / `--md-sys-color-on-surface-variant` / `text-align: center`, and `#player-reference` (dalil) normal / weight `500` / `--md-sys-color-outline` / centered.
+- **Regression Tests ([tests/unit/architecture.test.js](tests/unit/architecture.test.js)):** Added CSS assertions locking `#player-arabic`, `#player-latin`, `#player-translation`, and `#player-reference` font style, weight, color token, and centered alignment.
+
+### Verification
+
+- `npm run check`, `npm run typecheck`, `npx biome check src/features/dzikir-guided`, `npm run deadcode`, `npm test`, `npm run build`, `npm run size`, and `npm run test:e2e` verified cleanly on `tasbihku-v1.25.1`.
+
 ## [tasbihku-v1.25.0] - 2026-12-08
 
 ### Changed

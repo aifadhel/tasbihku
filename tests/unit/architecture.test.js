@@ -54,6 +54,19 @@ describe('Architecture & Regression Suite', () => {
       expect(playerCss).toContain(cls);
     });
 
+    const readerCss = readRel('src/features/dzikir-guided/dzikir-player.css');
+    const rule = (id) => readerCss.split(`${id} {`)[1]?.split('}')[0] ?? '';
+    expect(rule('#player-arabic')).toContain('font-weight: 400;');
+    expect(rule('#player-arabic')).toContain('color: var(--md-sys-color-tertiary);');
+    expect(rule('#player-latin')).toContain('font-style: italic;');
+    expect(rule('#player-latin')).toContain('font-weight: 500;');
+    expect(rule('#player-translation')).toContain('font-style: normal;');
+    expect(rule('#player-translation')).toContain('font-weight: 500;');
+    expect(rule('#player-translation')).toContain('text-align: center;');
+    expect(rule('#player-reference')).toContain('font-weight: 500;');
+    expect(rule('#player-reference')).toContain('color: var(--md-sys-color-outline);');
+    expect(rule('#player-reference')).toContain('text-align: center;');
+
     expect(playerUi).toContain('scrollViewport.scrollTop = 0');
     const playerLogic = readRel('src/features/dzikir-guided/dzikir-guided.logic.ts');
     expect(playerLogic).toContain('lastPlayerTapTime');
